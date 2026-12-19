@@ -56,3 +56,42 @@ with zipfile.ZipFile(f'{out}/sample.appx', 'w', zipfile.ZIP_DEFLATED) as z:
 open(f'{out}/icon.webp', 'wb').write(icon('WEBP', 300))
 open(f'{out}/garbage.apk', 'wb').write(b'PK\x03\x04' + bytes(range(256)) * 8)
 open(f'{out}/empty.ipa', 'wb').write(b'')
+
+# aapt2 protobuf bundle: field numbers from AOSP tools/aapt2/Resources.proto
+def vint(v):
+    b = bytearray()
+    while v >= 0x80:
+        b.append((v & 0x7F) | 0x80)
+        v >>= 7
+    b.append(v)
+    return bytes(b)
+
+def fv(n, v): return vint(n << 3) + vint(v)
+def fb(n, data):
+    if isinstance(data, str): data = data.encode()
+    return vint(n << 3 | 2) + vint(len(data)) + data
+
+NS = 'http://schemas.android.com/apk/res/android'
+def attr(name, value, compiled=b''):
+    return fb(1, NS) + fb(2, name) + fb(3, value) + (fb(6, compiled) if compiled else b'')
+def ref(i): return fb(1, fv(2, i))
+def prim_int(i): return fb(7, fv(6, i))
+def elem(name, attrs, children=()):
+    return fb(3, name) + b''.join(fb(4, a) for a in attrs) + b''.join(fb(5, fb(1, c)) for c in children)
+
+pb_manifest = fb(1, elem('manifest',
+    [fb(2, 'package') + fb(3, 'com.example.bundle'), attr('versionCode', '7', prim_int(7)), attr('versionName', '1.0')],
+    [elem('uses-sdk', [attr('minSdkVersion', '24', prim_int(24)), attr('targetSdkVersion', '35', prim_int(35))]),
+     elem('application', [attr('label', '@string/app_name', ref(0x7F010000)), attr('icon', '@mipmap/ic_launcher', ref(0x7F020000))])]))
+
+def value(config, item): return fb(1, config) + fb(2, fb(4, item))
+def entry(eid, *values): return fb(1, fv(1, eid)) + b''.join(fb(6, v) for v in values)
+def rtype(tid, name, *entries): return fb(1, fv(1, tid)) + fb(2, name) + b''.join(fb(3, e) for e in entries)
+pb_res = fb(2, fb(1, fv(1, 0x7F)) + fb(2, 'com.example.bundle')
+    + fb(3, rtype(1, 'string', entry(0, value(b'', fb(2, fb(1, 'Bundle Sample'))))))
+    + fb(3, rtype(2, 'mipmap', entry(0, value(fv(18, 640), fb(5, fb(1, 'res/mipmap-xxxhdpi/ic_launcher.png') + fv(2, 1)))))))
+
+with zipfile.ZipFile(f'{out}/sample.aab', 'w', zipfile.ZIP_DEFLATED) as z:
+    z.writestr('base/manifest/AndroidManifest.xml', pb_manifest)
+    z.writestr('base/resources.pb', pb_res)
+    z.writestr('base/res/mipmap-xxxhdpi/ic_launcher.png', icon('PNG'))

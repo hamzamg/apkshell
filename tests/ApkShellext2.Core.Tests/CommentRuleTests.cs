@@ -19,6 +19,7 @@ namespace ApkShellext2.Core.Tests {
         };
 
         private static readonly string[] NewCodeFolders = {
+            "ApkShellext2/Formats/Aapt2",
             "ApkShellext2.Core",
             "tests/ApkShellext2.Core.Tests",
             "tests/ApkShellext2.Core.AotSmoke",

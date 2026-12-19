@@ -12,6 +12,7 @@ using System.Resources;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using WebPWrapper;
+using ApkShellext2.Aapt2;
 
 namespace ApkShellext2
 {
@@ -24,6 +25,13 @@ namespace ApkShellext2
         private IArchive zip;
         private byte[] manifest;
         private ManifestFacts facts;
+        // bundletool writes the manifest and resources as aapt2 protobuf, not binary xml
+        private const string ResourcesPb = @"base/resources.pb";
+        private const string ModulePrefix = @"base/";
+        private Aapt2ResourceTable table;
+        private XmlDocument protoManifest;
+        private uint iconId;
+        private uint roundIconId;
 
         private const string AndroidManifestXML = @"base/manifest/androidmanifest.xml";
         private const string TagApplication = @"manifest/application";
@@ -54,6 +62,74 @@ namespace ApkShellext2
             // bounded read: attacker-declared entry sizes must never drive
             // (int) casts or buffer allocation in explorer's process
             manifest = zip.ReadEntryBounded(en, SafeArchive.MAX_MANIFEST, "AndroidManifest.xml");
+            if (Aapt2Xml.LooksLikeProto(manifest))
+            {
+                LoadProto();
+            }
+        }
+
+        // A missing or broken resources.pb leaves references as bare ids, like the binary path.
+        private void LoadProto()
+        {
+            IArchiveEntry res = zip.GetEntry(ResourcesPb);
+            if (res != null)
+            {
+                try
+                {
+                    table = Aapt2ResourceTable.Parse(zip.ReadEntryBounded(res, SafeArchive.MAX_MANIFEST, "resources.pb"));
+                    table.FilePrefix = ModulePrefix;
+                }
+                catch (Exception ex)
+                {
+                    Log("resources.pb unreadable: " + ex.Message);
+                    table = null;
+                }
+            }
+            protoManifest = Aapt2Xml.ToDocument(manifest, ResolveReference, (element, name, id) =>
+            {
+                if (element.LocalName != "application") return;
+                if (name == AttrIcon) iconId = id;
+                else if (name == "roundIcon") roundIconId = id;
+            });
+        }
+
+        private string ResolveReference(uint id)
+        {
+            if (table == null) return null;
+            return table.Resolve(id, Utility.requestedNameCulture() ?? CultureInfo.CurrentUICulture);
+        }
+
+        private ManifestFacts ProtoFacts()
+        {
+            ManifestFacts f = new ManifestFacts();
+            XmlElement sdk = protoManifest.SelectSingleNode("/manifest/uses-sdk") as XmlElement;
+            if (sdk != null)
+            {
+                f.MinSdk = sdk.GetAttribute("minSdkVersion");
+                f.TargetSdk = sdk.GetAttribute("targetSdkVersion");
+            }
+            XmlElement app = protoManifest.SelectSingleNode("/" + TagApplication) as XmlElement;
+            if (app != null && app.HasAttribute("debuggable"))
+            {
+                f.Debuggable = string.Equals(app.GetAttribute("debuggable"), ConstTrue, StringComparison.OrdinalIgnoreCase);
+            }
+            return f;
+        }
+
+        // Tries every density of the icon, adaptive first, then the round icon.
+        private Bitmap ProtoIcon(Size size)
+        {
+            if (table == null) return null;
+            foreach (uint id in new[] { iconId, roundIconId })
+            {
+                if (id == 0) continue;
+                foreach (string path in table.FileCandidates(id))
+                {
+                    Bitmap icon = getImage(path, size);
+                    if (icon != null) return icon;
+                }
+            }
+            return null;
         }
 
         public override AppPackageReader.AppType Type
@@ -109,7 +185,7 @@ namespace ApkShellext2
             {
                 try
                 {
-                    facts = NewAxmlParser().ReadManifestFacts(manifest);
+                    facts = protoManifest != null ? ProtoFacts() : NewAxmlParser().ReadManifestFacts(manifest);
                 }
                 catch (Exception ex)
                 {
@@ -135,6 +211,11 @@ namespace ApkShellext2
         public Bitmap getImage(string tag, string attr, Size size)
         {
             Log(tag+ "..." + attr + "..." + size.ToString());
+            if (protoManifest != null)
+            {
+                Bitmap protoIcon = ProtoIcon(size);
+                if (protoIcon != null) return protoIcon;
+            }
             // An aab icon is the fixed resource name "ic_launcher.png": the container has
             // no resource table, so the manifest reference rules have nothing to resolve
             // against. The lookup goes through the one source chain like every other reader.
@@ -623,6 +704,11 @@ namespace ApkShellext2
 
         public string getAttribute(string tag, string attr)
         {
+            if (protoManifest != null)
+            {
+                XmlElement e = protoManifest.SelectSingleNode("/" + tag) as XmlElement;
+                return e == null ? "" : e.GetAttribute(attr);
+            }
             return QuickSearchManifestXml(tag, attr);
         }
 
@@ -658,6 +744,10 @@ namespace ApkShellext2
             {
                 IArchiveEntry en = zip.GetEntryExact(path);
                 byte[] bytes = zip.ReadEntryBounded(en, SafeArchive.MAX_XML, "xml " + path);
+                if (Aapt2Xml.LooksLikeProto(bytes))
+                {
+                    return Aapt2Xml.ToDocument(bytes, ResolveReference);
+                }
                 return NewAxmlParser().ExtractCompressedXml(bytes);
             }
             catch (Exception ex)
@@ -675,6 +765,8 @@ namespace ApkShellext2
             {
                 manifest = null;
                 facts = null;
+                table = null;
+                protoManifest = null;
                 if (zip != null)
                     zip.Dispose();
             }
