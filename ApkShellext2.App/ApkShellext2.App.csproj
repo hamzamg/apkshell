@@ -36,7 +36,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <!-- Only the WinUI and Foundation parts; the full SDK adds about 45 MB of AI and ML runtimes. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="QRCoder" />
     <ProjectReference Include="..\ApkShellext2.Core\ApkShellext2.Core.csproj" />
