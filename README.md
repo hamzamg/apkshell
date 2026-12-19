@@ -10,6 +10,8 @@ A Windows shell extension that shows the real app icon, package info tip and a m
 
 在资源管理器中为手机应用安装包显示真实图标、悬浮信息与右键管理菜单的 Windows 外壳扩展。支持 Windows 10 / 11，运行于 .NET Framework 4.8。
 
+> **Modern edition:** a .NET 10 build for Windows 11 with a desktop app, a command line tool and the Windows 11 context menu is in progress. See [docs/modern-edition.md](docs/modern-edition.md).
+
 ## Supported file types
 
 | Extension | Icon | Info tip | Context menu | Thumbnail |
