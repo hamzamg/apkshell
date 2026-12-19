@@ -21,7 +21,7 @@
     <Compile Include="$(Src)Diagnostics\**\*.cs" Link="Inherited\Diagnostics\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="$(Src)Vendor\SharpZipLibShim.cs" Link="Inherited\Vendor\SharpZipLibShim.cs" />
     <Compile Include="$(Src)Utility.Core.cs" Link="Inherited\Utility.Core.cs" />
-    <Compile Include="$(Src)Shell\Commands\CommandRename.cs" Link="Inherited\Shell\CommandRename.cs" />
+    <Compile Include="$(Src)Shell\Commands\*.cs" Link="Inherited\Shell\Commands\%(Filename)%(Extension)" />
     <Compile Include="$(Src)Shell\InfoTipRenderer.cs" Link="Inherited\Shell\InfoTipRenderer.cs" />
     <Compile Include="$(Src)Properties\Resources1.Designer.cs;$(Src)Properties\NonLocalizeResources.Designer.cs" Link="Inherited\Properties\%(Filename)%(Extension)" />
     <Compile Include="$(Src)PlistCS\PlistCS\Src\Plist.cs" Link="Vendored\Plist.cs" />

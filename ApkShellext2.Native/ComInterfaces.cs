@@ -199,4 +199,48 @@ namespace ApkShellext2.Native {
         [PreserveSig]
         int TranslateAccelerator(nint pmsg);
     }
+
+    [GeneratedComInterface]
+    [Guid("000214E8-0000-0000-C000-000000000046")]
+    internal partial interface IShellExtInit {
+        [PreserveSig]
+        int Initialize(nint pidlFolder, nint pdtobj, nint hkeyProgID);
+    }
+
+    [GeneratedComInterface]
+    [Guid("000214e4-0000-0000-c000-000000000046")]
+    internal partial interface IContextMenu {
+        [PreserveSig]
+        int QueryContextMenu(nint hmenu, uint indexMenu, uint idCmdFirst, uint idCmdLast, uint uFlags);
+
+        [PreserveSig]
+        int InvokeCommand(nint pici);
+
+        [PreserveSig]
+        int GetCommandString(nuint idCmd, uint uType, nint pReserved, nint pszName, uint cchMax);
+    }
+
+    // Only GetData is declared: it is the first IDataObject method, so the vtable slot matches.
+    [GeneratedComInterface]
+    [Guid("0000010e-0000-0000-C000-000000000046")]
+    internal unsafe partial interface IDataObjectGetData {
+        [PreserveSig]
+        int GetData(FormatEtc* format, StgMedium* medium);
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct FormatEtc {
+        public ushort Format;
+        public nint Device;
+        public uint Aspect;
+        public int Index;
+        public uint Tymed;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct StgMedium {
+        public uint Tymed;
+        public nint Handle;
+        public nint ReleaseOwner;
+    }
 }

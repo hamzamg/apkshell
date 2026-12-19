@@ -10,6 +10,7 @@ try {
     $icon = (Get-ItemProperty "$root\SystemFileAssociations\.apk\ShellEx\IconHandler").'(default)'
     if ($icon -ne '{1F869CEE-4FDA-35D9-896F-43975A87D1F6}') { throw "icon slot missing: $icon" }
     if ((Get-ItemProperty "$root\SystemFileAssociations\.ipa\DefaultIcon").'(default)' -ne 'foreign.ico') { throw 'foreign DefaultIcon was overwritten' }
+    if ((Get-ItemProperty "$root\SystemFileAssociations\.xapk\ShellEx\ContextMenuHandlers\ApkShellext2").'(default)' -ne '{DCB629FC-F86F-456F-8E24-98B9B2643A9B}') { throw 'menu slot missing' }
     $preview = '{3E468362-BB85-4A2C-8045-B7FE66954FDB}'
     if ((Get-ItemProperty "$root\CLSID\$preview").AppID -ne '{6d2b5079-2f0b-48dd-ab7f-97cec514d30b}') { throw 'preview AppID missing' }
     if (-not (Get-ItemProperty "$root\PreviewHandlers" -Name $preview -ErrorAction SilentlyContinue)) { throw 'preview list entry missing' }

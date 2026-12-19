@@ -169,6 +169,9 @@ namespace ApkShellext2 {
         }
 
 #if !NETFULL
+        // The shell DLL never checks for updates (plan rule 2), so the menu shows no version hint.
+        public static bool NewVersionAvailible() => false;
+
         // Picks the language for our strings without touching the host thread's culture.
         public static void Localize() {
             string lang = GetSetting("Language", "en-US");

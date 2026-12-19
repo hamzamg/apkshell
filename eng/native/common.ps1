@@ -14,7 +14,8 @@ $Handlers = @(
     @{ Name = 'ApkShellext2 icon handler'; Clsid = '{1F869CEE-4FDA-35D9-896F-43975A87D1F6}'; Slot = 'IconHandler'; Extensions = $AllExtensions },
     @{ Name = 'ApkShellext2 info tip handler'; Clsid = '{946435A5-FE96-416D-99DB-E94EE9FB46C8}'; Slot = '{00021500-0000-0000-C000-000000000046}'; Extensions = @($AllExtensions | Where-Object { $_ -ne '.aab' }) },
     @{ Name = 'ApkShellext2 thumbnail handler'; Clsid = '{D747C5A7-2F66-4B7D-8301-8531838E4ED3}'; Slot = '{e357fccd-a995-4576-b01f-234630154e96}'; Extensions = @('.apk') },
-    @{ Name = 'ApkShellext2 preview handler'; Clsid = '{3E468362-BB85-4A2C-8045-B7FE66954FDB}'; Slot = '{8895b1c6-b41f-4c1c-a562-0d564250836f}'; Extensions = $AllExtensions; AppId = $PrevhostAppId }
+    @{ Name = 'ApkShellext2 preview handler'; Clsid = '{3E468362-BB85-4A2C-8045-B7FE66954FDB}'; Slot = '{8895b1c6-b41f-4c1c-a562-0d564250836f}'; Extensions = $AllExtensions; AppId = $PrevhostAppId },
+    @{ Name = 'ApkShellext2 context menu'; Clsid = '{DCB629FC-F86F-456F-8E24-98B9B2643A9B}'; Slot = 'ContextMenuHandlers\ApkShellext2'; Extensions = $AllExtensions }
 )
 
 function Test-InSandbox { $env:USERNAME -eq 'WDAGUtilityAccount' }
