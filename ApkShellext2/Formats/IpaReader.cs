@@ -137,6 +137,33 @@ namespace ApkShellext2
             return "";
         }
 
+        // Store IPAs carry iTunesArtwork (512 or 1024 px) at the root; Assets.car is not parsed (ADR-013).
+        private Bitmap PreferLargerArtwork(Bitmap icon) {
+            if (icon != null && icon.Width >= 256) return icon;
+            foreach (string name in new[] { "iTunesArtwork@2x", "iTunesArtwork" }) {
+                IArchiveEntry art = zip.GetEntryExact(name);
+                if (art == null || !zip.IsFile(art)) continue;
+                try {
+                    byte[] bytes = zip.ReadEntryBounded(art, SafeArchive.MAX_ICON, name);
+                    IconDecodeLimits.ValidatePng(bytes, name);
+                    Bitmap artwork;
+                    using (MemoryStream ms = new MemoryStream(bytes, 0, bytes.Length, false, false))
+                    using (Image image = Image.FromStream(ms, false, false)) {
+                        IconDecodeLimits.ValidateDeclaredSize(image.Width, image.Height, name);
+                        artwork = new Bitmap(image);
+                    }
+                    if (icon == null || artwork.Width > icon.Width) {
+                        if (icon != null) icon.Dispose();
+                        return artwork;
+                    }
+                    artwork.Dispose();
+                } catch (Exception ex) {
+                    Log(name + " unreadable: " + ex.Message);
+                }
+            }
+            return icon;
+        }
+
         public override AppPackageReader.AppType Type {
             get {
                 return AppType.iOSApp;
@@ -224,7 +251,7 @@ namespace ApkShellext2
                     if (icon == null) {
                         icon = getImage("Icon");
                     }
-                    return icon;
+                    return PreferLargerArtwork(icon);
                 } catch {
                     return null;
                 }
