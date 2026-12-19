@@ -27,6 +27,14 @@
     <Manifest Include="$(ApplicationManifest)" />
   </ItemGroup>
 
+  <!-- The NativeAOT shell DLL ships inside the package; eng/build-package.ps1 publishes it first. -->
+  <PropertyGroup>
+    <NativeOut>$(MSBuildThisFileDirectory)..\ApkShellext2.Native\out\</NativeOut>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(NativeOut)ApkShellext2.Native.dll')">
+    <Content Include="$(NativeOut)ApkShellext2.Native.dll" Link="ApkShellext2.Native.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
