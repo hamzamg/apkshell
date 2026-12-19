@@ -159,6 +159,27 @@ namespace ApkShellext2 {
             }
         }
 
+        public static string getFileSize(string path) {
+            float filesize = new System.IO.FileInfo(path).Length;
+            if (filesize < 1024 * 1024) {
+                return string.Format("{0:0.###}K", filesize / 1024);
+            } else {
+                return string.Format("{0:0.###}M", filesize / 1024 / 1024);
+            }
+        }
+
+#if !NETFULL
+        // Picks the language for our strings without touching the host thread's culture.
+        public static void Localize() {
+            string lang = GetSetting("Language", "en-US");
+            try {
+                Properties.Resources.Culture = CultureInfo.GetCultureInfo(lang);
+            } catch (CultureNotFoundException) {
+                Properties.Resources.Culture = CultureInfo.GetCultureInfo("en-US");
+            }
+        }
+#endif
+
         // Informational lines go to the opt-in verbose log only.
         public static void Log(object caller, string title, string message) {
             ErrorLog.EnsureHooks();

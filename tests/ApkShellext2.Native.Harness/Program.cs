@@ -12,6 +12,7 @@ internal static class Program {
 internal static unsafe partial class Harness {
     private static readonly Guid IconClsid = new("1F869CEE-4FDA-35D9-896F-43975A87D1F6");
     private static readonly Guid ThumbnailClsid = new("D747C5A7-2F66-4B7D-8301-8531838E4ED3");
+    private static readonly Guid InfoTipClsid = new("946435A5-FE96-416D-99DB-E94EE9FB46C8");
     private static readonly Guid IidPersistFile = new("0000010b-0000-0000-C000-000000000046");
     private static readonly Guid IidInitializeWithStream = new("b824b49d-22ac-4161-ac8a-9916e8fa3f7f");
     private static readonly string[] NetworkModules = { "WS2_32.DLL", "WININET.DLL", "WINHTTP.DLL", "IPHLPAPI.DLL", "WEBIO.DLL", "SYSTEM.NET" };
@@ -30,7 +31,7 @@ internal static unsafe partial class Harness {
         string[] files = args.Skip(2).Select(Path.GetFullPath).ToArray();
 
         CheckImports(dll);
-        using var thumbnails = new ThumbnailSetting();
+        using var thumbnails = new SettingScope("EnableThumbnail", "True");
         Check(CoInitializeEx(0, 2) >= 0, "CoInitializeEx");
         nint module = LoadLibraryW(dll);
         Check(module != 0, "LoadLibrary " + Marshal.GetLastPInvokeError());
@@ -48,10 +49,12 @@ internal static unsafe partial class Harness {
                 stopwatch.Restart();
                 Icon(getClassObject, file, report);
                 Thumbnail(getClassObject, file, report);
+                InfoTip(getClassObject, file, report);
                 timings.Add(stopwatch.Elapsed.TotalMilliseconds);
                 if (report) CheckUnlocked(file);
             }
         }
+        using (new SettingScope("Language", "ar-SA")) InfoTip(getClassObject, files[^1], true);
         timings.Sort();
         Console.WriteLine("before: " + before);
         Console.WriteLine("after:  " + Snapshot());
@@ -101,6 +104,21 @@ internal static unsafe partial class Harness {
                 Check(hr >= 0, "GetThumbnail " + hr.ToString("X8"));
             }
             if (report) Console.WriteLine($"thumb {Path.GetFileName(file)} {result}");
+        } finally {
+            Release(instance);
+        }
+    }
+
+    private static void InfoTip(delegate* unmanaged<Guid*, Guid*, nint*, int> getClassObject, string file, bool report) {
+        object instance = Create(getClassObject, InfoTipClsid, IidPersistFile);
+        try {
+            int hr = ((IPersistFile)instance).Load(file, 0);
+            Check(hr == 0, "InfoTip Load " + hr.ToString("X8"));
+            hr = ((IQueryInfo)instance).GetInfoTip(0, out nint tip);
+            string text = tip == 0 ? "" : Marshal.PtrToStringUni(tip)!;
+            if (tip != 0) Marshal.FreeCoTaskMem(tip);
+            Check(hr >= 0, "GetInfoTip " + hr.ToString("X8"));
+            if (report) Console.WriteLine($"tip   {Path.GetFileName(file)} hr={hr:X8} \"{text.Replace("\r\n", " | ")}\"");
         } finally {
             Release(instance);
         }
@@ -187,21 +205,23 @@ internal static unsafe partial class Harness {
         Console.WriteLine("FAIL " + what);
     }
 
-    // Thumbnails are opt-in; turn them on for the run and put the old value back.
-    private sealed class ThumbnailSetting : IDisposable {
+    // Sets one ApkShellext2 setting for the run and puts the old value back.
+    private sealed class SettingScope : IDisposable {
         private const string KeyPath = @"Software\ApkShellext2";
+        private readonly string _name;
         private readonly object? _previous;
 
-        public ThumbnailSetting() {
+        public SettingScope(string name, string value) {
+            _name = name;
             using var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(KeyPath);
-            _previous = key.GetValue("EnableThumbnail");
-            key.SetValue("EnableThumbnail", "True");
+            _previous = key.GetValue(name);
+            key.SetValue(name, value);
         }
 
         public void Dispose() {
             using var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(KeyPath);
-            if (_previous == null) key.DeleteValue("EnableThumbnail", false);
-            else key.SetValue("EnableThumbnail", _previous);
+            if (_previous == null) key.DeleteValue(_name, false);
+            else key.SetValue(_name, _previous);
         }
     }
 

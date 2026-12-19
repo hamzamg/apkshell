@@ -21,6 +21,9 @@
     <Compile Include="$(Src)Diagnostics\**\*.cs" Link="Inherited\Diagnostics\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="$(Src)Vendor\SharpZipLibShim.cs" Link="Inherited\Vendor\SharpZipLibShim.cs" />
     <Compile Include="$(Src)Utility.Core.cs" Link="Inherited\Utility.Core.cs" />
+    <Compile Include="$(Src)Shell\Commands\CommandRename.cs" Link="Inherited\Shell\CommandRename.cs" />
+    <Compile Include="$(Src)Shell\InfoTipRenderer.cs" Link="Inherited\Shell\InfoTipRenderer.cs" />
+    <Compile Include="$(Src)Properties\Resources1.Designer.cs;$(Src)Properties\NonLocalizeResources.Designer.cs" Link="Inherited\Properties\%(Filename)%(Extension)" />
     <Compile Include="$(Src)PlistCS\PlistCS\Src\Plist.cs" Link="Vendored\Plist.cs" />
     <Compile Include="$(Src)PNGDecrush\PNGDecrush\*.cs" Link="Vendored\PNGDecrush\%(Filename)%(Extension)" />
     <Compile Include="$(Src)WebP-wrapper\WebPWrapper.cs" Link="Vendored\WebPWrapper.cs" />
@@ -29,6 +32,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Localized UI strings; satellites are found by their culture suffix. -->
+    <EmbeddedResource Include="$(Src)Properties\Resources.resx;$(Src)Properties\Resources.*.resx" Link="Properties\%(Filename)%(Extension)" />
     <EmbeddedResource Include="$(Src)SVG\Source\Resources\svg11.dtd" LogicalName="Svg.Resources.svg11.dtd" />
     <EmbeddedResource Include="$(Src)Resources\Android.png" LogicalName="ApkShellext2.TypeIcons.Android.png" />
     <EmbeddedResource Include="$(Src)Resources\Apple.png" LogicalName="ApkShellext2.TypeIcons.Apple.png" />
@@ -43,6 +48,16 @@
   <ItemGroup>
     <!-- libwebp 1.6.0 built by build/libwebp; loaded from the module folder at runtime. -->
     <None Include="$(Src)LibWebP\libwebp_x64.dll" Link="libwebp_x64.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- NonLocalizeResources keeps only its strings; its bitmaps come from the raw PNGs above. -->
+  <Target Name="StringsOnlyNonLocalizeResources" BeforeTargets="PrepareForBuild" Inputs="$(Src)Properties\NonLocalizeResources.resx;..\eng\build\strings-only.xslt" Outputs="$(IntermediateOutputPath)NonLocalizeResources.resx">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <XslTransformation XmlInputPaths="$(Src)Properties\NonLocalizeResources.resx" XslInputPath="..\eng\build\strings-only.xslt" OutputPaths="$(IntermediateOutputPath)NonLocalizeResources.resx" />
+  </Target>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(IntermediateOutputPath)NonLocalizeResources.resx" LogicalName="ApkShellext2.Properties.NonLocalizeResources.resources" />
   </ItemGroup>
 
   <ItemGroup>

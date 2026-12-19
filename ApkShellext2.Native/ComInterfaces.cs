@@ -106,4 +106,14 @@ namespace ApkShellext2.Native {
         [PreserveSig]
         int GetThumbnail(uint cx, out nint phbmp, out uint pdwAlpha);
     }
+
+    [GeneratedComInterface]
+    [Guid("00021500-0000-0000-C000-000000000046")]
+    internal partial interface IQueryInfo {
+        [PreserveSig]
+        int GetInfoTip(uint dwFlags, out nint ppwszTip);
+
+        [PreserveSig]
+        int GetInfoFlags(out uint pdwFlags);
+    }
 }

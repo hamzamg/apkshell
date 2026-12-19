@@ -9,7 +9,7 @@ foreach ($handler in $Handlers) {
     foreach ($ext in $handler.Extensions) {
         $sfa = "$ClassesRoot\SystemFileAssociations\$ext"
         $removed += Remove-OwnedKey "$sfa\ShellEx\$($handler.Slot)"
-        $removed += Remove-OwnedKey "$sfa\DefaultIcon"
+        if ($handler.Slot -eq 'IconHandler') { $removed += Remove-OwnedKey "$sfa\DefaultIcon" }
         Remove-EmptyKey "$sfa\ShellEx"
         Remove-EmptyKey $sfa
     }

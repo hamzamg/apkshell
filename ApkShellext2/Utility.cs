@@ -215,15 +215,6 @@ namespace ApkShellext2 {
             return sBuilder.ToString().Substring(0,6);
         }
 
-        public static string getFileSize(string path) {
-            float filesize = new FileInfo(path).Length;
-            if (filesize < 1024 * 1024) {  // < 1M
-                return string.Format("{0:0.###}K", filesize / 1024);
-            } else {
-                return string.Format("{0:0.###}M", filesize / 1024 / 1024);
-            }
-        }
-
         public static void refreshShell() {
             NativeMethods.NotifyAssociationsChanged();
         }
