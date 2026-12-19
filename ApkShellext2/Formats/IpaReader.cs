@@ -23,7 +23,13 @@ namespace ApkShellext2
         private IArchive zip;
 
         private const string iTunesMetadataPath = @"iTunesMetadata.plist";
-        private const string infoPlistPath = @"(Payload/.*\.app/)Info\.plist";
+        // Built once instead of per archive entry; the timeout keeps a crafted
+        // entry name from stalling Explorer. [GeneratedRegex] is not an option:
+        // this file also builds for net48.
+        private static readonly Regex InfoPlistPath = new Regex(
+            @"(Payload/.*\.app/)Info\.plist",
+            RegexOptions.CultureInvariant,
+            TimeSpan.FromSeconds(1));
         private const string CFBundleIcons = @"CFBundleIcons";
         private const string CFBundlePrimaryIcon = @"CFBundlePrimaryIcon";
         private const string CFBundleIconFile = @"CFBundleIconFile";
@@ -52,7 +58,7 @@ namespace ApkShellext2
             zip = SafeArchive.Open(stream);
             IArchiveEntry infoPlist = null;
             foreach (IArchiveEntry en in zip.Entries) {
-                Match m = Regex.Match(en.FullName, infoPlistPath);
+                Match m = InfoPlistPath.Match(en.FullName);
                 if (m.Success) {
                     strAppRoot = m.Groups[1].Value;
                     infoPlist = en;

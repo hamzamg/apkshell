@@ -116,11 +116,9 @@ namespace ApkShellext2 {
                 try {
                     if (!checkUpdateMutex.WaitOne(TimeSpan.FromSeconds(5))) return;
                     try {
-                        DateTime t;
-                        if (!DateTime.TryParse(Utility.GetSetting("LastCheckUpdateTime", "0"), out t))
-                            t = DateTime.MinValue;
+                        DateTime t = ParseLastCheckUpdateTime(Utility.GetSetting("LastCheckUpdateTime", "0"));
                         if (t < System.DateTime.Today) {
-                            Utility.SaveSetting("LastCheckUpdateTime", System.DateTime.Today.ToString());
+                            Utility.SaveSetting("LastCheckUpdateTime", FormatLastCheckUpdateTime(System.DateTime.Today));
                             Utility.getLatestVersion();
                         }
                     } finally {
@@ -130,6 +128,23 @@ namespace ApkShellext2 {
             }));
             thUpdate.IsBackground = true;
             thUpdate.Start();
+        }
+
+        // The date is stored as an invariant ISO 8601 day (yyyy-MM-dd) so a change
+        // of the Windows display language or calendar (ar-SA uses Hijri) cannot
+        // make the stored value unreadable. Values written by older versions in
+        // the current culture are still accepted once.
+        public static string FormatLastCheckUpdateTime(DateTime day) {
+            return day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        }
+
+        public static DateTime ParseLastCheckUpdateTime(string value) {
+            DateTime t;
+            if (DateTime.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out t))
+                return t;
+            if (DateTime.TryParse(value, CultureInfo.CurrentCulture, DateTimeStyles.None, out t))
+                return t;
+            return DateTime.MinValue;
         }
 
         public static void getLatestVersion() {

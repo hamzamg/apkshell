@@ -12,6 +12,12 @@ namespace ApkShellext2.Shell.Commands {
     /// rename action itself, so the preview always matches what the action will do.
     /// </summary>
     public static class CommandRename {
+        // The %Attr(tag,attr)% pattern, built once on first use instead of for every
+        // token of every rename and menu preview. Lazy so a resource failure stays
+        // inside the caller's try block rather than breaking the type initializer.
+        private static readonly Lazy<Regex> AttributeVariable = new Lazy<Regex>(() =>
+            new Regex(NonLocalizeResources.varAttribute, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)));
+
         /// <summary>
         /// The full target path for <paramref name="path"/>, or an empty string when the
         /// package cannot be parsed. The result never leaves the package's own folder and is
@@ -117,9 +123,7 @@ namespace ApkShellext2.Shell.Commands {
                     else if (reader.Type == AppPackageReader.AppType.AndroidApp) {
                         try {
                             var apkreader = reader as ApkReader;
-                            string regstr = NonLocalizeResources.varAttribute;
-                            Regex rx = new Regex(regstr);
-                            Match m = rx.Match(t);
+                            Match m = AttributeVariable.Value.Match(t);
                             if (m.Success) {
                                 string tag = m.Groups[1].Value;
                                 string attr = m.Groups[2].Value;
