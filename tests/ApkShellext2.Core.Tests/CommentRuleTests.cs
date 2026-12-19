@@ -15,6 +15,7 @@ namespace ApkShellext2.Core.Tests {
         private static readonly string[] NewCodeFiles = {
             "ApkShellext2/Utility.Core.cs",
             "ApkShellext2/Imaging/AppxLogoResolver.cs",
+            "ApkShellext2/Imaging/AdaptiveIconMask.cs",
         };
 
         private static readonly string[] NewCodeFolders = {

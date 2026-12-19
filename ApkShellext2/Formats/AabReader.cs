@@ -460,7 +460,8 @@ namespace ApkShellext2
                         g.FillRectangle(new SolidBrush(c), 0, 0, bmp.Width, bmp.Height);
                     }
                 }
-                return bmp;
+                g.Dispose();
+                return AdaptiveIconMask.Apply(bmp);
             }
             catch (Exception ex)
             {
