@@ -21,7 +21,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void TestProject_ReferencesTheProductAssembly()
         {
-            Assert.That(ProductApi.Assembly.GetName().Name, Is.EqualTo("ApkShellext2"));
+            Assert.That(ProductApi.Assembly.GetName().Name, Is.EqualTo("ApkShellext2").Or.EqualTo("ApkShellext2.Core"));
             Assert.That(RepoLayout.Root, Is.Not.Empty);
         }
 

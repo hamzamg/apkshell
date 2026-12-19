@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using System.IO;
 using System.IO.Compression;
 using ApkQuickReader;
-using ApkShellext2.Properties;
 using System.Globalization;
 using System.Xml;
 using System.Resources;

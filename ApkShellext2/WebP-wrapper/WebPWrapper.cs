@@ -27,7 +27,9 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Security;
+#if NETFULL
 using System.Windows.Forms;
+#endif
 
 namespace WebPWrapper
 {
@@ -78,7 +80,11 @@ namespace WebPWrapper
                 string assemblyDirectory = null;
                 try
                 {
+#if NETFULL
                     assemblyDirectory = Path.GetDirectoryName(typeof(WebP).Assembly.Location);
+#else
+                    assemblyDirectory = ApkShellext2.Diagnostics.ModuleLocation.Directory;
+#endif
                 }
                 catch (Exception)
                 {
@@ -992,6 +998,7 @@ namespace WebPWrapper
                 dataWebp = null;
 
                 //Show statistics
+#if NETFULL
                 if (info)
                 {
                     stats = (WebPAuxStats)Marshal.PtrToStructure(ptrStats, typeof(WebPAuxStats));
@@ -1019,6 +1026,7 @@ namespace WebPWrapper
                                     "Filter level 2: " + stats.segment_level_segments2 + " residuals bytes\n" +
                                     "Filter level 3: " + stats.segment_level_segments3 + " residuals bytes\n", "Compression statistics");
                 }
+#endif
 
                 return rawWebP;
             }

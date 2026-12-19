@@ -71,7 +71,11 @@ namespace ApkShellext2.Tests
         }
 
         [Test]
+#if NETFRAMEWORK
         [Timeout(5000)]
+#else
+        [MaxTime(5000)]
+#endif
         public void ManifestWithoutAnyPackageThrowsInsteadOfLooping()
         {
             // The scan must not read past a missing Package element: a manifest with
@@ -88,7 +92,11 @@ namespace ApkShellext2.Tests
         }
 
         [Test]
+#if NETFRAMEWORK
         [Timeout(15000)]
+#else
+        [MaxTime(15000)]
+#endif
         public void ManifestWithOver4096PackagesIsRejected()
         {
             StringBuilder xml = new StringBuilder();

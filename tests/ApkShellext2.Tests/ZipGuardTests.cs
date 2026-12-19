@@ -80,7 +80,14 @@ namespace ApkShellext2.Tests
         public void DecodesAnUnflaggedEntryNameWithTheLegacyCodePage()
         {
             const string name = "资源/图标.png";
+#if !NETFRAMEWORK
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+#endif
             Encoding legacy = Encoding.GetEncoding(0);
+            if (legacy.CodePage == 65001 || legacy.CodePage == 1200 || legacy.CodePage == 1201)
+            {
+                Assert.Ignore("the host uses a Unicode ANSI code page, so the reader falls back to 437");
+            }
             byte[] nameBytes = legacy.GetBytes(name);
             if (legacy.GetString(nameBytes) != name)
             {

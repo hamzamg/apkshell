@@ -206,7 +206,11 @@ namespace ApkShellext2.Tests
         }
 
         [Test]
+#if NETFRAMEWORK
         [Timeout(15000)]
+#else
+        [MaxTime(15000)]
+#endif
         public void AHeldCrossProcessMutexDelaysTheWriteButNeverHangsIt()
         {
             string name = @"Local\ApkShellext2.ErrorLog.Write";

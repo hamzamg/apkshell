@@ -131,7 +131,11 @@ namespace ApkShellext2.Tests
         }
 
         [Test]
+#if NETFRAMEWORK
         [Timeout(5000)]
+#else
+        [MaxTime(5000)]
+#endif
         public void InfoPlistOver32LevelsIsRejectedByThePlistsDepthCap()
         {
             // Same shape as PlistDepthTests: 33 chained arrays and a leaf integer, so

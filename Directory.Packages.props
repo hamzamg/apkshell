@@ -1,0 +1,10 @@
+<Project>
+  <!-- Versions for the net10 projects; each opts in through eng/Modern.props. -->
+  <ItemGroup>
+    <PackageVersion Include="System.Drawing.Common" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="NUnit" Version="5.0.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageVersion Include="NUnit.Analyzers" Version="4.16.0" />
+  </ItemGroup>
+</Project>

@@ -25,7 +25,7 @@ namespace ApkShellext2.Tests
         private static byte[] Fixture(string name)
         {
             string path = RepoLayout.PathOf("tests/ApkShellext2.Tests/fixtures/" + name);
-            Assert.That(path, Does.Exist, "fixture {0} is missing; regenerate with fixtures\\make-fixtures.ps1", name);
+            Assert.That(path, Does.Exist, "fixture " + name + " is missing; regenerate with fixtures\\make-fixtures.ps1");
             return File.ReadAllBytes(path);
         }
 

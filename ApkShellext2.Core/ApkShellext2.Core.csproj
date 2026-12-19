@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\eng\Modern.props" />
+
+  <!-- Parsers and imaging on net10, AOT-safe; sources stay in ApkShellext2\ for now (ADR-011). -->
+  <PropertyGroup>
+    <AssemblyName>ApkShellext2.Core</AssemblyName>
+    <RootNamespace>ApkShellext2</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <Src>..\ApkShellext2\</Src>
+    <!-- Inherited code: style and obsolete-API warnings are tracked, not fatal. -->
+    <NoWarn>$(NoWarn);CS0618;CS0612;CS0168;CS0219;CS0414;CS0649;CS0169;CS1591;CS8981;CS0108;CS0114;CA1416;SYSLIB0014;IDE0005</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="$(Src)Formats\**\*.cs" Link="Inherited\Formats\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(Src)Imaging\**\*.cs" Link="Inherited\Imaging\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(Src)Diagnostics\**\*.cs" Link="Inherited\Diagnostics\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(Src)Vendor\SharpZipLibShim.cs" Link="Inherited\Vendor\SharpZipLibShim.cs" />
+    <Compile Include="$(Src)Utility.Core.cs" Link="Inherited\Utility.Core.cs" />
+    <Compile Include="$(Src)PlistCS\PlistCS\Src\Plist.cs" Link="Vendored\Plist.cs" />
+    <Compile Include="$(Src)PNGDecrush\PNGDecrush\*.cs" Link="Vendored\PNGDecrush\%(Filename)%(Extension)" />
+    <Compile Include="$(Src)WebP-wrapper\WebPWrapper.cs" Link="Vendored\WebPWrapper.cs" />
+    <Compile Include="$(Src)SVG\Source\**\*.cs" Link="Vendored\Svg\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="$(Src)SVG\Source\Properties\**\*.cs;$(Src)SVG\Source\Generated\**\*.cs;$(Src)SVG\Source\Web\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(Src)SVG\Source\Resources\svg11.dtd" LogicalName="Svg.Resources.svg11.dtd" />
+    <EmbeddedResource Include="$(Src)Resources\Android.png" LogicalName="ApkShellext2.TypeIcons.Android.png" />
+    <EmbeddedResource Include="$(Src)Resources\Apple.png" LogicalName="ApkShellext2.TypeIcons.Apple.png" />
+    <EmbeddedResource Include="$(Src)Resources\Windows.png" LogicalName="ApkShellext2.TypeIcons.Windows.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(Src)SVG\Generators\Svg.Generators.csproj" ReferenceOutputAssembly="false" OutputItemType="Analyzer" SetConfiguration="Configuration=Release" />
+    <PackageReference Include="System.Drawing.Common" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- libwebp 1.6.0 built by build/libwebp; loaded from the module folder at runtime. -->
+    <None Include="$(Src)LibWebP\libwebp_x64.dll" Link="libwebp_x64.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ApkShellext2.Core.Tests" />
+  </ItemGroup>
+</Project>
