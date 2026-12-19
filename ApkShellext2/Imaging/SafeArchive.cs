@@ -91,6 +91,10 @@ namespace ApkQuickReader {
 
         private static Encoding ResolveEntryNameEncoding() {
             Encoding encoding = null;
+#if !NETFULL
+            // .NET Core ships legacy code pages only through this provider.
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+#endif
             try { encoding = Encoding.GetEncoding(0); } catch { }
             if (encoding == null || encoding.CodePage == 65001 ||
                 encoding.CodePage == 1200 || encoding.CodePage == 1201) {

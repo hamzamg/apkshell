@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\eng\Modern.props" />
+
+  <!-- WinUI 3 companion app, packaged as MSIX (ADR-018), Windows 11 only (ADR-019). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
+    <AssemblyName>ApkShellext2.App</AssemblyName>
+    <RootNamespace>ApkShellext2.App</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWinUI>true</UseWinUI>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
+    <AppxBundle>Never</AppxBundle>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DefaultLanguage>en-US</DefaultLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\*.png" />
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <!-- The NativeAOT shell DLL ships inside the package; eng/build-package.ps1 publishes it first. -->
+  <PropertyGroup>
+    <NativeOut>$(MSBuildThisFileDirectory)..\ApkShellext2.Native\out\</NativeOut>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(NativeOut)ApkShellext2.Native.dll')">
+    <Content Include="$(NativeOut)ApkShellext2.Native.dll" Link="ApkShellext2.Native.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Only the WinUI and Foundation parts; the full SDK adds about 45 MB of AI and ML runtimes. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="QRCoder" />
+    <ProjectReference Include="..\ApkShellext2.Core\ApkShellext2.Core.csproj" />
+    <Compile Include="..\ApkShellext2.Cli\Adb.cs" Link="Shared\Adb.cs" />
+    <Compile Include="..\ApkShellext2.Cli\ShareServer.cs" Link="Shared\ShareServer.cs" />
+  </ItemGroup>
+</Project>

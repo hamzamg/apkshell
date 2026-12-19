@@ -7,7 +7,12 @@ using System.Xml;
 
 namespace Svg
 {
+#if NETFULL
     internal class SvgDtdResolver : XmlUrlResolver
+#else
+    // No XmlUrlResolver on net10: it carries an HTTP client into the shell DLL (plan rule 2).
+    internal class SvgDtdResolver : XmlResolver
+#endif
     {
         /// <summary>
         /// Defaults to <see cref="ExternalType.None"/> to prevent XXE.  Set to <see cref="ExternalType.Local"/> and/or <see cref="ExternalType"/> to resolve external resources.
@@ -42,7 +47,11 @@ namespace Svg
 
             if (ResolveExternalXmlEntities.AllowsResolving(absoluteUri))
             {
+#if NETFULL
                 return base.GetEntity(absoluteUri, role, ofObjectToReturn);
+#else
+                if (absoluteUri.IsFile) return File.OpenRead(absoluteUri.LocalPath);
+#endif
             }
 
             Trace.TraceWarning("Trying to resolve entity from '{0}', but resolving external entities of that type is disabled.", absoluteUri);

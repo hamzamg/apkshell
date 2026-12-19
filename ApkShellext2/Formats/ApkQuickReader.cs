@@ -1787,7 +1787,7 @@ namespace ApkQuickReader
                     // which is exactly what Android devices use for such apps
                     throw new Exception("adaptive layer could not be rendered");
                 }
-                return bmp;
+                return AdaptiveIconMask.Apply(bmp);
             } catch (Exception ex) {
                 throw new Exception(ex.Message + "\nError happening during parse AdaptiveIcon.");
             }

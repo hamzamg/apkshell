@@ -276,6 +276,8 @@ namespace ApkShellext2.Tests
             }
         }
 
+#if NETFRAMEWORK
+        // The NativeAOT shell DLL never advertises updates (plan rule 2).
         [Test]
         public void NewVersion_IsAppendedToTheRootText()
         {
@@ -287,6 +289,7 @@ namespace ApkShellext2.Tests
             }
         }
 
+#endif
         [Test]
         public void ShowMenuIconOff_SwitchesTheRootIconToTheLogo()
         {

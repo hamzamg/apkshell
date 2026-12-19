@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\eng\Modern.props" />
+
+  <!-- The apkshellext command: the work that needs a window or the network runs here, never in Explorer. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>apkshellext</AssemblyName>
+    <RootNamespace>ApkShellext2.Cli</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PublishAot>true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
+    <PackageReference Include="QRCoder" />
+    <ProjectReference Include="..\ApkShellext2.Core\ApkShellext2.Core.csproj" />
+    <TrimmerRootAssembly Include="ApkShellext2.Core" />
+    <InternalsVisibleTo Include="ApkShellext2.Cli.Tests" />
+  </ItemGroup>
+</Project>

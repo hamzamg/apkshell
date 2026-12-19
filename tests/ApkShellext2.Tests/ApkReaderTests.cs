@@ -89,7 +89,11 @@ namespace ApkShellext2.Tests
         }
 
         [Test]
+#if NETFRAMEWORK
         [Timeout(5000)]
+#else
+        [MaxTime(5000)]
+#endif
         public void ReferenceChainCap_ReturnsWithoutWalkingTheWholeChain()
         {
             // The chain fixture rewrites 0x28 string entries into one linear reference
@@ -99,7 +103,11 @@ namespace ApkShellext2.Tests
         }
 
         [Test]
+#if NETFRAMEWORK
         [Timeout(5000)]
+#else
+        [MaxTime(5000)]
+#endif
         public void SelfReference_DoesNotRecurseThroughTheReader()
         {
             ApkQuickReader.ApkReader reader = Open("spectroid-arsc-selfref.bin");

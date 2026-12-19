@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+#if NETFULL
 using System.Net.Http;
+#endif
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -12,7 +14,9 @@ namespace Svg
     /// </summary>
     public class SvgElementIdManager
     {
+#if NETFULL
         private static readonly HttpClient _httpClient = new HttpClient();
+#endif
 
         private SvgDocument _document;
         private Dictionary<string, SvgElement> _idValueMap;
@@ -69,6 +73,7 @@ namespace Svg
                         var doc = SvgDocument.Open<SvgDocument>(uri.LocalPath);
                         return doc.IdManager.GetElementById(fragment);
                     }
+#if NETFULL
                     else if (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
                         using (var httpResponseMessage = _httpClient.GetAsync(uri).Result)
                         using (var stream = httpResponseMessage.Content.ReadAsStreamAsync().Result)
@@ -76,6 +81,7 @@ namespace Svg
                             var doc = SvgDocument.Open<SvgDocument>(stream);
                             return doc.IdManager.GetElementById(fragment);
                         }
+#endif
                     else
                         throw new NotSupportedException();
                 }

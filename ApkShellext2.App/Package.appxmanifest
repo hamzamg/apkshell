@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:desktop2="http://schemas.microsoft.com/appx/manifest/desktop/windows10/2"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+  xmlns:virtualization="http://schemas.microsoft.com/appx/manifest/virtualization/windows10"
+  IgnorableNamespaces="uap rescap com desktop2 desktop4 desktop5 virtualization">
+
+  <!-- Publisher must match the signing certificate chosen in phase 8. -->
+  <Identity Name="ApkShellext2" Publisher="CN=ApkShellext2 Development" Version="4.2.0.0" />
+
+  <Properties>
+    <DisplayName>ApkShellext2</DisplayName>
+    <PublisherDisplayName>ApkShellext2</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <!-- settings and the per-user icon and info tip handlers must reach the real HKCU (ADR-020) -->
+    <virtualization:RegistryWriteVirtualization>
+      <virtualization:ExcludedKeys>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\ApkShellext2</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\CLSID\{1F869CEE-4FDA-35D9-896F-43975A87D1F6}</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\CLSID\{946435A5-FE96-416D-99DB-E94EE9FB46C8}</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.apk</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.ipa</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.aab</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.appx</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.appxbundle</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.apks</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.apkm</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.xapk</virtualization:ExcludedKey>
+      </virtualization:ExcludedKeys>
+    </virtualization:RegistryWriteVirtualization>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="ar" />
+    <Resource Language="fr" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
+      <uap:VisualElements
+        DisplayName="ApkShellext2"
+        Description="ms-resource:AppDescription"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+      <!-- The shell handlers live in ApkShellext2.Native.dll inside the package (ADR-018, ADR-020). -->
+      <Extensions>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="ApkShellext2 shell handlers">
+              <com:Class Id="D747C5A7-2F66-4B7D-8301-8531838E4ED3" Path="ApkShellext2.Native.dll" ThreadingModel="Both" />
+              <com:Class Id="3E468362-BB85-4A2C-8045-B7FE66954FDB" Path="ApkShellext2.Native.dll" ThreadingModel="STA" />
+              <com:Class Id="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" Path="ApkShellext2.Native.dll" ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="apk">
+            <uap:SupportedFileTypes>
+              <uap:FileType>.apk</uap:FileType>
+            </uap:SupportedFileTypes>
+            <desktop2:ThumbnailHandler Clsid="D747C5A7-2F66-4B7D-8301-8531838E4ED3" />
+            <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="androidpackage">
+            <uap:SupportedFileTypes>
+              <uap:FileType>.aab</uap:FileType>
+              <uap:FileType>.xapk</uap:FileType>
+              <uap:FileType>.apks</uap:FileType>
+              <uap:FileType>.apkm</uap:FileType>
+            </uap:SupportedFileTypes>
+            <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="iospackage">
+            <uap:SupportedFileTypes>
+              <uap:FileType>.ipa</uap:FileType>
+            </uap:SupportedFileTypes>
+            <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="windowspackage">
+            <uap:SupportedFileTypes>
+              <uap:FileType>.appx</uap:FileType>
+              <uap:FileType>.msix</uap:FileType>
+              <uap:FileType>.appxbundle</uap:FileType>
+              <uap:FileType>.msixbundle</uap:FileType>
+            </uap:SupportedFileTypes>
+            <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <desktop5:ItemType Type=".apk">
+              <desktop5:Verb Id="ApkShellext2" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".aab">
+              <desktop5:Verb Id="ApkShellext2" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".xapk">
+              <desktop5:Verb Id="ApkShellext2" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".apks">
+              <desktop5:Verb Id="ApkShellext2" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".apkm">
+              <desktop5:Verb Id="ApkShellext2" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".ipa">
+              <desktop5:Verb Id="ApkShellext2" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".appx">
+              <desktop5:Verb Id="ApkShellext2" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".msix">
+              <desktop5:Verb Id="ApkShellext2" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".appxbundle">
+              <desktop5:Verb Id="ApkShellext2" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".msixbundle">
+              <desktop5:Verb Id="ApkShellext2" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+    <Capability Name="privateNetworkClientServer" />
+  </Capabilities>
+</Package>

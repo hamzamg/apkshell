@@ -81,7 +81,11 @@ namespace ApkShellext2.Tests
         }
 
         [Test]
+#if NETFRAMEWORK
         [Timeout(10000)]
+#else
+        [MaxTime(10000)]
+#endif
         public void RejectsASelfReferencingArray_WithoutRecursingForever()
         {
             // object 0 is an array whose only element is object 0: without the depth
@@ -129,7 +133,11 @@ namespace ApkShellext2.Tests
         }
 
         [Test]
+#if NETFRAMEWORK
         [Timeout(10000)]
+#else
+        [MaxTime(10000)]
+#endif
         public void RejectsATruncatedFile()
         {
             // the trailer is read from the last 32 bytes, so cutting the file shifts

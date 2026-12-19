@@ -35,39 +35,56 @@ namespace ApkShellext2.Shell.Commands {
         private const string DefaultXmlEntry = "AndroidManifest.xml";
         private const int MaxVirusTotalFiles = 10;
 
+#if NETFULL
+        private static readonly Action<IReadOnlyList<string>> DefaultPreferences = StaUiHost.ShowPreferences;
+        private static readonly Action<IReadOnlyList<string>> DefaultExport = StaUiHost.ExportCsv;
+        private static readonly Func<string, string, string> DefaultPrompt = StaUiHost.Prompt;
+        private static readonly Func<string> DefaultFolder = StaUiHost.PickFolder;
+        private static readonly Action<string> DefaultClipboard = StaUiHost.SetClipboardText;
+        private static readonly Action<string> DefaultOpenUrl = url => Process.Start(url);
+#else
+        // The NativeAOT DLL shows no windows inside Explorer; those commands move to the app (ADR-012).
+        private static readonly Action<IReadOnlyList<string>> DefaultPreferences = _ => throw new NotSupportedException("preferences live in the app");
+        private static readonly Action<IReadOnlyList<string>> DefaultExport = _ => throw new NotSupportedException("export lives in the app");
+        private static readonly Func<string, string, string> DefaultPrompt = (_, _) => null;
+        private static readonly Func<string> DefaultFolder = () => null;
+        private static readonly Action<string> DefaultClipboard = Win32Clipboard.SetText;
+        private static readonly Action<string> DefaultOpenUrl = url => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true })?.Dispose();
+#endif
+
         /// <summary>Opens the Preferences form; replaceable so tests can observe the routing.</summary>
         public static Action<IReadOnlyList<string>> PreferencesHandler {
-            get { return preferencesHandler ?? (preferencesHandler = StaUiHost.ShowPreferences); }
+            get { return preferencesHandler ?? (preferencesHandler = DefaultPreferences); }
             set { preferencesHandler = value; }
         }
 
         /// <summary>Exports the selection to CSV; replaceable so tests never show a dialog.</summary>
         public static Action<IReadOnlyList<string>> ExportHandler {
-            get { return exportHandler ?? (exportHandler = StaUiHost.ExportCsv); }
+            get { return exportHandler ?? (exportHandler = DefaultExport); }
             set { exportHandler = value; }
         }
 
         /// <summary>Asks the user for the XML entry to extract; replaceable so tests never show a dialog.</summary>
         public static Func<string, string, string> PromptHandler {
-            get { return promptHandler ?? (promptHandler = StaUiHost.Prompt); }
+            get { return promptHandler ?? (promptHandler = DefaultPrompt); }
             set { promptHandler = value; }
         }
 
         /// <summary>Asks the user for the destination folder; replaceable so tests never show a dialog.</summary>
         public static Func<string> FolderHandler {
-            get { return folderHandler ?? (folderHandler = StaUiHost.PickFolder); }
+            get { return folderHandler ?? (folderHandler = DefaultFolder); }
             set { folderHandler = value; }
         }
 
         /// <summary>Writes text to the system clipboard; replaceable so tests never need one.</summary>
         public static Action<string> ClipboardHandler {
-            get { return clipboardHandler ?? (clipboardHandler = StaUiHost.SetClipboardText); }
+            get { return clipboardHandler ?? (clipboardHandler = DefaultClipboard); }
             set { clipboardHandler = value; }
         }
 
         /// <summary>Opens a URL in the default browser; replaceable so tests never start one.</summary>
         public static Action<string> OpenUrlHandler {
-            get { return openUrlHandler ?? (openUrlHandler = url => Process.Start(url)); }
+            get { return openUrlHandler ?? (openUrlHandler = DefaultOpenUrl); }
             set { openUrlHandler = value; }
         }
 
@@ -290,7 +307,7 @@ namespace ApkShellext2.Shell.Commands {
             foreach (var p in selectedPaths) {
                 using (ApkReader reader = new ApkReader(p)) {
                     string package = reader.PackageName;
-                    Process.Start(string.Format(Properties.NonLocalizeResources.urlGooglePlay, package));
+                    OpenUrlHandler(string.Format(Properties.NonLocalizeResources.urlGooglePlay, package));
                 }
             }
         }
@@ -299,7 +316,7 @@ namespace ApkShellext2.Shell.Commands {
             foreach (var p in selectedPaths) {
                 using (ApkReader reader = new ApkReader(p)) {
                     string package = reader.PackageName;
-                    Process.Start(string.Format(Properties.NonLocalizeResources.urlAmazonAppStore, package));
+                    OpenUrlHandler(string.Format(Properties.NonLocalizeResources.urlAmazonAppStore, package));
                 }
             }
         }
@@ -308,7 +325,7 @@ namespace ApkShellext2.Shell.Commands {
             foreach (var p in selectedPaths) {
                 using (ApkReader reader = new ApkReader(p)) {
                     string package = reader.PackageName;
-                    Process.Start(string.Format(Properties.NonLocalizeResources.urlApkMirror, reader.Publisher, package));
+                    OpenUrlHandler(string.Format(Properties.NonLocalizeResources.urlApkMirror, reader.Publisher, package));
                 }
             }
         }
@@ -318,7 +335,7 @@ namespace ApkShellext2.Shell.Commands {
                 if (p.EndsWith(AppPackageReader.extIPA)) {
                     using (IpaReader reader = PackageReaderFactory.Create(p) as IpaReader) {
                         try {
-                            Process.Start(string.Format(Properties.NonLocalizeResources.urlAppleStore, reader.AppID));
+                            OpenUrlHandler(string.Format(Properties.NonLocalizeResources.urlAppleStore, reader.AppID));
                         } catch (Exception ex) {
                             Log(selectedPaths, Path.GetFileName(p) + ex.Message + Environment.NewLine + "Cannot get appid.");
                         }
@@ -331,7 +348,7 @@ namespace ApkShellext2.Shell.Commands {
             foreach (var p in selectedPaths) {
                 if (p.EndsWith(AppPackageReader.extAPPX) || p.EndsWith(AppPackageReader.extAPPXBUNDLE)) {
                     using (IPackageReader reader = PackageReaderFactory.Create(p)) {
-                        Process.Start(string.Format(Properties.NonLocalizeResources.urlMicrosoftStore, reader.AppID));
+                        OpenUrlHandler(string.Format(Properties.NonLocalizeResources.urlMicrosoftStore, reader.AppID));
                     }
                 }
             }

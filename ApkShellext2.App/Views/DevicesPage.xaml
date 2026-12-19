@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ApkShellext2.App.Views.DevicesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Padding="24">
+        <StackPanel Spacing="16" MaxWidth="1000">
+            <TextBlock x:Uid="DevicesHeader" Style="{StaticResource TitleTextBlockStyle}" />
+            <InfoBar x:Uid="AdbMissingBar" Severity="Warning" IsOpen="{x:Bind Model.AdbMissing, Mode=OneWay}" IsClosable="False" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <ComboBox ItemsSource="{x:Bind Model.Devices}" SelectedIndex="{x:Bind Model.SelectedIndex, Mode=TwoWay}" MinWidth="420" FlowDirection="LeftToRight" />
+                <Button x:Uid="RefreshButton" Click="OnRefresh" />
+                <ProgressRing IsActive="{x:Bind Model.IsBusy, Mode=OneWay}" Width="24" Height="24" />
+            </StackPanel>
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border AllowDrop="True" DragOver="OnDragOver" Drop="OnInstallDrop" Padding="20" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <StackPanel Spacing="10">
+                        <FontIcon Glyph="&#xE896;" FontSize="28" HorizontalAlignment="Left" />
+                        <TextBlock x:Uid="InstallDrop" TextWrapping="Wrap" />
+                        <CheckBox x:Uid="ReplaceCheck" IsChecked="{x:Bind Model.Replace, Mode=TwoWay}" />
+                        <Button x:Uid="BrowseButton" Click="OnInstallBrowse" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" AllowDrop="True" DragOver="OnDragOver" Drop="OnUninstallDrop" Padding="20" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <StackPanel Spacing="10">
+                        <FontIcon Glyph="&#xE74D;" FontSize="28" HorizontalAlignment="Left" />
+                        <TextBlock x:Uid="UninstallDrop" TextWrapping="Wrap" />
+                        <TextBox x:Uid="PackageBox" Text="{x:Bind Model.PackageName, Mode=TwoWay}" FlowDirection="LeftToRight" />
+                        <Button x:Uid="UninstallButton" Click="OnUninstall" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <TextBox x:Uid="LogBox" Text="{x:Bind Model.Log, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                     MinHeight="160" FontFamily="Cascadia Mono, Consolas" FlowDirection="LeftToRight" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

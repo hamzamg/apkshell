@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ApkShellext2.App.Views.InspectorPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
+    <ScrollViewer Padding="24">
+        <StackPanel Spacing="16" MaxWidth="1000" HorizontalAlignment="Stretch">
+            <TextBlock x:Uid="InspectorHeader" Style="{StaticResource TitleTextBlockStyle}" />
+            <Border Padding="20" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <FontIcon Glyph="&#xE896;" FontSize="28" />
+                    <TextBlock x:Uid="DropHint" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    <Button x:Uid="BrowseButton" Click="OnBrowse" />
+                    <ProgressRing IsActive="{x:Bind Model.IsBusy, Mode=OneWay}" Width="24" Height="24" />
+                </StackPanel>
+            </Border>
+            <InfoBar Severity="Error" IsOpen="{x:Bind HasText(Model.Status), Mode=OneWay}" Message="{x:Bind Model.Status, Mode=OneWay}" IsClosable="False" />
+            <Grid ColumnSpacing="24" Visibility="{x:Bind Model.HasPackage, Mode=OneWay}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image Source="{x:Bind Model.Icon, Mode=OneWay}" Width="128" Height="128" VerticalAlignment="Top" />
+                <StackPanel Grid.Column="1" Spacing="6">
+                    <TextBlock Text="{x:Bind Model.Title, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
+                    <ItemsControl ItemsSource="{x:Bind Model.Facts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:Object">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="140" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Key}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{x:Bind Model.Verdict, Mode=OneWay}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+            <Expander x:Uid="PermissionsHeader" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Visibility="{x:Bind Model.HasPackage, Mode=OneWay}">
+                <ItemsControl ItemsSource="{x:Bind Model.Permissions}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <TextBlock Text="{x:Bind}" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Expander>
+            <Expander x:Uid="ManifestHeader" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Visibility="{x:Bind Model.HasPackage, Mode=OneWay}">
+                <TextBox Text="{x:Bind Model.Manifest, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
+                         FontFamily="Cascadia Mono, Consolas" MaxHeight="420" FlowDirection="LeftToRight"
+                         ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+            </Expander>
+            <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind Model.HasPackage, Mode=OneWay}">
+                <Button x:Uid="SaveIconButton" Click="OnSaveIcon" />
+                <Button x:Uid="SaveManifestButton" Click="OnSaveManifest" />
+                <Button x:Uid="InstallButton" Click="OnInstall" />
+                <Button x:Uid="ShareButton" Click="OnShare" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

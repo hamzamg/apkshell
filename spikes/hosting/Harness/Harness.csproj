@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ApkSpike.Harness</AssemblyName>
+    <RootNamespace>ApkSpike</RootNamespace>
+    <PublishAot>true</PublishAot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\GeneratedCom.cs;..\Shared\Native.cs" />
+  </ItemGroup>
+</Project>

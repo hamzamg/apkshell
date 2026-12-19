@@ -82,14 +82,22 @@ namespace ApkShellext2 {
         }
 
         // The key carries the file's write time and length so a replaced package cannot serve a
-        // stale icon, and the requested size because the shell asks for several.
-        private static string IconCacheKey(string path, uint iconSize) {
+        // stale icon, the requested size because the shell asks for several, and the settings
+        // that change the drawing so a change made in the app shows without restarting Explorer.
+        internal static string IconCacheKey(string path, uint iconSize) {
             try {
                 var fi = new FileInfo(path);
-                return path.ToLowerInvariant() + "|" + fi.LastWriteTimeUtc.Ticks + "|" + fi.Length + "|" + iconSize;
+                return path.ToLowerInvariant() + "|" + fi.LastWriteTimeUtc.Ticks + "|" + fi.Length + "|" + iconSize + "|" + SettingsStamp();
             } catch {
                 return null;
             }
+        }
+
+        private static string SettingsStamp() {
+            return Utility.GetSetting(AdaptiveIconMask.SettingName, "None") + "|" +
+                Utility.GetSettingBool("SupportAdaptiveIcon", true) + "|" +
+                Utility.GetSettingBool("ShowIpaIcon", true) + "|" +
+                Utility.GetSettingBool("ShowAppxIcon", false);
         }
 
         private static Bitmap LookupIcon(string key) {

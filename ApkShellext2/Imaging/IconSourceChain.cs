@@ -177,16 +177,17 @@ namespace ApkShellext2
                 return false;
             }
 
-            if (ext == ".webp")
+            // bounded read: attacker-declared size must never drive allocation or casts
+            byte[] raw = archive.ReadEntryBounded(entry, SafeArchive.MAX_ICON, (ext == ".webp" ? "webp " : "image ") + request.Path);
+
+            // build tools may store WebP bytes under a .png name, so sniff the header too
+            if (ext == ".webp" || IsWebP(raw))
             {
                 WebP webp = new WebP();
-                byte[] bytes = archive.ReadEntryBounded(entry, SafeArchive.MAX_ICON, "webp " + request.Path);
-                icon = Utility.ResizeBitmap(webp.Decode(bytes), request.Size);
+                icon = Utility.ResizeBitmap(webp.Decode(raw), request.Size);
                 return icon != null;
             }
 
-            // bounded read: attacker-declared size must never drive allocation or casts
-            byte[] raw = archive.ReadEntryBounded(entry, SafeArchive.MAX_ICON, "image " + request.Path);
             if (ext == ".png")
             {
                 // a small file may honestly declare an enormous bitmap; refuse it before
@@ -198,6 +199,14 @@ namespace ApkShellext2
                 icon = Utility.ResizeBitmap((Bitmap)Image.FromStream(ms), request.Size);
             }
             return icon != null;
+        }
+
+        // RIFF container with the WEBP form type.
+        internal static bool IsWebP(byte[] data)
+        {
+            return data != null && data.Length >= 12 &&
+                data[0] == (byte)'R' && data[1] == (byte)'I' && data[2] == (byte)'F' && data[3] == (byte)'F' &&
+                data[8] == (byte)'W' && data[9] == (byte)'E' && data[10] == (byte)'B' && data[11] == (byte)'P';
         }
     }
 
@@ -400,44 +409,15 @@ namespace ApkShellext2
             }
 
             string iconPath = request.LogoPath;
-            int dot = iconPath.LastIndexOf(".");
-            if (dot < 0)
-            {
-                return false;
-            }
-            string name = iconPath.Substring(0, dot);
-            string extension = iconPath.Substring(dot + 1);
-
-            IArchiveEntry logo = null;
-            int scale = -1;
-            foreach (IArchiveEntry en in archive.Entries)
-            {
-                Match m = Regex.Match(en.FullName, name + @"(\.scale\-(\d+))?" + @"\." + extension);
-                if (m.Success)
-                {
-                    if (m.Groups[1].Value == "")
-                    {
-                        // exactly matching, no scale
-                        logo = en;
-                        break;
-                    }
-                    else
-                    {
-                        // find the biggest scale
-                        int newScale = int.Parse(m.Groups[2].Value);
-                        if (newScale > scale)
-                        {
-                            logo = en;
-                            scale = newScale;
-                        }
-                    }
-                }
-            }
-
+            // MRT variants (scale, targetsize, folder qualifiers) of every logo the manifest names
+            IList<AppxLogoRef> logos = request.LogoCandidates ?? new[] { new AppxLogoRef(iconPath, 50) };
+            IArchiveEntry logo = AppxLogoResolver.Pick(archive, logos);
             if (logo == null)
             {
                 return false;
             }
+            iconPath = logo.FullName;
+            string extension = iconPath.Substring(iconPath.LastIndexOf('.') + 1);
 
             // buffer fully: a Bitmap over the live zip stream decodes lazily and turns
             // blank once the reader/stream is disposed (the shell draws later)

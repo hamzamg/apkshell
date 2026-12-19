@@ -28,7 +28,11 @@ namespace ApkShellext2.Tests
         private const int Rounds = 50;
 
         [Test]
+#if NETFRAMEWORK
         [Timeout(120000)]
+#else
+        [MaxTime(120000)]
+#endif
         public void ParsesTwoDifferentPlistsConcurrently_WithIdenticalResults()
         {
             byte[] first = Plist.writeBinary(Fixture("alpha", 1));

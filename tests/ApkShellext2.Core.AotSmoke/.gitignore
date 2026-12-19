@@ -1,0 +1,6 @@
+out/
+jit.txt
+aot.txt
+samples/*
+!samples/make_samples.py
+!golden.txt

@@ -40,8 +40,8 @@ namespace ApkShellext2.Diagnostics {
 
         private static readonly object _writeLock = new object();
         private static readonly UTF8Encoding _utf8 = new UTF8Encoding(false);
-        private static readonly string _logPath = BuildPath("apkshellext-error.log");
-        private static readonly string _rotatedPath = BuildPath("apkshellext-error.1.log");
+        private static string _logPath = BuildPath("apkshellext-error.log");
+        private static string _rotatedPath = BuildPath("apkshellext-error.1.log");
         private static readonly string _process;
         private static readonly string _pid;
         private static readonly string _version;
