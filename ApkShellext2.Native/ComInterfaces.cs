@@ -243,4 +243,84 @@ namespace ApkShellext2.Native {
         public nint Handle;
         public nint ReleaseOwner;
     }
+
+    [GeneratedComInterface]
+    [Guid("43826d1e-e718-42ee-bc55-a1e261c37bfe")]
+    internal partial interface IShellItem {
+        [PreserveSig]
+        int BindToHandler(nint pbc, nint bhid, nint riid, nint ppv);
+
+        [PreserveSig]
+        int GetParent(nint ppsi);
+
+        [PreserveSig]
+        int GetDisplayName(uint sigdnName, out nint ppszName);
+    }
+
+    // The slots up to GetItemAt are declared so the vtable lines up; only GetCount and GetItemAt are used.
+    [GeneratedComInterface]
+    [Guid("b63ea76d-1f85-456f-a19c-48159efa858b")]
+    internal partial interface IShellItemArray {
+        [PreserveSig]
+        int BindToHandler(nint pbc, nint bhid, nint riid, nint ppvOut);
+
+        [PreserveSig]
+        int GetPropertyStore(int flags, nint riid, nint ppv);
+
+        [PreserveSig]
+        int GetPropertyDescriptionList(nint keyType, nint riid, nint ppv);
+
+        [PreserveSig]
+        int GetAttributes(int attribFlags, uint sfgaoMask, nint psfgaoAttribs);
+
+        [PreserveSig]
+        int GetCount(out uint pdwNumItems);
+
+        [PreserveSig]
+        int GetItemAt(uint dwIndex, out IShellItem? ppsi);
+    }
+
+    [GeneratedComInterface]
+    [Guid("a08ce4d0-fa25-44ab-b57c-c7b1c323e0b9")]
+    internal partial interface IExplorerCommand {
+        [PreserveSig]
+        int GetTitle(IShellItemArray? psiItemArray, out nint ppszName);
+
+        [PreserveSig]
+        int GetIcon(IShellItemArray? psiItemArray, out nint ppszIcon);
+
+        [PreserveSig]
+        int GetToolTip(IShellItemArray? psiItemArray, out nint ppszInfotip);
+
+        [PreserveSig]
+        int GetCanonicalName(out Guid pguidCommandName);
+
+        [PreserveSig]
+        int GetState(IShellItemArray? psiItemArray, int fOkToBeSlow, out uint pCmdState);
+
+        [PreserveSig]
+        int Invoke(IShellItemArray? psiItemArray, nint pbc);
+
+        [PreserveSig]
+        int GetFlags(out uint pFlags);
+
+        [PreserveSig]
+        int EnumSubCommands(out IEnumExplorerCommand? ppEnum);
+    }
+
+    [GeneratedComInterface]
+    [Guid("a88826f8-186f-4987-aade-ea0cef8fbfe8")]
+    internal unsafe partial interface IEnumExplorerCommand {
+        [PreserveSig]
+        int Next(uint celt, nint* pUICommand, uint* pceltFetched);
+
+        [PreserveSig]
+        int Skip(uint celt);
+
+        [PreserveSig]
+        int Reset();
+
+        [PreserveSig]
+        int Clone(out IEnumExplorerCommand? ppenum);
+    }
 }

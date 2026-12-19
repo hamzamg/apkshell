@@ -52,11 +52,13 @@ internal static unsafe partial class Harness {
                 InfoTip(getClassObject, file, report);
                 Preview(getClassObject, file, report, null);
                 if (i % 10 == 0) ContextMenu(getClassObject, file, report, null);
+                if (i % 10 == 5 && !file.EndsWith("garbage.apk", StringComparison.OrdinalIgnoreCase)) ExplorerCommandTree(getClassObject, file, false);
                 timings.Add(stopwatch.Elapsed.TotalMilliseconds);
                 if (report) CheckUnlocked(file);
             }
         }
         ContextMenu(getClassObject, files[0], true, Environment.GetEnvironmentVariable("APKSHELLEXT_EXPECT_PACKAGE"));
+        foreach (string file in files.Where(f => !f.EndsWith("garbage.apk", StringComparison.OrdinalIgnoreCase))) ExplorerCommandTree(getClassObject, file, true);
         string? captureDir = Environment.GetEnvironmentVariable("APKSHELLEXT_PREVIEW_OUT");
         using (new SettingScope("Language", "ar-SA")) {
             InfoTip(getClassObject, files[^1], true);
