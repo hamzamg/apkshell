@@ -30,6 +30,39 @@ public sealed partial class SettingsPage : Page {
             toggle.Toggled += (s, _) => SharedSettings.Set((string)((ToggleSwitch)s).Tag, ((ToggleSwitch)s).IsOn);
             Switches.Children.Add(toggle);
         }
+        PerFileToggle.IsOn = new PerFileHandlers().IsRegistered;
+        PerFileToggle.IsEnabled = File.Exists(ShellDll);
+        if (!PerFileToggle.IsEnabled) PerFileHint.Text = Localization.Get("PerFileMissing");
+        _loading = false;
+    }
+
+    // The NativeAOT DLL ships next to the app inside the package.
+    internal static string ShellDll => Path.Combine(AppContext.BaseDirectory, "ApkShellext2.Native.dll");
+
+    private async void OnPerFile(object sender, RoutedEventArgs e) {
+        if (_loading) return;
+        var handlers = new PerFileHandlers();
+        if (PerFileToggle.IsOn == handlers.IsRegistered) return;
+        try {
+            if (PerFileToggle.IsOn) {
+                if (!await UiHelpers.Confirm(XamlRoot, Localization.Get("PerFileTitle"), Localization.Get("PerFileText"), Localization.Get("PerFileAction"))) {
+                    SetToggle(false);
+                    return;
+                }
+                handlers.Register(ShellDll);
+            } else {
+                handlers.Unregister();
+            }
+            ShellNotify.AssociationsChanged();
+        } catch (Exception ex) {
+            ToolStatus.Text = Localization.Format("PerFileFailed", ex.Message);
+        }
+        SetToggle(handlers.IsRegistered);
+    }
+
+    private void SetToggle(bool on) {
+        _loading = true;
+        PerFileToggle.IsOn = on;
         _loading = false;
     }
 

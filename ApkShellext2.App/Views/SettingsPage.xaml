@@ -12,6 +12,8 @@
             <TextBox x:Name="InfoTipBox" x:Uid="InfoTipBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="90" FlowDirection="LeftToRight" LostFocus="OnPatterns" />
             <TextBox x:Name="RenameBox" x:Uid="RenameBox" FlowDirection="LeftToRight" LostFocus="OnPatterns" />
             <TextBlock x:Uid="ProvidersHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <ToggleSwitch x:Name="PerFileToggle" x:Uid="PerFileToggle" Toggled="OnPerFile" />
+            <TextBlock x:Name="PerFileHint" x:Uid="PerFileHint" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             <StackPanel x:Name="Switches" Spacing="2" />
             <TextBlock x:Uid="ToolsHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
             <StackPanel Orientation="Horizontal" Spacing="8">
