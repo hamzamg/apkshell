@@ -47,5 +47,6 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="ApkShellext2.Core.Tests" />
+    <InternalsVisibleTo Include="ApkShellext2.Native" />
   </ItemGroup>
 </Project>

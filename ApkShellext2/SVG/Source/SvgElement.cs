@@ -3,7 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+#if NETFULL
 using System.Net.Http;
+#endif
 using System.Xml;
 
 namespace Svg
@@ -136,7 +138,9 @@ namespace Svg
             }
         }
 
+#if NETFULL
         protected internal static HttpClient HttpClient { get; } = new HttpClient();
+#endif
 
         /// <summary>
         /// Gets the namespaces that element has.

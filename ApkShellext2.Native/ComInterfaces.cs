@@ -1,0 +1,109 @@
+#nullable enable
+using System;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.Marshalling;
+
+namespace ApkShellext2.Native {
+    // Shell interfaces as source-generated COM; layouts follow the Windows SDK headers.
+    internal static class Iids {
+        public static readonly Guid IUnknown = new("00000000-0000-0000-C000-000000000046");
+        public static readonly Guid IClassFactory = new("00000001-0000-0000-C000-000000000046");
+    }
+
+    [GeneratedComInterface]
+    [Guid("00000001-0000-0000-C000-000000000046")]
+    internal partial interface IClassFactory {
+        [PreserveSig]
+        int CreateInstance(nint outer, in Guid riid, out nint ppv);
+
+        [PreserveSig]
+        int LockServer(int fLock);
+    }
+
+    [GeneratedComInterface]
+    [Guid("0000010c-0000-0000-C000-000000000046")]
+    internal partial interface IPersist {
+        [PreserveSig]
+        int GetClassID(out Guid pClassID);
+    }
+
+    [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
+    [Guid("0000010b-0000-0000-C000-000000000046")]
+    internal partial interface IPersistFile : IPersist {
+        [PreserveSig]
+        int IsDirty();
+
+        [PreserveSig]
+        int Load(string pszFileName, uint dwMode);
+
+        [PreserveSig]
+        int Save(nint pszFileName, int fRemember);
+
+        [PreserveSig]
+        int SaveCompleted(nint pszFileName);
+
+        [PreserveSig]
+        int GetCurFile(out nint ppszFileName);
+    }
+
+    [GeneratedComInterface]
+    [Guid("000214FA-0000-0000-C000-000000000046")]
+    internal unsafe partial interface IExtractIconW {
+        [PreserveSig]
+        int GetIconLocation(uint uFlags, char* pszIconFile, uint cchMax, int* piIndex, uint* pwFlags);
+
+        [PreserveSig]
+        int Extract(char* pszFile, uint nIconIndex, nint* phiconLarge, nint* phiconSmall, uint nIconSize);
+    }
+
+    [GeneratedComInterface]
+    [Guid("0000000c-0000-0000-C000-000000000046")]
+    internal unsafe partial interface IStream {
+        [PreserveSig]
+        int Read(byte* pv, uint cb, uint* pcbRead);
+
+        [PreserveSig]
+        int Write(byte* pv, uint cb, uint* pcbWritten);
+
+        [PreserveSig]
+        int Seek(long move, uint origin, ulong* newPosition);
+
+        [PreserveSig]
+        int SetSize(ulong newSize);
+
+        [PreserveSig]
+        int CopyTo(nint stm, ulong cb, ulong* read, ulong* written);
+
+        [PreserveSig]
+        int Commit(uint flags);
+
+        [PreserveSig]
+        int Revert();
+
+        [PreserveSig]
+        int LockRegion(ulong offset, ulong cb, uint type);
+
+        [PreserveSig]
+        int UnlockRegion(ulong offset, ulong cb, uint type);
+
+        [PreserveSig]
+        int Stat(void* statstg, uint flags);
+
+        [PreserveSig]
+        int Clone(nint* stm);
+    }
+
+    [GeneratedComInterface]
+    [Guid("b824b49d-22ac-4161-ac8a-9916e8fa3f7f")]
+    internal partial interface IInitializeWithStream {
+        [PreserveSig]
+        int Initialize(nint pstm, uint grfMode);
+    }
+
+    [GeneratedComInterface]
+    [Guid("e357fccd-a995-4576-b01f-234630154e96")]
+    internal partial interface IThumbnailProvider {
+        [PreserveSig]
+        int GetThumbnail(uint cx, out nint phbmp, out uint pdwAlpha);
+    }
+}

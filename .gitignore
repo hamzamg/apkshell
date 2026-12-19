@@ -234,3 +234,6 @@ $RECYCLE.BIN/
 /ApkShellext2/Properties/apkshellext
 
 *.snk
+
+# Local staging for Windows Sandbox runs
+artifacts/
