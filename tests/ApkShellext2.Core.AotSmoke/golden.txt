@@ -1,0 +1,40 @@
+== empty.ipa
+error=InvalidDataException: Central Directory corrupt.
+== garbage.apk
+error=InvalidDataException: End of Central Directory record could not be found.
+== png-icon.apk
+type=AndroidApp
+name=Spectroid
+package=org.intoorbit.spectrum
+version=1.1.2 rev=31
+publisher=org.intoorbit
+sdk=14/33 debuggable=
+iconPath=res/u3.png
+verdict=Info 
+icon=256x256 FE76B57C738ACA94
+== sample.appx
+error=NullReferenceException: Object reference not set to an instance of an object.
+== sample.ipa
+type=iOSApp
+name=Sample App
+package=com.example.sample
+version=2.3.4 rev=77
+publisher=
+sdk=/ debuggable=
+iconPath=
+verdict=Info 
+icon=256x256 ADBD7B45FE17A5DF
+== webp-icon.apk
+type=AndroidApp
+name=Spectroid
+package=org.intoorbit.spectrum
+version=1.1.2 rev=31
+publisher=org.intoorbit
+sdk=14/33 debuggable=
+iconPath=res/u3.png
+verdict=Info 
+icon=null
+== webp
+webp=300x300 7744DE060F057B67
+== svg
+svg=256x256 215C4006FC3DFE20
