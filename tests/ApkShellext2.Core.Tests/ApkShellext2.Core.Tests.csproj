@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <Compile Include="*.cs" />
+    <Compile Include="..\..\ApkShellext2\Shell\IconRenderer.cs" Link="Inherited\Shell\IconRenderer.cs" />
     <Compile Include="$(Old)**\*.cs" Exclude="$(Old)bin\**;$(Old)obj\**;$(ShellLayerTests)" Link="Inherited\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
