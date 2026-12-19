@@ -68,15 +68,22 @@
           </com:ComServer>
         </com:Extension>
         <uap:Extension Category="windows.fileTypeAssociation">
-          <uap:FileTypeAssociation Name="androidpackage">
+          <uap:FileTypeAssociation Name="apk">
             <uap:SupportedFileTypes>
               <uap:FileType>.apk</uap:FileType>
+            </uap:SupportedFileTypes>
+            <desktop2:ThumbnailHandler Clsid="D747C5A7-2F66-4B7D-8301-8531838E4ED3" />
+            <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="androidpackage">
+            <uap:SupportedFileTypes>
               <uap:FileType>.aab</uap:FileType>
               <uap:FileType>.xapk</uap:FileType>
               <uap:FileType>.apks</uap:FileType>
               <uap:FileType>.apkm</uap:FileType>
             </uap:SupportedFileTypes>
-            <desktop2:ThumbnailHandler Clsid="D747C5A7-2F66-4B7D-8301-8531838E4ED3" />
             <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
           </uap:FileTypeAssociation>
         </uap:Extension>
@@ -85,7 +92,6 @@
             <uap:SupportedFileTypes>
               <uap:FileType>.ipa</uap:FileType>
             </uap:SupportedFileTypes>
-            <desktop2:ThumbnailHandler Clsid="D747C5A7-2F66-4B7D-8301-8531838E4ED3" />
             <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
           </uap:FileTypeAssociation>
         </uap:Extension>
@@ -97,7 +103,6 @@
               <uap:FileType>.appxbundle</uap:FileType>
               <uap:FileType>.msixbundle</uap:FileType>
             </uap:SupportedFileTypes>
-            <desktop2:ThumbnailHandler Clsid="D747C5A7-2F66-4B7D-8301-8531838E4ED3" />
             <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
           </uap:FileTypeAssociation>
         </uap:Extension>
