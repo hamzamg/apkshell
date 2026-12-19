@@ -50,11 +50,17 @@ internal static unsafe partial class Harness {
                 Icon(getClassObject, file, report);
                 Thumbnail(getClassObject, file, report);
                 InfoTip(getClassObject, file, report);
+                Preview(getClassObject, file, report, null);
                 timings.Add(stopwatch.Elapsed.TotalMilliseconds);
                 if (report) CheckUnlocked(file);
             }
         }
-        using (new SettingScope("Language", "ar-SA")) InfoTip(getClassObject, files[^1], true);
+        string? captureDir = Environment.GetEnvironmentVariable("APKSHELLEXT_PREVIEW_OUT");
+        using (new SettingScope("Language", "ar-SA")) {
+            InfoTip(getClassObject, files[^1], true);
+            Preview(getClassObject, files[0], true, captureDir == null ? null : Path.Combine(captureDir, "preview-ar.bmp"));
+        }
+        if (captureDir != null) Preview(getClassObject, files[0], true, Path.Combine(captureDir, "preview-en.bmp"));
         timings.Sort();
         Console.WriteLine("before: " + before);
         Console.WriteLine("after:  " + Snapshot());

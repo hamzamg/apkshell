@@ -10,6 +10,10 @@ try {
     $icon = (Get-ItemProperty "$root\SystemFileAssociations\.apk\ShellEx\IconHandler").'(default)'
     if ($icon -ne '{1F869CEE-4FDA-35D9-896F-43975A87D1F6}') { throw "icon slot missing: $icon" }
     if ((Get-ItemProperty "$root\SystemFileAssociations\.ipa\DefaultIcon").'(default)' -ne 'foreign.ico') { throw 'foreign DefaultIcon was overwritten' }
+    $preview = '{3E468362-BB85-4A2C-8045-B7FE66954FDB}'
+    if ((Get-ItemProperty "$root\CLSID\$preview").AppID -ne '{6d2b5079-2f0b-48dd-ab7f-97cec514d30b}') { throw 'preview AppID missing' }
+    if (-not (Get-ItemProperty "$root\PreviewHandlers" -Name $preview -ErrorAction SilentlyContinue)) { throw 'preview list entry missing' }
+    Set-ItemProperty "$root\PreviewHandlers" -Name '{00000000-0000-0000-0000-000000000001}' -Value 'Foreign preview'
     & "$PSScriptRoot\register.ps1" -DllPath $dll
     & "$PSScriptRoot\unregister.ps1"
     $left = @(Get-ChildItem $root -Recurse | ForEach-Object Name)
@@ -18,6 +22,8 @@ try {
     if (Test-Path "$root\SystemFileAssociations\.aab") { throw '.aab association left behind' }
     if (-not (Test-Path "$root\SystemFileAssociations\.apk\ShellEx\ContextMenuHandlers\Other")) { throw 'foreign handler removed' }
     if ((Get-ItemProperty "$root\SystemFileAssociations\.ipa\DefaultIcon").'(default)' -ne 'foreign.ico') { throw 'foreign DefaultIcon removed' }
+    if (Get-ItemProperty "$root\PreviewHandlers" -Name $preview -ErrorAction SilentlyContinue) { throw 'preview list entry left behind' }
+    if (-not (Get-ItemProperty "$root\PreviewHandlers" -Name '{00000000-0000-0000-0000-000000000001}' -ErrorAction SilentlyContinue)) { throw 'foreign preview entry removed' }
     'left after unregister: ' + ($left -replace '^.*ApkShellext2ScriptTest\\', '' -join '; ')
     'SCRIPT TEST PASS'
 } finally {

@@ -9,6 +9,7 @@ namespace ApkShellext2.Native {
         public static readonly Guid IconHandlerClsid = new("1F869CEE-4FDA-35D9-896F-43975A87D1F6");
         public static readonly Guid ThumbnailHandlerClsid = new("D747C5A7-2F66-4B7D-8301-8531838E4ED3");
         public static readonly Guid InfoTipHandlerClsid = new("946435A5-FE96-416D-99DB-E94EE9FB46C8");
+        public static readonly Guid PreviewHandlerClsid = new("3E468362-BB85-4A2C-8045-B7FE66954FDB");
 
         internal static readonly StrategyBasedComWrappers Wrappers = new();
 
@@ -21,6 +22,7 @@ namespace ApkShellext2.Native {
                 if (*clsid == IconHandlerClsid) factory = new ClassFactory(static () => new IconHandler());
                 else if (*clsid == ThumbnailHandlerClsid) factory = new ClassFactory(static () => new ThumbnailHandler());
                 else if (*clsid == InfoTipHandlerClsid) factory = new ClassFactory(static () => new InfoTipHandler());
+                else if (*clsid == PreviewHandlerClsid) factory = new ClassFactory(static () => new PreviewHandler());
                 else return HResults.CLASS_E_CLASSNOTAVAILABLE;
                 return QueryFor(factory, *riid, ppv);
             } catch (Exception ex) {

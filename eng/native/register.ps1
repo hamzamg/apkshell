@@ -19,6 +19,12 @@ foreach ($handler in $Handlers) {
     New-OwnedKey $clsidKey $handler.Name
     New-OwnedKey "$clsidKey\InprocServer32" $dll
     Set-ItemProperty "$clsidKey\InprocServer32" -Name ThreadingModel -Value Apartment
+    if ($handler.AppId) {
+        Set-ItemProperty $clsidKey -Name AppID -Value $handler.AppId
+        Set-ItemProperty $clsidKey -Name DisplayName -Value $handler.Name
+        if (-not (Test-Path $PreviewList)) { New-Item $PreviewList -Force | Out-Null }
+        Set-ItemProperty $PreviewList -Name $handler.Clsid -Value $handler.Name
+    }
     foreach ($ext in $handler.Extensions) {
         $sfa = "$ClassesRoot\SystemFileAssociations\$ext"
         New-OwnedKey "$sfa\ShellEx\$($handler.Slot)" $handler.Clsid

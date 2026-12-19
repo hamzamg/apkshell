@@ -116,4 +116,87 @@ namespace ApkShellext2.Native {
         [PreserveSig]
         int GetInfoFlags(out uint pdwFlags);
     }
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct Rect {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
+
+    [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
+    [Guid("b7d14566-0509-4cce-a71f-0a554233bd9b")]
+    internal partial interface IInitializeWithFile {
+        [PreserveSig]
+        int Initialize(string pszFilePath, uint grfMode);
+    }
+
+    [GeneratedComInterface]
+    [Guid("FC4801A3-2BA9-11CF-A229-00AA003D7352")]
+    internal unsafe partial interface IObjectWithSite {
+        [PreserveSig]
+        int SetSite(nint pUnkSite);
+
+        [PreserveSig]
+        int GetSite(Guid* riid, nint* ppvSite);
+    }
+
+    [GeneratedComInterface]
+    [Guid("00000114-0000-0000-C000-000000000046")]
+    internal partial interface IOleWindow {
+        [PreserveSig]
+        int GetWindow(out nint phwnd);
+
+        [PreserveSig]
+        int ContextSensitiveHelp(int fEnterMode);
+    }
+
+    [GeneratedComInterface]
+    [Guid("8895b1c6-b41f-4c1c-a562-0d564250836f")]
+    internal unsafe partial interface IPreviewHandler {
+        [PreserveSig]
+        int SetWindow(nint hwnd, Rect* prc);
+
+        [PreserveSig]
+        int SetRect(Rect* prc);
+
+        [PreserveSig]
+        int DoPreview();
+
+        [PreserveSig]
+        int Unload();
+
+        [PreserveSig]
+        int SetFocus();
+
+        [PreserveSig]
+        int QueryFocus(out nint phwnd);
+
+        [PreserveSig]
+        int TranslateAccelerator(nint pmsg);
+    }
+
+    [GeneratedComInterface]
+    [Guid("196bf9a5-b346-4ef0-aa1e-5dcdb76768b1")]
+    internal partial interface IPreviewHandlerVisuals {
+        [PreserveSig]
+        int SetBackgroundColor(uint color);
+
+        [PreserveSig]
+        int SetFont(nint plf);
+
+        [PreserveSig]
+        int SetTextColor(uint color);
+    }
+
+    [GeneratedComInterface]
+    [Guid("fec87aaf-35f9-447a-adb7-20234491401a")]
+    internal partial interface IPreviewHandlerFrame {
+        [PreserveSig]
+        int GetWindowContext(nint pinfo);
+
+        [PreserveSig]
+        int TranslateAccelerator(nint pmsg);
+    }
 }

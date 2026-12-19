@@ -14,6 +14,10 @@ foreach ($handler in $Handlers) {
         Remove-EmptyKey $sfa
     }
     $removed += Remove-OwnedKey "$ClassesRoot\CLSID\$($handler.Clsid)"
+    if ($handler.AppId -and (Test-Path $PreviewList) -and (Get-ItemProperty $PreviewList -Name $handler.Clsid -ErrorAction SilentlyContinue).($handler.Clsid) -eq $handler.Name) {
+        Remove-ItemProperty $PreviewList -Name $handler.Clsid
+        $removed++
+    }
 }
 Invoke-AssocChanged
 Write-Host "Removed $removed keys."
