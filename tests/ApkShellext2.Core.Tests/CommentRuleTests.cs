@@ -25,6 +25,8 @@ namespace ApkShellext2.Core.Tests {
             "tests/ApkShellext2.Core.AotSmoke",
             "ApkShellext2.Native",
             "tests/ApkShellext2.Native.Harness",
+            "ApkShellext2.Cli",
+            "tests/ApkShellext2.Cli.Tests",
         };
 
         [GeneratedRegex(@"^\s*//")]
