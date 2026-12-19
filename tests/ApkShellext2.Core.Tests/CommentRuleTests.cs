@@ -28,6 +28,7 @@ namespace ApkShellext2.Core.Tests {
             "ApkShellext2.Cli",
             "tests/ApkShellext2.Cli.Tests",
             "ApkShellext2.App",
+            "tests/ApkShellext2.Fuzz",
         };
 
         [GeneratedRegex(@"^\s*//")]
