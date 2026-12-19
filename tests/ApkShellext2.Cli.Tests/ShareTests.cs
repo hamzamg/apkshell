@@ -13,7 +13,7 @@ public class ShareTests {
     [TestCase("172.32.1.1", false)]
     [TestCase("8.8.8.8", false)]
     public void OnlyPrivateAddressesArePickedAutomatically(string address, bool expected) {
-        Assert.That(Share.IsPrivate(IPAddress.Parse(address)), Is.EqualTo(expected));
+        Assert.That(ShareServer.IsPrivate(IPAddress.Parse(address)), Is.EqualTo(expected));
     }
 
     [Test]
@@ -25,7 +25,7 @@ public class ShareTests {
         int port = ((IPEndPoint)listener.LocalEndpoint).Port;
         using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(20));
         try {
-            Task<int> server = Share.Serve(listener, "/token/app.apk", new FileInfo(file), keep: false, stop.Token);
+            Task<int> server = ShareServer.Serve(listener, "/token/app.apk", new FileInfo(file), keep: false, stop.Token);
             using var http = new HttpClient();
             HttpResponseMessage wrong = await http.GetAsync($"http://127.0.0.1:{port}/other/app.apk");
             Assert.That(wrong.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
@@ -43,6 +43,6 @@ public class ShareTests {
         var matrix = new List<System.Collections.BitArray> {
             new(new[] { true, false }), new(new[] { true, true }), new(new[] { false, false }),
         };
-        Assert.That(Share.Terminal(matrix), Is.EqualTo(" \u2580\n\u2580\u2580\n"));
+        Assert.That(ShareServer.Terminal(matrix), Is.EqualTo(" \u2580\n\u2580\u2580\n"));
     }
 }
