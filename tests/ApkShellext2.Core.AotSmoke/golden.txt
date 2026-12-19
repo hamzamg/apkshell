@@ -13,7 +13,15 @@ iconPath=res/u3.png
 verdict=Info 
 icon=256x256 FE76B57C738ACA94
 == sample.appx
-error=NullReferenceException: Object reference not set to an instance of an object.
+type=WindowsPhoneApp
+name=Sample Appx
+package=Example.Sample
+version=1.2.3.4 rev=
+publisher=Example Corp
+sdk=/ debuggable=
+iconPath=
+verdict=Info 
+icon=256x256 5EDBC4D30F2E8E98
 == sample.ipa
 type=iOSApp
 name=Sample App
@@ -33,7 +41,7 @@ publisher=org.intoorbit
 sdk=14/33 debuggable=
 iconPath=res/u3.png
 verdict=Info 
-icon=null
+icon=256x256 306A8B7AA8B2E569
 == webp
 webp=300x300 7744DE060F057B67
 == svg

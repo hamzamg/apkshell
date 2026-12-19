@@ -31,6 +31,26 @@ namespace ApkShellext2 {
 
         private IArchive zip;
         private string iconPath;
+        private List<AppxLogoRef> logos;
+
+        // Tile and list logos of the first application, then the store logo.
+        private static List<AppxLogoRef> CollectLogos(XmlElement packageNode, string storeLogo) {
+            List<AppxLogoRef> list = new List<AppxLogoRef>();
+            XmlNode visual = packageNode.SelectSingleNode("*[local-name()='Applications']/*[local-name()='Application']/*[local-name()='VisualElements']");
+            if (visual != null && visual.Attributes != null) {
+                AddLogo(list, visual, "Square44x44Logo", 44);
+                AddLogo(list, visual, "Square30x30Logo", 30);
+                AddLogo(list, visual, "Square150x150Logo", 150);
+            }
+            if (!string.IsNullOrEmpty(storeLogo)) list.Add(new AppxLogoRef(storeLogo, 50));
+            return list;
+        }
+
+        private static void AddLogo(List<AppxLogoRef> list, XmlNode visual, string name, int basePixels) {
+            foreach (XmlAttribute a in visual.Attributes) {
+                if (a.LocalName == name && a.Value.Length > 0) list.Add(new AppxLogoRef(a.Value, basePixels));
+            }
+        }
 
         private string version;
         private string appname;
@@ -76,9 +96,12 @@ namespace ApkShellext2 {
             XmlElement DisplayName = packageNode[elemProperties][elemDisplayName];
             appname = DisplayName.FirstChild.Value.ToString();
             XmlElement Logo = packageNode[elemProperties][elemLogo];
-            iconPath = Logo.FirstChild.Value.ToString().Replace(@"\",@"/");
+            iconPath = Logo == null || Logo.FirstChild == null ? "" : Logo.FirstChild.Value.Replace(@"\", @"/");
+            logos = CollectLogos(packageNode, iconPath);
+            // desktop MSIX has no phone identity; only Windows Phone packages carry it
             XmlElement PhoneIdentity = packageNode[elemPhoneIdentity];
-            productid = PhoneIdentity.Attributes[attrPhoneProductID].Value.ToString();
+            XmlAttribute productAttr = PhoneIdentity == null ? null : PhoneIdentity.Attributes[attrPhoneProductID];
+            productid = productAttr == null ? "" : productAttr.Value;
         }
 
         public override AppPackageReader.AppType Type {
@@ -125,7 +148,7 @@ namespace ApkShellext2 {
 
         public override Bitmap Icon {
             get {
-                if (iconPath == "")
+                if (logos.Count == 0)
                     throw new Exception("Cannot find logo path");
                 // The manifest logo (and its scale-qualified variants) is one source in
                 // the shared chain; a missing file still throws the legacy exception so
@@ -134,6 +157,7 @@ namespace ApkShellext2 {
                     Reader = IconReaderKind.Appx,
                     Lookup = IconLookupKind.ManifestLogo,
                     LogoPath = iconPath,
+                    LogoCandidates = logos,
                     Log = Log
                 };
                 Bitmap icon;

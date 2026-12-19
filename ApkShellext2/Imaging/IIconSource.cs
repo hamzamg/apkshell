@@ -98,6 +98,9 @@ namespace ApkShellext2
         /// <summary>The logo path declared by an Appx manifest.</summary>
         public string LogoPath { get; set; }
 
+        // Every logo an appx manifest names; null means LogoPath alone.
+        public System.Collections.Generic.IList<AppxLogoRef> LogoCandidates { get; set; }
+
         /// <summary>Render hook for Android XML drawables (vector/adaptive/layer/shape).</summary>
         public IVectorIconRenderer Renderer { get; set; }
 

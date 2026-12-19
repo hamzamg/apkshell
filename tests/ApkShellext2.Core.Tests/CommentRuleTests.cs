@@ -14,6 +14,7 @@ namespace ApkShellext2.Core.Tests {
         // New or rewritten sources only; inherited files follow ADR-008.
         private static readonly string[] NewCodeFiles = {
             "ApkShellext2/Utility.Core.cs",
+            "ApkShellext2/Imaging/AppxLogoResolver.cs",
         };
 
         private static readonly string[] NewCodeFolders = {
