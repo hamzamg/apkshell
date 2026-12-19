@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>ApkShellext2</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>افحص حزم تطبيقات Android وiOS وWindows وثبّتها وشاركها</value></data>
+  <data name="NavInspector.Content" xml:space="preserve"><value>المفحص</value></data>
+  <data name="NavDevices.Content" xml:space="preserve"><value>الأجهزة</value></data>
+  <data name="NavShare.Content" xml:space="preserve"><value>المشاركة</value></data>
+  <data name="NavDiagnostics.Content" xml:space="preserve"><value>التشخيص</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="NavAbout.Content" xml:space="preserve"><value>حول</value></data>
+  <data name="InspectorHeader.Text" xml:space="preserve"><value>المفحص</value></data>
+  <data name="DropHint.Text" xml:space="preserve"><value>أفلت حزمة هنا أو اخترها من جهازك.</value></data>
+  <data name="BrowseButton.Content" xml:space="preserve"><value>استعراض…</value></data>
+  <data name="PermissionsHeader.Header" xml:space="preserve"><value>الصلاحيات</value></data>
+  <data name="ManifestHeader.Header" xml:space="preserve"><value>المانيفست</value></data>
+  <data name="SaveIconButton.Content" xml:space="preserve"><value>حفظ الأيقونة</value></data>
+  <data name="SaveManifestButton.Content" xml:space="preserve"><value>حفظ المانيفست</value></data>
+  <data name="InstallButton.Content" xml:space="preserve"><value>ثبّت على جهاز</value></data>
+  <data name="ShareButton.Content" xml:space="preserve"><value>شارك برمز QR</value></data>
+  <data name="DevicesHeader.Text" xml:space="preserve"><value>الأجهزة</value></data>
+  <data name="AdbMissingBar.Title" xml:space="preserve"><value>لم يُعثر على adb</value></data>
+  <data name="AdbMissingBar.Message" xml:space="preserve"><value>ثبّت platform-tools من Android SDK، أو اضبط ANDROID_HOME.</value></data>
+  <data name="RefreshButton.Content" xml:space="preserve"><value>تحديث</value></data>
+  <data name="InstallDrop.Text" xml:space="preserve"><value>أفلت ملفات APK أو XAPK أو APKS أو APKM لتثبيتها.</value></data>
+  <data name="ReplaceCheck.Content" xml:space="preserve"><value>احتفظ بالبيانات واستبدل التطبيق المثبّت</value></data>
+  <data name="UninstallDrop.Text" xml:space="preserve"><value>أفلت حزمة أو اكتب اسم الحزمة لإلغاء تثبيتها.</value></data>
+  <data name="PackageBox.Header" xml:space="preserve"><value>اسم الحزمة</value></data>
+  <data name="PackageBox.PlaceholderText" xml:space="preserve"><value>com.example.app</value></data>
+  <data name="UninstallButton.Content" xml:space="preserve"><value>إلغاء التثبيت…</value></data>
+  <data name="LogBox.Header" xml:space="preserve"><value>المخرجات</value></data>
+  <data name="ShareHeader.Text" xml:space="preserve"><value>المشاركة</value></data>
+  <data name="ShareHint.Text" xml:space="preserve"><value>يجب أن يكون الهاتف على الشبكة نفسها. يتوقف الرابط بعد أول تنزيل أو بعد 10 دقائق.</value></data>
+  <data name="StopButton.Content" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsHeader.Text" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="LanguageBox.Header" xml:space="preserve"><value>اللغة</value></data>
+  <data name="RestartHint.Text" xml:space="preserve"><value>أعد تشغيل التطبيق وExplorer لتطبيق اللغة.</value></data>
+  <data name="MaskBox.Header" xml:space="preserve"><value>شكل الأيقونة التكيّفية</value></data>
+  <data name="InfoTipBox.Header" xml:space="preserve"><value>قالب التلميح</value></data>
+  <data name="RenameBox.Header" xml:space="preserve"><value>قالب إعادة التسمية</value></data>
+  <data name="ProvidersHeader.Text" xml:space="preserve"><value>ميزات Explorer</value></data>
+  <data name="ToolsHeader.Text" xml:space="preserve"><value>أدوات</value></data>
+  <data name="ExportCsvButton.Content" xml:space="preserve"><value>تصدير مجلد إلى CSV…</value></data>
+  <data name="DiagnosticsHeader.Text" xml:space="preserve"><value>التشخيص</value></data>
+  <data name="RegistrationHeader.Text" xml:space="preserve"><value>التسجيل في Explorer</value></data>
+  <data name="OpenLogButton.Content" xml:space="preserve"><value>افتح مجلد السجل</value></data>
+  <data name="LogHeader.Text" xml:space="preserve"><value>السجل</value></data>
+  <data name="AboutHeader.Text" xml:space="preserve"><value>حول</value></data>
+  <data name="AboutText.Text" xml:space="preserve"><value>يعرض الأيقونات والمصغّرات والمعاينات وتفاصيل حزم التطبيقات في مستكشف الملفات. لا يستخدم الشبكة داخل Explorer.</value></data>
+  <data name="CreditsHeader.Text" xml:space="preserve"><value>الشكر</value></data>
+  <data name="LibrariesHeader.Text" xml:space="preserve"><value>المكتبات</value></data>
+  <data name="SourceLink.Content" xml:space="preserve"><value>المشروع الأصلي على GitHub</value></data>
+  <data name="FactName" xml:space="preserve"><value>الاسم</value></data>
+  <data name="FactPackage" xml:space="preserve"><value>الحزمة</value></data>
+  <data name="FactVersion" xml:space="preserve"><value>الإصدار</value></data>
+  <data name="FactPublisher" xml:space="preserve"><value>الناشر</value></data>
+  <data name="FactType" xml:space="preserve"><value>النوع</value></data>
+  <data name="FactMinSdk" xml:space="preserve"><value>أدنى SDK</value></data>
+  <data name="FactTargetSdk" xml:space="preserve"><value>SDK المستهدف</value></data>
+  <data name="FactDebuggable" xml:space="preserve"><value>قابل للتنقيح</value></data>
+  <data name="FactPacker" xml:space="preserve"><value>أداة الحماية</value></data>
+  <data name="FactSize" xml:space="preserve"><value>الحجم</value></data>
+  <data name="NoManifest" xml:space="preserve"><value>لا تحوي هذه الحزمة مانيفست Android.</value></data>
+  <data name="NoPermissions" xml:space="preserve"><value>لا تطلب صلاحيات.</value></data>
+  <data name="ReadFailed" xml:space="preserve"><value>تعذّرت قراءة {0}: {1}</value></data>
+  <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="NoDevices" xml:space="preserve"><value>لا أجهزة متصلة.</value></data>
+  <data name="Installing" xml:space="preserve"><value>جارٍ تثبيت {0}…</value></data>
+  <data name="Done" xml:space="preserve"><value>تم.</value></data>
+  <data name="Failed" xml:space="preserve"><value>فشل.</value></data>
+  <data name="NotAPackage" xml:space="preserve"><value>ليس اسم حزمة: {0}</value></data>
+  <data name="UninstallTitle" xml:space="preserve"><value>إلغاء تثبيت التطبيق؟</value></data>
+  <data name="UninstallText" xml:space="preserve"><value>سيُحذف {0} مع بياناته من الجهاز.</value></data>
+  <data name="UninstallAction" xml:space="preserve"><value>إلغاء التثبيت</value></data>
+  <data name="NoNetwork" xml:space="preserve"><value>لم يُعثر على شبكة محلية.</value></data>
+  <data name="Sharing" xml:space="preserve"><value>تجري مشاركة {0}. امسح الرمز بكاميرا الهاتف.</value></data>
+  <data name="ShareDone" xml:space="preserve"><value>اكتمل التنزيل وتوقفت المشاركة.</value></data>
+  <data name="ShareStopped" xml:space="preserve"><value>توقفت المشاركة.</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>لغة Windows</value></data>
+  <data name="MaskNone" xml:space="preserve"><value>كما رُسمت</value></data>
+  <data name="MaskCircle" xml:space="preserve"><value>دائرة</value></data>
+  <data name="MaskRoundedSquare" xml:space="preserve"><value>مربع بزوايا مدوّرة</value></data>
+  <data name="MaskSquircle" xml:space="preserve"><value>Squircle</value></data>
+  <data name="SettingEnableThumbnail" xml:space="preserve"><value>المصغّرات</value></data>
+  <data name="SettingShowIpaIcon" xml:space="preserve"><value>أيقونات ‎.ipa</value></data>
+  <data name="SettingShowAppxIcon" xml:space="preserve"><value>أيقونات ‎.appx و‎.msix</value></data>
+  <data name="SettingShowOverLayIcon" xml:space="preserve"><value>شارة نوع الملف</value></data>
+  <data name="SettingSupportAdaptiveIcon" xml:space="preserve"><value>الأيقونات التكيّفية</value></data>
+  <data name="SettingShowMenuIcon" xml:space="preserve"><value>أيقونات في قائمة السياق</value></data>
+  <data name="SettingShowGooglePlay" xml:space="preserve"><value>رابط Google Play</value></data>
+  <data name="SettingShowAmazonStore" xml:space="preserve"><value>رابط Amazon Appstore</value></data>
+  <data name="SettingShowApkMirror" xml:space="preserve"><value>رابط APKMirror</value></data>
+  <data name="SettingShowAppleStore" xml:space="preserve"><value>رابط App Store</value></data>
+  <data name="SettingShowMSStore" xml:space="preserve"><value>رابط Microsoft Store</value></data>
+  <data name="SettingDebugLog" xml:space="preserve"><value>سجل مفصّل</value></data>
+  <data name="CsvDone" xml:space="preserve"><value>كُتب {0} صفاً، و{1} أخطاء.</value></data>
+  <data name="HandlerIcon" xml:space="preserve"><value>الأيقونات</value></data>
+  <data name="HandlerThumbnail" xml:space="preserve"><value>المصغّرات</value></data>
+  <data name="HandlerInfoTip" xml:space="preserve"><value>التلميحات</value></data>
+  <data name="HandlerPreview" xml:space="preserve"><value>جزء المعاينة</value></data>
+  <data name="HandlerMenu" xml:space="preserve"><value>قائمة السياق</value></data>
+  <data name="Registered" xml:space="preserve"><value>مسجّل</value></data>
+  <data name="NotRegistered" xml:space="preserve"><value>غير مسجّل</value></data>
+  <data name="NoLog" xml:space="preserve"><value>لا سجل بعد.</value></data>
+  <data name="VerdictInfo" xml:space="preserve"><value>لا علامات على إعادة التغليف أو العبث.</value></data>
+  <data name="VerdictSuspicious" xml:space="preserve"><value>مشبوه:</value></data>
+  <data name="VerdictTampered" xml:space="preserve"><value>معدَّل:</value></data>
+  <data name="VersionLine" xml:space="preserve"><value>الإصدار {0}</value></data>
+</root>
