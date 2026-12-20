@@ -4,7 +4,7 @@
 
 [English](README.md) | **العربية**
 
-[![release](https://img.shields.io/badge/release_4.2.0-blue)](https://github.com/nkh0472/apkshellext/releases)
+[![release](https://img.shields.io/badge/release_4.2.0-blue)](https://github.com/hamzamg/apkshellext/releases)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/modern-edition.md)
 [![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](compile_guidance.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
