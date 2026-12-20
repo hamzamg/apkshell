@@ -10,7 +10,8 @@ This page covers the .NET 10 edition. To build the 4.x edition (.NET Framework 4
 | .NET 10 SDK | `global.json` pins `10.0.404` with `rollForward: latestMajor`. |
 | Visual Studio 2022 or later, or Build Tools, with *Desktop development with C++* | NativeAOT links with the MSVC linker. |
 | Windows SDK 10.0.26100 | The app targets `net10.0-windows10.0.26100.0`. |
-| Windows 11 x64 | All net10 projects build for `win-x64` only. |
+| Windows 11 x64 | The net10 projects build for `win-x64`, or for `win-arm64` with `-p:Platform=ARM64`. |
+| MSVC ARM64 build tools (ARM64 only) | NativeAOT links ARM64 code with them. In Visual Studio Installer, add `Microsoft.VisualStudio.Component.VC.Tools.ARM64`. |
 | Python 3 | Only for the test sample generator and `eng/icons/make_icons.py`. |
 
 Clone with submodules (`git clone --recursive`), because `ApkShell/PNGDecrush` is a submodule.
@@ -50,6 +51,17 @@ The script:
 3. Writes an unsigned `.msix` into `artifacts\msix` and lists it.
 
 Use `-OutDir <folder>` to write the package elsewhere.
+
+### ARM64
+
+```powershell
+.\eng\build-package.ps1 -Platform ARM64
+```
+
+This writes `ApkShell.App_<version>_arm64.msix`. The shell DLL, the app and libwebp in it are all ARM64.
+The ARM64 libwebp is `ApkShell\LibWebP\libwebp_arm64.dll`. The build copies it as `libwebp_x64.dll`,
+the 64-bit name the P/Invokes use. An x64 PC can build this package but cannot run it, so test it on
+an ARM64 device. The CLI builds the same way: `dotnet publish ApkShell.Cli -c Release -p:Platform=ARM64`.
 
 The package version comes from `Package.appxmanifest`. A test keeps it equal to `version.txt`.
 The package is self-contained (Windows App SDK and .NET runtime inside). Signing is off

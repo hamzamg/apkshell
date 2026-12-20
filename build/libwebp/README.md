@@ -41,6 +41,10 @@ headers and by the runtime smoke test (`smoke.c`).
 # build x64 with MSVC too (optional, for symmetry)
 .\build-libwebp.ps1 -Msvc64
 
+# cross-build ARM64 with MSVC on an x64 host (needs the MSVC ARM64 build tools component);
+# -Deploy copies it to LibWebP\libwebp_arm64.dll. Without MSYS2 the script uses VS's CMake and Ninja.
+.\build-libwebp.ps1 -MsvcArm64
+
 # decode smoke test (compiles smoke.c against the built DLL with gcc, writes smoke.exe
 # into <build-dir> and runs it — run it against the gcc output, -Gcc64's lw-build-x64-gcc)
 .\build-libwebp.ps1 -Smoke <build-dir>
