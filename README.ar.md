@@ -8,12 +8,15 @@
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/modern-edition.md)
 [![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](compile_guidance.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshellext/)
 
 ApkShellext2 امتداد لواجهة Windows (shell extension) يتعامل مع حزم تطبيقات الهاتف وحزم Windows.
 يعرض File Explorer أيقونة التطبيق الحقيقية، وتلميحاً بمعلومات الحزمة، ومعاينة، وقائمة سياق.
 يقرأ حزم Android (`.apk` و`.aab` والحزم المقسّمة)، وiOS (`.ipa`)، وWindows (`.appx` و`.appxbundle`).
 الـ DLL الذي يعمل داخل Explorer لا يتصل بالشبكة أبداً.
 وتضيف النسخة الحديثة تطبيقاً لسطح المكتب وأداة سطر أوامر.
+
+موقع المشروع: <https://hamzamg.github.io/apkshellext/ar.html> (بدلاً من الموقع القديم apkshellext.com).
 
 ## النسخ
 
@@ -168,6 +171,7 @@ dotnet build ApkShellext2.sln -c Release -p:Platform=x64
 | 2009 – | [kkguo](https://github.com/kkguo) | المؤلف الأصلي لـ ApkShellext2 |
 | – 2023 | [1595901624](https://github.com/1595901624) | صيانة الإصدارات 3.x، وإنشاء الفرع `ApkShellext2_hy` (دعم .aab وغيره) |
 | 2026 – | [nkh0472](https://github.com/nkh0472) | المشرف الحالي: تحديث الاعتماديات (libwebp 1.6.0)، وإصلاح أيقونات Windows 11، والتسميات المترجمة، والحزم المقسّمة، وتحصين قراءة الأرشيفات |
+| 2026 – | [hamzamg](https://github.com/hamzamg) | مشرف النسخة الحديثة 5.0: مكتبة الواجهة NativeAOT على .NET 10، وتطبيق WinUI 3، وسطر الأوامر، وحزمة MSIX، والوثائق و[موقع المشروع](https://hamzamg.github.io/apkshellext/) |
 
 ## الترخيص
 
