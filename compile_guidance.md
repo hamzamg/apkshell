@@ -1,7 +1,7 @@
 # ApkShellExt Build Guide (compile_guidance.md)
 
 > This document is the **complete, actually-executed** procedure for going from a
-> fresh clone to a working `ApkShellext2.dll` (with 19 localized satellite assemblies).
+> fresh clone to a working `ApkShell.dll` (with 19 localized satellite assemblies).
 > Every command below is one the build actually runs; copy them verbatim, adjusting
 > drive/paths.
 >
@@ -12,14 +12,14 @@
 
 | Item | Value |
 |---|---|
-| Main artifact | `ApkShellext2\bin\Release\ApkShellext2.dll` (3.4.5.0, strong-named `Pkt=fb82661d1c53098c`, local key) |
-| Satellites | `bin\Release\{ar-SA,…,zh-CN,zh-TW}\ApkShellext2.resources.dll` × 19 |
-| Unit tests | `tests\ApkShellext2.Tests` - `dotnet test`, see §7 |
-| Packages | `bin\Release\ApkShellext2-4.0.0.7z` — complete install set incl. all 19 language folders (needs 7-Zip; postbuild packs automatically, name = `ApkShellext2-<version>.7z` from `version.txt` with a trailing `.0` dropped) |
-| Native deps | `ApkShellext2\LibWebP\libwebp_x86.dll` + `libwebp_x64.dll` — prebuilt libwebp 1.6.0, committed in-repo; rebuilding is optional (§4.5) |
-| Route A | .NET SDK **10.0.404** standalone: `dotnet build ApkShellext2\ApkShellext2.csproj -c Release` — one line, no flags |
+| Main artifact | `ApkShell\bin\Release\ApkShell.dll` (3.4.5.0, strong-named `Pkt=fb82661d1c53098c`, local key) |
+| Satellites | `bin\Release\{ar-SA,…,zh-CN,zh-TW}\ApkShell.resources.dll` × 19 |
+| Unit tests | `tests\ApkShell.Tests` - `dotnet test`, see §7 |
+| Packages | `bin\Release\ApkShell-4.0.0.7z` — complete install set incl. all 19 language folders (needs 7-Zip; postbuild packs automatically, name = `ApkShell-<version>.7z` from `version.txt` with a trailing `.0` dropped) |
+| Native deps | `ApkShell\LibWebP\libwebp_x86.dll` + `libwebp_x64.dll` — prebuilt libwebp 1.6.0, committed in-repo; rebuilding is optional (§4.5) |
+| Route A | .NET SDK **10.0.404** standalone: `dotnet build ApkShell\ApkShell.csproj -c Release` — one line, no flags |
 | Route B | Visual Studio 2022/2026 with *.NET desktop development*: `msbuild -t:restore` + `msbuild -p:Configuration=Release` — no flags either |
-| Key gotchas | ① signing key `apkshellext2_hy.snk` is not in the repo — generate one (§4.2); ② a machine can have **zero NuGet sources** configured and restore fails with NU1100 (§4.1); ③ dotnet-CLI output uses preserialized resources that **fail silently when hosted by explorer** (context menu vanishes) — anything installed into the shell must be a VS-route build (§8); the packaging manifest excludes `System.Resources.Extensions.dll` on both routes |
+| Key gotchas | ① signing key `apkshell_hy.snk` is not in the repo — generate one (§4.2); ② a machine can have **zero NuGet sources** configured and restore fails with NU1100 (§4.1); ③ dotnet-CLI output uses preserialized resources that **fail silently when hosted by explorer** (context menu vanishes) — anything installed into the shell must be a VS-route build (§8); the packaging manifest excludes `System.Resources.Extensions.dll` on both routes |
 
 ## 1. Environment and the two build routes
 
@@ -82,35 +82,35 @@ Only one submodule is left, and it is genuinely compiled into the build:
 
 | Submodule | Upstream | Notes |
 |---|---|---|
-| `ApkShellext2\PNGDecrush` | nkh0472/PNGDecrush @ `e926128` | source-level reference |
+| `ApkShell\PNGDecrush` | nkh0472/PNGDecrush @ `e926128` | source-level reference |
 
 Notes:
 - **PlistCS is vendored in-tree** — upstream (kkguo/PlistCS @ `0fc69e7`, a fork of
   animetrics/PlistCS) is unmaintained, so its single source file lives in the tree as
-  `ApkShellext2\PlistCS\PlistCS\Src\Plist.cs` and carries local hardening (depth/index caps,
-  per-call parser state — see `ApkShellext2\PlistCS\NOTICE.txt`). No
+  `ApkShell\PlistCS\PlistCS\Src\Plist.cs` and carries local hardening (depth/index caps,
+  per-call parser state — see `ApkShell\PlistCS\NOTICE.txt`). No
   `git submodule update` is involved.
 - **WebP-wrapper is vendored in-tree** — upstream (JosePineiro/WebP-wrapper @
-  `79e4234`) is one vendored file, `ApkShellext2\WebP-wrapper\WebPWrapper.cs`
-  (MIT, provenance and license in `ApkShellext2\WebP-wrapper\NOTICE.txt`), because this repo
+  `79e4234`) is one vendored file, `ApkShell\WebP-wrapper\WebPWrapper.cs`
+  (MIT, provenance and license in `ApkShell\WebP-wrapper\NOTICE.txt`), because this repo
   carries local hardening in it (decode-size bound, install-directory native-library preload).
   No `git submodule update` is involved; runtime still needs the committed
   `LibWebP\libwebp_x86/x64.dll` files.
 - **SharpZipLib is not vendored at all** — upstream (icsharpcode/SharpZipLib v1.4.2
   @ `33f64eb`) served as the zip container reader here and nothing else, so containers are
   read with the BCL `System.IO.Compression.ZipArchive` behind
-  `ApkShellext2\Imaging\SafeArchive.cs` (≤ 65535 entries, per-entry byte/ratio caps, legacy
+  `ApkShell\Imaging\SafeArchive.cs` (≤ 65535 entries, per-entry byte/ratio caps, legacy
   name encoding, precise lookup). The pinned PNGDecrush source names three
-  SharpZipLib types by full name, so `ApkShellext2\Vendor\SharpZipLibShim.cs` provides exactly
+  SharpZipLib types by full name, so `ApkShell\Vendor\SharpZipLibShim.cs` provides exactly
   those (zlib/CRC-32 on `System.IO.Compression`); nothing else of SharpZipLib is compiled.
 - **No shell-extension framework is compiled in** — the four handlers implement the shell
-  interfaces themselves (`ApkShellext2\Shell\Native\`, §5.5) and the registrar writes the class,
-  ProgID and association keys (`ApkShellext2\Registration\`), so nothing sits between this code and
+  interfaces themselves (`ApkShell\Shell\Native\`, §5.5) and the registrar writes the class,
+  ProgID and association keys (`ApkShell\Registration\`), so nothing sits between this code and
   the shell's own ABI.
 - **SVG is vendored in-tree** — upstream (vvvv-github/SVG **v3.5.0** @ `9d564f4`) lives at
-  `ApkShellext2\SVG\Source\` together with its Roslyn generator at
+  `ApkShell\SVG\Source\` together with its Roslyn generator at
   `SVG\Generators\`; the generator runs automatically as a compiler analyzer (§5).
-  Provenance, license and the local trims (ExCSS, and the unused SVG subtrees) are recorded in `ApkShellext2\SVG\NOTICE.txt`;
+  Provenance, license and the local trims (ExCSS, and the unused SVG subtrees) are recorded in `ApkShell\SVG\NOTICE.txt`;
   its `bin\`/`obj\` live inside the repo tree and are covered by the root `.gitignore`.
 
 ## 4. Toolchain and one-time setup
@@ -140,9 +140,9 @@ the first build.
 
 ### 4.2 Signing key snk (generate locally — the wrong key breaks the VS route)
 
-The csproj sets `SignAssembly=true`, `AssemblyOriginatorKeyFile=apkshellext2_hy.snk`.
+The csproj sets `SignAssembly=true`, `AssemblyOriginatorKeyFile=apkshell_hy.snk`.
 The official private key is not published with the repo and `*.snk` is gitignored.
-The README says: *"Release builds sign with `ApkShellext2\apkshellext2_hy.snk` —
+The README says: *"Release builds sign with `ApkShell\apkshell_hy.snk` —
 generate your own key with `sn -k`"*. **Generating your own key is enough** (public key
 differs from official releases — the output is for local use only and can never
 impersonate the official signed build).
@@ -156,7 +156,7 @@ PowerShell 5.1 can produce the *same* key. Use this exact form:
   `$cp.ProviderType = 1   # PROV_RSA_FULL
   `$cp.KeyNumber    = 2   # AT_SIGNATURE  <-- this is the part that matters
   `$rsa = New-Object Security.Cryptography.RSACryptoServiceProvider(`$cp)
-  [IO.File]::WriteAllBytes('E:\src\apkshellext\ApkShellext2\apkshellext2_hy.snk', `$rsa.ExportCspBlob(`$true))"
+  [IO.File]::WriteAllBytes('E:\src\apkshellext\ApkShell\apkshell_hy.snk', `$rsa.ExportCspBlob(`$true))"
 # 596 bytes; header should read 07 02 00 00 00 24 00 00 "RSA2" (aiKeyAlg=0x2400 CALG_RSA_SIGN)
 ```
 
@@ -192,7 +192,7 @@ versions; do not rely on that — check the folder exists.
 
 ### 4.5 LibWebP native dependency (optional rebuild)
 
-WebP support is native code. `ApkShellext2\WebP-wrapper\WebPWrapper.cs` (vendored in-tree,
+WebP support is native code. `ApkShell\WebP-wrapper\WebPWrapper.cs` (vendored in-tree,
 compiled straight into the main assembly) P/Invokes the DLL names **`libwebp_x86.dll` /
 `libwebp_x64.dll`** — hard-coded in its `[DllImport]` attributes — and picks between them
 at runtime with `switch (IntPtr.Size)`. The shell extension runs in-process inside its
@@ -200,7 +200,7 @@ host: 64-bit `explorer.exe` loads the x64 DLL, a 32-bit host process (32-bit fil
 legacy apps) loads the x86 one. Both files therefore have to sit in the install directory
 under exactly those names.
 
-The two DLLs are **committed prebuilt** under `ApkShellext2\LibWebP\`: official **libwebp
+The two DLLs are **committed prebuilt** under `ApkShell\LibWebP\`: official **libwebp
 v1.6.0** sources plus one local patch — `build\libwebp\sharpyuv-static.patch` links
 libsharpyuv *statically* into libwebp, because an official Windows build would additionally
 require a `libsharpyuv.dll` whose single fixed file name cannot serve both bitnesses from
@@ -222,7 +222,7 @@ ABI facts); `build-libwebp.ps1` does the work.
 | Build the x64 DLL — **gcc or MSVC, either works** | `.\build-libwebp.ps1 -Gcc64 -GccRoot <root>` (gcc route) or `.\build-libwebp.ps1 -Msvc64 -GccRoot <root>` (MSVC route) | gcc: MSYS2 ucrt64 (gcc+CMake+Ninja), no Visual Studio required. MSVC: VS with the **Desktop development with C++** workload — the *.NET desktop development* workload of §1 has **no C++ compiler** |
 | Build the x86 DLL — **MSVC only** | `.\build-libwebp.ps1 -Msvc32 -GccRoot <root>` | same prerequisites as MSVC x64; the script has no gcc-x86 mode |
 | Decode smoke test | `.\build-libwebp.ps1 -Smoke <build-dir>` | gcc from `-GccRoot`; point `<build-dir>` at the `-Gcc64` output |
-| Replace the repo DLLs | `.\build-libwebp.ps1 -Deploy` | copies `lw-build-{x64,x86}-msvc\libwebp.dll` → `ApkShellext2\LibWebP\libwebp_x{64,86}.dll` |
+| Replace the repo DLLs | `.\build-libwebp.ps1 -Deploy` | copies `lw-build-{x64,x86}-msvc\libwebp.dll` → `ApkShell\LibWebP\libwebp_x{64,86}.dll` |
 
 What matters in practice:
 
@@ -236,7 +236,7 @@ What matters in practice:
   redist being installed.
 - **`-Deploy` only harvests the MSVC outputs** (`lw-build-x64-msvc`,
   `lw-build-x86-msvc`). A gcc-built x64 must be copied to
-  `ApkShellext2\LibWebP\libwebp_x64.dll` by hand. And note MSYS2 gcc output links the
+  `ApkShell\LibWebP\libwebp_x64.dll` by hand. And note MSYS2 gcc output links the
   UCRT api-set DLLs (present by default on Windows 10+), while the in-repo DLLs — MSVC
   `/MT` builds — import `KERNEL32.dll` only; prefer the MSVC route for binaries that will
   actually ship.
@@ -248,7 +248,7 @@ What matters in practice:
   `0x0208`, libwebp 1.6.0 has `0x0210`; the compat rule accepts any same-major version.
   Details in `build\libwebp\README.md`.
 - **File names are load-bearing.** A rebuild overwrites the two files in
-  `ApkShellext2\LibWebP\` as `libwebp_x86.dll` / `libwebp_x64.dll` — the P/Invoke names in
+  `ApkShell\LibWebP\` as `libwebp_x86.dll` / `libwebp_x64.dll` — the P/Invoke names in
   the wrapper are hard-coded.
 - The upstream WebP-wrapper docs (`BUILDING.md`, `Compile dll.txt`, not vendored here) give
   the upstream recipe — nmake + `Makefile.vc`, pinned to libwebp 1.2.1, which predates
@@ -310,7 +310,7 @@ Everything else keeps its path: the vendored trees, `Properties\`, `Resources\`,
 report — the publish folder stays flat.
 
 ```
-ApkShellext2\
+ApkShell\
   Shell\          the four COM handlers (context menu, icon, info tip, thumbnail)
   Formats\        IPackageReader + PackageReaderFactory, the six readers, AXML/ARSC parsers, the signing-block reader
   Imaging\        IArchive/SafeArchive, the IIconSource chain + decode limits, vector drawables
@@ -323,20 +323,20 @@ ApkShellext2\
   PlistCS\ PNGDecrush\ WebP-wrapper\ SVG\ LibWebP\ Properties\ Resources\
 ```
 
-**Namespaces are unchanged by that layout** (`ApkShellext2`, `ApkShellext2.Compression`,
+**Namespaces are unchanged by that layout** (`ApkShell`, `ApkShell.Compression`,
 `ApkQuickReader`, …). Moving `Preferences` into an
-`ApkShellext2.Preferences` namespace would collide with the existing `Preferences` type
+`ApkShell.Preferences` namespace would collide with the existing `Preferences` type
 (and with the namespace name itself), and renaming the rest would touch the COM
 ServerRegistration/ProgID contract for no behavioural gain.
 
-`Preferences.resx` keeps both its path and its `ApkShellext2.Preferences.resources` manifest
+`Preferences.resx` keeps both its path and its `ApkShell.Preferences.resources` manifest
 name; its `DependentUpon` metadata must stay absent, otherwise MSBuild fails with MSB3041
 while deriving that name.
 
 ### 5.5 Interop and the registration layer
 
 The four CLSIDs registered with the shell are served by the handlers in
-`ApkShellext2\Shell\Native`, which implement the shell interfaces directly. `install*.bat` /
+`ApkShell\Shell\Native`, which implement the shell interfaces directly. `install*.bat` /
 `update.bat` register them with `regasm`, and `ShellRegistrar` writes the same keys from managed
 code. `Interop\` declares the interfaces the shell calls; `Registration\` owns the keys.
 
@@ -397,7 +397,7 @@ their own copies.
   32-bit tree through its explicit `Wow6432Node` path, so behaviour is the same in a 32-bit and a
   64-bit host.
 - **Windows 11 commands are gated on the real build.** On 22621 and later the registrar writes
-  the verb key `{class}\shell\ApkShellext2` with `ExplorerCommandHandler` =
+  the verb key `{class}\shell\ApkShell` with `ExplorerCommandHandler` =
   `{0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071}` and `MultiSelectModel` = `Player` (activate once with
   the whole selection), and registers that CLSID as a COM server with the same
   `InprocServer32` shape as the four handlers but no `ProgID`, because a verb names its class id.
@@ -441,7 +441,7 @@ association work themselves; the registrar is what the `[ComRegisterFunction]` h
 the Windows 11 verb, which is why the installers do not check it: a build-aware `reg`
 probe in batch would duplicate the gate. `uninstall.bat` and `uninstall_user.bat` did gain the
 verb: both sweeps delete the command CLSID, and a `:dropverb` subroutine deletes
-`{class}\shell\ApkShellext2` only when the class id in it is ours, so a machine where another
+`{class}\shell\ApkShell` only when the class id in it is ours, so a machine where another
 product took the verb over keeps it. That also covers the per-extension fallback path, where no
 `regasm` ran and the class may still have to be removed as an invented one. Two deliberate
 differences from `uninstall_user.bat`'s sweep are documented
@@ -514,7 +514,7 @@ logged and never crosses the COM boundary.
 
 **Ids and verbs.** `CommandIds` fixes the range (`First = 0`, `MaxItems = 0x100`); the menu
 writes `wID = idCmdFirst + Index` and separators carry no id at all, which is what the previous
-implementation produced. `CommandVerb` names every command `ApkShellext2.<Name>`; `GCS_VERBW`
+implementation produced. `CommandVerb` names every command `ApkShell.<Name>`; `GCS_VERBW`
 returns that string for a command id and `E_FAIL` for a parent, a separator or an id the menu
 never handed out. `InvokeCommand` accepts the verb or the integer verb (the offset from
 `idCmdFirst`, with the absolute id tolerated), runs the same `Action` the WinForms adapter runs,
@@ -542,11 +542,11 @@ harness that activates it activates exactly the class the shell activates.
 
 ```powershell
 Set-Location E:\src\apkshellext
-E:\src\apkshellext-dep\dotnet-sdk-10\dotnet.exe build ApkShellext2\ApkShellext2.csproj -c Release --nologo
+E:\src\apkshellext-dep\dotnet-sdk-10\dotnet.exe build ApkShell\ApkShell.csproj -c Release --nologo
 ```
 
 One line. Restore runs implicitly. Expected: `EXIT=0` with **zero compiler warnings**
-(the tree's warning baseline is clean, §5.3) and `ApkShellext2 -> …\bin\Release\ApkShellext2.dll`,
+(the tree's warning baseline is clean, §5.3) and `ApkShell -> …\bin\Release\ApkShell.dll`,
 followed by the 7z packaging step (§8).
 
 ### Route B — Visual Studio / Build Tools MSBuild
@@ -557,8 +557,8 @@ $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.e
 $msb = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
 
 Set-Location E:\src\apkshellext
-& $msb ApkShellext2\ApkShellext2.csproj -t:restore -p:Configuration=Release -nologo -v:m
-& $msb ApkShellext2\ApkShellext2.csproj -p:Configuration=Release -nologo -v:m
+& $msb ApkShell\ApkShell.csproj -t:restore -p:Configuration=Release -nologo -v:m
+& $msb ApkShell\ApkShell.csproj -p:Configuration=Release -nologo -v:m
 ```
 
 Two commands (restore is *not* implicit for classic MSBuild), still zero custom
@@ -570,8 +570,8 @@ bitness-proof (gotcha 14). VS 18 additionally carries its own SDK under
 `C:\Program Files\dotnet\sdk\`, so Route B needs nothing from Route A.
 
 The whole solution (main + test) also builds in one go on either route:
-`dotnet build ApkShellext2.sln -c Release` / `msbuild ApkShellext2.sln -t:restore` +
-`msbuild ApkShellext2.sln -p:Configuration=Release`.
+`dotnet build ApkShell.sln -c Release` / `msbuild ApkShell.sln -t:restore` +
+`msbuild ApkShell.sln -p:Configuration=Release`.
 
 CI (`.github/workflows/ci.yml`) splits the SDK on purpose: the `dotnet-build` job
 pins 10.0.404 (`latestPatch`), while the `vs-build` job pins 9.0.100
@@ -585,7 +585,7 @@ the FullFramework resource pipeline, not for the compiler version.
 & .\eng\check-size.ps1
 ```
 
-Always exits 0 and prints how `ApkShellext2.dll`, the 7z package and the 28-file
+Always exits 0 and prints how `ApkShell.dll`, the 7z package and the 28-file
 deployment tree compare with the reference budgets (currently 1,260,000 / 1,000,000 /
 2,500,000 B; the reference point is 1,181,184 / ~752,500 / 2,360,097 B). A line above
 its number is labelled `OVER (guidance only)` — package size is guidance, not a merge
@@ -598,7 +598,7 @@ tighter report without editing the script.
 
 ## 7. Unit tests (NUnit)
 
-`tests\ApkShellext2.Tests\ApkShellext2.Tests.csproj` holds the unattended tests that pin the
+`tests\ApkShell.Tests\ApkShell.Tests.csproj` holds the unattended tests that pin the
 parser, archive and decode safety guards. Coverage list: the version single source; the arsc config / package / entry / reference caps; the binary and XML plist
 depth guards, index bounds and per-call parser state; the archive entry, ratio and
 cumulative-byte limits; the WebP and PNG decode-size limits; the Appx / Appxbundle / Ipa
@@ -611,7 +611,7 @@ a machine without 7-Zip.
 
 ```powershell
 # whole suite (the test project targets net48, so this needs Windows):
-E:\src\apkshellext-dep\dotnet-sdk-10\dotnet.exe test tests\ApkShellext2.Tests\ApkShellext2.Tests.csproj -c Release --nologo
+E:\src\apkshellext-dep\dotnet-sdk-10\dotnet.exe test tests\ApkShell.Tests\ApkShell.Tests.csproj -c Release --nologo
 
 # one fixture, or one test:
 #   ... --filter "FullyQualifiedName~SafeArchiveTests"
@@ -626,15 +626,15 @@ The tests reach the internal guards by reflection instead of `InternalsVisibleTo
 is strong-named with a per-machine key that the repository does not carry, and an
 `InternalsVisibleTo` without the matching public key is a compile error (CS1726); reflection
 keeps the product sources untouched and the suite portable to a machine that signs and to one
-that does not. Test output lands under `tests\ApkShellext2.Tests\bin\<Configuration>\net48`, so
+that does not. Test output lands under `tests\ApkShell.Tests\bin\<Configuration>\net48`, so
 it never becomes part of the `bin\Release` publish layout that §8 and `eng\check-layout.ps1`
 describe.
 
 Every fixture is either built inside the test (zip archives with `System.IO.Compression`,
 binary plists with the small writer in `TestSupport\BinaryPlistBuilder.cs`, appx/appxbundle
 packages with `TestSupport\AppxFixtures.cs`) or is a committed real-byte slice under
-`tests\ApkShellext2.Tests\fixtures\` (Spectroid `resources.arsc` / `AndroidManifest.xml`,
-regenerated by `tests\ApkShellext2.Tests\fixtures\make-fixtures.ps1`). The suite is hermetic: it does not
+`tests\ApkShell.Tests\fixtures\` (Spectroid `resources.arsc` / `AndroidManifest.xml`,
+regenerated by `tests\ApkShell.Tests\fixtures\make-fixtures.ps1`). The suite is hermetic: it does not
 read the sample library under `F:\Backups\apks\` and it never touches the network.
 
 CI: `.github\workflows\ci.yml`, job `dotnet-build`, step **Run unit tests** — after
@@ -647,7 +647,7 @@ analyzer suggestion can never turn into a red build.
 
 **The layout is assembled by MSBuild — postbuild only packages.**
 
-- **MSBuild side** (`ApkShellext2.csproj`): `install.bat`, `install_user.bat`,
+- **MSBuild side** (`ApkShell.csproj`): `install.bat`, `install_user.bat`,
   `uninstall.bat`, `uninstall_user.bat`, `restart_explorer.bat`, `update.bat` and both
   `libwebp_*.dll`
   are `Content` items with `CopyToOutputDirectory=PreserveNewest`; `debug.bat` likewise
@@ -664,11 +664,11 @@ analyzer suggestion can never turn into a red build.
   into `call "Resources\postbuild.cmd" "" ""` (gotcha 4).
 - **`Resources\postbuild.cmd`** (Release-only; Debug exits immediately): deletes a stale
   `debug.bat`, locates `7z.exe` (§4.3), derives the package name with
-  `eng\package-name.ps1` from `version.txt` (`4.0.0.0` → `ApkShellext2-4.0.0.7z`;
+  `eng\package-name.ps1` from `version.txt` (`4.0.0.0` → `ApkShell-4.0.0.7z`;
   the same rule `check-layout.ps1`/`check-size.ps1` dot-source), deletes stale
   `*.7z` (the old unversioned name and any package from a previous version),
   then packs the new name
-  from an **explicit manifest** — the nine root files (`ApkShellext2.dll`, the six
+  from an **explicit manifest** — the nine root files (`ApkShell.dll`, the six
   bats, the two `libwebp_*` binaries) plus every
   locale folder that exists (`ar-SA` … `zh-TW`). A missing manifest entry **fails the
   build**, so a short archive cannot ship silently. Nothing private belongs next to the
@@ -702,7 +702,7 @@ neither archive can smuggle it in — and do not hand-copy it into a deployment 
 it cannot rescue a preserialized build inside a host process.
 
 Deployment (on the target machine, as the user who owns the shell extension): extract
-`ApkShellext2-4.0.0.7z` — it already carries the culture folders next to the DLL — then run
+`ApkShell-4.0.0.7z` — it already carries the culture folders next to the DLL — then run
 `install.bat` (elevated, machine-wide) or `install_user.bat` (per-user;
 both register via regasm and NGEN the assembly — 3.4.5 fixed NGEN in these scripts).
 `restart_explorer.bat` reloads the shell. Uninstall with the matching `uninstall*.bat`.
@@ -747,7 +747,7 @@ official package in the same GAC/registration state.
 
 1. **Satellite directories:** `bin\Release` must contain all 19 culture folders
    (`ar-SA de-DE el-GR es-ES fa-IR fr-FR he-IL it-IT ja-JP ko-KR my-MM nl-NL pl-PL pt-PT
-   ru-RU tr-TR uk-UA zh-CN zh-TW`), each with `ApkShellext2.resources.dll`.
+   ru-RU tr-TR uk-UA zh-CN zh-TW`), each with `ApkShell.resources.dll`.
 2. **Identity via reflection** — run under **Windows PowerShell 5.1**
    (`C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`); PowerShell 7 (.NET
    Core) cannot reflect these .NET Framework assemblies properly. Format the token bytes
@@ -755,31 +755,31 @@ official package in the same GAC/registration state.
    token:
 
    ```powershell
-   $ma = [Reflection.Assembly]::LoadFrom('E:\src\apkshellext\ApkShellext2\bin\Release\ApkShellext2.dll')
-   $ma.GetName() | Format-List Name, Version   # ApkShellext2  3.4.5.0
+   $ma = [Reflection.Assembly]::LoadFrom('E:\src\apkshellext\ApkShell\bin\Release\ApkShell.dll')
+   $ma.GetName() | Format-List Name, Version   # ApkShell  3.4.5.0
    (($ma.GetName().GetPublicKeyToken() | % { '{0:x2}' -f $_ }) -join '')   # fb82661d1c53098c  (local key)
-   $sat = [Reflection.Assembly]::LoadFrom('E:\src\apkshellext\ApkShellext2\bin\Release\zh-CN\ApkShellext2.resources.dll')
+   $sat = [Reflection.Assembly]::LoadFrom('E:\src\apkshellext\ApkShell\bin\Release\zh-CN\ApkShell.resources.dll')
    $sat.GetName() | Format-List Version, CultureName   # 3.4.5.0, zh-CN — same Pkt as main
    ```
 
 3. **ResourceManager round-trip** (proves satellites are discoverable, not just present):
 
    ```powershell
-   $rm = New-Object System.Resources.ResourceManager('ApkShellext2.Properties.Resources', $ma)
+   $rm = New-Object System.Resources.ResourceManager('ApkShell.Properties.Resources', $ma)
    $rm.GetString('btnOK', [cultureinfo]'zh-CN')              # → translated OK text (from satellite)
    $rm.GetString('btnOK', [cultureinfo]::InvariantCulture)   # → OK     (neutral, inside main dll)
    ```
 
 4. **Complete publish layout in `bin\Release`:** the nine manifest files —
-   `ApkShellext2.dll(.pdb)`, the six bats, `libwebp_x86/x64.dll` —
+   `ApkShell.dll(.pdb)`, the six bats, `libwebp_x86/x64.dll` —
    plus the nineteen culture folders and — when 7-Zip was found —
-   `ApkShellext2-4.0.0.7z` (~700 KB). `7z l` must list **exactly 28 files on both routes**:
+   `ApkShell-4.0.0.7z` (~700 KB). `7z l` must list **exactly 28 files on both routes**:
    the 9 root entries (no `System.Resources.Extensions.dll` — packaging
    exclusion even when a dotnet-CLI build left it in the folder — and no
    `System.Memory/System.Buffers/System.Runtime.CompilerServices.Unsafe/System.Numerics.Vectors`
    either: the VS route never copies them, and a dotnet-CLI build that copies them
    transitively never packs them) plus 19
-   `xx-XX\ApkShellext2.resources.dll`
+   `xx-XX\ApkShell.resources.dll`
    satellite entries; no `Resources\`/`LibWebP\` subfolders may exist in
    `bin\Release`.
 5. **Debug layout:** `bin\Debug` root has `debug.bat` + bats + libwebp and **no `.7z`**.
@@ -788,8 +788,8 @@ official package in the same GAC/registration state.
 
 `eng\check-layers.ps1` enforces that the parsing layer stays independent of the shell host.
 Both CI jobs run it right after "Check publish layout" (before the slower tests), and it is
-the same script locally. It scans every `.cs` under `ApkShellext2\Formats\` and
-`ApkShellext2\Imaging\` (whole-line comments are skipped) and fails on:
+the same script locally. It scans every `.cs` under `ApkShell\Formats\` and
+`ApkShell\Imaging\` (whole-line comments are skipped) and fails on:
 
 - `System.Windows.*` — the WinForms and WPF namespaces (`System.Windows.Forms`,
   `System.Windows.Media`, …);
@@ -803,15 +803,15 @@ project-local parser/icon helpers those files already use. COM plumbing and shel
 registration belong in `Shell\`, `Registration\` and `Preferences\`, which may reference the
 parsing layer but never the other way around. That is what lets an NUnit run or a plain
 console process load a reader, a parser, `SafeArchive` or the icon chain without explorer;
-the unit tests in `tests\ApkShellext2.Tests` rely on exactly this.
+the unit tests in `tests\ApkShell.Tests` rely on exactly this.
 
 Negative test (expected `exit 1`, then back to green — this is how the gate itself is
 verified, not just how a violation looks):
 
 ```powershell
-Add-Content ApkShellext2\Formats\AppxReader.cs 'using System.Windows.Forms;'
+Add-Content ApkShell\Formats\AppxReader.cs 'using System.Windows.Forms;'
 pwsh -File eng\check-layers.ps1    # prints "Formats\AppxReader.cs:<line>: ...", exits 1
-git checkout -- ApkShellext2\Formats\AppxReader.cs
+git checkout -- ApkShell\Formats\AppxReader.cs
 pwsh -File eng\check-layers.ps1    # "layers OK: <count> C# files ...", exits 0
 ```
 
@@ -854,7 +854,7 @@ the tests (and the packaged handler) break.
 7. **snk**: gitignored; generate locally (§4.2). Public key ≠ official builds.
 8. **The native bridge DLLs are absent, not missing**: nothing compiles against the
    property-sheet host (§5.1), so no bridge binary ships. Do not “fix” it.
-9. **SVG is in-tree now** (absorbed at `ApkShellext2\SVG\Source\`, §3) — the generator's
+9. **SVG is in-tree now** (absorbed at `ApkShell\SVG\Source\`, §3) — the generator's
    `bin\`/`obj\` are covered by the root `.gitignore`; the one remaining submodule
    (PNGDecrush) still produces its own `bin\`/`obj\` if built standalone.
 10. **Renaming/moving the SDK folder fails with “Access denied”** while MSBuild
@@ -888,14 +888,14 @@ workflow builds the FullFramework route (§6 Route B), runs both gates and the u
 tests, and publishes an existing annotated tag.
 
 ```bash
-git tag -a v4.0.0 -m "ApkShellext2 4.0.0"   # annotated, never lightweight
+git tag -a v4.0.0 -m "ApkShell 4.0.0"   # annotated, never lightweight
 git push origin v4.0.0                      # the lead pushes; contributors do not
 ```
 
 The tag must be `v` + `version.txt` without its trailing `.0`, the same rule
 `eng/package-name.ps1` uses for the package name. Every release is signed: the
-workflow restores `ApkShellext2\apkshellext2_hy.snk` from the
-`APKSHELLEXT2_SNK_B64` secret and fails when the secret is missing.
+workflow restores `ApkShell\apkshell_hy.snk` from the
+`APKSHELL_SNK_B64` secret and fails when the secret is missing.
 
 To rehearse a release without publishing anything, dispatch the workflow with the
 tag and `dry_run: true` (the default for dispatches). The job prints version, dll and
@@ -932,21 +932,21 @@ $DOTNET = 'E:\src\apkshellext-dep\dotnet-sdk-10\dotnet.exe'
 
 # --- 0. prerequisites (once): submodules §3, nuget source §4.1, snk §4.2 ---
 & $DOTNET nuget list source | Select-String nuget.org -Quiet | % { if (-not $_) { throw 'no nuget.org source - see §4.1' } }
-if (-not (Test-Path "$R\ApkShellext2\apkshellext2_hy.snk")) { throw 'generate the snk first - see §4.2' }
+if (-not (Test-Path "$R\ApkShell\apkshell_hy.snk")) { throw 'generate the snk first - see §4.2' }
 
 # --- 1. main + unit tests (restore implicit; analyzer generator runs inside compile) ---
 Set-Location $R
-& $DOTNET build ApkShellext2\ApkShellext2.csproj     -c Release --nologo; if ($LASTEXITCODE) { throw 'main build failed' }
-& $DOTNET test tests\ApkShellext2.Tests\ApkShellext2.Tests.csproj -c Release --nologo; if ($LASTEXITCODE) { throw 'tests failed' }
+& $DOTNET build ApkShell\ApkShell.csproj     -c Release --nologo; if ($LASTEXITCODE) { throw 'main build failed' }
+& $DOTNET test tests\ApkShell.Tests\ApkShell.Tests.csproj -c Release --nologo; if ($LASTEXITCODE) { throw 'tests failed' }
 
 # --- 2. verify (must run under Windows PowerShell 5.1, see §9) ---
-$sats = Get-ChildItem "$R\ApkShellext2\bin\Release" -Directory | Where-Object Name -cmatch '^[a-z]{2}-'
+$sats = Get-ChildItem "$R\ApkShell\bin\Release" -Directory | Where-Object Name -cmatch '^[a-z]{2}-'
 "satellites: $($sats.Count) (expect 19)"
 $check = @'
-$ma = [Reflection.Assembly]::LoadFrom('E:\src\apkshellext\ApkShellext2\bin\Release\ApkShellext2.dll')
+$ma = [Reflection.Assembly]::LoadFrom('E:\src\apkshellext\ApkShell\bin\Release\ApkShell.dll')
 $n = $ma.GetName()
 "MAIN: $($n.Name) $($n.Version) pkt=$((($n.GetPublicKeyToken() | % { '{0:x2}' -f $_ }) -join ''))"
-$rm = New-Object System.Resources.ResourceManager('ApkShellext2.Properties.Resources', $ma)
+$rm = New-Object System.Resources.ResourceManager('ApkShell.Properties.Resources', $ma)
 "btnOK zh-CN = " + $rm.GetString('btnOK', [cultureinfo]'zh-CN')      # translated OK text
 "btnOK inv   = " + $rm.GetString('btnOK', [cultureinfo]::InvariantCulture)  # OK
 '@
@@ -963,12 +963,12 @@ $msb = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\*
 if (-not $msb) { throw 'MSBuild not found - repair VS / install the .NET desktop workload (§10 gotcha 2)' }
 
 Set-Location $R
-& $msb ApkShellext2.sln -t:restore            -p:Configuration=Release -nologo -v:m; if ($LASTEXITCODE) { throw 'restore failed' }
-& $msb ApkShellext2.sln -p:Configuration=Release              -nologo -v:m; if ($LASTEXITCODE) { throw 'build failed' }
+& $msb ApkShell.sln -t:restore            -p:Configuration=Release -nologo -v:m; if ($LASTEXITCODE) { throw 'restore failed' }
+& $msb ApkShell.sln -p:Configuration=Release              -nologo -v:m; if ($LASTEXITCODE) { throw 'build failed' }
 
 # verify the VS-route specifics: no facade dll, NO System.Resources.Extensions.dll in
 # the output, archive = 28 files (9 manifest items + 19 satellites)
-Test-Path "$R\ApkShellext2\bin\Release\System.Resources.Extensions.dll"   # expect False
-Test-Path "$R\ApkShellext2\bin\Release\System.Memory.dll"                 # expect False
-& 'D:\Software\7-Zip\7z.exe' l "$R\ApkShellext2\bin\Release\ApkShellext2-4.0.0.7z"   # expect 28 files (adjust 7z path)
+Test-Path "$R\ApkShell\bin\Release\System.Resources.Extensions.dll"   # expect False
+Test-Path "$R\ApkShell\bin\Release\System.Memory.dll"                 # expect False
+& 'D:\Software\7-Zip\7z.exe' l "$R\ApkShell\bin\Release\ApkShell-4.0.0.7z"   # expect 28 files (adjust 7z path)
 ```

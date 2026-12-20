@@ -6,24 +6,24 @@ Every test project must keep passing. Build requirements are in [building.md](bu
 
 | What | Project | Command |
 |------|---------|---------|
-| Parsers and shared code on .NET 10, plus the inherited tests | `tests/ApkShellext2.Core.Tests` | `dotnet test tests\ApkShellext2.Core.Tests` |
-| Command line tool | `tests/ApkShellext2.Cli.Tests` | `dotnet test tests\ApkShellext2.Cli.Tests` |
-| Inherited .NET Framework 4.8 suite | `tests/ApkShellext2.Tests` | `dotnet test tests\ApkShellext2.Tests -p:SignAssembly=false` |
-| JIT and NativeAOT give the same output | `tests/ApkShellext2.Core.AotSmoke` | `tests\ApkShellext2.Core.AotSmoke\run-parity.ps1` |
-| Mutation fuzzing of the readers (NativeAOT) | `tests/ApkShellext2.Fuzz` | `tests\ApkShellext2.Fuzz\run-fuzz.ps1` |
-| Load the shell DLL the way Explorer does | `tests/ApkShellext2.Native.Harness` | see [below](#native-harness) |
+| Parsers and shared code on .NET 10, plus the inherited tests | `tests/ApkShell.Core.Tests` | `dotnet test tests\ApkShell.Core.Tests` |
+| Command line tool | `tests/ApkShell.Cli.Tests` | `dotnet test tests\ApkShell.Cli.Tests` |
+| Inherited .NET Framework 4.8 suite | `tests/ApkShell.Tests` | `dotnet test tests\ApkShell.Tests -p:SignAssembly=false` |
+| JIT and NativeAOT give the same output | `tests/ApkShell.Core.AotSmoke` | `tests\ApkShell.Core.AotSmoke\run-parity.ps1` |
+| Mutation fuzzing of the readers (NativeAOT) | `tests/ApkShell.Fuzz` | `tests\ApkShell.Fuzz\run-fuzz.ps1` |
+| Load the shell DLL the way Explorer does | `tests/ApkShell.Native.Harness` | see [below](#native-harness) |
 | Register and check in Explorer | `eng/native/*.ps1` | see [Windows Sandbox](#windows-sandbox) |
 
-`ApkShellext2.Tests` and `ApkShellext2.Fuzz` are not in `ApkShellext2.sln`; run them by path.
+`ApkShell.Tests` and `ApkShell.Fuzz` are not in `ApkShell.sln`; run them by path.
 Python 3 is needed by `run-parity.ps1` and `new-sandbox.ps1`: they generate the sample packages.
 
 ## Unit tests
 
-### ApkShellext2.Core.Tests (NUnit 5, net10)
+### ApkShell.Core.Tests (NUnit 5, net10)
 
 Tests for the modern code: AAB protobuf reader, adaptive icon mask, APPX logos, icon cache key, IPA artwork,
 per-user handlers, preview renderer, shell menu, WebP under a `.png` name and the package version.
-It also compiles the inherited tests from `tests/ApkShellext2.Tests` by link, except the tests of the 4.x
+It also compiles the inherited tests from `tests/ApkShell.Tests` by link, except the tests of the 4.x
 shell and registration layer, so the parsers are checked on .NET 10 too.
 
 Two tests enforce the repository rules from [CONTRIBUTING.md](../CONTRIBUTING.md):
@@ -33,12 +33,12 @@ Two tests enforce the repository rules from [CONTRIBUTING.md](../CONTRIBUTING.md
 | `LanguageRuleTests` | No Chinese, Japanese or full-width characters in text files. UI translations, test data and vendored third-party folders are skipped. |
 | `CommentRuleTests` | Comments in new code are English, one line, at most 100 characters, with no separator lines. It covers the modern projects and a list of rewritten files. |
 
-### ApkShellext2.Cli.Tests (NUnit 5, net10)
+### ApkShell.Cli.Tests (NUnit 5, net10)
 
 ADB argument planning (`AdbPlanTests`), the share server (`ShareTests`) and the cache file filter and
 registration state of `repair` (`RepairTests`).
 
-### ApkShellext2.Tests (NUnit 3, net48)
+### ApkShell.Tests (NUnit 3, net48)
 
 The suite of the 4.x edition: readers, parsers, archive guards, CSV, verdicts, translations, the shell layer
 and registration. It runs on Windows only.
@@ -46,7 +46,7 @@ and registration. It runs on Windows only.
 ## AOT parity
 
 ```powershell
-tests\ApkShellext2.Core.AotSmoke\run-parity.ps1
+tests\ApkShell.Core.AotSmoke\run-parity.ps1
 ```
 
 The script generates sample packages from the test fixtures, runs the readers once under JIT and once as a
@@ -57,20 +57,20 @@ Update `golden.txt` only on purpose, after reviewing the change.
 ## Fuzzing
 
 ```powershell
-tests\ApkShellext2.Fuzz\run-fuzz.ps1 [-Seconds 60] [-Rounds 5] [-Seed 1]
+tests\ApkShell.Fuzz\run-fuzz.ps1 [-Seconds 60] [-Rounds 5] [-Seed 1]
 ```
 
 The fuzzer is a NativeAOT build. It mutates the samples (`png-icon.apk`, `webp-icon.apk`, `sample.aab`,
 `sample.ipa`, `sample.appx`) and reads each result the way Explorer would.
 A round fails on a crash, on a read slower than 2 seconds, or on a file left open.
-Inputs that fail are copied to `tests\ApkShellext2.Fuzz\work\findings`.
+Inputs that fail are copied to `tests\ApkShell.Fuzz\work\findings`.
 The script prints `FUZZ PASS` when every round passed.
 
 ## Native harness
 
 ```powershell
-dotnet publish tests\ApkShellext2.Native.Harness -c Release -o tests\ApkShellext2.Native.Harness\out
-tests\ApkShellext2.Native.Harness\out\ApkShellext2.Native.Harness.exe <dll> <iterations> <file>...
+dotnet publish tests\ApkShell.Native.Harness -c Release -o tests\ApkShell.Native.Harness\out
+tests\ApkShell.Native.Harness\out\ApkShell.Native.Harness.exe <dll> <iterations> <file>...
 ```
 
 The harness is itself a NativeAOT executable, so it has no CLR, like Explorer. Without registering anything it:
@@ -108,7 +108,7 @@ Inside the Sandbox, `run-in-sandbox.ps1` runs by itself:
    then ignores per-user classes.
 4. If an MSIX was staged, installs the package and checks the thumbnail and the Windows 11 menu verbs.
 
-Results are written to the mapped results folder and to `ApkShellext2-result.txt` on the Sandbox desktop.
+Results are written to the mapped results folder and to `ApkShell-result.txt` on the Sandbox desktop.
 
 `register.ps1 -DllPath <dll>` refuses to run outside Windows Sandbox unless `-AllowOutsideSandbox` is passed.
 `unregister.ps1` removes only keys that carry its owner value.

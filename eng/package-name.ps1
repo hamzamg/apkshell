@@ -1,7 +1,7 @@
-# Single source for the release package file name: ApkShellext2-<ver>.7z.
+# Single source for the release package file name: ApkShell-<ver>.7z.
 # The version comes from version.txt (the same file the assembly version is read
 # from), and a trailing ".0" revision segment is dropped so the asset name
-# matches the release assets: 3.5.1.0 -> ApkShellext2-3.5.1.7z, while 9.9.9.9
+# matches the release assets: 3.5.1.0 -> ApkShell-3.5.1.7z, while 9.9.9.9
 # keeps all four segments. Both the packaging step (Resources\postbuild.cmd runs
 # this file with -File) and the two gates (eng\check-layout.ps1 and
 # eng\check-size.ps1 dot-source it) go through Get-ApkShellextPackageName, so the
@@ -25,7 +25,7 @@ function Get-ApkShellextPackageName {
     }
     # Strip only the trailing revision segment; keep 4-part versions otherwise.
     $version = $version -replace '\.0$', ''
-    "ApkShellext2-$version.7z"
+    "ApkShell-$version.7z"
 }
 
 # Dot-sourced by the gates: only define the function. Executed as a script

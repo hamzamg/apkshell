@@ -1,4 +1,4 @@
-# Registers ApkShellext2.Native.dll for the current user only (HKCU), under SystemFileAssociations.
+# Registers ApkShell.Native.dll for the current user only (HKCU), under SystemFileAssociations.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)] [string] $DllPath,

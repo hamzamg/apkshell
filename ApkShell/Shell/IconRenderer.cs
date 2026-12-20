@@ -1,0 +1,107 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
+using ApkQuickReader;
+using ApkShell.Diagnostics;
+
+namespace ApkShell {
+    /// <summary>Icon pipeline with a bounded base-icon cache; overlay drawn per request.</summary>
+    internal static class IconRenderer {
+        private const int IconCacheSize = 64;
+        private static readonly object iconCacheLock = new object();
+        private static readonly Dictionary<string, Bitmap> iconCache = new Dictionary<string, Bitmap>();
+        private static readonly Queue<string> iconCacheOrder = new Queue<string>();
+
+        /// <summary>Icon at the requested size, or null when none exists (e.g. .aab).</summary>
+        internal static Icon Render(string path, uint iconSize, string module) {
+            Bitmap baseIcon = ResolveBaseIcon(path, iconSize, module);
+            if (baseIcon == null) return null;
+            DbgLog.W("ICON result " + Path.GetFileName(path) + " -> " + DbgLog.Sample(baseIcon));
+            // ResizeBitmap returns a fresh bitmap; Icon.FromHandle does not own the HICON.
+            using (Bitmap resized = Utility.ResizeBitmap(baseIcon, new Size((int)iconSize, (int)iconSize)))
+                return resized == null ? null : Icon.FromHandle(resized.GetHicon());
+        }
+
+        private static Bitmap ResolveBaseIcon(string path, uint iconSize, string module) {
+            string key = IconCacheKey(path, iconSize);
+            Bitmap icon = LookupIcon(key);
+            if (icon != null) return ApplyOverlay(icon, path, module);
+
+            try {
+                using (IPackageReader reader = PackageReaderFactory.Create(path)) {
+                    if (reader.Type == AppPackageReader.AppType.iOSApp && !Utility.GetSettingBool("ShowIpaIcon", true)) {
+                        icon = Utility.AppTypeIcon(reader.Type);
+                    } else if ((reader.Type == AppPackageReader.AppType.WindowsPhoneApp ||
+                        reader.Type == AppPackageReader.AppType.WindowsPhoneAppBundle) &&
+                        !Utility.GetSettingBool("ShowAppxIcon", false)) {
+                        icon = Utility.AppTypeIcon(reader.Type);
+                    } else {
+                        icon = reader.getIcon(new Size((int)iconSize, (int)iconSize));
+                    }
+                    if (icon == null)
+                        throw new Exception("Cannot find Icon for " + Path.GetFileName(path) + ", draw default");
+                }
+                StoreIcon(key, icon);
+            } catch (Exception ex) {
+                ErrorLog.Warn(module, "Error in reading icon for " + Path.GetFileName(path) + ", draw default", ex);
+                DbgLog.W("ICON default for " + Path.GetFileName(path) + " : " + ex.Message.Split('\n')[0]);
+                // read error, draw the default icon for the platform the package belongs to
+                icon = Utility.AppTypeIcon(PackageReaderFactory.GetAppType(path));
+            }
+            return ApplyOverlay(icon, path, module);
+        }
+
+        private static Bitmap ApplyOverlay(Bitmap icon, string path, string module) {
+            if (icon == null || !Utility.GetSettingBool("ShowOverLayIcon", false)) return icon;
+            try {
+                Bitmap composed = Utility.CombineBitmap(icon,
+                    Utility.AppTypeIcon(PackageReaderFactory.GetAppType(path)),
+                    new Rectangle((int)(icon.Width * 0.05), 0, (int)(icon.Width * 0.95), (int)(icon.Height * 0.95)),
+                    new Rectangle(0, (int)icon.Height / 2, (int)icon.Width / 2, (int)icon.Height / 2),
+                    new Size((int)icon.Width, (int)icon.Height));
+                return composed ?? icon;
+            } catch (Exception ex) {
+                ErrorLog.Warn(module, "Overlay failed for " + Path.GetFileName(path) + ", keeping base icon", ex);
+                return icon;
+            }
+        }
+
+        // Key: write time, length, size and drawing settings, so stale icons are never served.
+        internal static string IconCacheKey(string path, uint iconSize) {
+            try {
+                var fi = new FileInfo(path);
+                return path.ToLowerInvariant() + "|" + fi.LastWriteTimeUtc.Ticks + "|" + fi.Length + "|" + iconSize + "|" + SettingsStamp();
+            } catch {
+                return null;
+            }
+        }
+
+        private static string SettingsStamp() {
+            return Utility.GetSetting(AdaptiveIconMask.SettingName, "None") + "|" +
+                Utility.GetSettingBool("SupportAdaptiveIcon", true) + "|" +
+                Utility.GetSettingBool("ShowIpaIcon", true) + "|" +
+                Utility.GetSettingBool("ShowAppxIcon", false);
+        }
+
+        private static Bitmap LookupIcon(string key) {
+            if (key == null) return null;
+            lock (iconCacheLock) {
+                Bitmap b;
+                return iconCache.TryGetValue(key, out b) ? b : null;
+            }
+        }
+
+        private static void StoreIcon(string key, Bitmap bitmap) {
+            if (key == null || bitmap == null) return;
+            lock (iconCacheLock) {
+                if (!iconCache.ContainsKey(key)) {
+                    iconCache[key] = bitmap;
+                    iconCacheOrder.Enqueue(key);
+                    if (iconCacheOrder.Count > IconCacheSize)
+                        iconCache.Remove(iconCacheOrder.Dequeue());
+                }
+            }
+        }
+    }
+}

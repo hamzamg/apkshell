@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# ApkShellext2
+# ApkShell
 
 [English](README.md) | **العربية**
 
@@ -10,7 +10,7 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshellext/)
 
-ApkShellext2 امتداد لواجهة Windows (shell extension) يتعامل مع حزم تطبيقات الهاتف وحزم Windows.
+ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع حزم تطبيقات الهاتف وحزم Windows.
 يعرض File Explorer أيقونة التطبيق الحقيقية، وتلميحاً بمعلومات الحزمة، ومعاينة، وقائمة سياق.
 يقرأ حزم Android (`.apk` و`.aab` والحزم المقسّمة)، وiOS (`.ipa`)، وWindows (`.appx` و`.appxbundle`).
 الـ DLL الذي يعمل داخل Explorer لا يتصل بالشبكة أبداً.
@@ -25,7 +25,7 @@ ApkShellext2 امتداد لواجهة Windows (shell extension) يتعامل م
 | **4.x (القديمة)** | Windows 10 و11، .NET Framework 4.8 | أرشيف 7z مع `install.bat` | الإصدار الحالي (4.2.0) |
 | **5.0 (الحديثة)** | Windows 11 x64 (build 22000 فأحدث)، .NET 10 | MSIX: DLL للواجهة مبني بـ NativeAOT، وتطبيق WinUI 3، وأداة `apkshellext` | قيد التطوير |
 
-تشترك النسختان في محللات الحزم الموجودة في `ApkShellext2/`.
+تشترك النسختان في محللات الحزم الموجودة في `ApkShell/`.
 
 ## أنواع الملفات المدعومة
 
@@ -71,18 +71,18 @@ ApkShellext2 امتداد لواجهة Windows (shell extension) يتعامل م
 
 ## البنية
 
-تتكون النسخة الحديثة من أربعة مشاريع، وكلها تبني المحللات المشتركة من `ApkShellext2/`.
+تتكون النسخة الحديثة من أربعة مشاريع، وكلها تبني المحللات المشتركة من `ApkShell/`.
 التفاصيل في [docs/architecture.md](docs/architecture.md).
 
 </div>
 
 ```mermaid
 flowchart LR
-    Src["ApkShellext2/<br/>parsers, imaging, vendored libraries<br/>also the 4.x net48 DLL"]
-    Core["ApkShellext2.Core<br/>net10 library"]
-    Native["ApkShellext2.Native<br/>NativeAOT shell DLL"]
-    Cli["ApkShellext2.Cli<br/>apkshellext.exe"]
-    App["ApkShellext2.App<br/>WinUI 3 app, MSIX"]
+    Src["ApkShell/<br/>parsers, imaging, vendored libraries<br/>also the 4.x net48 DLL"]
+    Core["ApkShell.Core<br/>net10 library"]
+    Native["ApkShell.Native<br/>NativeAOT shell DLL"]
+    Cli["ApkShell.Cli<br/>apkshellext.exe"]
+    App["ApkShell.App<br/>WinUI 3 app, MSIX"]
     Tests["tests/<br/>NUnit, AOT parity, fuzzing, harness"]
     Src -- "linked sources" --> Core
     Core --> Native
@@ -104,7 +104,7 @@ flowchart LR
 flowchart TD
     Reg["Registration<br/>MSIX manifest, or the app's per-user option in HKCU"]
     Clsid["Explorer looks up the handler CLSID for the file extension"]
-    Load["COM loads ApkShellext2.Native.dll<br/>and calls DllGetClassObject"]
+    Load["COM loads ApkShell.Native.dll<br/>and calls DllGetClassObject"]
     Handler["IconHandler or ThumbnailHandler<br/>no CLR is loaded"]
     Cache{"Icon in cache?"}
     Reader["PackageReaderFactory picks the reader<br/>APK, AAB, split bundle, IPA, APPX"]
@@ -126,7 +126,7 @@ flowchart TD
 في التطبيق، افتح Settings وفعّل الخيار **Icons and tooltips in every Explorer view** لتظهر الأيقونات في كل العروض ويظهر التلميح.
 التفاصيل في [docs/installing.md](docs/installing.md).
 
-**النسخة 4.x (القديمة):** فك أرشيف الإصدار في مجلد دائم، مثل `C:\Program Files\ApkShellext2\`.
+**النسخة 4.x (القديمة):** فك أرشيف الإصدار في مجلد دائم، مثل `C:\Program Files\ApkShell\`.
 شغّل `install.bat` بصلاحيات المدير، أو `install_user.bat` دون صلاحيات المدير.
 يحدّث `update.bat` النسخة في مكانها، ويزيلها `uninstall.bat`.
 التفاصيل في [docs/installing.md](docs/installing.md#4x-edition).
@@ -138,7 +138,7 @@ flowchart TD
 </div>
 
 ```powershell
-dotnet build ApkShellext2.sln -c Release -p:Platform=x64
+dotnet build ApkShell.sln -c Release -p:Platform=x64
 .\eng\build-package.ps1
 ```
 
@@ -168,7 +168,7 @@ dotnet build ApkShellext2.sln -c Release -p:Platform=x64
 
 | الفترة | المشرف | المساهمة |
 |--------|--------|----------|
-| 2009 – | [kkguo](https://github.com/kkguo) | المؤلف الأصلي لـ ApkShellext2 |
+| 2009 – | [kkguo](https://github.com/kkguo) | المؤلف الأصلي لـ ApkShell |
 | – 2023 | [1595901624](https://github.com/1595901624) | صيانة الإصدارات 3.x، وإنشاء الفرع `ApkShellext2_hy` (دعم .aab وغيره) |
 | 2026 – | [nkh0472](https://github.com/nkh0472) | المشرف الحالي: تحديث الاعتماديات (libwebp 1.6.0)، وإصلاح أيقونات Windows 11، والتسميات المترجمة، والحزم المقسّمة، وتحصين قراءة الأرشيفات |
 | 2026 – | [hamzamg](https://github.com/hamzamg) | مشرف النسخة الحديثة 5.0: مكتبة الواجهة NativeAOT على .NET 10، وتطبيق WinUI 3، وسطر الأوامر، وحزمة MSIX، والوثائق و[موقع المشروع](https://hamzamg.github.io/apkshellext/) |

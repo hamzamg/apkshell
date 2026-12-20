@@ -7,7 +7,7 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased] - 5.0.0 (modern edition)
 
-The modern edition rebuilds ApkShellext2 on .NET 10 for Windows 11 x64.
+The modern edition rebuilds ApkShell on .NET 10 for Windows 11 x64.
 See [docs/modern-edition.md](docs/modern-edition.md).
 
 ### Added
@@ -36,6 +36,8 @@ See [docs/modern-edition.md](docs/modern-edition.md).
 
 ### Changed
 
+- The project is renamed from ApkShellext2 to ApkShell: projects, namespaces, the MSIX identity and the
+  settings key `HKCU\Software\ApkShell`. Settings saved under the old key are not carried over.
 - The shell DLL is built with NativeAOT: no .NET Framework, no regasm, faster first load.
   Explorer no longer loads a CLR. See [docs/decisions/hosting-spike.md](docs/decisions/hosting-spike.md).
 - Windows 11 x64 only (build 22000 or later).

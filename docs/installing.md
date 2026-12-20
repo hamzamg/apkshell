@@ -72,7 +72,7 @@ The 4.x release is a 7z archive. All scripts are in the archive root.
 
 ### Install
 
-1. Extract the archive to a permanent folder, such as `C:\Program Files\ApkShellext2\`.
+1. Extract the archive to a permanent folder, such as `C:\Program Files\ApkShell\`.
 2. Run `install.bat` **as administrator**. It registers the extension for 64-bit and 32-bit Explorer hosts and
    generates NGEN native images for faster first icons.
    - `install.bat` refuses folders that ordinary users can write to. Move the folder to `%ProgramFiles%`, or
@@ -104,5 +104,5 @@ Delete it and restart Explorer.
 
 ### Settings
 
-Right-click a package, then **ApkShellext2 > Preferences**. Settings live in `HKCU\SOFTWARE\ApkShellext2`.
+Right-click a package, then **ApkShell > Preferences**. Settings live in `HKCU\SOFTWARE\ApkShell`.
 `CheckForUpdates` set to `False` stops the daily version check of the 4.x DLL.

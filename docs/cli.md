@@ -1,7 +1,7 @@
 # `apkshellext` command line tool
 
-`apkshellext.exe` is part of the modern edition. It is built with NativeAOT from `ApkShellext2.Cli`.
-Build it with `dotnet publish ApkShellext2.Cli -c Release -o ApkShellext2.Cli\out`.
+`apkshellext.exe` is part of the modern edition. It is built with NativeAOT from `ApkShell.Cli`.
+Build it with `dotnet publish ApkShell.Cli -c Release -o ApkShell.Cli\out`.
 
 Every command prints its own help with `--help`, for example `apkshellext adb install --help`.
 Output is UTF-8.
@@ -89,7 +89,7 @@ apkshellext rename <files>... [--dry-run]
 | `files` | One or more package files |
 | `--dry-run` | Print the new names without renaming |
 
-The pattern is the `RenamePattern` setting in `HKCU\Software\ApkShellext2`, edited in the app.
+The pattern is the `RenamePattern` setting in `HKCU\Software\ApkShell`, edited in the app.
 Each line prints `old -> new`. Exit code 1 if any file failed.
 
 ## adb

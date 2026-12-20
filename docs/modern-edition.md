@@ -1,14 +1,14 @@
-# ApkShellext2 modern edition (.NET 10, Windows 11)
+# ApkShell modern edition (.NET 10, Windows 11)
 
-The modern edition (5.0) rebuilds ApkShellext2 on .NET 10. It keeps the parsers and the behavior of the 4.x
+The modern edition (5.0) rebuilds ApkShell on .NET 10. It keeps the parsers and the behavior of the 4.x
 line and adds a desktop app and a command line tool. It runs on Windows 11 x64 only (build 22000 or later).
 
 | Component | Folder | What it is |
 |-----------|--------|------------|
-| Shell DLL | `ApkShellext2.Native` | NativeAOT COM server loaded by Explorer. It never uses the network. |
-| App | `ApkShellext2.App` | WinUI 3 app packaged as MSIX. English, Arabic and French. |
-| CLI | `ApkShellext2.Cli` | `apkshellext.exe` |
-| Core | `ApkShellext2.Core` | Code shared by the three. |
+| Shell DLL | `ApkShell.Native` | NativeAOT COM server loaded by Explorer. It never uses the network. |
+| App | `ApkShell.App` | WinUI 3 app packaged as MSIX. English, Arabic and French. |
+| CLI | `ApkShell.Cli` | `apkshellext.exe` |
+| Core | `ApkShell.Core` | Code shared by the three. |
 
 ## Documentation
 
@@ -28,12 +28,12 @@ Summary of the test commands. Details are in [testing.md](testing.md).
 
 | What | Command |
 |------|---------|
-| Parsers and shared code on .NET 10 | `dotnet test tests\ApkShellext2.Core.Tests` |
-| Command line tool | `dotnet test tests\ApkShellext2.Cli.Tests` |
-| Inherited .NET Framework 4.8 suite | `dotnet test tests\ApkShellext2.Tests -p:SignAssembly=false` |
-| JIT and NativeAOT give the same output | `tests\ApkShellext2.Core.AotSmoke\run-parity.ps1` |
-| Mutation fuzzing of the readers | `tests\ApkShellext2.Fuzz\run-fuzz.ps1` |
-| Load the shell DLL without registering it | `tests\ApkShellext2.Native.Harness` |
+| Parsers and shared code on .NET 10 | `dotnet test tests\ApkShell.Core.Tests` |
+| Command line tool | `dotnet test tests\ApkShell.Cli.Tests` |
+| Inherited .NET Framework 4.8 suite | `dotnet test tests\ApkShell.Tests -p:SignAssembly=false` |
+| JIT and NativeAOT give the same output | `tests\ApkShell.Core.AotSmoke\run-parity.ps1` |
+| Mutation fuzzing of the readers | `tests\ApkShell.Fuzz\run-fuzz.ps1` |
+| Load the shell DLL without registering it | `tests\ApkShell.Native.Harness` |
 
 ## Install for testing
 

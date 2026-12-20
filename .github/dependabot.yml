@@ -18,7 +18,7 @@ updates:
       minor-patch:
         applies-to: version-updates
         update-types: [minor, patch]
-    # ApkShellext2\SVG\Generators is vendored upstream code (vvvv/SVG) that runs
+    # ApkShell\SVG\Generators is vendored upstream code (vvvv/SVG) that runs
     # as an analyzer of the main build. It implements the non-incremental
     # ISourceGenerator API, so Microsoft.CodeAnalysis 4.14+ makes RS1035 an
     # error (warnings are errors) unless the generator is rewritten as
@@ -60,4 +60,4 @@ updates:
     commit-message:
       prefix: deps(submodule)
     ignore:
-      - dependency-name: "ApkShellext2/PNGDecrush"
+      - dependency-name: "ApkShell/PNGDecrush"

@@ -1,7 +1,7 @@
 # Fails when the parsing layer reaches into the shell/COM layer.
 #
-# ApkShellext2\Formats (the package readers and the arsc/axml parsers) and
-# ApkShellext2\Imaging (the safe archive and the icon chain) are the testable core: a plain
+# ApkShell\Formats (the package readers and the arsc/axml parsers) and
+# ApkShell\Imaging (the safe archive and the icon chain) are the testable core: a plain
 # console process or NUnit run must be able to load and drive them without explorer, COM
 # registration, WinForms or WPF. Everything shell-shaped lives in Shell\, Registration\ and
 # Preferences\ and is allowed to reference these layers, never the other way around.
@@ -11,7 +11,7 @@
 # fails the gate even when no type from it is used yet. The exact allow list and the
 # negative-test recipe are documented in compile_guidance.md section 9.
 param(
-    [string]$SourceRoot = 'ApkShellext2'
+    [string]$SourceRoot = 'ApkShell'
 )
 
 $ErrorActionPreference = 'Stop'

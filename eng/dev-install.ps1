@@ -4,7 +4,7 @@ param([switch]$WithShellHandlers, [switch]$Uninstall)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $layout = Join-Path $root 'artifacts\dev-install'
-Get-AppxPackage -Name ApkShellext2 | Remove-AppxPackage
+Get-AppxPackage -Name ApkShell | Remove-AppxPackage
 if ($Uninstall) {
     if (Test-Path $layout) { Remove-Item $layout -Recurse -Force }
     'Removed.'
@@ -23,4 +23,4 @@ if (-not $WithShellHandlers) {
 }
 $manifest.Save($manifestPath)
 Add-AppxPackage -Register $manifestPath
-Get-AppxPackage -Name ApkShellext2 | Select-Object Name, Version, InstallLocation
+Get-AppxPackage -Name ApkShell | Select-Object Name, Version, InstallLocation

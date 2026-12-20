@@ -5,7 +5,7 @@ param(
     [ValidateSet('dotnet', 'vs')]
     [string]$Route,
 
-    [string]$OutputDir = 'ApkShellext2\bin\Release'
+    [string]$OutputDir = 'ApkShell\bin\Release'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -19,7 +19,7 @@ $packageName = Get-ApkShellextPackageName -VersionFile (Join-Path $PSScriptRoot 
 # folder is incomplete; the packaging step would fail too, but its error is easy
 # to lose among the compiler output.
 $manifest = @(
-    'ApkShellext2.dll', 'install.bat', 'install_user.bat', 'uninstall.bat',
+    'ApkShell.dll', 'install.bat', 'install_user.bat', 'uninstall.bat',
     'uninstall_user.bat', 'restart_explorer.bat', 'update.bat', 'libwebp_x86.dll', 'libwebp_x64.dll'
 )
 $langs = @(
@@ -32,7 +32,7 @@ if ($missing.Count -gt 0) {
     throw "missing deployment files: $($missing -join ', ')"
 }
 
-$missingSatellites = @($langs | Where-Object { -not (Test-Path (Join-Path $OutputDir "$_\ApkShellext2.resources.dll")) })
+$missingSatellites = @($langs | Where-Object { -not (Test-Path (Join-Path $OutputDir "$_\ApkShell.resources.dll")) })
 if ($missingSatellites.Count -gt 0) {
     throw "missing satellite resources: $($missingSatellites -join ', ')"
 }
@@ -56,7 +56,7 @@ if (-not (Test-Path $sevenZPath)) {
     throw "$packageName is missing - the 7-Zip packaging step did not run"
 }
 
-$dll = Get-Item (Join-Path $OutputDir 'ApkShellext2.dll')
+$dll = Get-Item (Join-Path $OutputDir 'ApkShell.dll')
 $sevenZ = Get-Item $sevenZPath
 "dll bytes: $($dll.Length)"
 "7z bytes:  $($sevenZ.Length)"

@@ -1,4 +1,4 @@
-# ApkShellext2
+# ApkShell
 
 **English** | [العربية](README.ar.md)
 
@@ -8,7 +8,7 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshellext/)
 
-ApkShellext2 is a Windows shell extension for mobile and Windows app packages.
+ApkShell is a Windows shell extension for mobile and Windows app packages.
 File Explorer shows the real app icon, a tooltip with the package facts, a preview and a context menu.
 It reads Android (`.apk`, `.aab`, split bundles), iOS (`.ipa`) and Windows (`.appx`, `.appxbundle`) packages.
 The DLL that runs inside Explorer never uses the network.
@@ -23,7 +23,7 @@ Website: <https://hamzamg.github.io/apkshellext/> (replaces the old apkshellext.
 | **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | Current release (4.2.0) |
 | **5.0 (modern)** | Windows 11 x64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | In development |
 
-Both editions share the package parsers in `ApkShellext2/`.
+Both editions share the package parsers in `ApkShell/`.
 
 ## Supported file types
 
@@ -69,16 +69,16 @@ Package icons in File Explorer (APK, APPX, IPA):
 
 ## Architecture
 
-The modern edition has four projects. They all compile the shared parsers from `ApkShellext2/`.
+The modern edition has four projects. They all compile the shared parsers from `ApkShell/`.
 Details: [docs/architecture.md](docs/architecture.md).
 
 ```mermaid
 flowchart LR
-    Src["ApkShellext2/<br/>parsers, imaging, vendored libraries<br/>also the 4.x net48 DLL"]
-    Core["ApkShellext2.Core<br/>net10 library"]
-    Native["ApkShellext2.Native<br/>NativeAOT shell DLL"]
-    Cli["ApkShellext2.Cli<br/>apkshellext.exe"]
-    App["ApkShellext2.App<br/>WinUI 3 app, MSIX"]
+    Src["ApkShell/<br/>parsers, imaging, vendored libraries<br/>also the 4.x net48 DLL"]
+    Core["ApkShell.Core<br/>net10 library"]
+    Native["ApkShell.Native<br/>NativeAOT shell DLL"]
+    Cli["ApkShell.Cli<br/>apkshellext.exe"]
+    App["ApkShell.App<br/>WinUI 3 app, MSIX"]
     Tests["tests/<br/>NUnit, AOT parity, fuzzing, harness"]
     Src -- "linked sources" --> Core
     Core --> Native
@@ -96,7 +96,7 @@ How Explorer gets an icon from the modern DLL:
 flowchart TD
     Reg["Registration<br/>MSIX manifest, or the app's per-user option in HKCU"]
     Clsid["Explorer looks up the handler CLSID for the file extension"]
-    Load["COM loads ApkShellext2.Native.dll<br/>and calls DllGetClassObject"]
+    Load["COM loads ApkShell.Native.dll<br/>and calls DllGetClassObject"]
     Handler["IconHandler or ThumbnailHandler<br/>no CLR is loaded"]
     Cache{"Icon in cache?"}
     Reader["PackageReaderFactory picks the reader<br/>APK, AAB, split bundle, IPA, APPX"]
@@ -116,7 +116,7 @@ flowchart TD
 In the app, open Settings and turn on **Icons and tooltips in every Explorer view** for icons in every view and the info tip.
 Details: [docs/installing.md](docs/installing.md).
 
-**4.x (legacy):** extract the release archive to a permanent folder, such as `C:\Program Files\ApkShellext2\`.
+**4.x (legacy):** extract the release archive to a permanent folder, such as `C:\Program Files\ApkShell\`.
 Run `install.bat` as administrator, or `install_user.bat` without admin rights.
 `update.bat` upgrades in place and `uninstall.bat` removes it.
 Details: [docs/installing.md](docs/installing.md#4x-edition).
@@ -126,7 +126,7 @@ Details: [docs/installing.md](docs/installing.md#4x-edition).
 5.0 needs the .NET 10 SDK, Visual Studio with the *Desktop development with C++* workload and the Windows SDK 10.0.26100.
 
 ```powershell
-dotnet build ApkShellext2.sln -c Release -p:Platform=x64
+dotnet build ApkShell.sln -c Release -p:Platform=x64
 .\eng\build-package.ps1
 ```
 
@@ -152,7 +152,7 @@ Details: [docs/building.md](docs/building.md). The 4.x build guide is [compile_g
 
 | Period | Maintainer | Contribution |
 |--------|-----------|--------------|
-| 2009 – | [kkguo](https://github.com/kkguo) | Original author of ApkShellext2 |
+| 2009 – | [kkguo](https://github.com/kkguo) | Original author of ApkShell |
 | – 2023 | [1595901624](https://github.com/1595901624) | Maintained v3.x, created the `ApkShellext2_hy` branch (.aab support and more) |
 | 2026 – | [nkh0472](https://github.com/nkh0472) | Current maintainer: dependency modernization (libwebp 1.6.0), Windows 11 icon fixes, localized labels, split-APK bundles, archive hardening |
 | 2026 – | [hamzamg](https://github.com/hamzamg) | Maintainer of the 5.0 modern edition: .NET 10 NativeAOT shell DLL, WinUI 3 app, CLI, MSIX, docs and the [project website](https://hamzamg.github.io/apkshellext/) |

@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 S = 1024
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(HERE, '..', '..', 'ApkShellext2.App', 'Assets')
+ASSETS = os.path.join(HERE, '..', '..', 'ApkShell.App', 'Assets')
 
 
 def lerp(a, b, t):

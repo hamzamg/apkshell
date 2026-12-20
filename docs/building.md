@@ -13,7 +13,7 @@ This page covers the .NET 10 edition. To build the 4.x edition (.NET Framework 4
 | Windows 11 x64 | All net10 projects build for `win-x64` only. |
 | Python 3 | Only for the test sample generator and `eng/icons/make_icons.py`. |
 
-Clone with submodules (`git clone --recursive`), because `ApkShellext2/PNGDecrush` is a submodule.
+Clone with submodules (`git clone --recursive`), because `ApkShell/PNGDecrush` is a submodule.
 
 ### Linker not found
 
@@ -29,12 +29,12 @@ The scripts in `eng/` and `tests/` already do this.
 ## Build everything
 
 ```powershell
-dotnet build ApkShellext2.sln -c Release -p:Platform=x64
+dotnet build ApkShell.sln -c Release -p:Platform=x64
 ```
 
 This is a JIT build. It checks that everything compiles. The AOT and trimming warnings listed in
 `eng/Modern.props` are errors.
-The app picks up the shell DLL only if `ApkShellext2.Native\out\ApkShellext2.Native.dll` exists, so publish
+The app picks up the shell DLL only if `ApkShell.Native\out\ApkShell.Native.dll` exists, so publish
 the DLL first when you need a complete app folder.
 
 ## Build the MSIX package
@@ -45,8 +45,8 @@ the DLL first when you need a complete app folder.
 
 The script:
 
-1. Publishes `ApkShellext2.Native` with NativeAOT into `ApkShellext2.Native\out`.
-2. Builds `ApkShellext2.App` with `GenerateAppxPackageOnBuild=true`. The app copies the DLL into the package.
+1. Publishes `ApkShell.Native` with NativeAOT into `ApkShell.Native\out`.
+2. Builds `ApkShell.App` with `GenerateAppxPackageOnBuild=true`. The app copies the DLL into the package.
 3. Writes an unsigned `.msix` into `artifacts\msix` and lists it.
 
 Use `-OutDir <folder>` to write the package elsewhere.
@@ -60,7 +60,7 @@ To install the result for testing, see [installing.md](installing.md).
 ## Build the shell DLL alone
 
 ```powershell
-dotnet publish ApkShellext2.Native -c Release -o ApkShellext2.Native\out
+dotnet publish ApkShell.Native -c Release -o ApkShell.Native\out
 ```
 
 The output is one native DLL with no .NET runtime dependency. `libwebp_x64.dll` must sit next to it for WebP
@@ -69,7 +69,7 @@ icons.
 ## Build the CLI
 
 ```powershell
-dotnet publish ApkShellext2.Cli -c Release -o ApkShellext2.Cli\out
+dotnet publish ApkShell.Cli -c Release -o ApkShell.Cli\out
 ```
 
 The output is `apkshellext.exe`, built with NativeAOT. See [cli.md](cli.md).

@@ -1,6 +1,6 @@
 # libwebp 1.6.0 native DLL rebuild
 
-`ApkShellext2/LibWebP/libwebp_x64.dll` / `libwebp_x86.dll` shipped in this repo
+`ApkShell/LibWebP/libwebp_x64.dll` / `libwebp_x86.dll` shipped in this repo
 (2026 refresh: moved out of the WebP-wrapper submodule into the main repo so the
 binaries are version-tracked by apkshellext itself)
 are built from **official libwebp v1.6.0 sources** with one local patch
@@ -45,13 +45,13 @@ headers and by the runtime smoke test (`smoke.c`).
 # into <build-dir> and runs it — run it against the gcc output, -Gcc64's lw-build-x64-gcc)
 .\build-libwebp.ps1 -Smoke <build-dir>
 
-# copy results into ApkShellext2\LibWebP\ (main repo)
+# copy results into ApkShell\LibWebP\ (main repo)
 .\build-libwebp.ps1 -Deploy   # lw-build-x64-msvc\libwebp.dll -> LibWebP\libwebp_x64.dll etc.
                               # (-Gcc64's lw-build-x64 is gcc output; -Deploy expects the -msvc dirs)
 ```
 
 After `-Deploy`, verify exports (CMake builds carry no VERSIONINFO resource, so FileVersion is
-empty by design): `dumpbin /EXPORTS ..\..\ApkShellext2\LibWebP\libwebp_x64.dll | findstr /I "WebPDecodeBGRInto WebPGetInfo"`
+empty by design): `dumpbin /EXPORTS ..\..\ApkShell\LibWebP\libwebp_x64.dll | findstr /I "WebPDecodeBGRInto WebPGetInfo"`
 — and optionally check the build dir's `libwebp.dll` timestamp. The ABI story is in "Pinned facts" below.
 
 ## Pinned facts (verified against v1.6.0)

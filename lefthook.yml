@@ -9,7 +9,7 @@ pre-commit:
         - "*.cs"
         - "*.md"
         - "*.xaml"
-      run: dotnet test tests/ApkShellext2.Core.Tests -c Release -nologo --filter "FullyQualifiedName~CommentRuleTests|FullyQualifiedName~LanguageRuleTests"
+      run: dotnet test tests/ApkShell.Core.Tests -c Release -nologo --filter "FullyQualifiedName~CommentRuleTests|FullyQualifiedName~LanguageRuleTests"
       fail_text: See CONTRIBUTING.md for the language and comment rules.
 
 pre-push:
@@ -21,8 +21,8 @@ pre-push:
     - name: build
       run: pwsh -NoProfile -File eng/build-solution.ps1
     - name: core tests
-      run: dotnet test tests/ApkShellext2.Core.Tests -c Release -nologo
+      run: dotnet test tests/ApkShell.Core.Tests -c Release -nologo
     - name: cli tests
-      run: dotnet test tests/ApkShellext2.Cli.Tests -c Release -nologo
+      run: dotnet test tests/ApkShell.Cli.Tests -c Release -nologo
     - name: net48 tests
-      run: dotnet test tests/ApkShellext2.Tests -c Release -p:SignAssembly=false -nologo
+      run: dotnet test tests/ApkShell.Tests -c Release -p:SignAssembly=false -nologo
