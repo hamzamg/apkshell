@@ -6,25 +6,12 @@ using System.Text;
 using System.Threading;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// Writes the information the package readers expose for a selection as one CSV table.
-    /// The writer stays in the parsing layer because it needs nothing but a reader, the file
-    /// system and a stream; the context menu supplies the reader factory and the destination.
-    /// </summary>
-    /// <remarks>
-    /// The encoding is UTF-8 with a byte order mark because Excel uses the mark to detect the
-    /// encoding, the line ending is CRLF and quoting follows RFC 4180 because Excel is the
-    /// main consumer of the file. Values that begin or end with whitespace are quoted as well,
-    /// because spreadsheet readers trim unquoted fields and package names can carry a space.
-    /// </remarks>
+    /// <summary>Writes reader info as an Excel-friendly CSV (BOM, CRLF, RFC 4180).</summary>
     public static class PackageCsvWriter {
         /// <summary>The file name the save dialog starts with.</summary>
         public const string DefaultFileName = "apk-info.csv";
 
-        /// <summary>
-        /// The header row, in the order the columns are written. The order is a contract:
-        /// external scripts that pin column numbers must be updated with it.
-        /// </summary>
+        /// <summary>Header row in column order; the order is a contract for external scripts.</summary>
         public static readonly string[] Columns = {
             "File", "Folder", "AppName", "Package", "Version", "Revision",
             "Publisher", "AppID", "Type", "MinSdk", "TargetSdk", "Debuggable", "Packer",
@@ -43,11 +30,7 @@ namespace ApkShellext2 {
             return Write(output, paths, null, CancellationToken.None, null);
         }
 
-        /// <summary>
-        /// Writes one row per selected path. A path that cannot be read still produces a row
-        /// with a <see cref="PackageCsvResult"/> status instead of failing the whole export,
-        /// and cancellation ends the export after writing the row that reports it.
-        /// </summary>
+        /// <summary>Writes one row per path; an unreadable path gets a status row.</summary>
         public static PackageCsvResult Write(
             Stream output,
             IEnumerable<string> paths,
@@ -213,11 +196,7 @@ namespace ApkShellext2 {
             }
         }
 
-        /// <summary>
-        /// Reads the platform facts the reader exposes. A getter that throws blanks all four
-        /// columns of this row and returns its one-line reason, because the other columns are
-        /// already known and a single bad fact must not fail the export.
-        /// </summary>
+        /// <summary>Reads platform facts; a throwing getter blanks the four columns.</summary>
         private static bool TryReadPlatformFacts(
             IPackageReader reader,
             out string minSdk, out string targetSdk, out string debuggable, out string packer,
@@ -237,12 +216,7 @@ namespace ApkShellext2 {
             }
         }
 
-        /// <summary>
-        /// Reads the structural verdict. A getter that throws leaves both columns blank
-        /// and never changes the status of the row: the status still describes what
-        /// happened to the file, not to the hint. The verdict is read first, so a failing
-        /// verdict blanks both cells, while a failing evidence line keeps the verdict.
-        /// </summary>
+        /// <summary>Reads the verdict; a failure blanks cells but keeps row status.</summary>
         private static void TryReadVerdict(IPackageReader reader, out string verdict, out string evidence) {
             verdict = "";
             evidence = "";
@@ -258,10 +232,7 @@ namespace ApkShellext2 {
             }
         }
 
-        /// <summary>
-        /// Collapses an exception message onto one line so it cannot split a CSV record.
-        /// Falls back to the exception type when the message is empty.
-        /// </summary>
+        /// <summary>Collapses an exception message to one line, falling back to the type name.</summary>
         private static string OneLineMessage(Exception exception) {
             string message = exception.Message ?? "";
             var line = new StringBuilder();
@@ -296,12 +267,5 @@ namespace ApkShellext2 {
             if (!quotes) return value;
             return "\"" + value.Replace("\"", "\"\"") + "\"";
         }
-    }
-
-    /// <summary>What one export produced: rows written, rows that are not <c>ok</c>, and whether the user cancelled.</summary>
-    public sealed class PackageCsvResult {
-        public int Rows { get; internal set; }
-        public int Errors { get; internal set; }
-        public bool Cancelled { get; internal set; }
     }
 }

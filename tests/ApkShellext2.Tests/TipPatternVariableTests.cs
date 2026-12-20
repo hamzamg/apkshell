@@ -9,11 +9,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The info-tip pattern expands the SDK and packer facts a reader exposes. The expected
-    /// strings are written out here rather than derived from the producer constants, so a token
-    /// that stops expanding (or a token compared against the wrong property) fails the suite.
-    /// </summary>
+    /// <summary>Info-tip pattern expands SDK and packer facts; expected strings are literal.</summary>
     [TestFixture]
     public sealed class TipPatternVariableTests
     {
@@ -103,8 +99,7 @@ namespace ApkShellext2.Tests
             {
                 string path = MenuFixtures.PlainApkPath();
                 string renamed = CommandRename.GetNewFileName(path, new[] { path });
-                // the rename pattern and the info-tip pattern go through the same expansion,
-                // so the SDK and packer tokens keep their values in both
+                // Rename and info-tip patterns share one expansion, so SDK and packer tokens match.
                 Assert.That(Path.GetFileName(renamed), Is.EqualTo("14_33__Spectroid.apk"));
             }
         }
@@ -127,10 +122,7 @@ namespace ApkShellext2.Tests
             };
         }
 
-        /// <summary>
-        /// A reader whose every fact is controlled by the test, including the SDK and packer
-        /// values that a real package may not declare.
-        /// </summary>
+        /// <summary>A test reader whose every fact, including SDK and packer, is controlled.</summary>
         internal sealed class PatternReader : IPackageReader
         {
             public string FileName { get; set; }

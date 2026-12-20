@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, modernize]
   pull_request:
   workflow_dispatch:
 
@@ -14,6 +14,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  modern:
+    name: Modern edition (.NET 10, NativeAOT, MSIX)
+    runs-on: windows-2025
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Set up .NET SDK (global.json)
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Build the solution
+        shell: pwsh
+        run: |
+          dotnet build ApkShellext2.sln -c Release -p:Platform=x64 -p:SignAssembly=false -nologo -v:m
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Test Core and CLI
+        shell: pwsh
+        run: |
+          dotnet test tests\ApkShellext2.Core.Tests -c Release -nologo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet test tests\ApkShellext2.Cli.Tests -c Release -nologo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build the MSIX package
+        shell: pwsh
+        run: .\eng\build-package.ps1
+
+      - name: Upload the MSIX package
+        uses: actions/upload-artifact@v7
+        with:
+          name: apkshellext-msix
+          path: artifacts/msix/**/*.msix
+          if-no-files-found: error
+
   dotnet-build:
     name: dotnet SDK build
     runs-on: windows-2022

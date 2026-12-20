@@ -6,29 +6,17 @@ using ApkShellext2.Tests;
 using NUnit.Framework;
 
 namespace ApkShellext2.Core.Tests {
-    // Plan rule 7: comments in new code are English, one short line, with no separator lines.
+    // Repo rule: first-party comments are English, one line, at most 100 characters, no separators.
     [TestFixture]
     public sealed partial class CommentRuleTests {
-        private const int MaxCommentLength = 120;
+        private const int MaxCommentLength = 100;
 
-        // New or rewritten sources only; inherited files follow ADR-008.
-        private static readonly string[] NewCodeFiles = {
-            "ApkShellext2/Utility.Core.cs",
-            "ApkShellext2/Imaging/AppxLogoResolver.cs",
-            "ApkShellext2/Imaging/AdaptiveIconMask.cs",
-        };
-
-        private static readonly string[] NewCodeFolders = {
-            "ApkShellext2/Formats/Aapt2",
-            "ApkShellext2.Core",
-            "tests/ApkShellext2.Core.Tests",
-            "tests/ApkShellext2.Core.AotSmoke",
-            "ApkShellext2.Native",
-            "tests/ApkShellext2.Native.Harness",
-            "ApkShellext2.Cli",
-            "tests/ApkShellext2.Cli.Tests",
-            "ApkShellext2.App",
-            "tests/ApkShellext2.Fuzz",
+        // Third-party sources keep their own style; generated files are rewritten by tools.
+        private static readonly string[] ThirdPartyFolders = {
+            "ApkShellext2/SVG",
+            "ApkShellext2/WebP-wrapper",
+            "ApkShellext2/PlistCS",
+            "ApkShellext2/PNGDecrush",
         };
 
         [GeneratedRegex(@"^\s*//")]
@@ -41,7 +29,7 @@ namespace ApkShellext2.Core.Tests {
         private static partial Regex NonAscii();
 
         [Test]
-        public void NewCodeCommentsFollowTheRule() {
+        public void FirstPartyCommentsFollowTheRule() {
             var problems = new List<string>();
             foreach (string file in Sources()) {
                 string[] lines = File.ReadAllLines(file);
@@ -62,12 +50,17 @@ namespace ApkShellext2.Core.Tests {
 
         private static IEnumerable<string> Sources() {
             string root = RepoLayout.Root;
-            IEnumerable<string> folders = NewCodeFolders
-                .Select(f => Path.Combine(root, f))
-                .SelectMany(d => Directory.EnumerateFiles(d, "*.cs", SearchOption.AllDirectories))
-                .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar, System.StringComparison.Ordinal)
-                         && !f.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar, System.StringComparison.Ordinal));
-            return folders.Concat(NewCodeFiles.Select(f => Path.Combine(root, f)));
+            string sep = Path.DirectorySeparatorChar.ToString();
+            string[] skipped = ThirdPartyFolders
+                .Select(f => Path.Combine(root, f.Replace('/', Path.DirectorySeparatorChar)) + sep)
+                .ToArray();
+            return Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)
+                .Where(f => !f.Contains(sep + "obj" + sep, System.StringComparison.Ordinal)
+                         && !f.Contains(sep + "bin" + sep, System.StringComparison.Ordinal)
+                         && !f.Contains(sep + ".git" + sep, System.StringComparison.Ordinal)
+                         && !f.Contains(sep + "artifacts" + sep, System.StringComparison.Ordinal)
+                         && !f.EndsWith(".Designer.cs", System.StringComparison.Ordinal)
+                         && !skipped.Any(d => f.StartsWith(d, System.StringComparison.OrdinalIgnoreCase)));
         }
     }
 }

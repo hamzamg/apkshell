@@ -5,12 +5,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// AppxBundleReader: the .appxbundle path. The reader scans the bundle manifest
-    /// for the application package, then hands
-    /// the nested .appx to AppxReader. Each test pins one of the limits that keep a
-    /// malformed bundle from looping forever or inflating an arbitrary manifest.
-    /// </summary>
+    /// <summary>AppxBundleReader limits that stop malformed bundles looping or inflating.</summary>
     [TestFixture]
     public class AppxBundleReaderTests
     {
@@ -52,9 +47,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ManifestDeclaringOver16MiBIsRejectedBeforeInflate()
         {
-            // The gate reads the declared size from the central directory, so a small
-            // stored payload with a huge declared length is enough to exercise it -
-            // nothing is inflated for this rejection.
+            // The gate reads the declared size, so a huge declared length suffices; nothing inflates.
             byte[] manifest = Encoding.UTF8.GetBytes(AppxFixtures.BundleManifest("Test.appx"));
             byte[] bundle = ZipBuilder.Build(new ZipBuilder.EntrySpec
             {
@@ -78,8 +71,7 @@ namespace ApkShellext2.Tests
 #endif
         public void ManifestWithoutAnyPackageThrowsInsteadOfLooping()
         {
-            // The scan must not read past a missing Package element: a manifest with
-            // no such element ends in the "Cannot find application" error, not a spin.
+            // A manifest without a Package element must end in an error, not a spin.
             string manifest = "<?xml version=\"1.0\" encoding=\"utf-8\"?>"
                 + "<Bundle xmlns=\"http://schemas.microsoft.com/appx/2013/bundle\">"
                 + "<Identity Name=\"Test.Bundle\" Version=\"1.0.0.0\" />"

@@ -4,7 +4,7 @@ using ResourceManager = Microsoft.Windows.ApplicationModel.Resources.ResourceMan
 
 namespace ApkShellext2.App;
 
-// UI strings come from Strings/<lang>/Resources.resw; the language follows the shared "Language" setting.
+// UI strings come from Strings/<lang>/Resources.resw and follow the shared "Language" setting.
 internal static class Localization {
     private static readonly ResourceManager Manager = new();
     private static readonly ResourceMap Strings = Manager.MainResourceMap.GetSubtree("Resources");

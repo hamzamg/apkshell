@@ -6,14 +6,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The read-only platform facts every reader now publishes: the sdk levels as the
-    /// manifest spells them, the debuggable flag with its three states, and the packer
-    /// name. The manifests here are compiled by AxmlBuilder so the cases the sample
-    /// corpus does not contain (codename level, absent uses-sdk, explicit false, a
-    /// tools: override, a corrupt attribute table) are exercised against the same walk
-    /// a real apk goes through.
-    /// </summary>
+    /// <summary>Sdk levels, debuggable and packer facts over AxmlBuilder-made manifests.</summary>
     [TestFixture]
     public class PackageFactsTests
     {
@@ -102,8 +95,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ACodenameMinSdkIsKeptAsTheCodename()
         {
-            // "S" and "21" must not be normalised: the report shows the text the manifest
-            // carries, and converting a codename through a number would invent a level.
+            // "S" and "21" stay as written: converting a codename through a number invents a level.
             AxmlBuilder.Element root = Manifest();
             root.Add("uses-sdk")
                 .AndroidAttr("minSdkVersion", "S")
@@ -144,8 +136,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void DebuggableIsFalseWhenTheManifestSaysSo()
         {
-            // An explicit false is not the same as an absent attribute: the tooltip says
-            // "Release" either way, but only the explicit false is a declaration.
+            // An explicit false is a declaration; an absent attribute is not.
             AxmlBuilder.Element root = WithSdk(Manifest(), 21, 33);
             root.Add("application").AndroidBool("debuggable", false);
 
@@ -171,8 +162,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ANamespacedOverrideIsNotTakenAsThePlatformValue()
         {
-            // tools:targetSdkVersion is a build-time override that aapt leaves in the
-            // manifest; only the android namespace names the platform level.
+            // tools:targetSdkVersion is a build-time override; only the android namespace counts.
             AxmlBuilder.Element root = Manifest();
             AxmlBuilder.Element sdk = root.Add("uses-sdk");
             sdk.AndroidInt("minSdkVersion", 21);
@@ -189,8 +179,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ABrokenAttributeTableLeavesTheFactsEmptyWithoutBreakingTheAppName()
         {
-            // uses-sdk claims 64 attributes while its chunk holds one: the facts walk must
-            // refuse to follow it, and the identity attributes must keep their own path.
+            // uses-sdk claims 64 attributes but holds one: the facts walk must refuse to follow it.
             AxmlBuilder.Element root = Manifest();
             AxmlBuilder.Element sdk = root.Add("uses-sdk");
             sdk.AndroidInt("minSdkVersion", 21);

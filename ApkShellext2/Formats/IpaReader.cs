@@ -23,7 +23,11 @@ namespace ApkShellext2
         private IArchive zip;
 
         private const string iTunesMetadataPath = @"iTunesMetadata.plist";
-        private const string infoPlistPath = @"(Payload/.*\.app/)Info\.plist";
+        // Built once; the timeout stops a crafted entry name stalling Explorer (no GeneratedRegex: net48).
+        private static readonly Regex InfoPlistPath = new Regex(
+            @"(Payload/.*\.app/)Info\.plist",
+            RegexOptions.CultureInvariant,
+            TimeSpan.FromSeconds(1));
         private const string CFBundleIcons = @"CFBundleIcons";
         private const string CFBundlePrimaryIcon = @"CFBundlePrimaryIcon";
         private const string CFBundleIconFile = @"CFBundleIconFile";
@@ -40,7 +44,7 @@ namespace ApkShellext2
 
         public IpaReader(string path) {
             FileName = path;
-            // FileShare.Delete so Explorer can delete/rename the package while handlers are alive (kkguo/apkshellext#103)
+            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
             openStream(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
         }
 
@@ -52,7 +56,7 @@ namespace ApkShellext2
             zip = SafeArchive.Open(stream);
             IArchiveEntry infoPlist = null;
             foreach (IArchiveEntry en in zip.Entries) {
-                Match m = Regex.Match(en.FullName, infoPlistPath);
+                Match m = InfoPlistPath.Match(en.FullName);
                 if (m.Success) {
                     strAppRoot = m.Groups[1].Value;
                     infoPlist = en;

@@ -6,14 +6,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Properties\Resources.resx is the neutral set every UI string comes from, and
-    /// Properties\Resources.&lt;culture&gt;.resx is the satellite ResourceManager falls
-    /// back to for a non-English UI. A satellite that lags behind the neutral file does
-    /// not fail the build - the missing entries simply render in English inside an
-    /// otherwise translated menu - so these tests pin the key sets together: a new
-    /// neutral string, or a renamed one, breaks here until every satellite carries it.
-    /// </summary>
+    /// <summary>Pins every satellite resx key set to the neutral Resources.resx.</summary>
     [TestFixture]
     public class ResourceTranslationTests
     {
@@ -104,11 +97,7 @@ namespace ApkShellext2.Tests
             return names;
         }
 
-        /// <summary>
-        /// Reads one resx into name -> value. A checked-in resx is the source of truth
-        /// here, not the compiled resources, so the file is parsed directly: the test
-        /// must fail on the checkout the developer is about to commit.
-        /// </summary>
+        /// <summary>Parses a checked-in resx directly into name -&gt; value.</summary>
         private static Dictionary<string, string> ReadResx(string fileName)
         {
             string path = RepoLayout.PathOf(PropertiesFolder + fileName);

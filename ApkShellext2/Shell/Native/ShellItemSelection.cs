@@ -6,30 +6,16 @@ using ApkShellext2.Diagnostics;
 using ApkShellext2.Interop;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// Turns the selection the shell hands a command into the file paths the menu model works on.
-    /// </summary>
+    /// <summary>Turns the shell's selection into the file paths the menu model uses.</summary>
     internal interface ISelectionReader {
         IReadOnlyList<string> Read(IntPtr psiItemArray);
     }
 
-    /// <summary>
-    /// Reads <c>IShellItemArray</c> through its vtable.
-    /// </summary>
-    /// <remarks>
-    /// The array is read slot by slot instead of being cast to a [ComImport] interface: the
-    /// pointer belongs to the shell (it is only valid for the duration of the call) and a runtime
-    /// callable wrapper would take a reference the shell still owns, then release it when the
-    /// wrapper is collected. See the remarks on ComObject for the crash that produced.
-    ///
-    /// The item pointers returned by GetItemAt are a different case - those are ours, so each one
-    /// is released after its display name is copied.
-    /// </remarks>
+    /// <summary>Reads IShellItemArray by vtable; an RCW would release a shell-owned ref.</summary>
     internal sealed class ShellItemArraySelectionReader : ISelectionReader {
         private const string ModuleName = "ShellItemSelection";
 
-        //  IShellItemArray: 3 BindToHandler, 4 GetPropertyStore, 5 GetPropertyDescriptionList,
-        //  6 SetProperty, 7 GetCount, 8 GetItemAt, 9 EnumItems.
+        // IShellItemArray slots: 7 GetCount, 8 GetItemAt (3-6 and 9 are unused here).
         private const int GetCountSlot = ComObject.FirstMethodSlot + 4;
         private const int GetItemAtSlot = ComObject.FirstMethodSlot + 5;
 
@@ -75,10 +61,7 @@ namespace ApkShellext2.Shell.Native {
             return paths;
         }
 
-        /// <summary>
-        /// The file system path of one item, or null when the item has none (a search result or a
-        /// virtual folder answers SIGDN_FILESYSPATH with a failure).
-        /// </summary>
+        /// <summary>File system path of one item, or null when the item has none.</summary>
         private static string ReadFileSystemPath(IntPtr item) {
             GetDisplayNameDelegate getDisplayName = ComObject.GetDelegate<GetDisplayNameDelegate>(item, GetDisplayNameSlot);
             IntPtr name;
@@ -95,9 +78,7 @@ namespace ApkShellext2.Shell.Native {
         }
     }
 
-    /// <summary>
-    /// The single entry point the command classes use to learn which files the user selected.
-    /// </summary>
+    /// <summary>Single entry point that reports the files the user selected.</summary>
     internal static class ShellItemSelection {
         private const string ModuleName = "ShellItemSelection";
 

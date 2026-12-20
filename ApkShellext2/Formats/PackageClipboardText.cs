@@ -3,12 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// Builds the text the copy commands put on the clipboard: one line per selected file,
-    /// CRLF between lines and no trailing line break. The value rules live here so the menu
-    /// model and the clipboard writer share one definition, and the class needs nothing but a
-    /// reader, which keeps it in the parsing layer.
-    /// </summary>
+    /// <summary>Builds clipboard text: one line per file, CRLF-separated, no trailing break.</summary>
     public static class PackageClipboardText {
         /// <summary>The values a copy command can offer, in the order the submenu lists them.</summary>
         public enum Field {
@@ -25,10 +20,7 @@ namespace ApkShellext2 {
 
         public const string LineBreak = "\r\n";
 
-        /// <summary>
-        /// Reads one selected file. A null reader means the file could not be read as a
-        /// package (an unsupported type or a failing reader); only its path is available then.
-        /// </summary>
+        /// <summary>Reads one selected file; a null reader leaves only its path.</summary>
         public static PackageClipboardEntry ReadEntry(string path, IPackageReader reader) {
             string appName = "", packageName = "", version = "";
             if (reader != null) {
@@ -36,8 +28,7 @@ namespace ApkShellext2 {
                 packageName = reader.PackageName ?? "";
                 string number = reader.Version ?? "";
                 string revision = reader.Revision ?? "";
-                // The version line follows the CSV columns: the revision rides in parentheses
-                // and a missing version number keeps the line empty, never a lone revision.
+                // Follows the CSV columns: revision in parentheses, never a lone revision without a number.
                 if (number != "") {
                     version = revision != "" ? number + " (" + revision + ")" : number;
                 }
@@ -51,19 +42,12 @@ namespace ApkShellext2 {
             return new PackageClipboardTextSet(entries);
         }
 
-        /// <summary>
-        /// The values of a selection the menu has not read yet: every item is offered while only
-        /// the paths are known, so building the menu for many files costs nothing. The command
-        /// reads the real values after the user picks one.
-        /// </summary>
+        /// <summary>An unread selection: every item is offered; values are read after a pick.</summary>
         public static PackageClipboardTextSet JoinPaths(IEnumerable<string> paths) {
             return JoinPaths(paths, true);
         }
 
-        /// <summary>
-        /// Same as <see cref="JoinPaths(IEnumerable{string})"/> for a selection where no file has
-        /// a package type a reader accepts; only the path question has an answer then.
-        /// </summary>
+        /// <summary>Like JoinPaths for a selection with no package type; only the path applies.</summary>
         public static PackageClipboardTextSet JoinPaths(IEnumerable<string> paths, bool packageValuesOffered) {
             if (paths == null) throw new ArgumentNullException("paths");
             var entries = new List<PackageClipboardEntry>();
@@ -78,10 +62,7 @@ namespace ApkShellext2 {
             return Read(field, paths, null);
         }
 
-        /// <summary>
-        /// Reads the selection and returns the text for one field. A file the factory rejects
-        /// or cannot read still contributes its path, and every other field skips it.
-        /// </summary>
+        /// <summary>Returns one field's text; unreadable files still contribute their path.</summary>
         public static string Read(Field field, IEnumerable<string> paths, Func<string, IPackageReader> openReader) {
             if (paths == null) throw new ArgumentNullException("paths");
             Func<string, IPackageReader> create = openReader ?? PackageReaderFactory.Create;
@@ -101,10 +82,7 @@ namespace ApkShellext2 {
             return Join(entries).Get(field);
         }
 
-        /// <summary>
-        /// The absolute path the CSV writer also puts in its File/Folder columns. A path the
-        /// file system refuses stays as it was passed in, so the line still identifies it.
-        /// </summary>
+        /// <summary>Absolute path as in the CSV; a refused path stays as it was passed in.</summary>
         internal static string AbsolutePath(string path) {
             if (string.IsNullOrEmpty(path)) return "";
             try {
@@ -140,12 +118,7 @@ namespace ApkShellext2 {
         }
     }
 
-    /// <summary>
-    /// The four clipboard texts for one selection: the values that exist, in selection order,
-    /// separated by CRLF with no trailing line break. <see cref="Has"/> is what decides
-    /// whether the submenu offers the item at all, and it can be true while the text is still
-    /// empty, which is how an unread multi-file selection offers every value.
-    /// </summary>
+    /// <summary>The four clipboard texts of a selection; Has decides what the submenu offers.</summary>
     public sealed class PackageClipboardTextSet {
         private readonly string filePath;
         private readonly string appName;
@@ -173,11 +146,7 @@ namespace ApkShellext2 {
             }
         }
 
-        /// <summary>
-        /// The set for a selection that was not read: the package values are offered on the
-        /// strength of the selected types alone, so their text stays empty until the command
-        /// reads the files.
-        /// </summary>
+        /// <summary>An unread selection: values are offered by type and stay empty until read.</summary>
         internal PackageClipboardTextSet(IEnumerable<PackageClipboardEntry> entries, bool packageValuesOffered)
             : this(entries) {
             offered[(int)PackageClipboardText.Field.AppName] = packageValuesOffered;
@@ -211,10 +180,7 @@ namespace ApkShellext2 {
             }
         }
 
-        /// <summary>
-        /// True when the submenu should offer this value. An unread selection answers true from
-        /// the selected types, so the item is visible before any file was opened.
-        /// </summary>
+        /// <summary>True when the submenu offers this value; an unread selection uses its types.</summary>
         public bool Has(PackageClipboardText.Field field) {
             int index = (int)field;
             return index >= 0 && index < offered.Length && offered[index];

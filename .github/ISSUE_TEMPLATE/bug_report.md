@@ -1,25 +1,25 @@
 ---
-name: Bug report / 问题反馈
-about: Something broke — icons, info tip, context menu, install / 图标、悬浮信息、右键菜单或安装出了问题
+name: Bug report
+about: Something broke — icons, info tip, context menu, install
 labels: bug
 ---
 
-<!-- Please fill in what you can. 能填多少填多少，中英文皆可。 -->
+<!-- Please fill in what you can, in English. -->
 
-**Version / 版本** (Preferences → About, or the archive name):
+**Edition and version** (4.x: Preferences → About or the archive name; modern edition: the app's About page or `apkshellext --version`):
 
-**Windows build / 系统版本** (e.g. Win11 23H2 22631):
+**Windows build** (e.g. Win11 23H2 22631):
 
-**Install mode / 安装方式**: install.bat (admin) / install_user.bat (per-user)
+**Install mode**: install.bat (admin) / install_user.bat (per-user) / MSIX package / dev-install.ps1
 
-**File type / 文件类型**: .apk / .apks / .xapk / .aab / .ipa / .appx / other
+**File type**: .apk / .apks / .xapk / .aab / .ipa / .appx / other
 
-**Steps / 复现步骤**:
+**Steps**:
 
 1.
 
-**Expected / 期望结果**:
+**Expected**:
 
-**Actual / 实际结果**:
+**Actual**:
 
-**Notes / 补充** — screenshots help; if icons look wrong, also say whether restarting Explorer (restart_explorer.bat) or clearing the icon cache changed anything.
+**Notes** — screenshots help; if icons look wrong, also say whether restarting Explorer or clearing the icon cache changed anything. In the modern edition, attach the output of `apkshellext repair`.

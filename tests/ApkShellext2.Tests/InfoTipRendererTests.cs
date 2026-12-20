@@ -4,11 +4,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The info-tip renderer walks the pattern line by line: a line whose facts are all
-    /// missing is dropped whole, a retained line loses its trailing spaces, and only a tip
-    /// that ends up with no text at all falls back to the package name.
-    /// </summary>
+    /// <summary>Empty-fact lines drop, trailing spaces trim, empty tips use the package name.</summary>
     [TestFixture]
     public sealed class InfoTipRendererTests
     {

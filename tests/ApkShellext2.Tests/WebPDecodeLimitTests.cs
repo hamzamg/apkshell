@@ -4,13 +4,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// ValidateDecodeSize is what stops a malicious .webp from making explorer.exe
-    /// allocate a pixel buffer for a claimed 16384x16384 canvas (~1 GiB). It is a
-    /// pure static function, so the exact boundaries - not just "some rejection
-    /// happens" - are cheap to pin here; ProductApi calls it reflectively, which
-    /// needs neither a WebP instance nor the native libwebp decoder.
-    /// </summary>
+    /// <summary>Pins exact ValidateDecodeSize bounds that stop a ~1 GiB WebP allocation.</summary>
     [TestFixture]
     public class WebPDecodeLimitTests
     {
@@ -24,8 +18,7 @@ namespace ApkShellext2.Tests
         [TestCase(1, 1, TestName = "Accepts_1x1")]
         [TestCase(4096, 1, TestName = "Accepts_4096x1")]
         [TestCase(1, 4096, TestName = "Accepts_1x4096")]
-        // exactly 8 MiB of pixels: the pixel cap is inclusive, which is what makes
-        // the 4096x2048 case pass and 4096x2049 fail
+        // Exactly 8 MiB of pixels: the cap is inclusive, so 4096x2048 passes, 4096x2049 fails.
         [TestCase(4096, 2048, TestName = "Accepts_4096x2048")]
         public void Accepts_WithinTheLimits(int width, int height)
         {
@@ -49,8 +42,7 @@ namespace ApkShellext2.Tests
                 () => ProductApi.ValidateDecodeSize(width, height),
                 width + "x" + height + " is outside the decode limits and must be refused before any buffer is allocated");
 
-            // the message has to name the offending size: it is what the shell handler
-            // logs when it falls back to the generic icon
+            // The message must name the size: the shell handler logs it on icon fallback.
             Assert.That(ex.Message, Does.Contain(width + "x" + height));
             Assert.That(ex.Message, Does.Contain("decode limits"));
         }

@@ -1,57 +1,20 @@
 using System;
 
 namespace ApkQuickReader {
-    /// <summary>
-    /// Reads the minimum sdk level that a bundletool table of contents (toc.pb, a
-    /// BuildApksResult message) declares for the whole app.
-    ///
-    /// bundletool raises the sdk levels written into every split's AndroidManifest.xml to
-    /// the level the split itself can be installed from (21), so a split's manifest cannot
-    /// tell what the app really supports. The real minimum stays in the table of contents,
-    /// which is why an .apks reports MinSdk 21 for an app that installs from 16.
-    ///
-    /// Field numbers and meaning follow delvinru/apk-info's core/src/toc.rs (Apache-2.0) and
-    /// this file is an independent implementation of that field chain over the raw protobuf
-    /// wire format:
-    ///   BuildApksResult.variant(1) → Variant.targeting(1) →
-    ///   Targeting.sdk_version_targeting(1) → SdkVersionTargeting.value(1) →
-    ///   Value.min(1) → Int32Value.value(1, varint)
-    /// The smallest min over all variants and all their values wins.
-    ///
-    /// The walk is bounded on every axis: at most <see cref="MaxTocPbBytes"/> of input,
-    /// <see cref="MaxDepth"/> nested messages, <see cref="MaxFieldsPerMessage"/> fields per
-    /// message, ten bytes per varint, and a length prefix that may never run past the bytes
-    /// that remain. A broken link (a field that is absent, a wire type that does not match, a
-    /// truncated varint, a length past the end, an overflow) only makes
-    /// <see cref="TryReadMinSdk"/> return false, and the caller keeps the split's own value.
-    /// Nothing here throws, and no allocation depends on the input length.
-    /// </summary>
+    /// <summary>Bounded reader of the app-wide minSdk from a bundletool toc.pb; never throws.</summary>
     internal static class TocPb {
-        /// <summary>
-        /// The table of contents of even a huge bundle is a few hundred kilobytes; 2 MiB is
-        /// generous for it and small enough that a container claiming a giant toc.pb is refused
-        /// before anything is copied.
-        /// </summary>
+        /// <summary>Size cap for toc.pb; a real one is a few hundred KiB.</summary>
         internal const int MaxTocPbBytes = 2 * 1024 * 1024;
 
-        /// <summary>
-        /// The known chain is six messages deep; a walker that meets deeper nesting stops
-        /// instead of following it.
-        /// </summary>
+        /// <summary>The known chain is six deep; deeper nesting stops the walk.</summary>
         internal const int MaxDepth = 8;
 
-        /// <summary>
-        /// A message with more fields than this is not a table of contents but a synthetic
-        /// blob meant to make the walk expensive.
-        /// </summary>
+        /// <summary>More fields than this marks a synthetic blob, not a real toc.</summary>
         internal const int MaxFieldsPerMessage = 4096;
 
         private const int MaxVarintBytes = 10;
 
-        /// <summary>
-        /// BuildApksResult → Variant → Targeting → SdkVersionTargeting → Value → Int32Value:
-        /// the Int32Value is the leaf of the known chain.
-        /// </summary>
+        /// <summary>Depth of the Int32Value leaf in the known message chain.</summary>
         private const int ChainDepth = 6;
 
         private const int WireVarint = 0;
@@ -59,11 +22,7 @@ namespace ApkQuickReader {
         private const int WireLengthDelimited = 2;
         private const int WireFixed32 = 5;
 
-        /// <summary>
-        /// The smallest minSdk the table of contents declares, or false when the bytes are not
-        /// a table of contents of the known shape (then the caller keeps the split's manifest
-        /// value). A declared min at or below zero is not a usable sdk level and is false too.
-        /// </summary>
+        /// <summary>Smallest declared minSdk, or false when the bytes are not a known toc.</summary>
         internal static bool TryReadMinSdk(byte[] data, out int minSdk) {
             minSdk = 0;
             if (data == null || data.Length == 0 || data.Length > MaxTocPbBytes) return false;
@@ -74,12 +33,7 @@ namespace ApkQuickReader {
             return true;
         }
 
-        /// <summary>
-        /// Walks one message of the chain. The only field that continues the chain is field 1:
-        /// length-delimited on the way down, the int32 varint in the leaf. Every other field is
-        /// skipped by its wire type, so the targeting payloads (abi, density, texture, …) and the
-        /// split graph cost nothing.
-        /// </summary>
+        /// <summary>Walks one message; only field 1 continues the chain, others are skipped.</summary>
         private static bool TryReadMessage(byte[] data, int start, int end, int depth, out int minSdk) {
             minSdk = 0;
             if (depth < 1 || depth > MaxDepth) return false;
@@ -144,10 +98,7 @@ namespace ApkQuickReader {
             return true;
         }
 
-        /// <summary>
-        /// A varint of at most ten bytes. The tenth byte may only carry the last bit, so a longer
-        /// or oversized encoding is a broken message, not a large number.
-        /// </summary>
+        /// <summary>Reads a varint of at most ten bytes; overlong encodings are broken.</summary>
         private static bool TryReadVarint(byte[] data, ref int position, int end, out ulong value) {
             value = 0;
             for (int i = 0; i < MaxVarintBytes; i++) {
@@ -164,10 +115,7 @@ namespace ApkQuickReader {
             return false;                            // no terminator within ten bytes
         }
 
-        /// <summary>
-        /// Skips a field the chain does not use. Groups (wire 3/4) and the undefined wire types
-        /// are refused: this reader knows the flat wire format only.
-        /// </summary>
+        /// <summary>Skips an unused field; groups and undefined wire types are refused.</summary>
         private static bool TrySkipField(byte[] data, ref int position, int end, int wire) {
             switch (wire) {
                 case WireVarint: {

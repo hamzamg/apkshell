@@ -2,21 +2,7 @@ using System;
 using System.Collections.Generic;
 
 namespace ApkShellext2.Registration {
-    /// <summary>
-    /// Writes and removes the file associations: which ShellEx slots each of the eight extensions
-    /// gets, and the <c>DefaultIcon</c> bookkeeping.
-    ///
-    /// The associations belong to the <b>file class</b> an extension points at (for example
-    /// <c>apk.1</c>), not to the extension key and not to our ProgIDs. Writing
-    /// <c>.apk\shellex\...</c> instead is the classic mistake: the shell never loads it. The class
-    /// resolution below is the same one <c>install_user.bat</c> performs: read the extension's
-    /// default value, and if there is none, invent
-    /// <c>&lt;ext&gt;.1</c> with the display name <c>&lt;ext&gt; Application</c> and use it.
-    ///
-    /// Everything here is idempotent: registering twice produces the same tree, and a second
-    /// <c>DefaultIcon</c> pass never overwrites the backup of the icon that belonged to the previous
-    /// application, because that backup is the only record of what owned the extension before.
-    /// </summary>
+    /// <summary>Writes and removes idempotent file class associations and DefaultIcon.</summary>
     internal sealed class AssociationRegistrar {
         private readonly RegistryWriter _writer;
         private readonly string _classesRoot;
@@ -42,11 +28,7 @@ namespace ApkShellext2.Registration {
             _report = report;
         }
 
-        /// <summary>
-        /// Writes every association slot and the DefaultIcon value. Returns true when the Windows 11
-        /// command handler was written as well (the gate was open and at least one file class received
-        /// a context menu slot).
-        /// </summary>
+        /// <summary>Writes every slot and DefaultIcon; true when the Win11 handler was written.</summary>
         internal bool Register() {
             IReadOnlyList<ExtensionClass> classes = ResolveAll(create: true);
             List<string> contextMenuClasses = new List<string>();
@@ -63,15 +45,7 @@ namespace ApkShellext2.Registration {
             return true;
         }
 
-        /// <summary>
-        /// Removes what <see cref="Register"/> wrote: only the slots that still point at our CLSIDs,
-        /// only a DefaultIcon backup we created, and only a file class that is provably ours and now
-        /// unused. Another application's slots, icon and verbs survive.
-        ///
-        /// This is narrower than <c>uninstall_user.bat</c>'s sweep (no <c>reg query</c> over the whole
-        /// CLSID tree, no <c>Classes\Record</c> cleanup): the registrar removes what it wrote, and the
-        /// installers keep their own sweep.
-        /// </summary>
+        /// <summary>Removes only what Register wrote; other apps' slots and icons survive.</summary>
         internal void Unregister() {
             foreach (ExtensionClass item in ResolveAll(create: false)) {
                 RemoveShellEx(item);
@@ -82,9 +56,7 @@ namespace ApkShellext2.Registration {
             }
         }
 
-        //  -------------------------------------------------------------------------------------
-        //  Class resolution
-        //  -------------------------------------------------------------------------------------
+        // Class resolution.
 
         private string ClassPath(string className) {
             return _classesRoot + "\\" + className;
@@ -101,10 +73,7 @@ namespace ApkShellext2.Registration {
             return result;
         }
 
-        /// <summary>
-        /// The file class an extension uses. With <paramref name="create"/> false a missing association
-        /// simply yields null, which is what unregistration needs.
-        /// </summary>
+        /// <summary>The file class an extension uses; null when missing and create is false.</summary>
         private string Resolve(string extension, bool create) {
             string extensionKey = _classesRoot + "\\" + extension;
             string className = _writer.GetDefaultValue(extensionKey);
@@ -125,9 +94,7 @@ namespace ApkShellext2.Registration {
             return className;
         }
 
-        //  -------------------------------------------------------------------------------------
-        //  Association slots
-        //  -------------------------------------------------------------------------------------
+        // Association slots.
 
         private void WriteShellEx(ExtensionClass item, List<string> contextMenuClasses) {
             string shellEx = ClassPath(item.ClassName) + "\\" + ShellGuids.ShellExKey;
@@ -153,12 +120,7 @@ namespace ApkShellext2.Registration {
             }
         }
 
-        /// <summary>
-        /// Writes one handler slot the way the shell reads it: <c>ShellEx\&lt;name&gt;</c> as a key whose
-        /// default value is the CLSID. The same name directly on <c>ShellEx</c> as a value is the shape an
-        /// earlier version wrote; the shell ignores that shape, so it is cleared here as well - but only
-        /// while it still names our CLSID.
-        /// </summary>
+        /// <summary>Writes ShellEx\name as a key; clears the ignored legacy value shape if ours.</summary>
         private void WriteHandlerSlot(string shellEx, string slotName, string clsid) {
             string slotKey = shellEx + "\\" + slotName;
             _writer.SetDefaultValue(slotKey, clsid);
@@ -180,11 +142,7 @@ namespace ApkShellext2.Registration {
             }
         }
 
-        /// <summary>
-        /// Removes a handler slot in either shape it can exist in: the subkey a current install writes,
-        /// and the value an earlier version wrote. Only the shape that still names our CLSID is touched,
-        /// so another application's slot survives.
-        /// </summary>
+        /// <summary>Removes a slot in either shape, only where it still names our CLSID.</summary>
         private void RemoveSlot(string shellEx, string slotName, string clsid) {
             RemoveValueIfOurs(shellEx, slotName, clsid);
             string slotKey = shellEx + "\\" + slotName;
@@ -206,16 +164,13 @@ namespace ApkShellext2.Registration {
             return string.Equals(registeredValue, expectedClsid, StringComparison.OrdinalIgnoreCase);
         }
 
-        //  -------------------------------------------------------------------------------------
-        //  DefaultIcon
-        //  -------------------------------------------------------------------------------------
+        // DefaultIcon.
 
         private void WriteDefaultIcon(ExtensionClass item) {
             string defaultIconKey = ClassPath(item.ClassName) + "\\" + ShellGuids.DefaultIconKey;
             string currentIcon = _writer.GetDefaultValue(defaultIconKey);
             bool hasBackup = _writer.ValueExists(defaultIconKey, ShellGuids.DefaultIconBackupValueName);
-            // Back up only once, and never back up our own value: a second Register must not turn
-            // "%1" into the "original" icon.
+            // Back up only once and never our own value, so "%1" never becomes the "original".
             bool needsBackup = !hasBackup
                 && !string.IsNullOrEmpty(currentIcon)
                 && !string.Equals(currentIcon, ShellGuids.DefaultIconValue, StringComparison.OrdinalIgnoreCase);
@@ -239,9 +194,7 @@ namespace ApkShellext2.Registration {
             if (!string.Equals(current, ShellGuids.DefaultIconValue, StringComparison.OrdinalIgnoreCase)) {
                 return;
             }
-            // No backup: the value is ours, drop it. The key goes too when nothing else lives there,
-            // so a later uninstall pass can recognise an unused class (the shell has no use for an
-            // empty DefaultIcon key).
+            // No backup means the value is ours: drop it, and the key too when nothing else lives there.
             if (HasOnlyTheDefaultValue(defaultIconKey)) {
                 _writer.DeleteKey(defaultIconKey);
             } else {
@@ -250,9 +203,7 @@ namespace ApkShellext2.Registration {
             _report.AddKey(defaultIconKey);
         }
 
-        //  -------------------------------------------------------------------------------------
-        //  Cleanup of the class shell keys and of a class we invented
-        //  -------------------------------------------------------------------------------------
+        // Cleanup of the class shell keys and of a class we invented.
 
         private void DropEmptyShellKeys(ExtensionClass item) {
             string shellEx = ClassPath(item.ClassName) + "\\" + ShellGuids.ShellExKey;
@@ -267,14 +218,7 @@ namespace ApkShellext2.Registration {
             }
         }
 
-        /// <summary>
-        /// Deletes a file class this registrar invented (<c>&lt;ext&gt;.1</c> with the display name
-        /// <c>&lt;ext&gt; Application</c>) once nothing references it any more, then clears the
-        /// extension's default value if it still points there.
-        ///
-        /// Stricter than <c>uninstall_user.bat</c>'s <c>:cleancls</c> in one respect: the class must
-        /// have no subkeys left at all, so a class another tool has since extended with verbs stays.
-        /// </summary>
+        /// <summary>Deletes an invented &lt;ext&gt;.1 class once unused and without subkeys.</summary>
         private void CleanUpInventedClass(ExtensionClass item) {
             string classPath = ClassPath(item.ClassName);
             if (!_writer.KeyExists(classPath)) {
@@ -303,10 +247,7 @@ namespace ApkShellext2.Registration {
             return _writer.GetSubKeyNames(keyPath).Length == 0 && _writer.GetValueNames(keyPath).Length == 0;
         }
 
-        /// <summary>
-        /// True when the key has no subkeys and nothing but its default value - the state a
-        /// <c>DefaultIcon</c> key is in when all it ever held was our <c>%1</c>.
-        /// </summary>
+        /// <summary>True when the key holds only its default value and no subkeys.</summary>
         private bool HasOnlyTheDefaultValue(string keyPath) {
             if (_writer.GetSubKeyNames(keyPath).Length != 0) {
                 return false;

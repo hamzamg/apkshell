@@ -12,11 +12,7 @@ using ApkQuickReader;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins the CSV contract of the export: the byte order mark, CRLF, the RFC 4180 quoting
-    /// rules, the fixed column order and the status values. The reader is a fake so the tests
-    /// do not depend on any package format; the file system rows still use real files.
-    /// </summary>
+    /// <summary>Pins the CSV contract: BOM, CRLF, RFC 4180 quoting, columns, statuses.</summary>
     [TestFixture]
     public class PackageCsvWriterTests
     {
@@ -42,8 +38,7 @@ namespace ApkShellext2.Tests
             return path;
         }
 
-        // real readers do the parsing; these two synthetic package files only need to be
-        // readable so the factory dispatches on the extension
+        // Real readers do the parsing; these files only need to be readable for factory dispatch
         private static byte[] ResourcesFixture()
         {
             string path = RepoLayout.PathOf("tests/ApkShellext2.Tests/fixtures/spectroid-resources.arsc");
@@ -182,8 +177,7 @@ namespace ApkShellext2.Tests
             public AppPackageReader.AppType Type { get; set; }
             public bool Disposed { get; private set; }
 
-            // the writer emits the platform facts in their own columns; a test that does not
-            // care leaves them at the neutral values
+            // Platform facts get their own columns; tests that do not care keep neutral values
             private string minSdk, targetSdk, packer;
             private bool? debuggable;
 
@@ -205,8 +199,7 @@ namespace ApkShellext2.Tests
             }
             public string IconEntryPath { get { return ""; } }
 
-            // the writer has its own tests for the verdict columns; every other row keeps
-            // the neutral value so its width and status stay predictable
+            // Verdict columns have their own tests; other rows keep the neutral value
             private PackageVerdict verdict = PackageVerdict.Info;
             public PackageVerdict Verdict {
                 get { if (ThrowOnVerdict) throw new InvalidOperationException("verdict failed"); return verdict; }

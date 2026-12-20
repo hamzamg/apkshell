@@ -2,14 +2,7 @@ using System;
 using Microsoft.Win32;
 
 namespace ApkShellext2.Registration {
-    /// <summary>
-    /// A thin wrapper over one hive/view pair that opens the base key per operation. Everything the
-    /// registrar writes are <c>REG_SZ</c> values, so the writer only deals with strings.
-    ///
-    /// Keys are always opened through <see cref="RegistryTarget.View"/> (the 64 bit view) and the 32
-    /// bit tree is addressed by its explicit <c>Wow6432Node</c> path - see
-    /// <see cref="RegistryTarget"/> for the measurement behind that.
-    /// </summary>
+    /// <summary>REG_SZ writer; 64 bit view only, 32 bit tree via its Wow6432Node path.</summary>
     internal sealed class RegistryWriter {
         private readonly RegistryHive _hive;
         private readonly RegistryView _view;
@@ -54,8 +47,7 @@ namespace ApkShellext2.Registration {
                     if (key == null) {
                         return null;
                     }
-                    // Environment variables are deliberately not expanded: a backed up DefaultIcon
-                    // value must be restored byte for byte.
+                    // Do not expand environment variables: a backed-up DefaultIcon must restore byte for byte.
                     object value = key.GetValue(valueName, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
                     return value as string;
                 }
@@ -131,10 +123,7 @@ namespace ApkShellext2.Registration {
             }
         }
 
-        /// <summary>
-        /// Deletes a handler slot only while it is still ours: the subkey survives a default value that
-        /// belongs to another application, which is what a shared slot file class looks like.
-        /// </summary>
+        /// <summary>Deletes a handler slot only while its default value is still ours.</summary>
         internal bool DeleteKeyIfDefaultValue(string path, string expectedValue) {
             if (!string.Equals(GetDefaultValue(path), expectedValue, StringComparison.OrdinalIgnoreCase)) {
                 return false;
@@ -155,11 +144,7 @@ namespace ApkShellext2.Registration {
             return key;
         }
 
-        /// <summary>
-        /// The default value has no name and <c>GetValueNames</c> reports it as an empty string. Value
-        /// names are compared the way the registry compares them: case-insensitively, so a slot written
-        /// with different casing is still found and deleted.
-        /// </summary>
+        /// <summary>Case-insensitive value-name match; the default value's name is empty.</summary>
         private static bool ContainsValueName(RegistryKey key, string valueName) {
             string wanted = valueName ?? string.Empty;
             string[] names = key.GetValueNames();

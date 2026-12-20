@@ -4,7 +4,7 @@ using System.Runtime.InteropServices.Marshalling;
 using ApkShellext2.Native;
 
 internal static class Program {
-    // Usage: harness <dll> <iterations> <file>... or harness --shell <file>...; exit 0 means all checks passed.
+    // Usage: harness <dll> <iterations> <file>... | harness --shell <file>...; exit 0 = all passed.
     [STAThread]
     private static int Main(string[] args) => Harness.Run(args);
 }

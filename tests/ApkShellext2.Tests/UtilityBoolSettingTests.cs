@@ -2,11 +2,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The boolean reader accepts every form a build may have written: the DWORD form a script or an
-    /// older installer writes, and the text form Preferences writes. Before it existed, the reader
-    /// compared the raw value with "True", so a DWORD 1 switched the feature off.
-    /// </summary>
+    /// <summary>The bool reader accepts DWORD and text forms of a setting.</summary>
     [TestFixture]
     public sealed class UtilityBoolSettingTests
     {

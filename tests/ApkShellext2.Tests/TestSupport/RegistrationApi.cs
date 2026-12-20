@@ -7,10 +7,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The outcome of one ShellRegistrar.Register / Unregister call, read through reflection
-    /// because RegistrationReport is internal.
-    /// </summary>
+    /// <summary>Result of one Register/Unregister call, read via reflection.</summary>
     internal sealed class RegistrationRun
     {
         public string Scope { get; set; }
@@ -22,17 +19,7 @@ namespace ApkShellext2.Tests
         public IReadOnlyList<string> KeysWritten { get; set; }
     }
 
-    /// <summary>
-    /// The one place that knows ApkShellext2.Registration internal member names, in the spirit
-    /// of ProductApi: the registrar is internal (the product is strong-named with a key that is
-    /// not in the repository, so [InternalsVisibleTo] cannot compile), and a renamed member must
-    /// fail one test with a clear message instead of silently losing coverage.
-    ///
-    /// The tests themselves never read a value back through the product's own RegistryWriter -
-    /// they open the sandbox with Microsoft.Win32.Registry and compare against hard-coded
-    /// GUIDs, key paths and value names, so a mistake in ShellGuids cannot make a test agree
-    /// with itself.
-    /// </summary>
+    /// <summary>The only place naming internal Registration members, via reflection.</summary>
     internal static class RegistrationApi
     {
         private const BindingFlags StaticAnyVisibility = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
@@ -43,11 +30,7 @@ namespace ApkShellext2.Tests
             get { return ProductApi.Assembly; }
         }
 
-        /// <summary>
-        /// RegistrationOptions.Sandbox(rootPath): a target whose classes roots, Blocked key and
-        /// Approved key all live under HKCU\&lt;rootPath&gt;, so a test never writes where a real
-        /// installation lives.
-        /// </summary>
+        /// <summary>RegistrationOptions.Sandbox: every key lives under HKCU\rootPath.</summary>
         public static object Sandbox(string rootPath)
         {
             Type optionsType = RequireType("ApkShellext2.Registration.RegistrationOptions");
@@ -56,7 +39,7 @@ namespace ApkShellext2.Tests
             return Invoke(sandbox, null, new object[] { rootPath });
         }
 
-        /// <summary>Overrides the build number the Win11 gate sees (null in the product means "this machine").</summary>
+        /// <summary>Overrides the build number the Win11 gate sees.</summary>
         public static object WithBuild(object options, int buildNumber)
         {
             PropertyInfo property = RequireType("ApkShellext2.Registration.RegistrationOptions")
@@ -174,11 +157,7 @@ namespace ApkShellext2.Tests
             return type;
         }
 
-        /// <summary>
-        /// Reflection wraps whatever the registrar throws (UnauthorizedAccessException,
-        /// ArgumentException, ...) in TargetInvocationException; unwrap so a test can assert on
-        /// the real type.
-        /// </summary>
+        /// <summary>Invokes and unwraps TargetInvocationException to the real type.</summary>
         private static object Invoke(MethodInfo method, object instance, object[] arguments)
         {
             try

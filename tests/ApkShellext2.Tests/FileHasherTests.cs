@@ -5,11 +5,7 @@ using ApkShellext2;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins the file hashing contract: one lowercase SHA-256 and one lowercase XXH3-64
-    /// value per file, computed in one streaming pass. The reference values come from
-    /// python xxhash 4.1.0 and hashlib over the same files.
-    /// </summary>
+    /// <summary>Pins lowercase SHA-256 and XXH3-64 per file from one streaming pass.</summary>
     [TestFixture]
     public class FileHasherTests
     {

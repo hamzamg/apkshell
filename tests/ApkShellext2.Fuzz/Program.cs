@@ -105,7 +105,7 @@ static byte[] MutateBytes(byte[] source, Random random) {
     return data;
 }
 
-// Rewrites the zip with one entry mutated, so the inner parsers see bad data behind a valid container.
+// Rewrites the zip with one entry mutated, so parsers see bad data behind a valid container.
 static byte[] MutateEntry(byte[] source, Random random) {
     try {
         using var input = new ZipArchive(new MemoryStream(source), ZipArchiveMode.Read);

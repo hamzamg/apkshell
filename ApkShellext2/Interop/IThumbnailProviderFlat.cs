@@ -2,15 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 
 namespace ApkShellext2.Interop {
-    /// <summary>
-    /// <c>IThumbnailProvider</c> (thumbcache.h), flat declaration.
-    /// Vtable: slot 3 <c>GetThumbnail</c>.
-    /// </summary>
-    /// <remarks>
-    /// Slot numbers follow the thumbcache.h vtable. The returned HBITMAP must be a 32bpp top-down
-    /// DIB with premultiplied alpha (<c>WTS_ALPHATYPE.Argb</c>); the shell owns it and calls
-    /// DeleteObject.
-    /// </remarks>
+    /// <summary>IThumbnailProvider (slot 3 GetThumbnail); returns a 32bpp premultiplied DIB.</summary>
     [ComImport]
     [Guid("e357fccd-a995-4576-b01f-234630154e96")]
     [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -19,14 +11,7 @@ namespace ApkShellext2.Interop {
         int GetThumbnail(uint cx, out IntPtr phbmp, out WTS_ALPHATYPE pdwAlpha);
     }
 
-    /// <summary>
-    /// <c>IInitializeWithStream</c> (propsys.h), flat declaration.
-    /// Vtable: slot 3 <c>Initialize</c>.
-    /// </summary>
-    /// <remarks>
-    /// Slot numbers follow the propsys.h vtable. <paramref name="pstream"/> is a raw
-    /// <c>IStream*</c> owned by the caller; the handler must not release it.
-    /// </remarks>
+    /// <summary>IInitializeWithStream (slot 3 Initialize); the caller owns the IStream.</summary>
     [ComImport]
     [Guid("b824b49d-22ac-4161-ac8a-9916e8fa3f7f")]
     [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]

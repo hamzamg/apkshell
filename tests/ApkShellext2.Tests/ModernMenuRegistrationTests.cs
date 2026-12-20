@@ -8,11 +8,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The modern context menu's registration: the command server class that serves the verb and
-    /// the verb key that makes Explorer look for it. The gate is a kernel build number, so both
-    /// sides are exercised here on a machine that cannot run the Windows 11 menu at all.
-    /// </summary>
+    /// <summary>Modern menu registration: command server class and verb key.</summary>
     [TestFixture]
     internal sealed class ModernMenuRegistrationTests
     {
@@ -69,7 +65,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        // ---- the gate ----------------------------------------------------------------------
+        // The gate
 
         [Test]
         public void ShouldRegisterIsFalseForAnUnknownOrOlderBuild()
@@ -93,7 +89,7 @@ namespace ApkShellext2.Tests
             Assert.That(ShouldRegister(26100, 26100), Is.True);
         }
 
-        // ---- the command server class ------------------------------------------------------
+        // The command server class
 
         [Test]
         public void Windows11RegistersTheCommandServerClass()
@@ -151,9 +147,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void UnregisterRemovesAServerClassItNeverGated()
         {
-            //  regasm writes a class block for every ComVisible class of the assembly, so a machine
-            //  that was upgraded from an older build can hold this block without ever having the
-            //  verb. Unregister must clean it up anyway.
+            // An upgraded machine may hold this block without the verb; Unregister must clean it.
             EnsureKey(@"CLSID\" + CommandClsid);
             EnsureKey(@"CLSID\" + CommandClsid, _mirrorRoot);
 
@@ -174,7 +168,7 @@ namespace ApkShellext2.Tests
                         "a blocked class id is a menu that silently never appears");
         }
 
-        // ---- the verb ----------------------------------------------------------------------
+        // The verb
 
         [Test]
         public void RegisterKeepsAForeignShellExCommandValue()
@@ -190,8 +184,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void RemoveKeepsAForeignVerbKey()
         {
-            //  An uninstall on a machine where another product took over the verb must not take its
-            //  command with it: the class id written in the key decides whose verb it is.
+            // A foreign class id in the verb key means the verb is not ours to remove.
             SeedValue(@"apk.1\shell\ApkShellext2", "ExplorerCommandHandler", ForeignClsid);
 
             RegistrationApi.Unregister("User", RegistrationApi.WithBuild(SandboxOptions(), Windows11Build));
@@ -223,7 +216,7 @@ namespace ApkShellext2.Tests
                         "a caller that logs what was written must see the verb too");
         }
 
-        // ---- reflection into the internal gate ---------------------------------------------
+        // Reflection into the internal gate
 
         private static bool ShouldRegister(int buildNumber, int threshold)
         {
@@ -233,7 +226,7 @@ namespace ApkShellext2.Tests
             return (bool)method.Invoke(null, new object[] { buildNumber, threshold });
         }
 
-        // ---- sandbox helpers ---------------------------------------------------------------
+        // Sandbox helpers
 
         private object SandboxOptions()
         {

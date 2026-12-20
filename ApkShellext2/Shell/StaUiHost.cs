@@ -8,19 +8,13 @@ using ApkShellext2.Properties;
 using Microsoft.VisualBasic;
 
 namespace ApkShellext2.Shell {
-    /// <summary>
-    /// A single lazily started STA thread with its own message loop, used only for the menu
-    /// actions that need a window (the XML dump prompt and the Preferences form). Nothing
-    /// touches WinForms until one of those actions runs, so rendering the menu never loads it;
-    /// the prompt and the form run on this thread, which keeps them off the shell's thread.
-    /// </summary>
+    /// <summary>Lazy STA thread for windowed menu actions, kept off the shell's thread.</summary>
     public static class StaUiHost {
         private static readonly object Gate = new object();
         private static readonly ManualResetEventSlim Ready = new ManualResetEventSlim(false);
 
         private static Thread thread;
         private static Control marshal;
-        private static ApartmentState apartment = ApartmentState.Unknown;
         private static Preferences settingFormInstance;
 
         /// <summary>True on the dedicated UI thread.</summary>
@@ -28,55 +22,28 @@ namespace ApkShellext2.Shell {
             get { return thread != null && Thread.CurrentThread == thread; }
         }
 
-        /// <summary>The apartment of the UI thread (STA once it exists).</summary>
-        public static ApartmentState PumpApartment {
-            get {
-                EnsureStarted();
-                return apartment;
-            }
-        }
-
-        /// <summary>
-        /// Shows the XML entry prompt on the UI thread and returns the text the user entered
-        /// (empty when the prompt is dismissed). <paramref name="defaultEntry"/> prefills the
-        /// input box, so the common answer is accepted with one click.
-        /// </summary>
+        /// <summary>Shows the XML entry prompt; returns the entered text, "" when dismissed.</summary>
         public static string Prompt(string prompt, string defaultEntry) {
             return Send(() => Interaction.InputBox(prompt, Resources.strXmlEntryTitle, defaultEntry ?? ""));
         }
 
-        /// <summary>
-        /// Shows the modern folder picker on the UI thread and returns the chosen folder, or
-        /// null when the user cancels.
-        /// </summary>
+        /// <summary>Shows the folder picker; returns the chosen folder, or null on cancel.</summary>
         public static string PickFolder() {
             return Send(() => FolderPicker.Pick(Resources.strPickFolderTitle));
         }
 
-        /// <summary>
-        /// Opens the Preferences form on the UI thread, reusing the single modeless instance
-        /// that is already open.
-        /// </summary>
+        /// <summary>Opens the Preferences form, reusing the open modeless instance.</summary>
         public static void ShowPreferences(IReadOnlyList<string> selectedPaths) {
             Send(() => ShowPreferencesCore(selectedPaths));
         }
 
-        /// <summary>
-        /// Puts text on the system clipboard. The clipboard belongs to the calling thread and
-        /// only an STA thread can own it, so the write runs on this thread; a clipboard the
-        /// shell or another process holds surfaces as an exception the caller logs.
-        /// </summary>
+        /// <summary>Sets clipboard text on this STA thread; a held clipboard throws.</summary>
         public static void SetClipboardText(string text) {
             if (string.IsNullOrEmpty(text)) return;
             Send(() => Clipboard.SetText(text));
         }
 
-        /// <summary>
-        /// Asks for a destination with the save dialog, then writes the selected files' package
-        /// information on a background thread while a modeless progress window stays on this
-        /// thread. Failures are logged and reported with a message box instead of escaping to
-        /// the shell.
-        /// </summary>
+        /// <summary>Exports package info to CSV in the background; failures are shown.</summary>
         public static void ExportCsv(IReadOnlyList<string> selectedPaths) {
             if (selectedPaths == null || selectedPaths.Count == 0) return;
             var paths = new List<string>(selectedPaths);
@@ -129,9 +96,7 @@ namespace ApkShellext2.Shell {
             CsvExportProgressForm progress) {
             string temp = null;
             try {
-                // The export goes to a temporary file in the destination folder and replaces
-                // the destination only after every row has been written, so a failure never
-                // leaves a half-written CSV under the name the user chose.
+                // Write to a temp file first so a failure never leaves a half-written CSV.
                 string folder = Path.GetDirectoryName(target);
                 temp = Path.Combine(folder,
                     Path.GetFileName(target) + "." + Guid.NewGuid().ToString("N") + ".tmp");
@@ -242,7 +207,6 @@ namespace ApkShellext2.Shell {
             try {
                 var control = new Control();
                 control.CreateControl();
-                apartment = Thread.CurrentThread.GetApartmentState();
                 marshal = control;
             } catch (Exception ex) {
                 ErrorLog.Warn(typeof(StaUiHost).Name, "Could not start the menu UI thread", ex);

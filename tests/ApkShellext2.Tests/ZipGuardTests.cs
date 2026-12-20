@@ -7,15 +7,7 @@ using Archive = ApkShellext2.Tests.ProductApi.ArchiveHandle;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Coverage for the guards the BCL zip reader does not provide: the entry-count
-    /// cap, the byte/ratio caps on one entry, and the name decoding plus exact-name
-    /// lookup the readers depend on.
-    ///
-    /// Every archive is assembled in memory by ZipBuilder, so the tests are hermetic
-    /// and can express hostile shapes (zip64 counts, raw legacy name bytes, truncated
-    /// central directories) that no sample library should have to ship.
-    /// </summary>
+    /// <summary>Covers zip guards the BCL lacks: entry, byte, ratio caps, exact names.</summary>
     [TestFixture]
     public class ZipGuardTests
     {
@@ -23,9 +15,7 @@ namespace ApkShellext2.Tests
         public void RejectsAnArchiveWithMoreEntriesThanTheCap()
         {
             int limit = (int)ProductApi.SafeArchiveConstant("MAX_ENTRIES");
-            // Above 65535 entries the legacy end-of-central-directory cannot express the
-            // count, so the archive has to be zip64 - exactly how a hostile archive would
-            // hide a huge central directory.
+            // Over 65535 entries the archive must be zip64, as a hostile one would be.
             byte[] archive = ZipBuilder.BuildWithEntryCount(limit + 1, zip64: true);
 
             InvalidDataException error = Assert.Throws<InvalidDataException>(() =>
@@ -70,12 +60,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Unflagged names decode with the system ANSI code page, which is what the
-        /// previous reader did (and what Chinese/Japanese resource paths in real packages
-        /// rely on). A host whose code page cannot represent the fixture skips instead of
-        /// asserting a code-page-dependent expectation.
-        /// </summary>
+        /// <summary>Unflagged names decode with the ANSI code page; unsupported hosts skip.</summary>
         [Test]
         public void DecodesAnUnflaggedEntryNameWithTheLegacyCodePage()
         {
@@ -104,11 +89,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// AndResGuard-obfuscated packages hold case-colliding names; the exact lookup
-        /// must return the ordinal match even when a case-folded twin sits earlier in the
-        /// central directory, while the legacy fuzzy lookup keeps its first-hit order.
-        /// </summary>
+        /// <summary>Exact lookup returns the ordinal match; fuzzy keeps first-hit order.</summary>
         [Test]
         public void GetEntryExactPrefersTheOrdinalMatchOverTheLegacyFoldedOne()
         {
@@ -125,10 +106,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Lookups match the whole path, not just the leaf: a bare "icon.png" query must
-        /// not resolve "META-INF/icon.png", and the entry spells out the full path.
-        /// </summary>
+        /// <summary>Lookups match the whole path, not just the leaf name.</summary>
         [Test]
         public void GetEntryExactMatchesTheFullPathNotTheLeafName()
         {
@@ -205,11 +183,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Real packages from the store can be zip64 (large appx bundles, apks over 4 GiB of
-        /// entries); the BCL reader handles the format, and this pins that the migrated
-        /// layer still finds and bounds such entries.
-        /// </summary>
+        /// <summary>zip64 packages are still found and bounded by the migrated layer.</summary>
         [Test]
         public void ReadsAZip64Archive()
         {
@@ -230,12 +204,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// A container that declares only the 0xFFFFFFFF sentinel (no zip64 record) has no
-        /// size to compare against a cap. Reading it as "exactly four gigabytes" would make
-        /// every appx bundle with such a manifest fail with a nonsense message, and would
-        /// make every bundle-size score identical, so the readers see "unknown".
-        /// </summary>
+        /// <summary>A bare 0xFFFFFFFF sentinel size is read as unknown, not 4 GiB.</summary>
         [Test]
         public void TreatsTheSizeSentinelAsUnknown()
         {
@@ -280,13 +249,7 @@ namespace ApkShellext2.Tests
             Assert.That(ProductApi.EntryByteLimit(long.MaxValue / 2, long.MaxValue), Is.EqualTo(long.MaxValue));
         }
 
-        /// <summary>
-        /// The ratio allowance exists to admit legitimately compressible payloads, so a
-        /// near-maximum deflate ratio must still be read when the hard cap allows it.
-        /// (A stream cannot exceed 1032:1 - a 258-byte match costs at least two Huffman
-        /// symbols - hence the allowance is tested arithmetically above and behaviourally
-        /// here.)
-        /// </summary>
+        /// <summary>A near-maximum deflate ratio still reads when the hard cap allows it.</summary>
         [Test]
         public void ReadsAHighlyCompressibleEntryBelowBothCaps()
         {

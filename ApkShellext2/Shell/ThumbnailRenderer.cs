@@ -5,20 +5,9 @@ using ApkQuickReader;
 using ApkShellext2.Diagnostics;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// The thumbnail pipeline behind the thumbnail handler, which is initialised with a stream
-    /// from IInitializeWithStream or a path from IInitializeWithFile.
-    ///
-    /// Thumbnails are opt-in: EnableThumbnail has to be explicitly True, because rendering one
-    /// opens and decodes the package for every item a view shows.
-    /// </summary>
+    /// <summary>Thumbnail pipeline; opt-in because each thumbnail decodes a whole package.</summary>
     internal static class ThumbnailRenderer {
-        /// <summary>
-        /// Returns the thumbnail for the package in <paramref name="stream"/> at
-        /// <paramref name="width"/> pixels, or null when thumbnails are disabled or the package
-        /// cannot be read. <paramref name="module"/> names the handler in the failure log, and
-        /// <paramref name="log"/> receives the handler's own progress messages when it has any.
-        /// </summary>
+        /// <summary>Thumbnail at the requested width, or null when disabled or unreadable.</summary>
         internal static Bitmap Render(Stream stream, uint width, string module, Action<string> log = null) {
             if (!Utility.GetSettingBool("EnableThumbnail")) return null;
 
@@ -32,8 +21,7 @@ namespace ApkShellext2 {
                     if (log != null) log("Reading stream from " + reader.AppName);
                     appName = reader.AppName;
                     DbgLog.W("THUMB reader ok app=" + reader.AppName);
-                    // Render at the requested size: the Icon property is fixed at 64px and
-                    // looked blurry when upscaled in the preview pane.
+                    // Render at the requested size: the fixed 64px Icon looked blurry when upscaled.
                     m_icon = reader.getIcon(new Size(outputSize, outputSize));
                     DbgLog.W("THUMB getIcon -> " + DbgLog.Sample(m_icon));
                 }
@@ -68,10 +56,7 @@ namespace ApkShellext2 {
             }
         }
 
-        /// <summary>
-        /// Opens <paramref name="path"/> and renders the thumbnail from it. The readers need a
-        /// seekable stream, so one is opened per request and closed with it.
-        /// </summary>
+        /// <summary>Opens <paramref name="path"/> as a seekable stream and renders from it.</summary>
         internal static Bitmap Render(string path, uint width, string module) {
             try {
                 using (Stream stream = File.OpenRead(path))

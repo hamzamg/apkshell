@@ -2,11 +2,7 @@ using System;
 using ApkShellext2.Interop;
 
 namespace ApkShellext2.Registration {
-    /// <summary>
-    /// Knobs the registrar needs beside the scope: where to write, which build the Windows 11 gate
-    /// sees, and at which build that gate opens. Production code passes <see cref="ForScope"/>; tests
-    /// and the equivalence harness pass a sandbox target and/or explicit build numbers.
-    /// </summary>
+    /// <summary>Registrar knobs beside scope: target, gate build and gate threshold.</summary>
     internal sealed class RegistrationOptions {
         internal RegistrationOptions(RegistryTarget target) {
             if (target == null) {
@@ -19,12 +15,7 @@ namespace ApkShellext2.Registration {
         /// <summary>Hive and class roots to write.</summary>
         internal RegistryTarget Target { get; }
 
-        /// <summary>
-        /// Build number the Windows 11 gate is evaluated with; <c>null</c> means "this machine"
-        /// (<see cref="WindowsVersion.BuildNumber"/>). The gate must never come from
-        /// <c>Environment.OSVersion</c>: without an application manifest that property reports 6.2 on
-        /// Windows 10 and 11 alike.
-        /// </summary>
+        /// <summary>Win11 gate build; null means this machine, never Environment.OSVersion.</summary>
         internal int? BuildNumber { get; set; }
 
         /// <summary>Build at which <c>ExplorerCommandHandler</c> is registered; 22H2 by default.</summary>

@@ -5,15 +5,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins the shared binary-XML parser (ApkQuickReader.AxmlParser) over real bytes from
-    /// Spectroid_org.intoorbit.spectrum_1.1.2(31).apk: AndroidManifest.xml plus the matching
-    /// resources.arsc, plus patched variants of both (fixtures/README.md lists every patch).
-    ///
-    /// The manifest is the file every shell property (app name, version, icon path) comes
-    /// from, so the string-pool / resource-map bounds must reject rather than read a
-    /// neighbour chunk, and the attribute walk must stop at the element chunk end.
-    /// </summary>
+    /// <summary>Pins AxmlParser bounds over real Spectroid bytes and patched variants.</summary>
     [TestFixture]
     public class AxmlParserTests
     {
@@ -79,8 +71,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void StringPoolOrResourceMap_FallsBackToTheHexPlaceholder()
         {
-            // An id that is in neither the string pool nor the resource map must render as a
-            // visible placeholder, not as an empty attribute value.
+            // An id in neither pool nor map must render as a visible placeholder, not empty.
             object parser = ApkParser();
             Assert.That(ProductApi.AxmlStringPoolOrResourceMap(parser, Manifest, 500), Is.EqualTo("(0x000001F4)"));
         }
@@ -88,8 +79,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void StringPool_RejectsAnEntryLongerThanTheBuffer()
         {
-            // The entry's u16 length is patched to 0x7FFF while only a few bytes remain, so a
-            // decoder that trusts the length would read past the buffer.
+            // u16 length patched to 0x7FFF: a decoder trusting it would read past the buffer.
             object parser = ApkParser();
             InvalidDataException error = Assert.Throws<InvalidDataException>(
                 () => ProductApi.AxmlStringPool(parser, Fixture("spectroid-axml-pool-oob.bin"), 0));
@@ -99,8 +89,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ResourceMap_RejectsACorruptChunk()
         {
-            // The resource map's first id is patched to a value with no R_attr name, so the
-            // framework attribute name of that index reads as "no name".
+            // First map id patched to one with no R_attr name, so the name reads as "no name".
             object parser = ApkParser();
             byte[] corrupt = Fixture("spectroid-axml-resmap-oob.bin");
             Assert.That(ProductApi.AxmlResourceMap(parser, corrupt, 0), Is.Empty);
@@ -110,9 +99,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void AttributeWalk_RejectsAttributesPastTheChunkEnd()
         {
-            // application claims 8 attributes of 20 B in a 116 B chunk: the walk leaves the
-            // chunk at the fifth one. The first attribute still resolves, which proves the
-            // guard triggers on position and not by refusing every patched manifest.
+            // 8 attributes in a 116 B chunk: the walk stops at the fifth; the first still resolves.
             object parser = ApkParser();
             byte[] patched = Fixture("spectroid-axml-attr-oob.bin");
             Assert.That(ProductApi.AxmlAttribute(parser, patched, "manifest/application", "icon"), Is.EqualTo("res/u3.png"));
@@ -133,8 +120,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ManifestAttributes_StayNumericWithoutAResourceTable()
         {
-            // An .aab has no resources.arsc; the raw reference is rendered as a decimal number,
-            // which is the pre-existing behaviour and the reason AxmlParser takes resolveReferences.
+            // An .aab has no resources.arsc: the raw reference renders as a decimal number.
             object parser = AabParser();
             Assert.That(ProductApi.AxmlAttribute(parser, Manifest, "manifest/application", "icon"), Is.EqualTo("2131230720"));
             Assert.That(ProductApi.AxmlAttribute(parser, Manifest, "manifest", "versionName"), Is.EqualTo("1.1.2"));

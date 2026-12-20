@@ -8,14 +8,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The Settings window offers the rename-pattern variables from RenameVariableCatalog.
-    /// These tests pin the catalog against CommandRename.ReplaceVariables: the command
-    /// compares a typed token with the var* constants of Properties.NonLocalizeResources, so
-    /// the catalog must list exactly those tokens. A variable added to the command without a
-    /// catalog entry (or the other way round) fails here instead of silently disappearing
-    /// from the window.
-    /// </summary>
+    /// <summary>Pins the rename catalog to the tokens CommandRename.ReplaceVariables uses.</summary>
     [TestFixture]
     public sealed class RenameVariableCatalogTests
     {
@@ -23,8 +16,7 @@ namespace ApkShellext2.Tests
         public void TheCatalogListsExactlyTheTokensReplaceVariablesCompares()
         {
             IReadOnlyDictionary<string, string> constants = ProductApi.NonLocalizeVariableConstants();
-            // varAppid names the store links (CommandActions), ReplaceVariables never
-            // compares against it, so %AppID% would be a token that expands to nothing
+            // varAppid is for store links; ReplaceVariables never expands it, so it is not a token.
             Assert.That(constants.ContainsKey("varAppid"), Is.True, "varAppid moved; update ProductApi.NonLocalizeVariableConstants");
             // varAttribute is a regex matched against the token, not a literal token
             Assert.That(constants.ContainsKey("varAttribute"), Is.True, "varAttribute moved; update the catalog cross-check");
@@ -98,11 +90,7 @@ namespace ApkShellext2.Tests
                 Is.EqualTo("对包签名的工具，例如 Walle"));
         }
 
-        /// <summary>
-        /// The catalog reads its descriptions from Properties.Resources, so the text follows the
-        /// thread UI culture - which is whatever culture the machine happens to run. Each lookup
-        /// therefore pins the culture it means and puts the thread back afterwards.
-        /// </summary>
+        /// <summary>Descriptions follow the UI culture, so each lookup pins and restores it.</summary>
         private static string Description(string token, string culture)
         {
             CultureInfo previous = Thread.CurrentThread.CurrentCulture;

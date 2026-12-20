@@ -8,12 +8,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins the clipboard text rules: which value each copy command writes, how a selection
-    /// becomes one CRLF-separated block, when a value counts as missing, and how a selection
-    /// that contains a file no reader accepts behaves. The menu decides visibility from the
-    /// same <see cref="PackageClipboardTextSet.Has"/> answers.
-    /// </summary>
+    /// <summary>Pins clipboard rules: values, CRLF joining, missing values, unknown files.</summary>
     [TestFixture]
     public class PackageClipboardTextTests
     {
@@ -250,11 +245,7 @@ namespace ApkShellext2.Tests
         }
     }
 
-    /// <summary>
-    /// A reader whose metadata comes from the test. <see cref="ThrowOnAppName"/> simulates a
-    /// reader that parses the file lazily and fails on the first property the copy command asks
-    /// about, which is the failure the clipboard command has to swallow.
-    /// </summary>
+    /// <summary>Test reader; ThrowOnAppName simulates a lazy reader failing on first access.</summary>
     internal sealed class StubReader : IPackageReader
     {
         public string FileName { get; set; }
@@ -282,8 +273,7 @@ namespace ApkShellext2.Tests
         public Bitmap Icon { get { return null; } }
         public AppPackageReader.AppType Type { get { return AppPackageReader.AppType.AndroidApp; } }
 
-        // the copy command only asks for identity and version, so the platform facts stay
-        // at their empty defaults here
+        // The copy command asks only for identity and version; platform facts stay empty.
         public string MinSdk { get { return ""; } }
         public string TargetSdk { get { return ""; } }
         public bool? Debuggable { get { return null; } }

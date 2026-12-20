@@ -6,16 +6,7 @@ using ApkShellext2.Interop;
 using ApkShellext2.Shell.Commands;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// The cursor the shell walks over a command's subcommands.
-    /// </summary>
-    /// <remarks>
-    /// Each <see cref="Next"/> call builds fresh
-    /// <see cref="ExplorerCommandItemInstance"/> objects and hands out COM pointers to them via a
-    /// callable wrapper, which starts the reference count at one: the shell owns those pointers
-    /// and releases them, so they are never released here. The enumerator itself is owned by the
-    /// shell the same way - whoever calls <c>EnumSubCommands</c> releases the pointer it got.
-    /// </remarks>
+    /// <summary>Subcommand cursor; the shell owns and releases every pointer handed out.</summary>
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.None)]
     public sealed class ExplorerCommandEnumerator : IEnumExplorerCommandNative {
@@ -56,8 +47,7 @@ namespace ApkShellext2.Shell.Native {
                     Marshal.WriteIntPtr(pUICommand, written * IntPtr.Size, current);
                 }
             } catch (Exception ex) {
-                // The pointers already handed out belong to the caller now; the ones written in
-                // this loop do not, so release those before failing.
+                // Pointers already handed out belong to the caller; release only this loop's ones.
                 for (int i = 0; i < written; i++) ComObject.Release(Marshal.ReadIntPtr(pUICommand, i * IntPtr.Size));
                 ErrorLog.Error(ModuleName, "A subcommand could not be handed to the shell.", ex);
                 return HResult.E_FAIL;

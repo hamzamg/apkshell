@@ -7,7 +7,7 @@ using ApkShellext2.Diagnostics;
 using ApkShellext2.Shell.Commands;
 
 namespace ApkShellext2.Native {
-    // Classic context menu (shown under "Show more options" on Windows 11), built from the shared catalog.
+    // Classic context menu ("Show more options" on Windows 11), built from the shared catalog.
     [GeneratedComClass]
     internal sealed unsafe partial class ContextMenuHandler : IShellExtInit, IContextMenu {
         private const string ModuleName = "ContextMenuAot";

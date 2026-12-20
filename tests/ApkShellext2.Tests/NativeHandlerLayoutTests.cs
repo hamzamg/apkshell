@@ -9,21 +9,11 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins the native handler interfaces in ApkShellext2.Shell.Native against the shell contracts
-    /// they implement, and against the vtable the CLR really hands the shell.
-    ///
-    /// Three things can drift silently here: an IID that no longer matches the shell's interface,
-    /// a declaration order that moves a method to the wrong slot, and a missing [PreserveSig] that
-    /// turns an HRESULT into an exception thrown across the COM boundary. All three fail in the
-    /// shell - a wrong slot in explorer is an access violation, not an error code - so they are
-    /// pinned before any handler is attached to the interfaces.
-    /// </summary>
+    /// <summary>Pins native handler IIDs, slot order and [PreserveSig] on the real vtable.</summary>
     [TestFixture]
     internal sealed class NativeHandlerLayoutTests
     {
-        // The published IIDs (shlobj_core.h, shobjidl_core.h, thumbcache.h, propidl.h). Hard-coded
-        // on purpose: a typo in the [Guid] attribute must fail here, not agree with itself.
+        // Published IIDs, hard-coded on purpose: a typo in [Guid] must fail here.
         private static readonly Dictionary<string, Guid> s_shellIids = new Dictionary<string, Guid>
         {
             { "IExtractIconWNative", new Guid("000214fa-0000-0000-c000-000000000046") },
@@ -72,8 +62,7 @@ namespace ApkShellext2.Tests
                 Type type = NativeInterface(name);
                 if (!type.IsPublic)
                 {
-                    // Only public interfaces reach the COM callable wrapper: an internal declaration
-                    // compiles, is implemented, and is never seen by the shell.
+                    // Only public interfaces reach the COM callable wrapper; internal ones are never seen.
                     offenders.Add(name + " is not public");
                 }
 
@@ -130,9 +119,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void NativeHandlerSlotsAgreeWithTheInteropDeclarations()
         {
-            // ApkShellext2.Interop declares the same interfaces for the layout tests. Both copies
-            // exist because only these are public (and therefore reach COM) while those are the
-            // ones the interop probes activate. Agreement means neither copy has been edited alone.
+            // Interop copies must agree with the public ones, so neither is edited alone.
             Dictionary<string, string> pairs = new Dictionary<string, string>
             {
                 { "IExtractIconWNative", "IExtractIconWFlat" },
@@ -160,11 +147,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void TheFirstDeclaredMethodLandsInSlotThree()
         {
-            // A real vtable read: the CLR builds the callable wrapper from the declaration, so this
-            // proves the shell would reach the declared method at the declared slot. Slots past the
-            // first are pinned by declaration order instead of by probe calls - a call through a
-            // slot whose declaration had drifted would marshal the wrong argument types and take
-            // the test host down, which is a worse failure signal than a failed assertion.
+            // Real vtable read for slot 3; later slots are pinned by declaration, not risky probe calls.
             var icon = new ExtractIconProbe();
             IntPtr iface = Marshal.GetComInterfaceForObject(icon, typeof(IExtractIconWNative));
             try
@@ -292,9 +275,7 @@ namespace ApkShellext2.Tests
             return type;
         }
 
-        // The thunks below declare the interface pointer as the first parameter, because a COM slot
-        // call has no other way to name the object: the address taken from the vtable is a plain
-        // function, not a delegate bound to an instance.
+        // Thunks take the interface pointer first: a vtable slot is a plain function, not bound.
         [UnmanagedFunctionPointer(CallingConvention.StdCall)]
         private delegate int GetIconLocationThunk(IntPtr self, uint uFlags, IntPtr szIconFile, int cchMax,
             out int piIndex, out uint pwFlags);
@@ -315,9 +296,7 @@ namespace ApkShellext2.Tests
         private delegate int InitializeStreamThunk(IntPtr self, IntPtr pstream, uint mode);
     }
 
-    // Minimal COM visible implementations used only to read the vtable the CLR builds. Each records
-    // the method the shell's slot actually reached, so a shifted vtable shows up as the wrong name
-    // rather than as a crash.
+    // Minimal COM visible probes that record which method a slot reached, so drift is visible.
     [ComVisible(true)]
     public sealed class ExtractIconProbe : IExtractIconWNative
     {

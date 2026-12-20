@@ -1,0 +1,28 @@
+# Local checks in place of hosted CI. Install: winget install evilmartians.lefthook, then: lefthook install
+min_version: 1.10.10
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: language and comment rules
+      glob:
+        - "*.cs"
+        - "*.md"
+        - "*.xaml"
+      run: dotnet test tests/ApkShellext2.Core.Tests -c Release -nologo --filter "FullyQualifiedName~CommentRuleTests|FullyQualifiedName~LanguageRuleTests"
+      fail_text: See CONTRIBUTING.md for the language and comment rules.
+
+pre-push:
+  piped: true
+  skip:
+    - merge
+    - rebase
+  jobs:
+    - name: build
+      run: pwsh -NoProfile -File eng/build-solution.ps1
+    - name: core tests
+      run: dotnet test tests/ApkShellext2.Core.Tests -c Release -nologo
+    - name: cli tests
+      run: dotnet test tests/ApkShellext2.Cli.Tests -c Release -nologo
+    - name: net48 tests
+      run: dotnet test tests/ApkShellext2.Tests -c Release -p:SignAssembly=false -nologo

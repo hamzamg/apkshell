@@ -7,12 +7,7 @@ using PlistCS;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// IpaReader: the .ipa path. It is the only reader that parses a binary plist
-    /// itself, so these tests both check the metadata mapping and prove that the
-    /// plist depth cap is reached through the reader's own constructor instead
-    /// of only through Plist.readPlist.
-    /// </summary>
+    /// <summary>IpaReader metadata mapping and the plist depth cap via its constructor.</summary>
     [TestFixture]
     public class IpaReaderTests
     {
@@ -117,8 +112,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void InfoPlistAtTheArchiveRootIsNotAccepted()
         {
-            // The reader anchors the app root with (Payload/.*\.app/)Info\.plist;
-            // a stray root Info.plist must not be treated as an app bundle.
+            // The app root is anchored on the Payload .app folder; a stray root Info.plist is not a bundle.
             byte[] ipa = ZipBuilder.Build(new ZipBuilder.EntrySpec
             {
                 Name = "Info.plist",
@@ -138,9 +132,7 @@ namespace ApkShellext2.Tests
 #endif
         public void InfoPlistOver32LevelsIsRejectedByThePlistsDepthCap()
         {
-            // Same shape as PlistDepthTests: 33 chained arrays and a leaf integer, so
-            // the 34th parse (the leaf) hits the depth guard. Reaching it through
-            // IpaReader proves the cap survives the reader's own boundary.
+            // 33 chained arrays plus a leaf hit the depth guard through IpaReader.
             const int depth = 33;
             List<byte[]> objects = new List<byte[]>(depth + 1);
             for (int i = 0; i < depth; i++)

@@ -1,8 +1,5 @@
 namespace ApkShellext2.Shell.Commands {
-    /// <summary>
-    /// Identifies the image a menu item shows. The token is resolved to a bitmap (or an
-    /// <c>HBITMAP</c>) by the UI layer, so the model itself carries no GDI resources.
-    /// </summary>
+    /// <summary>Menu item image token; the UI layer resolves it, so the model holds no GDI.</summary>
     public enum CommandIcon {
         None = 0,
         Rename,

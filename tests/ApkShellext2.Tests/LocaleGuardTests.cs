@@ -5,13 +5,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The two-letter language/country pair in a resource configuration is arbitrary
-    /// bytes: a rebuilt or hand-edited table can carry anything, including the
-    /// high-bit junk that is known to surface in the wild ("0xAD", "es-¤$"). Those
-    /// must never become a CultureInfo, because the name ends up in Explorer's UI.
-    /// The guard is a byte-level one - only ASCII letters can name a culture.
-    /// </summary>
+    /// <summary>Locale bytes are arbitrary; only ASCII letters may become a CultureInfo.</summary>
     [TestFixture]
     public class LocaleGuardTests
     {
@@ -69,8 +63,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void GarbageCountryAnswersNull()
         {
-            // "es" plus the same junk in the country field: the language alone would
-            // resolve, but the pair the table declared is not a culture.
+            // "es" plus junk in the country field: the language resolves, but the pair is not a culture
             Assert.That(GetCulture(0x65, 0x73, 0xA4, 0x24), Is.Null);
             Assert.That(GetCulture(0x65, 0x73, 0x24, 0x24), Is.Null);
         }
@@ -78,8 +71,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ShortCulturesTakeTheLanguageOnlyFallback()
         {
-            // A three-letter language ("fil", "und") cannot fit the two-byte field, so
-            // the guard rejects it rather than inventing a code.
+            // A three-letter language cannot fit the two-byte field, so the guard rejects it
             Assert.That(GetCulture(0x66, 0x69, 0x00, 0x00).Name, Is.EqualTo("fi"));
         }
 

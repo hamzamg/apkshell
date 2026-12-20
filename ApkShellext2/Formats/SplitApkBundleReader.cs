@@ -10,19 +10,7 @@ using System.Text.RegularExpressions;
 using ApkShellext2;
 
 namespace ApkQuickReader {
-    /// <summary>
-    /// Reader for multi-split Android package containers: .apks (bundletool),
-    /// .apkm (APKMirror) and .xapk (APKPure). All three are plain ZIP archives
-    /// holding several .apk files plus container metadata. The application's
-    /// identity (manifest/resources/icon) lives in the BASE apk; split_config.*
-    /// entries only add per-density/language resources on top of it.
-    /// Base selection order mirrors apk-info (Apache-2.0) base_apk_candidates:
-    ///   xapk manifest.json split with id=="base"  >  literal "base.apk"  >
-    ///   bundletool toc.pb well-known paths  >  root-level *.apk guess
-    /// (candidates whose manifest carries android:split are rejected).
-    /// .apkm/.xapk usually also ship a ready-made icon.png at the archive root,
-    /// which is preferred for icon display (zero parse cost).
-    /// </summary>
+    /// <summary>Reader for .apks/.apkm/.xapk split containers; identity is the base apk.</summary>
     public class SplitApkBundleReader : AppPackageReader {
         private FileStream outerStream;
         private IArchive outer;
@@ -52,17 +40,13 @@ namespace ApkQuickReader {
             baseEntryName = selectBaseEntry();
             if (baseEntryName == null)
                 throw new NotSupportedException(filename + " contains no base apk (encrypted apkm or unsupported layout?)");
-            // the base apk itself is only inflated on demand (EnsureInner):
-            // icon and infotip usually resolve from the root icon.png alone,
-            // which costs a few KB instead of decompressing up to 512 MB
+            // The base apk is inflated on demand: icon and infotip usually come from the root icon.png.
         }
 
         private void EnsureInner() {
             if (inner != null) return;
             IArchiveEntry baseEntry = outer.GetEntry(baseEntryName);
-            // The nested apk must be seekable for ZipArchive; entry streams are
-            // not, so buffer the whole entry — under hard caps so a
-            // zip bomb cannot balloon explorer.
+            // ZipArchive needs a seekable nested apk: buffer the entry under hard zip-bomb caps.
             byte[] baseBytes = outer.ReadEntryBounded(baseEntry, SafeArchive.MAX_BASE_APK, "base apk " + baseEntryName);
             MemoryStream ms = new MemoryStream(baseBytes, 0, baseBytes.Length, false, false);
             AppPackageReader candidate = new ApkReader(ms);
@@ -140,15 +124,13 @@ namespace ApkQuickReader {
             return best == null ? null : best.FullName;
         }
 
-        // an entry that declares no usable size (the 0xFFFFFFFF sentinel without a zip64
-        // record) scores 0 instead of four gigabytes
+        // An entry with no usable size (0xFFFFFFFF without zip64) scores 0, not four gigabytes.
         private long SizeOf(IArchiveEntry entry) {
             long declared = outer.DeclaredLength(entry);
             return declared < 0 ? 0 : declared;
         }
 
-        // names come from an attacker-controlled manifest.json; we only ever use
-        // them as zip lookups (never filesystem paths) but keep them clean anyway
+        // Names come from attacker-controlled manifest.json; used only as zip lookups, kept clean.
         private static bool IsValidEntryName(string name) {
             if (string.IsNullOrEmpty(name) || name.Length > 260) return false;
             if (name.IndexOf(':') >= 0) return false;               // drive letter / NTFS stream
@@ -165,8 +147,7 @@ namespace ApkQuickReader {
             return Encoding.UTF8.GetString(b, off, b.Length - off);
         }
 
-        // The container metadata is read under the same caps as every other entry, and the
-        // toc.pb is read once so a CSV listing many columns does not inflate it repeatedly.
+        // Metadata is read under the usual caps; toc.pb is read once, not per CSV column.
         private int TocMinSdk() {
             if (tocMinSdkRead) return tocMinSdk;
             tocMinSdkRead = true;
@@ -189,9 +170,7 @@ namespace ApkQuickReader {
         public override string Revision { get { EnsureInner(); return inner.Revision; } }
         public override string Publisher { get { EnsureInner(); return inner.Publisher; } }
         public override string AppID { get { EnsureInner(); return inner.AppID; } }
-        // bundletool raises every split's minSdk to 21; the real minimum is the one the
-        // table of contents declares, and that is what an .apks should report. A broken
-        // toc.pb leaves the split's own value in place instead of failing the file.
+        // bundletool raises split minSdk to 21; report the toc.pb value, else the split's own.
         public override string MinSdk {
             get {
                 int toc = TocMinSdk();
@@ -203,8 +182,7 @@ namespace ApkQuickReader {
         public override string TargetSdk { get { EnsureInner(); return inner.TargetSdk; } }
         public override bool? Debuggable { get { EnsureInner(); return inner.Debuggable; } }
         public override string Packer { get { EnsureInner(); return inner.Packer; } }
-        // the bundle carries no manifest of its own: the base apk is the package the
-        // verdict describes, and the splits only add resources on top of it
+        // The bundle has no manifest of its own: the base apk is what the verdict describes.
         public override PackageVerdict Verdict { get { EnsureInner(); return inner.Verdict; } }
         public override string VerdictEvidence { get { EnsureInner(); return inner.VerdictEvidence; } }
         public override CultureInfo Culture {
@@ -212,8 +190,7 @@ namespace ApkQuickReader {
             set { EnsureInner(); inner.Culture = value; }
         }
 
-        // Root-level icon.png shipped by APKMirror/APKPure — the cheap, high-quality path.
-        // It is one source in the shared chain; the base apk reader covers everything else.
+        // Root icon.png from APKMirror/APKPure is the cheap path; the base apk covers the rest.
         public override Bitmap Icon {
             get {
                 Bitmap b;
@@ -231,15 +208,12 @@ namespace ApkQuickReader {
             EnsureInner();
             Bitmap fromBase = inner.getIcon(size);
             if (fromBase != null) return fromBase;
-            // The base apk named a launcher icon that it does not hold: on a real
-            // device that file comes from the density/language split installed next
-            // to it. Look there before falling back to the generic icon.
+            // The base apk names an icon it lacks: on a device it comes from a config split, so look there.
             return ConfigSplitIconSource.TryRead(outer, inner.IconEntryPath, size,
                 inner as IVectorIconRenderer, Log);
         }
 
-        // The bundle's icon reference is the base apk's: splits carry no manifest of
-        // their own, they only add resources.
+        // The icon reference is the base apk's: splits carry no manifest, only resources.
         public override string IconEntryPath {
             get { EnsureInner(); return inner.IconEntryPath; }
         }

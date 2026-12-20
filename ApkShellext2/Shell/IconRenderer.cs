@@ -6,33 +6,19 @@ using ApkQuickReader;
 using ApkShellext2.Diagnostics;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// The icon pipeline behind the icon handler.
-    ///
-    /// The shell creates one COM instance per request, so without a cache every folder refresh
-    /// re-opened and inflated every package in view; the bounded cache removes that churn. Only the
-    /// base icon is cached - opening the package and rasterising it is the expensive part - and the
-    /// overlay is composed per request so its setting takes effect immediately. An evicted bitmap
-    /// is left to the GC because another request may still hold it.
-    /// </summary>
+    /// <summary>Icon pipeline with a bounded base-icon cache; overlay drawn per request.</summary>
     internal static class IconRenderer {
         private const int IconCacheSize = 64;
         private static readonly object iconCacheLock = new object();
         private static readonly Dictionary<string, Bitmap> iconCache = new Dictionary<string, Bitmap>();
         private static readonly Queue<string> iconCacheOrder = new Queue<string>();
 
-        /// <summary>
-        /// Returns the icon for <paramref name="path"/> at <paramref name="iconSize"/> pixels, or
-        /// null when no icon exists at all (an .aab has no platform icon to fall back to).
-        /// <paramref name="module"/> names the handler in the failure log, so the log tells which
-        /// of the two implementations ran.
-        /// </summary>
+        /// <summary>Icon at the requested size, or null when none exists (e.g. .aab).</summary>
         internal static Icon Render(string path, uint iconSize, string module) {
             Bitmap baseIcon = ResolveBaseIcon(path, iconSize, module);
             if (baseIcon == null) return null;
             DbgLog.W("ICON result " + Path.GetFileName(path) + " -> " + DbgLog.Sample(baseIcon));
-            // ResizeBitmap always returns a fresh bitmap, and Icon.FromHandle does not own the
-            // HICON, so the shell is free to destroy it.
+            // ResizeBitmap returns a fresh bitmap; Icon.FromHandle does not own the HICON.
             using (Bitmap resized = Utility.ResizeBitmap(baseIcon, new Size((int)iconSize, (int)iconSize)))
                 return resized == null ? null : Icon.FromHandle(resized.GetHicon());
         }
@@ -81,9 +67,7 @@ namespace ApkShellext2 {
             }
         }
 
-        // The key carries the file's write time and length so a replaced package cannot serve a
-        // stale icon, the requested size because the shell asks for several, and the settings
-        // that change the drawing so a change made in the app shows without restarting Explorer.
+        // Key: write time, length, size and drawing settings, so stale icons are never served.
         internal static string IconCacheKey(string path, uint iconSize) {
             try {
                 var fi = new FileInfo(path);

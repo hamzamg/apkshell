@@ -6,14 +6,7 @@ using Archive = ApkShellext2.Tests.ProductApi.ArchiveHandle;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// SafeArchive.ReadEntryBounded is the one sanctioned way the readers materialise
-    /// an entry from an attacker-controlled APK, and the declared sizes in the
-    /// central directory are attacker data. These tests build real zips in memory
-    /// (hermetic: no sample library, no network) and pin the two properties that
-    /// matter - the cap is inclusive-exact, and hitting it stops the read instead
-    /// of buffering the entry first.
-    /// </summary>
+    /// <summary>ReadEntryBounded: the cap is exact and stops the read before buffering.</summary>
     [TestFixture]
     public class SafeArchiveTests
     {
@@ -53,8 +46,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void AppliesTheHardCap_ToStoredEntriesNotTheRatioAllowance()
         {
-            // a Stored entry cannot expand, so the compression-ratio allowance must not
-            // widen the cap: 2 MiB of STORED data against a 64 KiB cap has to fail
+            // Stored entries cannot expand, so the ratio allowance must not widen the cap.
             byte[] payload = Payload(2 * 1024 * 1024);
             using (Archive archive = ProductApi.OpenArchive(BuildStoredZip(payload)))
             {
@@ -70,8 +62,7 @@ namespace ApkShellext2.Tests
         [NonParallelizable]
         public void StopsReadingOnceTheCapIsHit_InsteadOfBufferingTheWholeEntry()
         {
-            // 8 MiB stored payload, 64 KiB cap: a reader that materialised the entry
-            // first would pull all 8 MiB through the archive stream before checking.
+            // A buffer-then-check reader would pull all 8 MiB through the stream before failing.
             byte[] payload = Payload(8 * 1024 * 1024);
             long cap = 64 * 1024;
             CountingStream source = new CountingStream(new MemoryStream(BuildStoredZip(payload)));
@@ -87,8 +78,7 @@ namespace ApkShellext2.Tests
                 long pulled = source.BytesRead - before;
 
                 Assert.That(ex.Message, Does.Contain(cap.ToString()));
-                // one 64 KiB read may complete before the total is checked, so allow
-                // generous slack - but far below the 8 MiB a buffer-then-check would read
+                // One 64 KiB read may finish before the check: allow slack, far below 8 MiB.
                 Assert.That(pulled, Is.LessThanOrEqualTo(512 * 1024),
                     "ReadEntryBounded pulled " + pulled + " bytes from the archive for a " + cap +
                     "-byte cap; it must stop reading at the cap instead of buffering the entry");
@@ -225,9 +215,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void RatioGateTightensTheCapBelowTheHardCap()
         {
-            // A single DEFLATE stream cannot expand past RATIO_LIMIT, so no genuine archive
-            // can trip this gate; what is pinnable is the limit it computes. For a small
-            // compressed size the ratio allowance replaces a much larger hard cap.
+            // No genuine archive trips the ratio gate; pin the limit it computes for small sizes.
             byte[] archive = ZipBuilder.Build(new ZipBuilder.EntrySpec { Name = EntryName, Data = Payload(4096) });
 
             using (Archive opened = ProductApi.OpenArchive(archive))
@@ -370,11 +358,7 @@ namespace ApkShellext2.Tests
             return payload;
         }
 
-        /// <summary>
-        /// A genuinely Stored entry: System.IO.Compression on .NET Framework emits
-        /// Deflated even for CompressionLevel.NoCompression (this suite checks that),
-        /// so the archive is assembled by TestSupport/ZipBuilder.
-        /// </summary>
+        /// <summary>Genuinely Stored entry via ZipBuilder; the BCL deflates even NoCompression.</summary>
         private static byte[] BuildStoredZip(byte[] payload)
         {
             return ZipBuilder.Build(new ZipBuilder.EntrySpec { Name = EntryName, Data = payload });
@@ -396,11 +380,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// A readable stream that refuses to seek, like a pipe or a network response.
-        /// ZipArchive needs random access, so SafeArchive must reject this before the
-        /// archive is built, with the message the readers have always used.
-        /// </summary>
+        /// <summary>Non-seekable stream; SafeArchive must reject it before building the archive.</summary>
         private sealed class NonSeekableStream : Stream
         {
             private readonly MemoryStream inner;

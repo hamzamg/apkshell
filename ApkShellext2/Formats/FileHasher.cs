@@ -19,18 +19,11 @@ namespace ApkShellext2 {
         public string Xxh3 { get; private set; }
     }
 
-    /// <summary>
-    /// Hashes a file without loading it into memory. Both digests are computed in one
-    /// pass with a fixed buffer, and the file is opened for shared reading so Explorer
-    /// can keep its own handle open.
-    /// </summary>
+    /// <summary>Hashes a file in one streaming pass, opened for shared reading.</summary>
     public static class FileHasher {
         private const int BufferSize = 64 * 1024;
 
         /// <summary>Computes the SHA-256 and XXH3-64 digests of <paramref name="path"/>.</summary>
-        /// <exception cref="ArgumentNullException"><paramref name="path"/> is null.</exception>
-        /// <exception cref="IOException">The file cannot be opened or read.</exception>
-        /// <exception cref="UnauthorizedAccessException">The file cannot be opened.</exception>
         public static FileHash Compute(string path) {
             if (path == null) throw new ArgumentNullException("path");
             var buffer = new byte[BufferSize];

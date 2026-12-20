@@ -5,11 +5,7 @@ using System.Text;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Inputs for the context-menu tests. Every package is synthesised from the checked-in
-    /// fixtures (or from AppxFixtures/ZipBuilder) into a temporary directory, so the menu is
-    /// asked about real files with real extensions - the same contract the shell uses.
-    /// </summary>
+    /// <summary>Real package files in a temp directory for the context menu tests.</summary>
     internal static class MenuFixtures
     {
         private const string FixtureDir = "tests/ApkShellext2.Tests/fixtures/";

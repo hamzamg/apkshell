@@ -3,20 +3,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins the shared resource-table parser (ApkQuickReader.ArscParser) against real bytes
-    /// cut out of Spectroid_org.intoorbit.spectrum_1.1.2(31).apk.
-    ///
-    /// The fixtures are not hand-written tables: they are byte ranges of resources.arsc /
-    /// AndroidManifest.xml cut out of that apk, with a handful of documented fields patched,
-    /// so the tests exercise the parser over the same byte shapes it meets in the wild. The
-    /// generator behind them is a development-time tool and lives outside this repository
-    /// (fixtures/README.md lists the offsets and patches it applies).
-    ///
-    /// What is pinned here matters twice over: the four cost caps are what keeps a hostile
-    /// apk from turning a shell icon request into an out-of-memory or an endless walk, and the
-    /// name lookup is what decides which drawable becomes the icon.
-    /// </summary>
+    /// <summary>Pins the shared resource-table parser against real Spectroid bytes.</summary>
     [TestFixture]
     public class ArscParserTests
     {
@@ -82,10 +69,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void FindResourceId_TakesTheSmallestIdWhenTheNameIsDuplicated()
         {
-            // The dup fixture appends a second copy of the package chunk with package id 0x02,
-            // so (mipmap, ic_launcher) exists twice: 0x7F080000 first, 0x02080000 second.
-            // The smallest id wins - even though the bigger one comes first,
-            // which a "first hit" implementation would have returned.
+            // The dup fixture holds the name twice; the smallest id wins even though it comes second.
             object parser = ParserOver(Fixture("spectroid-arsc-dup.bin"));
             Assert.That(ProductApi.ArscFindResourceId(parser, "mipmap", "ic_launcher"), Is.EqualTo(0x02080000u));
             Assert.That(ProductApi.ArscFindResourceId(parser, "string", "action_pause"), Is.EqualTo(0x02090001u));
@@ -103,8 +87,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void QuickSearchResource_FollowsAReferenceEntry()
         {
-            // string/action_pause in this table is a TYPE_REFERENCE to another string id; the
-            // reader must hand back the final text, not the reference number.
+            // string/action_pause is a reference; the reader must return the final text.
             object resource = ProductApi.ArscQuickSearchResource(ParserOver(Fixture("spectroid-resources.arsc")), 0x7F090026);
             Assert.That(ProductApi.ResourceValue(resource, 0), Is.EqualTo("logarithmic"));
         }
@@ -119,24 +102,21 @@ namespace ApkShellext2.Tests
         [Test]
         public void ConfigSizeCap_RejectsAConfigThatUnderflows()
         {
-            // menu chunk config_size = 2; the reader has already consumed two bytes, so
-            // configBytes would go negative and ReadBytes would throw mid-table.
+            // config_size = 2 is less than already consumed, so configBytes would go negative.
             AssertEmpty(ProductApi.ArscQuickSearchResource(ParserOver(Fixture("spectroid-arsc-configsize.bin")), 0x7F070000));
         }
 
         [Test]
         public void ConfigSizeCap_RejectsAConfigPastTheChunkEnd()
         {
-            // drawable chunk config_size = 1024 but only 96 bytes remain in the chunk: the
-            // config would read into the next chunk, so the entry must be dropped.
+            // config_size = 1024 with 96 bytes left would read into the next chunk: drop the entry.
             AssertEmpty(ProductApi.ArscQuickSearchResource(ParserOver(Fixture("spectroid-arsc-configsize.bin")), 0x7F040000));
         }
 
         [Test]
         public void PackageCountCap_RejectsTooManyPackages()
         {
-            // packageCount = 0x200 > MaxResourcePackages (256). Both entry points must stop,
-            // otherwise a 4-byte patch would make the parser walk attacker-chosen chunks.
+            // packageCount = 0x200 > MaxResourcePackages: both entry points must stop.
             object parser = ParserOver(Fixture("spectroid-arsc-packages.bin"));
             AssertEmpty(ProductApi.ArscQuickSearchResource(parser, 0x7F080000));
             Assert.That(ProductApi.ArscFindResourceId(parser, "mipmap", "ic_launcher"), Is.EqualTo(0u));
@@ -145,17 +125,14 @@ namespace ApkShellext2.Tests
         [Test]
         public void EntryCountCap_RejectsTooManyEntries()
         {
-            // string chunk entryCount = 0x20000 > MaxResourceEntries (0x10000); the index
-            // table is what would be walked, so the whole chunk must be skipped.
+            // entryCount = 0x20000 > MaxResourceEntries: the whole chunk must be skipped.
             AssertEmpty(ProductApi.ArscQuickSearchResource(ParserOver(Fixture("spectroid-arsc-entries.bin")), 0x7F090000));
         }
 
         [Test]
         public void ReferenceDepthCap_StopsAtTheThirtySecondHop()
         {
-            // The chain fixture rewrites string entries 0x00..0x27 into a linear reference
-            // chain ending at 0x28 ("Linear"). 0x7F090009 is 31 hops away and resolves;
-            // 0x7F090008 is 32 hops away and must come back empty instead of walking on.
+            // Reference chain: 0x7F090009 is 31 hops and resolves; 0x7F090008 is 32 and is empty.
             object parser = ParserOver(Fixture("spectroid-arsc-chain.bin"));
             object near = ProductApi.ArscQuickSearchResource(parser, 0x7F090009);
             Assert.That(ProductApi.ResourceValue(near, 0), Is.EqualTo("Linear"));
@@ -165,9 +142,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void SelfReference_StopsInsteadOfRecursing()
         {
-            // Entry 0x0000 points back at its own id. Without the guard the walk would recurse
-            // until the depth cap (or the stack); with it the resource is simply empty - and
-            // the call returns immediately.
+            // Entry 0x0000 references itself; the guard returns empty immediately.
             object parser = ParserOver(Fixture("spectroid-arsc-selfref.bin"));
             System.Diagnostics.Stopwatch watch = System.Diagnostics.Stopwatch.StartNew();
             object resource = ProductApi.ArscQuickSearchResource(parser, 0x7F090000);

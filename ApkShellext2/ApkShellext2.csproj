@@ -112,6 +112,10 @@
     <Compile Update="Preferences\Preferences.Designer.cs">
       <DependentUpon>Preferences.cs</DependentUpon>
     </Compile>
+    <Compile Update="Preferences\Preferences.PatternVariables.cs;Preferences\Preferences.DarkMode.cs">
+      <DependentUpon>Preferences.cs</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Properties\Resources1.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -121,11 +125,6 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>NonLocalizeResources.resx</DependentUpon>
-    </Compile>
-    <Compile Update="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
 
     <!-- small vendored sources, pinned files -->
@@ -252,20 +251,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="apkshellext2_hy.pfx" />
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
     <None Include="Resources\**\*.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Resources\Amazon.png" />
-    <Content Include="Resources\output.png" />
-    <Content Include="Resources\logo.png" />
-    <Content Include="Resources\update.png" />
-    <Content Include="Resources\Windows.png" />
     <Content Include="LibWebP\libwebp_x64.dll">
       <TargetPath>libwebp_x64.dll</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

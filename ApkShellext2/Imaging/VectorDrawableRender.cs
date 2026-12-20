@@ -5,24 +5,13 @@ using Svg;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// Converts Android VectorDrawable path-data ("android:pathData") into a
-    /// GDI+ GraphicsPath via the vendored Svg.NET path parser.
-    ///
-    /// Only the path conversion lives here. Full VectorDrawable rendering goes through
-    /// VectorDrawableToSvg + SvgDocument.Draw in ApkQuickReader; the AAB reader and the
-    /// GDI+ fallback walker still draw with this converter because they rasterise
-    /// through GDI+ themselves.
-    /// </summary>
+    /// <summary>Converts VectorDrawable pathData into a GDI+ GraphicsPath via Svg.NET.</summary>
     public class VectorDrawableRender
     {
         public static GraphicsPath Convert2Path(string pathdata) {
             GraphicsPath path = new GraphicsPath(FillMode.Alternate);
             try {
-                // Svg 3.5.0: segment.AddToPath(GraphicsPath) is obsolete — it passes a null
-                // segment list, which breaks relative commands. Thread the current point through
-                // the new overload exactly like SvgPath.Drawing.cs does, and manage figures
-                // ourselves so GraphicsPath never lineTo's from the implicit (0,0).
+                // Svg 3.5 AddToPath(GraphicsPath) breaks relative commands: thread the point ourselves.
                 Svg.Pathing.SvgPathSegmentList l = SvgPathBuilder.Parse(pathdata);
                 PointF cur = PointF.Empty;
                 bool figureOpen = false;

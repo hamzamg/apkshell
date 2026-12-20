@@ -7,13 +7,7 @@ using ApkShellext2.Interop;
 using ApkShellext2.Registration;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// The icon handler: IExtractIconW produces the HICON and IPersistFile carries the item path.
-    ///
-    /// The icon is produced in Extract rather than named as a file, so GetIconLocation reports
-    /// GIL_NOTFILENAME and leaves the shell's buffer untouched. GIL_DONTCACHE tells the shell not
-    /// to cache the result: the icon depends on package contents, which the shell cannot observe.
-    /// </summary>
+    /// <summary>Icon handler; GIL_DONTCACHE since the icon depends on package contents.</summary>
     [ComVisible(true)]
     [Guid("1F869CEE-4FDA-35D9-896F-43975A87D1F6")]
     [ProgId(ShellGuids.IconHandlerProgId)]
@@ -40,8 +34,7 @@ namespace ApkShellext2.Shell.Native {
             phiconLarge = IntPtr.Zero;
             phiconSmall = IntPtr.Zero;
             try {
-                // A path the shell cannot read keeps the generic icon: reporting S_OK with null
-                // handles is how IExtractIcon asks for it, and an error would be logged per item.
+                // An unreadable path keeps the generic icon: S_OK with null handles asks for it.
                 if (string.IsNullOrEmpty(SelectedPath) || !File.Exists(SelectedPath))
                     return HResult.S_OK;
 
@@ -64,10 +57,7 @@ namespace ApkShellext2.Shell.Native {
             return icon == null ? IntPtr.Zero : icon.Handle;
         }
 
-        /// <summary>
-        /// regasm runs this once for every class it registers. The batch entry point writes every
-        /// handler in the assembly, so one run registers the whole product, not just this class.
-        /// </summary>
+        /// <summary>regasm calls this per class; one run registers the whole product.</summary>
         [ComRegisterFunction]
         public static void Register(Type serverType) {
             ShellRegistrar.RegisterFromComRegistration(serverType);

@@ -5,12 +5,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// ApkReader end to end over a complete in-memory apk: the manifest and the resource
-    /// table are the real Spectroid bytes (plus the documented hostile patches), packed
-    /// with ZipBuilder. The parser-level caps are pinned by ArscParserTests; these tests
-    /// prove the same hostile tables cannot take the shell's entry point down.
-    /// </summary>
+    /// <summary>ApkReader end to end over real Spectroid bytes with hostile patches.</summary>
     [TestFixture]
     public class ApkReaderTests
     {
@@ -60,8 +55,7 @@ namespace ApkShellext2.Tests
             ApkQuickReader.ApkReader reader = Open("spectroid-arsc-entries.bin");
             string name = null;
             AssertReturnsQuickly("the label lookup", () => name = reader.AppName);
-            // The string chunk is rejected, so the reference stays unresolved and the
-            // manifest walk falls back to the visible hex placeholder, not table text.
+            // The string chunk is rejected, so the unresolved reference falls back to the hex placeholder
             Assert.That(name, Does.StartWith("(0x"));
             Assert.That(name, Is.Not.EqualTo("Spectroid"));
         }
@@ -73,8 +67,7 @@ namespace ApkShellext2.Tests
             ApkQuickReader.ApkReader reader = Open("spectroid-arsc-packages.bin");
             string name = null;
             AssertReturnsQuickly("the label lookup", () => name = reader.AppName);
-            // Same contract as the entry cap: the lookup is rejected and the unresolved
-            // reference surfaces as the hex placeholder, never as attacker table text.
+            // As with the entry cap: the lookup is rejected and the hex placeholder surfaces, not table text
             Assert.That(name, Does.StartWith("(0x"));
             Assert.That(name, Is.Not.EqualTo("Spectroid"));
         }
@@ -82,8 +75,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ConfigSizeCap_DoesNotBreakTheIconPath()
         {
-            // The colour/menu/drawable configs are oversized or truncated; the icon chain
-            // must answer (null or a bitmap) instead of throwing through the shell entry.
+            // Configs are oversized or truncated; the icon chain must answer instead of throwing
             ApkQuickReader.ApkReader reader = Open("spectroid-arsc-configsize.bin");
             AssertReturnsQuickly("the icon lookup", () => { System.Drawing.Bitmap icon = reader.Icon; });
         }
@@ -96,8 +88,7 @@ namespace ApkShellext2.Tests
 #endif
         public void ReferenceChainCap_ReturnsWithoutWalkingTheWholeChain()
         {
-            // The chain fixture rewrites 0x28 string entries into one linear reference
-            // chain: without the depth cap the label lookup would walk all of them.
+            // The fixture chains 0x28 string entries; without the depth cap the lookup would walk them all
             ApkQuickReader.ApkReader reader = Open("spectroid-arsc-chain.bin");
             AssertReturnsQuickly("the label lookup", () => { string name = reader.AppName; });
         }

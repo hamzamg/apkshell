@@ -10,12 +10,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// ErrorLog: the default-on failure log. The type is internal and its paths
-    /// are static readonly fields pointing at %PUBLIC%, so each test redirects them
-    /// (and resets the cached size) to a scratch directory: the assertions then read
-    /// the real file the extension would have written.
-    /// </summary>
+    /// <summary>ErrorLog tests; static paths are redirected to a scratch directory.</summary>
     [TestFixture]
     [NonParallelizable]
     public class ErrorLogTests
@@ -40,8 +35,7 @@ namespace ApkShellext2.Tests
         [OneTimeSetUp]
         public void RememberTheRealPaths()
         {
-            // Touching the type runs its static constructor, which captures the real
-            // %PUBLIC% paths; they are restored after every test.
+            // The static constructor captures the real %PUBLIC% paths; restored after each test.
             originalLogPath = (string)LogPathField.GetValue(null);
             originalRotatedPath = (string)RotatedPathField.GetValue(null);
         }
@@ -110,10 +104,7 @@ namespace ApkShellext2.Tests
             Assert.That(line, Does.Contain(" <- "), "the stack should be inlined with ' <- ' separators");
         }
 
-        /// <summary>
-        /// Builds an exception whose stack has at least two frames, so the log's
-        /// frame joining (first four frames, " &lt;- " separator) is observable.
-        /// </summary>
+        /// <summary>Builds an exception with at least two stack frames.</summary>
         private static InvalidOperationException BuildFailure()
         {
             try
@@ -196,8 +187,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void AnUnwritablePathIsSwallowed()
         {
-            // A file where the directory should be makes both the append and the
-            // size probe fail; the logging contract is that the shell never sees it.
+            // A file in place of the directory makes append and size probe fail, silently.
             string blocker = Path.Combine(directory, "blocker");
             File.WriteAllText(blocker, "x");
             LogPathField.SetValue(null, Path.Combine(blocker, "apkshellext-error.log"));
@@ -219,8 +209,7 @@ namespace ApkShellext2.Tests
                 Assert.That(held.WaitOne(TimeSpan.FromSeconds(5)), Is.True);
                 try
                 {
-                    // The named mutex is recursive per thread: Warn has to run on a
-                    // different thread or its own WaitOne would succeed immediately.
+                    // The mutex is recursive per thread, so Warn must run on another thread.
                     long elapsed = 0;
                     Exception failure = null;
                     Thread worker = new Thread(() =>
@@ -241,8 +230,7 @@ namespace ApkShellext2.Tests
                     Assert.That(worker.Join(TimeSpan.FromSeconds(10)), Is.True, "logging must not hang on the mutex");
 
                     Assert.That(failure, Is.Null);
-                    // WaitCrossProcessLock gives up after 2 s and the entry is still
-                    // written unprotected: a lost line is acceptable, a hang is not.
+                    // The lock gives up after 2 s and writes unprotected: a lost line beats a hang.
                     Assert.That(elapsed, Is.GreaterThanOrEqualTo(1500));
                     Assert.That(ReadLog(), Does.Contain("while the mutex was held"));
                 }
@@ -283,8 +271,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void TheUnobservedTaskExceptionHookMarksTheExceptionObserved()
         {
-            // The event args constructor is internal in .NET Framework, so build an
-            // uninitialized instance and fill the exception field it reads.
+            // The event args constructor is internal, so fill an uninitialized instance.
             Type argsType = typeof(System.Threading.Tasks.TaskScheduler).Assembly
                 .GetType("System.Threading.Tasks.UnobservedTaskExceptionEventArgs", true);
             object args = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(argsType);

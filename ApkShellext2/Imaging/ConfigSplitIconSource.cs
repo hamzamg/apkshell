@@ -7,17 +7,7 @@ using ApkQuickReader;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// Last-resort icon lookup for multi-split containers. The base apk of a bundle
-    /// often names a launcher icon that only the configuration splits carry: a phone
-    /// installs base + the density/language splits that match it, so the manifest
-    /// reference resolves to a path the base archive itself does not hold. Without
-    /// this probe such a bundle shows the generic icon even though the right bitmap
-    /// is a few kilobytes away in a sibling split.
-    ///
-    /// Only called when the base apk produced no icon at all; a bundle whose base
-    /// already resolves an icon keeps it, so nothing that renders today can change.
-    /// </summary>
+    /// <summary>Last-resort icon lookup in config splits when the base apk yields no icon.</summary>
     internal static class ConfigSplitIconSource
     {
         /// <summary>Cap on the bytes one configuration split may occupy.</summary>
@@ -26,16 +16,12 @@ namespace ApkShellext2
         /// <summary>Cap on how many splits may be opened before giving up.</summary>
         internal const int MaxSplits = 16;
 
-        // bundletool: splits/split_config.<qualifier>.apk; APKPure/APKMirror variants
-        // drop the prefix or the splits/ directory. The qualifier may carry several
-        // parts joined by underscores (anydpi_v26, en-rGB_xxhdpi).
+        // bundletool split_config.<qualifier>.apk and prefix-less variants; qualifier parts join with _
         private static readonly Regex SplitName = new Regex(
             @"^(?:splits/)?(?:split_)?config\.(?<qualifier>[A-Za-z0-9_]+)\.apk$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
-        // Density keywords as they appear in a qualifier, most specific first. anydpi
-        // sits above the concrete densities because it is how bundletool packages
-        // vector drawables, which scale to whatever size is asked for.
+        // Density keywords, most specific first; anydpi leads because vector drawables scale freely
         private static readonly KeyValuePair<string, int>[] DensityRanks = {
             new KeyValuePair<string, int>("anydpi", 70000),
             new KeyValuePair<string, int>("xxxhdpi", 640),
@@ -48,12 +34,7 @@ namespace ApkShellext2
             new KeyValuePair<string, int>("nodpi", 0),
         };
 
-        /// <summary>
-        /// Looks for <paramref name="iconPath"/> in the configuration splits of
-        /// <paramref name="outer"/>, highest density first. Returns null when no split
-        /// holds the file, when the archive is malformed, or when every attempt
-        /// failed - never throws, so the caller's null result stays the contract.
-        /// </summary>
+        /// <summary>Finds the icon in config splits by density; null, never throws.</summary>
         internal static Bitmap TryRead(IArchive outer, string iconPath, Size size,
             IVectorIconRenderer renderer, Action<string> log)
         {
@@ -80,10 +61,7 @@ namespace ApkShellext2
             return null;
         }
 
-        /// <summary>
-        /// Orders one qualifier by its density keyword; a qualifier without a known
-        /// keyword sorts last so it is only tried after every measurable one.
-        /// </summary>
+        /// <summary>Ranks a qualifier by density keyword; unknown keywords sort last.</summary>
         internal static int DensityRank(string qualifier)
         {
             if (string.IsNullOrEmpty(qualifier)) return -1;
@@ -102,9 +80,7 @@ namespace ApkShellext2
         {
             IArchiveEntry entry = outer.GetEntry(splitName);
             if (entry == null) return null;
-            // The declared size is attacker data, but a split that claims to be larger
-            // than the cap is not worth inflating at all; ReadEntryBounded then bounds
-            // what is actually produced.
+            // Declared size is attacker data: skip oversized splits; ReadEntryBounded bounds the real bytes
             if (entry.Length > MaxSplitBytes) {
                 if (log != null)
                     log("config split " + splitName + " declares " + entry.Length + " bytes, over the cap");

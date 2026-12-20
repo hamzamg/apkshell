@@ -11,24 +11,7 @@ using ApkShellext2.Registration;
 using STATSTG = System.Runtime.InteropServices.ComTypes.STATSTG;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// The thumbnail handler: the shell initializes it with the item path (<c>IInitializeWithFile</c>,
-    /// loaded in process) or with the item's bytes as an <c>IStream</c> (<c>IInitializeWithStream</c>,
-    /// the initialisation an out-of-process load is given), and <c>IThumbnailProvider</c> produces the
-    /// bitmap.
-    ///
-    /// The stream is copied to a private temporary file before rendering, because the renderer opens
-    /// the package by path. The copy is bounded by the container limit the readers already apply, the
-    /// directory is created on demand, and the file name carries a GUID so two handler instances never
-    /// share a file. The copy is deleted when the render returns, and a finalizer deletes it when the
-    /// shell initializes the handler and never asks for a bitmap. A stale sweep on Initialize removes
-    /// copies older than a day that no live handler owns any more, so an abandoned handler cannot
-    /// leave payload-sized files in the temp directory for ever.
-    ///
-    /// The bitmap is returned as an HBITMAP that the shell owns and frees with DeleteObject, so it
-    /// must be a copy the handler never touches again. A request with no thumbnail answers S_FALSE
-    /// with a null handle, which is how the shell is told to fall back to the item's icon.
-    /// </summary>
+    /// <summary>Thumbnail handler; stream input is copied to a bounded temp file.</summary>
     [ComVisible(true)]
     [Guid("D747C5A7-2F66-4B7D-8301-8531838E4ED3")]
     [ProgId(ShellGuids.ThumbnailProgId)]
@@ -44,11 +27,7 @@ namespace ApkShellext2.Shell.Native {
         private string selectedPath;
         private string temporaryPath;
 
-        /// <summary>
-        /// Deletes a copy the shell initialized but never rendered. The finalizer is the only caller
-        /// that is not on a thread the shell owns, so it swallows everything: a finalizer that throws
-        /// ends the process.
-        /// </summary>
+        /// <summary>Deletes an unrendered copy; swallows all, a throwing finalizer kills.</summary>
         ~ThumbnailHandlerNative() {
             try {
                 DeleteTemporaryFile();
@@ -115,8 +94,7 @@ namespace ApkShellext2.Shell.Native {
                 if (cx == 0)
                     return HResult.S_FALSE;
 
-                // The shell names the size it wants; anything beyond the icon decode budget is
-                // refused rather than allocating a bitmap of that size.
+                // Sizes beyond the icon decode budget are refused rather than allocated.
                 try {
                     IconDecodeLimits.ValidateRenderTarget(new Size((int)cx, (int)cx), "thumbnail");
                 } catch (InvalidDataException ex) {
@@ -137,17 +115,12 @@ namespace ApkShellext2.Shell.Native {
                 ErrorLog.Error(ModuleName, "GetThumbnail failed for " + Path.GetFileName(selectedPath ?? string.Empty), ex);
                 return HResult.S_FALSE;
             } finally {
-                // The renderer has opened and closed the copy by the time a bitmap exists or the
-                // call has failed; keeping it longer would leave attacker-sized files behind.
+                // Delete the copy now; keeping it would leave attacker-sized files behind.
                 DeleteTemporaryFile();
             }
         }
 
-        /// <summary>
-        /// Reads the declared size without taking the name (STATFLAG_NONAME): no string is allocated,
-        /// so there is nothing to free. A stream that will not answer is copied anyway and the copy
-        /// stops at the limit.
-        /// </summary>
+        /// <summary>Reads the declared size with STATFLAG_NONAME, so no string needs freeing.</summary>
         private static long DeclaredLength(IStream pstream) {
             try {
                 STATSTG stat;
@@ -166,10 +139,7 @@ namespace ApkShellext2.Shell.Native {
             return Path.Combine(directory, "thumb-" + Guid.NewGuid().ToString("N") + ".apk");
         }
 
-        /// <summary>
-        /// Copies at most the container limit. A stream whose declared size lies is stopped at the
-        /// limit as well, so the copy is never unbounded whatever the caller said.
-        /// </summary>
+        /// <summary>Copies at most the container limit, even when the declared size lies.</summary>
         private static int CopyStreamTo(IStream pstream, string path) {
             long total = 0;
             IntPtr read = Marshal.AllocHGlobal(sizeof(int));
@@ -201,11 +171,7 @@ namespace ApkShellext2.Shell.Native {
             }
         }
 
-        /// <summary>
-        /// Deletes the copy and forgets it. Interlocked.Exchange makes the two callers (the render
-        /// path and the finalizer) agree on who deletes, so a path is deleted at most once and a
-        /// second call on the same instance is a no-op that throws nothing.
-        /// </summary>
+        /// <summary>Deletes the copy once; Interlocked.Exchange settles render vs finalizer.</summary>
         private void DeleteTemporaryFile() {
             string path = Interlocked.Exchange(ref temporaryPath, null);
             if (path == null) {
@@ -220,12 +186,7 @@ namespace ApkShellext2.Shell.Native {
             }
         }
 
-        /// <summary>
-        /// Removes copies left behind by handlers that were initialized and never asked for a bitmap
-        /// (the shell may keep such an instance alive, or drop it without a finalizer run). Only files
-        /// older than <see cref="StaleCopyHours"/> hours go: a copy another live instance is still
-        /// rendering is younger than that. Best effort, like the bucket sweep of any cache.
-        /// </summary>
+        /// <summary>Best-effort removal of abandoned copies older than StaleCopyHours.</summary>
         private static void SweepStaleCopies() {
             try {
                 string directory = Path.Combine(Path.GetTempPath(), TemporaryDirectoryName);
@@ -255,10 +216,7 @@ namespace ApkShellext2.Shell.Native {
             }
         }
 
-        /// <summary>
-        /// regasm runs this once for every class it registers. The batch entry point writes every
-        /// handler in the assembly, so one run registers the whole product, not just this class.
-        /// </summary>
+        /// <summary>Called by regasm per class; registers every handler of the assembly.</summary>
         [ComRegisterFunction]
         public static void Register(Type serverType) {
             ShellRegistrar.RegisterFromComRegistration(serverType);

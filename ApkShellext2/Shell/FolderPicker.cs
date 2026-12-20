@@ -3,11 +3,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 
 namespace ApkShellext2.Shell {
-    /// <summary>
-    /// The modern shell folder picker (<c>IFileOpenDialog</c> with
-    /// <c>FOS_PICKFOLDERS</c>). It runs on <see cref="StaUiHost"/>'s STA thread and returns
-    /// the chosen folder, or null when the user cancels.
-    /// </summary>
+    /// <summary>Modern folder picker on the STA thread; returns null when cancelled.</summary>
     internal static class FolderPicker {
         private const int Cancelled = unchecked((int)0x800704C7);
 

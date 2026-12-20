@@ -3,15 +3,10 @@ using System.IO;
 using ApkQuickReader;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// Maps a file extension to the app type it carries, and builds the
-    /// matching reader. This is the single entry point for the shell
-    /// handlers — AppPackageReader itself only defines the reader contract.
-    /// </summary>
+    /// <summary>Maps a file extension to its app type and builds the matching reader.</summary>
     public static class PackageReaderFactory {
         public static AppPackageReader.AppType GetAppType(string path) {
-            // case-insensitive: FOO.APK is still an apk (extension is compared
-            // against lowercase constants below)
+            // Case-insensitive: FOO.APK is still an apk (compared against lowercase constants).
             string suffix = Path.GetExtension(path).ToLowerInvariant();
             if (suffix == AppPackageReader.extAPK)
             {

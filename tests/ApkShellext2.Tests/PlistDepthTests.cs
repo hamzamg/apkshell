@@ -6,17 +6,7 @@ using PlistCS;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// BinaryPlistReader is a hand-written parser fed by attacker data (a plist inside
-    /// an APK), so its recursion has to be bounded by the file, not by the stack. The
-    /// bytes below are assembled by TestSupport/BinaryPlistBuilder because only a
-    /// malformed file can reach these paths - Plist.writeBinary cannot emit them.
-    ///
-    /// Depth accounting: parseBinary(root, 0) enters an array at depth d and parses its
-    /// children with parseBinary(child, d); the array case calls parseBinaryArray(objRef,
-    /// depth + 1), so the value at nesting level k is parsed at depth k. The guard fires
-    /// on depth &gt; 32, which means 32 nested arrays are legal and 33 are not.
-    /// </summary>
+    /// <summary>Bounded recursion of BinaryPlistReader: 32 nested arrays pass, 33 fail.</summary>
     [TestFixture]
     public class PlistDepthTests
     {
@@ -48,8 +38,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void Parses32NestedArraysFromAnXmlPlist()
         {
-            // The XML reader has its own depth budget (MaxXmlPlistDepth); both formats
-            // must accept real files at 32 levels.
+            // The XML reader has its own depth budget; both formats must accept 32 levels.
             object parsed = Plist.readPlist(BuildXmlNestedArrays(32));
             object cursor = parsed;
             for (int level = 0; level < 32; level++)
@@ -88,9 +77,7 @@ namespace ApkShellext2.Tests
 #endif
         public void RejectsASelfReferencingArray_WithoutRecursingForever()
         {
-            // object 0 is an array whose only element is object 0: without the depth
-            // guard this is an infinite recursion and a StackOverflowException, which
-            // would kill explorer.exe (the process hosting this parser)
+            // A self-containing array would overflow the stack and kill explorer.exe without the guard.
             byte[] plist = BinaryPlistBuilder.Build(new List<byte[]> { BinaryPlistBuilder.ArrayObject(0) });
 
             PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.readPlist(plist));
@@ -109,8 +96,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void RejectsAnObjectOffsetOutsideTheObjectTable()
         {
-            // the offset table says object 1 starts past the end of the object table;
-            // the reader must reject the offset instead of slicing outside the file
+            // An offset past the object table must be rejected, not sliced outside the file.
             List<byte[]> objects = new List<byte[]>
             {
                 BinaryPlistBuilder.ArrayObject(1),
@@ -140,9 +126,7 @@ namespace ApkShellext2.Tests
 #endif
         public void RejectsATruncatedFile()
         {
-            // the trailer is read from the last 32 bytes, so cutting the file shifts
-            // whatever guard notices it - what matters is that a truncated file is a
-            // PlistFormatException and not an unbounded walk into the garbage
+            // A truncated file must be a PlistFormatException, not an unbounded walk.
             byte[] complete = BuildNestedArrays(4);
             byte[] truncated = new byte[complete.Length - 10];
             Array.Copy(complete, truncated, truncated.Length);
@@ -163,8 +147,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void RejectsAFileShorterThanItsHeaderAndTrailer()
         {
-            // starts with the binary magic, so it is parsed as a binary plist, but is
-            // far too short to hold the 32-byte trailer
+            // Binary magic but too short for the 32-byte trailer.
             byte[] plist = Encoding.ASCII.GetBytes("bplist00");
             PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.readPlist(plist));
             Assert.That(ex.Message, Does.Contain("shorter than its header and trailer"));

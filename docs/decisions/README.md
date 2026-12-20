@@ -1,0 +1,32 @@
+# Architecture decision records
+
+These are the decisions behind the modern edition, all taken in December 2026.
+Each line is a short English summary. "Owner" marks a decision the project owner made.
+
+| # | Title | Status | Decision |
+|---|-------|--------|----------|
+| ADR-001 | No network in the shell DLL | Accepted | The update check and its settings are removed from the DLL. A manual check may live in the app only. |
+| ADR-002 | `System.IO.Compression` instead of SharpZipLib and Ionic.Zlib | Accepted | Use the built-in `ZipArchive` and `ZLibStream` behind a layer that limits entry size, compression ratio and depth. Works under NativeAOT. |
+| ADR-003 | WebP decoding inside the DLL | Amended, open | The license question is settled: WebP-wrapper is MIT and libwebp is 1.6.0. Still to measure: Windows WIC against libwebp under NativeAOT; keep the simpler one that gives the same pixels. |
+| ADR-004 | Hosting model | Accepted (owner) | H2: icon, thumbnail, info tip and `IExplorerCommand` handlers in one NativeAOT DLL. Preview, classic commands and the app run out of process. See [hosting-spike.md](hosting-spike.md). |
+| ADR-005 | Base of the work | Accepted (owner) | Build on the maintainer fork `nkh0472/apkshellext`, v4.2.0 (`83a7c11`), tagged `baseline-maintainer`, on branch `modernize`. |
+| ADR-006 | Keep the identifiers | Accepted | Same handler CLSIDs, settings key `HKCU\SOFTWARE\ApkShellext2` and value names, for a clean upgrade. |
+| ADR-007 | Where the spike lives | Superseded | The spike was kept in `spikes/hosting`. It is now removed from the tree and kept under the git tag `spike-hosting`. |
+| ADR-008 | Comment rule for inherited code | Superseded | Inherited files were brought in line in 5.0.0; the rule now covers all first-party code. Long explanations moved to `docs/architecture.md`. |
+| ADR-009 | Explorer tests in Windows Sandbox only | Accepted (owner) | Every Explorer registration of the DLL happens inside Windows Sandbox, never on the main machine. |
+| ADR-010 | NativeAOT inventory | Accepted | Parsers, SVG.NET and PlistCS build under NativeAOT without trimming warnings. WinForms is removed from the DLL path, and a few `Marshal`/`Assembly.Location` calls are replaced. |
+| ADR-011 | Core layout and tests | Accepted | `ApkShellext2.Core` links the files of `ApkShellext2/` instead of moving them. Differences stay in `#if NETFULL`. NUnit 5 for the net10 tests. |
+| ADR-012 | No SharpShell; generated COM | Accepted | The DLL uses `[GeneratedComInterface]`, `[GeneratedComClass]` and `StrategyBasedComWrappers`. Commands that need a window move to the app or the CLI. |
+| ADR-013 | IPA icons and `Assets.car` | Accepted | Do not parse `Assets.car`. When the plist icon is small, use `iTunesArtwork@2x` or `iTunesArtwork` from the package root. |
+| ADR-014 | Preview handler | Accepted | `IInitializeWithFile` in `prevhost.exe`, drawn with GDI without WinForms, mirrored for RTL. New CLSID `{3E468362-BB85-4A2C-8045-B7FE66954FDB}`. |
+| ADR-015 | Properties tab or property handler | Proposed | Prefer a property handler (`IPropertyStore`) with system properties over a properties tab. Deferred, because it likely needs machine-wide registration. |
+| ADR-016 | Windows 11 top-level menu | Accepted (owner), updated by ADR-018 and ADR-020 | Classic menu first, top-level menu later. The MSIX package identity now provides the top-level menu, so no sparse package is needed. |
+| ADR-017 | CLI, ADB and QR sharing | Accepted | `apkshellext.exe` with System.CommandLine. ADB through the local `adb.exe` with argument lists. QR sharing with a one-file server on a private LAN address. |
+| ADR-018 | Package the app as MSIX now | Accepted (owner) | The app ships as MSIX with a package identity. Development builds are unsigned. Settings stay in the real HKCU. |
+| ADR-019 | Windows 11 only | Accepted (owner) | Minimum version 10.0.22000, x64. Windows 10 is dropped from the modern edition docs. |
+| ADR-020 | Where Explorer handlers are registered | Accepted (owner) | The package declares thumbnail, preview and the Windows 11 menu. The app offers a per-user option for the icon and info tip handlers, which a package cannot declare. |
+
+## Related
+
+- [hosting-spike.md](hosting-spike.md): the measurements behind ADR-004.
+- [../architecture.md](../architecture.md): how the decisions show up in the code.

@@ -10,28 +10,20 @@ using System.Drawing;
 using ApkQuickReader;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// Read AppxBundle
-    /// </summary>
+    /// <summary>Reads an .appxbundle package.</summary>
     public class AppxBundleReader :AppPackageReader {
         private IArchive zip;
         private AppxReader appxReader= null;
 
         private const string AppxBundleManifestXml = @"AppxMetadata/AppxBundleManifest.xml";
         private const string ElemIdentity = @"Identity";
-        //private const string ElemProperties = @"Properties";
-        //private const string ElemDisplayName = @"DisplayName";
         private const string ElemPackage = @"Package";
-        //private const string AttrVersion = @"Version";
         private const string AttrName = @"Name";
-        //private const string AttrPublisher = @"Publisher";
         private const string AttrType = @"Type";
         private const string ValApplication = @"application";
         private const string AttrFileName = @"FileName";
 
-        // the manifest, its package list and the file names it points at all come
-        // from the bundle: keep each of them small enough that a malformed bundle
-        // cannot turn an explorer thumbnail request into unbounded work
+        // Caps keep a malformed bundle from turning a thumbnail request into unbounded work
         private const long MaxAppxBundleManifestBytes = 16L * 1024 * 1024;
         private const int MaxAppxBundleManifestPackages = 4096;
         private const int MaxAppxBundleFileNameLength = 1024;
@@ -43,7 +35,7 @@ namespace ApkShellext2 {
 
         public AppxBundleReader(string path) {
             FileName = path;
-            // FileShare.Delete so Explorer can delete/rename the package while handlers are alive (kkguo/apkshellext#103)
+            // FileShare.Delete lets Explorer delete/rename the package while handlers are alive (#103)
             openFile(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
         }
 
@@ -54,11 +46,7 @@ namespace ApkShellext2 {
             if (en == null)
                 throw new EntryPointNotFoundException("cannot find " + AppxBundleManifestXml);
 
-            // the central directory declares the uncompressed size, so an oversized
-            // manifest is rejected before it is inflated at all. A manifest that only
-            // carries the 0xFFFFFFFF sentinel has no usable declared size
-            // (SafeArchive.DeclaredLength returns -1); the bounded read below still
-            // enforces the cap byte by byte.
+            // Reject an oversized declared size early; a -1 sentinel still hits the bounded read cap below
             if (zip.DeclaredLength(en) > MaxAppxBundleManifestBytes)
                 throw new InvalidDataException(AppxBundleManifestXml + " declares " + en.Length + " bytes, over the "
                     + MaxAppxBundleManifestBytes + "-byte limit");
@@ -69,9 +57,7 @@ namespace ApkShellext2 {
                 reader.ReadToFollowing(ElemIdentity);
                 reader.MoveToAttribute(AttrName);
 
-                // ReadToFollowing returns false at EOF; a manifest whose Package
-                // elements never carry Type="application" used to spin here forever,
-                // so the scan is driven by the return value and stops at EOF
+                // Loop is driven by ReadToFollowing's return so a manifest with no application package ends at EOF
                 int packages = 0;
                 while (true) {
                     if (!reader.ReadToFollowing(ElemPackage))
@@ -98,8 +84,7 @@ namespace ApkShellext2 {
 
             en = zip.GetEntry(appxFileName);
             if (en == null) {
-                // newer Store bundles are packed with percent-encoded entry names
-                // ("Bluetooth Audio…" → "Bluetooth%20Audio…") while the manifest keeps raw names
+                // Newer Store bundles percent-encode entry names while the manifest keeps raw names
                 string encoded = Uri.EscapeDataString(appxFileName);
                 foreach (IArchiveEntry cand in zip.Entries) {
                     if (zip.IsFile(cand) && (cand.FullName == encoded || cand.FullName == appxFileName.Replace(" ", "%20"))) {
@@ -111,8 +96,7 @@ namespace ApkShellext2 {
             if (en == null)
                 throw new EntryPointNotFoundException("cannot find appx " + appxFileName);
 
-            // the nested appx must be a seekable stream for ZipArchive, so it is
-            // buffered through the bounded read (declared sizes are not trusted)
+            // ZipArchive needs a seekable stream, so the nested appx is buffered via the bounded read
             byte[] appxBytes = zip.ReadEntryBounded(en, SafeArchive.MAX_NESTED_CONTAINER, "appx " + en.FullName);
             appxReader = new AppxReader(new MemoryStream(appxBytes, 0, appxBytes.Length, false, false));
         }

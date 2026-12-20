@@ -11,12 +11,7 @@ namespace ApkShellext2 {
         public override void Write(string message) { DbgLog.W("TRACE " + message); }
     }
 
-    /// <summary>
-    /// File diagnostic log for debugging handler runs inside host processes
-    /// (explorer.exe) where Trace/EventLog output is not visible.
-    /// Enabled by registry: HKCU\Software\ApkShellext2 /v DebugLog /t REG_SZ /d True
-    /// Log file: %PUBLIC%\apkshellext-dbg.log
-    /// </summary>
+    /// <summary>File debug log for host processes; enabled by HKCU DebugLog=True.</summary>
     internal static class DbgLog {
         private static readonly object _lock = new object();
         private static readonly string _path =
@@ -30,10 +25,7 @@ namespace ApkShellext2 {
             catch { _proc = "?"; }
             if (_enabled == true) {
 #if DEBUG
-                // Hijacking the process-wide Trace/Debug listeners is a DEBUG-only diagnostic:
-                // a release shell extension must not rewrite the host's (explorer's) listeners.
-                // Debug.Listeners additionally does not exist on CoreCLR — referencing it
-                // statically threw MissingMethodException from this cctor in pwsh7 harness runs.
+                // DEBUG-only: release builds must not touch explorer's listeners; CoreCLR lacks Debug.Listeners.
                 try {
                     System.Diagnostics.Trace.Listeners.Clear();
                     System.Diagnostics.Trace.Listeners.Add(new TraceToFileListener());
@@ -104,7 +96,7 @@ namespace ApkShellext2 {
 
         private static int _seq;
 
-        /// <summary>Save an intermediate text artifact (translated SVG) for host-vs-harness diffing.</summary>
+        /// <summary>Saves an intermediate text artifact (translated SVG) for diffing.</summary>
         public static void DumpText(string text, string tag) {
             if (_enabled != true || string.IsNullOrEmpty(text)) return;
             try {
@@ -118,7 +110,7 @@ namespace ApkShellext2 {
             } catch { }
         }
 
-        /// <summary>Save the exact bitmap a handler returns, so out-of-proc renders can be inspected.</summary>
+        /// <summary>Saves the exact bitmap a handler returns for out-of-proc inspection.</summary>
         public static void Dump(System.Drawing.Bitmap b, string tag) {
             if (_enabled != true || b == null) return;
             try {

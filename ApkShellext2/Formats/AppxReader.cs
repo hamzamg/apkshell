@@ -12,12 +12,8 @@ using System.Text.RegularExpressions;
 using ApkQuickReader;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// 
-    /// </summary>
     public class AppxReader : AppPackageReader {
         private const string AppxManifestXml = @"AppxManifest.xml";
-        //private const string elemPackage = @"Package";
         private const string elemIdentity = @"Identity";
         private const string elemProperties = @"Properties";
         private const string elemDisplayName = @"DisplayName";
@@ -66,8 +62,7 @@ namespace ApkShellext2 {
 
         public AppxReader(string path) {
             FileName = path;
-            // open with FileShare.Delete so Explorer can delete/rename the package while handlers are alive (kkguo/apkshellext#103);
-            // the archive owns the stream (SafeArchive.Open passes leaveOpen:false), Dispose closes it
+            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
             zip = SafeArchive.Open(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
             Extract();
         }
@@ -150,9 +145,7 @@ namespace ApkShellext2 {
             get {
                 if (logos.Count == 0)
                     throw new Exception("Cannot find logo path");
-                // The manifest logo (and its scale-qualified variants) is one source in
-                // the shared chain; a missing file still throws the legacy exception so
-                // the shell keeps drawing its default icon.
+                // The manifest logo is one chain source; a missing file still throws so the shell keeps its icon.
                 IconRequest request = new IconRequest(new Size(0, 0), zip) {
                     Reader = IconReaderKind.Appx,
                     Lookup = IconLookupKind.ManifestLogo,

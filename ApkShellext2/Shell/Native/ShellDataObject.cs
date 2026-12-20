@@ -5,16 +5,11 @@ using ApkShellext2.Interop;
 using ComTypes = System.Runtime.InteropServices.ComTypes;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// Reads the file list the shell attached to <c>IShellExtInit.Initialize</c>. The selection
-    /// arrives as a COM data object carrying <c>CF_HDROP</c>; this reads it through the managed
-    /// data object view and always releases the storage medium, because the shell hands the
-    /// object over only for the duration of the call.
-    /// </summary>
+    /// <summary>Reads the CF_HDROP file list and always releases the storage medium.</summary>
     internal static class ShellDataObject {
         private const uint AllFiles = 0xFFFFFFFF;
 
-        /// <summary>Absolute paths in the order the shell listed them; empty when there is no <c>CF_HDROP</c>.</summary>
+        /// <summary>Absolute paths in shell order; empty when there is no CF_HDROP.</summary>
         internal static string[] ReadFilePaths(IntPtr pDataObj) {
             if (pDataObj == IntPtr.Zero) return new string[0];
             var data = Marshal.GetObjectForIUnknown(pDataObj) as ComTypes.IDataObject;

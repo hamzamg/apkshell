@@ -8,21 +8,11 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins the hand-written COM interop against the layouts shell32 and explorer actually call.
-    ///
-    /// The declarations in ApkShellext2.Interop are deliberately flat single interfaces with
-    /// every method marked [PreserveSig], because the CLR orders derived interface methods
-    /// before base interface methods in a vtable: a declaration that mirrors the COM inheritance
-    /// chain puts HandleMenuMsg2 two slots too early and explorer calls into the wrong method
-    /// These tests fail as soon as a slot, an IID, a [PreserveSig] or a structure
-    /// size drifts, before any handler is wired to the interface.
-    /// </summary>
+    /// <summary>Fails when a flat interop slot, IID, PreserveSig or struct size drifts.</summary>
     [TestFixture]
     internal sealed class InteropLayoutTests
     {
-        // The published IIDs from shlobj_core.h / shobjidl_core.h. Hard-coded on purpose: a
-        // typo in a [Guid] attribute must fail the test, not silently agree with itself.
+        // Published IIDs, hard-coded so a [Guid] typo fails instead of agreeing with itself.
         private static readonly Dictionary<string, Guid> s_expectedIids = new Dictionary<string, Guid>
         {
             { "IContextMenuFlat", new Guid("000214e4-0000-0000-c000-000000000046") },
@@ -40,8 +30,7 @@ namespace ApkShellext2.Tests
             { "IClassFactoryFlat", new Guid("00000001-0000-0000-c000-000000000046") }
         };
 
-        // x86 / x64 sizes measured with Marshal.SizeOf in the shipping build; the
-        // structures use the natural Win32 alignment, so no [StructLayout(Pack = ...)].
+        // x86/x64 sizes from Marshal.SizeOf; natural Win32 alignment, so no Pack.
         private static readonly Dictionary<string, int[]> s_expectedStructSizes = new Dictionary<string, int[]>
         {
             { "POINT", new[] { 8, 8 } },

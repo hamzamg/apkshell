@@ -1,23 +1,12 @@
 using System.Runtime.InteropServices;
 
 namespace ApkShellext2.Interop {
-    /// <summary>
-    /// <c>IQueryInfo</c> (shlobj_core.h), flat declaration.
-    /// Vtable: slot 3 <c>GetInfoTip</c>, slot 4 <c>GetInfoFlags</c>.
-    /// </summary>
-    /// <remarks>
-    /// Slot numbers follow the shlobj_core.h vtable. The IID doubles as the registry slot name
-    /// (<c>ShellEx\{00021500-...}</c>) that makes the shell load an info tip handler.
-    /// </remarks>
+    /// <summary>Flat IQueryInfo: slot 3 GetInfoTip, slot 4 GetInfoFlags.</summary>
     [ComImport]
     [Guid("00021500-0000-0000-c000-000000000046")]
     [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     internal interface IQueryInfoFlat {
-        /// <summary>
-        /// Returns the tooltip text. The string is allocated by the implementation with
-        /// <c>CoTaskMemAlloc</c> (the <c>LPWStr</c> marshaller here frees it), and the shell only
-        /// asks for it when the user hovers the item.
-        /// </summary>
+        /// <summary>Returns the tooltip text, allocated with CoTaskMemAlloc.</summary>
         [PreserveSig]
         int GetInfoTip(QITIPF dwFlags, [MarshalAs(UnmanagedType.LPWStr)] out string ppwszTip);
 

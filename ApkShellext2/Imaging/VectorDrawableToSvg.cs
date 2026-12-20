@@ -6,21 +6,12 @@ using System.Xml;
 
 namespace ApkQuickReader
 {
-    /// <summary>
-    /// Translates an Android VectorDrawable DOM into SVG markup so the vendored
-    /// Svg.NET renderer (already used for .svg icons) draws groups, transforms,
-    /// gradients and clip paths instead of the hand-rolled GDI+ walker. Android's
-    /// VectorDrawable language is a subset of SVG; this class only maps elements
-    /// and resolves color / gradient references ("#AARRGGBB", decimal colors,
-    /// "res/x.xml" gradient files, nested vector / selector color indirection).
-    /// Anything it cannot map throws — the caller then falls back to the legacy
-    /// GDI+ pipeline.
-    /// </summary>
+    /// <summary>Translates a VectorDrawable to SVG for Svg.NET; throws so callers use GDI+.</summary>
     internal static class VectorDrawableToSvg
     {
         sealed class Ctx
         {
-            public Func<string, XmlDocument> Load;      // load res/*.xml reference
+            public Func<string, XmlDocument> Load;      // loads a res xml reference
             public StringBuilder Defs = new StringBuilder();
             public Dictionary<string, string> PaintCache = new Dictionary<string, string>();
             public int NextId;
@@ -48,8 +39,7 @@ namespace ApkQuickReader
 
         static void EmitChildren(StringBuilder sb, Ctx ctx, XmlElement parent, int depth)
         {
-            // hostile packages can nest <group> thousands deep; without a cap
-            // this recursion stack-overflows (uncatchable) and kills explorer
+            // Hostile packages nest <group> thousands deep; uncapped recursion overflows explorer's stack.
             if (depth > 128) throw new Exception("group nesting too deep");
             // <clip-path> children of <group> clip all siblings of the same group
             string clipId = null;
@@ -195,7 +185,7 @@ namespace ApkQuickReader
             return string.Format(CultureInfo.InvariantCulture, "#{0:x2}{1:x2}{2:x2}", c.R, c.G, c.B);
         }
 
-        /// <summary>color of a selector item / vector first path / shape solid / <color>.</summary>
+        /// <summary>color of a selector item / vector first path / shape solid / &lt;color&gt;.</summary>
         static string IndirectColor(XmlElement root, Ctx ctx)
         {
             if (root.LocalName == "selector")
@@ -304,15 +294,7 @@ namespace ApkQuickReader
             return id;
         }
 
-        /// <summary>
-        /// Framework colors (package 0x0106) live in android.jar, not in the APK, so
-        /// the resource decoder falls back to the raw-id form "(0x0106000b)". The
-        /// public android.R.color ids are frozen constants (verified against AOSP
-        /// core/res/res/values/public.xml + Mono.Android bindings); the entries with
-        /// literal hex values in the platform color resources are tabled here so a
-        /// vector fill like @android:color/white renders instead of throwing.
-        /// Unknown ids keep throwing so callers fall back instead of guessing.
-        /// </summary>
+        /// <summary>Frozen android.R.color ids (0x0106) mapped to hex; unknown ids still throw.</summary>
         internal static class FrameworkColors
         {
             static readonly Dictionary<uint, uint> IdToArgb = new Dictionary<uint, uint>

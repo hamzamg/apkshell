@@ -2,10 +2,7 @@ using System;
 using System.Collections.Generic;
 
 namespace ApkShellext2.Shell.Commands {
-    /// <summary>
-    /// One node of the context menu: a leaf command, a submenu parent or a separator.
-    /// The node is immutable once the catalog has built it; the UI layers only read it.
-    /// </summary>
+    /// <summary>Immutable context menu node: leaf command, submenu parent or separator.</summary>
     public sealed class CommandItem {
         private static readonly CommandItem[] NoChildren = new CommandItem[0];
 

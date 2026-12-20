@@ -5,13 +5,7 @@ using System.Runtime.InteropServices;
 using ApkShellext2.Shell.Commands;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// Turns the model's icon tokens into menu bitmaps. <c>hbmpItem</c> is an owned handle: the
-    /// menu stores the raw value and the shell may draw it after the handler returned, so a
-    /// bitmap created for one menu cannot be freed when that call ends. The handles are therefore
-    /// cached per command and size for the life of the process, and the cache is bounded so an
-    /// unusual selection set cannot grow GDI usage without limit.
-    /// </summary>
+    /// <summary>Menu bitmaps per icon token, cached for the process (shell owns raw handles).</summary>
     internal static class NativeMenuIcons {
         private const int SmCxSmallIcon = 0x0031;
         private const int MaxCachedHandles = 128;
@@ -20,11 +14,7 @@ namespace ApkShellext2.Shell.Native {
         private static readonly Dictionary<string, IntPtr> Cache = new Dictionary<string, IntPtr>(StringComparer.Ordinal);
         private static readonly Queue<string> CacheOrder = new Queue<string>();
 
-        /// <summary>
-        /// Edge length of a menu image in pixels. Items the shell fills in itself use the
-        /// small-icon metric, so a bitmap of that size keeps the rows the same height as the
-        /// rest of the menu. The value already includes the system DPI scaling.
-        /// </summary>
+        /// <summary>Menu image edge in pixels: the DPI-scaled small-icon metric.</summary>
         internal static int ImageSize {
             get {
                 int size = GetSystemMetrics(SmCxSmallIcon);
@@ -33,7 +23,7 @@ namespace ApkShellext2.Shell.Native {
             }
         }
 
-        /// <summary>HBITMAP for the icon token, or <see cref="IntPtr.Zero"/> when the item has no image.</summary>
+        /// <summary>HBITMAP for the icon token, or IntPtr.Zero when the item has no image.</summary>
         internal static IntPtr Get(CommandIcon icon, int size, IReadOnlyList<string> selectedPaths) {
             if (icon == CommandIcon.None || size <= 0) return IntPtr.Zero;
             string key = BuildKey(icon, size, selectedPaths);

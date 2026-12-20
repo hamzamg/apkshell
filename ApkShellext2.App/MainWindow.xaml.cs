@@ -16,6 +16,7 @@ public sealed partial class MainWindow : Window {
         SetTitleBar(TitleBarArea);
         Root.FlowDirection = Localization.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         AppWindow.Resize(new Windows.Graphics.SizeInt32(1100, 760));
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "AppIcon.ico"));
         Nav.SelectedItem = Nav.MenuItems[0];
     }
 

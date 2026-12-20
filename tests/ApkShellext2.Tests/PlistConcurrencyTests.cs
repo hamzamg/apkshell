@@ -10,17 +10,7 @@ using PlistCS;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins thread safety of the binary plist reader: readBinary creates a
-    /// BinaryPlistReader per call, so concurrent reads cannot share working state.
-    /// This test parses two different plists from 8 threads and demands that every
-    /// result matches its single-threaded reference, which fails immediately if
-    /// shared state is reintroduced.
-    ///
-    /// The fixtures are built with Plist.writeBinary single-threaded on purpose:
-    /// the *writer* still keeps static state (by design, it is not hot), so building
-    /// fixtures concurrently would test the wrong thing.
-    /// </summary>
+    /// <summary>Concurrent plist reads from 8 threads must match single-threaded results.</summary>
     [TestFixture]
     public class PlistConcurrencyTests
     {
@@ -114,10 +104,7 @@ namespace ApkShellext2.Tests
             };
         }
 
-        /// <summary>
-        /// Stable, order-independent rendering of a parsed plist, so two results can
-        /// be compared without depending on Dictionary enumeration order.
-        /// </summary>
+        /// <summary>Order-independent rendering of a parsed plist for comparison.</summary>
         private static string Describe(object value)
         {
             StringBuilder builder = new StringBuilder();

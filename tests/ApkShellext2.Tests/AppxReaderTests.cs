@@ -5,11 +5,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// AppxReader: the plain-.appx path. These tests pin the manifest parse and the
-    /// bounded manifest read that keeps a malformed package from inflating an
-    /// arbitrary amount of XML into the shell process.
-    /// </summary>
+    /// <summary>AppxReader: pins the manifest parse and the bounded manifest read.</summary>
     [TestFixture]
     public class AppxReaderTests
     {
@@ -58,10 +54,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ManifestOver128MiBIsRejectedByTheBoundedRead()
         {
-            // MAX_MANIFEST is 128 MiB. A deflate bomb keeps the fixture small on disk
-            // while the reader still has to walk past the 128 MiB cap byte by byte;
-            // the point is that it stops there instead of handing the whole thing to
-            // XmlDocument.
+            // A deflate bomb past the 128 MiB MAX_MANIFEST cap: the reader must stop at the cap.
             const int declared = 129 * 1024 * 1024;
             byte[] bomb = new byte[declared];
             byte[] package = ZipBuilder.Build(new ZipBuilder.EntrySpec

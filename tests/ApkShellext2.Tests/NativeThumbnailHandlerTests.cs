@@ -12,12 +12,7 @@ using STATSTG = System.Runtime.InteropServices.ComTypes.STATSTG;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Drives the native thumbnail handler the way the shell does: IInitializeWithFile with the
-    /// item path, then IThumbnailProvider for the size the view asks for. Every bitmap is compared
-    /// pixel for pixel with the same package rendered through the shared pipeline, so a handler
-    /// that resized twice, ignored the requested size or drew an overlay by accident fails.
-    /// </summary>
+    /// <summary>Drives the thumbnail handler like the shell; compares pixels.</summary>
     [TestFixture]
     public class NativeThumbnailHandlerTests
     {
@@ -48,11 +43,7 @@ namespace ApkShellext2.Tests
             ApkShellext2.Utility.Localize();
         }
 
-        /// <summary>
-        /// The colour channels of every pixel. A GDI+ bitmap handed to the shell travels as an
-        /// HBITMAP, which has no alpha channel, so comparing alpha would compare the transport
-        /// rather than the image; the handler states the alpha type separately.
-        /// </summary>
+        /// <summary>RGB channels only: an HBITMAP has no alpha channel.</summary>
         private static byte[] RgbPixels(Bitmap bitmap)
         {
             Rectangle bounds = new Rectangle(0, 0, bitmap.Width, bitmap.Height);
@@ -77,11 +68,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// A bitmap handed to the shell travels as an HBITMAP, which has no alpha channel: GDI+
-        /// composites it over a grey background on the way out. Running the expectation through
-        /// the same transport compares the image, not the transport.
-        /// </summary>
+        /// <summary>Round-trips through the alpha-less HBITMAP transport the shell uses.</summary>
         private static Bitmap AsTheShellWouldSeeIt(Bitmap source)
         {
             IntPtr hbitmap = source.GetHbitmap();
@@ -95,7 +82,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>The package icon at the requested size, rendered independently of the handler.</summary>
+        /// <summary>The package icon at the requested size, rendered without the handler.</summary>
         private static Bitmap Expected(string path, int size)
         {
             using (Stream stream = File.OpenRead(path))
@@ -124,12 +111,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// The checked-in Spectroid slices carry only the manifest and the resource table, so the
-        /// icon they reference does not exist. A thumbnail needs the drawable itself, therefore
-        /// this package pairs the same real tables with real PNGs under the density names the
-        /// table points at.
-        /// </summary>
+        /// <summary>Real Spectroid tables plus real PNGs at the referenced density names.</summary>
         private static string ThumbnailApkPath()
         {
             string path = Path.Combine(MenuFixtures.Directory, "with-icon.apk");
@@ -155,11 +137,7 @@ namespace ApkShellext2.Tests
             return handler;
         }
 
-        /// <summary>
-        /// The copy a stream initialization makes: one GUID-named file in a dedicated directory under
-        /// %TEMP%, gone again once the render has run (success or failure). The directory and the
-        /// prefix are part of the contract with the shell and with the cleanup, so the test pins them.
-        /// </summary>
+        /// <summary>The GUID-named %TEMP% copy a stream init makes; must be gone after render.</summary>
         private static string[] TemporaryThumbnails()
         {
             string directory = Path.Combine(Path.GetTempPath(), "ApkShellext2");
@@ -174,11 +152,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// A managed IStream for tests: the declared length is what Stat answers and Read counts the
-        /// calls, so a handler that trusts the size instead of reading the buffer is visible here.
-        /// This is not an RCW, so it must never be released with Marshal.ReleaseComObject.
-        /// </summary>
+        /// <summary>Test IStream counting reads; not an RCW, never ReleaseComObject it.</summary>
         private sealed class DeclaredStream : IStream
         {
             private readonly long declared;
@@ -441,8 +415,7 @@ namespace ApkShellext2.Tests
                 Assert.That(handler.Initialize(stream, 0), Is.EqualTo(S_OK));
                 Assert.That(TemporaryThumbnails(), Has.Length.EqualTo(1));
 
-                // The render path and the finalizer may both reach the delete; whichever runs second
-                // must find nothing to delete and stay silent.
+                // Render path and finalizer may both delete; the second must stay silent.
                 MethodInfo delete = typeof(ThumbnailHandlerNative).GetMethod(
                     "DeleteTemporaryFile", BindingFlags.Instance | BindingFlags.NonPublic);
                 Assert.That(delete, Is.Not.Null, "DeleteTemporaryFile is the one place the handler deletes its copy");

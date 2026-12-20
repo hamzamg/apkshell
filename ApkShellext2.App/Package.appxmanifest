@@ -11,7 +11,7 @@
   IgnorableNamespaces="uap rescap com desktop2 desktop4 desktop5 virtualization">
 
   <!-- Publisher must match the signing certificate chosen in phase 8. -->
-  <Identity Name="ApkShellext2" Publisher="CN=ApkShellext2 Development" Version="4.2.0.0" />
+  <Identity Name="ApkShellext2" Publisher="CN=ApkShellext2 Development" Version="5.0.0.0" />
 
   <Properties>
     <DisplayName>ApkShellext2</DisplayName>

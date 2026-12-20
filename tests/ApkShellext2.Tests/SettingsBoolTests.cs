@@ -6,11 +6,7 @@ using ApkShellext2;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Every feature switch goes through <see cref="Utility.GetSettingBool"/>. These cases pin the
-    /// forms a value can arrive in: the text an installer writes, the DWORD a hand edit or an
-    /// older build leaves behind, and the values this code does not recognise.
-    /// </summary>
+    /// <summary>Pins GetSettingBool for installer text, DWORD and unrecognised values.</summary>
     [TestFixture]
     public class SettingsBoolTests
     {

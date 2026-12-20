@@ -7,47 +7,9 @@ using ApkShellext2.Interop;
 using Microsoft.Win32;
 
 namespace ApkShellext2.Registration {
-    /// <summary>
-    /// The registrar: one idempotent, symmetric implementation of what <c>regasm /codebase</c> and a
-    /// <c>ComRegisterFunction</c> hook would otherwise write and remove.
-    ///
-    /// What one <see cref="Register"/> writes, in both class roots (the 64 bit view and its
-    /// <c>Wow6432Node</c> mirror):
-    /// <list type="number">
-    /// <item>the four COM servers - <c>CLSID\{guid}</c> with <c>InprocServer32</c>, the version
-    /// subkey, <c>ProgId</c>, <c>Implemented Categories</c>, and the <c>&lt;ProgID&gt;</c> key with its
-    /// <c>CLSID</c> subkey - in the exact shape regasm produces, which
-    /// <c>RegistrationTests</c> pins;</item>
-    /// <item>the eight file associations, on the file class each extension points at;</item>
-    /// <item>the <c>DefaultIcon</c> value with a one time backup of the previous icon;</item>
-    /// <item>on a Windows 11 22H2+ host, <c>ExplorerCommandHandler</c> on the classes that received a
-    /// context menu slot.</item>
-    /// </list>
-    /// It also retires what an install of the first generation handlers left behind - the old class
-    /// key, its class id and the <c>Approved</c> entry that keeps the dead handler enabled - and
-    /// unblocks the four CLSIDs in all three <c>Shell Extensions\Blocked</c> lists; for the machine
-    /// scope it approves them in the 64 bit <c>Approved</c> list, because a blocked CLSID would
-    /// silently disable the freshly registered handlers.
-    ///
-    /// <see cref="Unregister"/> removes exactly that, and only where the values still belong to us.
-    /// It does not run the installers' whole registry sweep: <c>install*.bat</c> and
-    /// <c>uninstall*.bat</c> keep their own logic.
-    /// </summary>
+    /// <summary>Idempotent, symmetric replacement for regasm /codebase registration.</summary>
     internal static class ShellRegistrar {
-        /// <summary>
-        /// Registers the four handlers and the eight associations. Safe to run repeatedly: a second
-        /// run writes the same values and, importantly, does not replace the <c>DefaultIcon</c> backup.
-        /// </summary>
-        /// <param name="scope">
-        /// <see cref="RegistrationScope.Machine"/> writes HKLM (64 bit and 32 bit views) and the
-        /// <c>Approved</c> list; <see cref="RegistrationScope.User"/> writes HKCU (64 bit view plus its
-        /// <c>Wow6432Node</c> mirror). The scope also decides whether <c>Approved</c> is written even
-        /// when <paramref name="options"/> supplies a different target.
-        /// </param>
-        /// <param name="dllPath">The built <c>ApkShellext2.dll</c>; its assembly name and path become the
-        /// registration's <c>Assembly</c> and <c>CodeBase</c> values.</param>
-        /// <param name="options">Target and Windows 11 gate overrides; null means
-        /// <see cref="RegistrationOptions.ForScope"/>.</param>
+        /// <summary>Registers the handlers and associations; safe to run repeatedly.</summary>
         internal static RegistrationReport Register(RegistrationScope scope, string dllPath, RegistrationOptions options = null) {
             if (string.IsNullOrEmpty(dllPath)) {
                 throw new ArgumentException("The path of the built ApkShellext2.dll is required.", nameof(dllPath));
@@ -72,9 +34,7 @@ namespace ApkShellext2.Registration {
 
             foreach (string classRoot in effective.Target.ClassRoots()) {
                 WriteServerRegistration(writer, classRoot, assemblyFullName, version.ToString(), codeBase, report);
-                //  The modern verb is written below, by the association pass, and only for a build
-                //  that reads it. Its server block is written first so the verb the shell reads can
-                //  never point at a class that this run has not registered yet.
+                // The server block is written before the verb so the verb never points at a missing class.
                 if (effective.ShouldRegisterExplorerCommand) {
                     WriteServerRegistration(writer, classRoot, ShellGuids.ExplorerCommandClsid,
                                             ShellGuids.ExplorerCommandClassName, null,
@@ -94,10 +54,7 @@ namespace ApkShellext2.Registration {
             return report;
         }
 
-        /// <summary>
-        /// Removes the COM servers and the associations this registrar writes. Slots, icons and
-        /// <c>ExplorerCommandHandler</c> values that point at somebody else's CLSID are left alone.
-        /// </summary>
+        /// <summary>Removes our servers and associations; foreign CLSID values are left alone.</summary>
         internal static RegistrationReport Unregister(RegistrationScope scope, RegistrationOptions options = null) {
             RegistrationOptions effective = options ?? RegistrationOptions.ForScope(scope);
             RegistryWriter writer = new RegistryWriter(effective.Target.Hive, effective.Target.View);
@@ -116,38 +73,21 @@ namespace ApkShellext2.Registration {
             return report;
         }
 
-        //  -------------------------------------------------------------------------------------
-        //  Assembly-level entry points and the regasm hooks
-        //  -------------------------------------------------------------------------------------
+        // Assembly-level entry points and the regasm hooks
 
-        /// <summary>
-        /// Registers every handler in <paramref name="assembly"/>, the way one
-        /// <c>regasm</c> run registers every class in it.
-        /// </summary>
+        /// <summary>Registers every handler in the assembly, like one regasm run.</summary>
         internal static RegistrationReport RegisterAssembly(RegistrationScope scope, Assembly assembly, RegistrationOptions options = null) {
             return Register(scope, AssemblyPathOf(assembly), options);
         }
 
-        /// <summary>
-        /// Removes what <see cref="RegisterAssembly"/> wrote.
-        /// </summary>
+        /// <summary>Removes what <see cref="RegisterAssembly"/> wrote.</summary>
         internal static RegistrationReport UnregisterAssembly(RegistrationScope scope, Assembly assembly, RegistrationOptions options = null) {
-            // Unregister deletes keys, it never resolves anything from the file, so an assembly
-            // that has already been replaced by a newer build still unregisters cleanly.
+            // Unregister never reads the file, so a replaced assembly still unregisters cleanly.
             AssemblyPathOf(assembly);
             return Unregister(scope, options);
         }
 
-        /// <summary>
-        /// The body of the handlers' <c>[ComRegisterFunction]</c>. regasm runs the hook only when it
-        /// writes the registry itself; <c>/regfile</c> generates a file and never calls it, which is
-        /// what the per-user installer relies on. A regasm run registers into HKCR, i.e. the machine
-        /// hive, so the associations go next to the server registration regasm just wrote.
-        ///
-        /// regasm calls the hook once per class in the assembly, so this batch runs several times per
-        /// install. That is deliberate: registration is idempotent and tested to be, and a
-        /// process-wide "already ran" flag would be state nobody can reset between test cases.
-        /// </summary>
+        /// <summary>Body of [ComRegisterFunction]; runs once per class and is idempotent.</summary>
         internal static void RegisterFromComRegistration(Type serverType) {
             if (serverType == null) {
                 throw new ArgumentNullException(nameof(serverType));
@@ -155,10 +95,7 @@ namespace ApkShellext2.Registration {
             RegisterAssembly(RegistrationScope.Machine, serverType.Assembly);
         }
 
-        /// <summary>
-        /// The body of the handlers' <c>[ComUnregisterFunction]</c>, mirroring
-        /// <see cref="RegisterFromComRegistration"/>.
-        /// </summary>
+        /// <summary>Body of [ComUnregisterFunction], mirroring registration.</summary>
         internal static void UnregisterFromComUnregistration(Type serverType) {
             if (serverType == null) {
                 throw new ArgumentNullException(nameof(serverType));
@@ -174,8 +111,7 @@ namespace ApkShellext2.Registration {
             try {
                 location = assembly.Location;
             } catch (NotSupportedException) {
-                // A dynamic assembly has no file, and its Location getter throws instead of
-                // returning an empty string.
+                // A dynamic assembly has no file, and its Location getter throws.
                 location = null;
             }
             if (string.IsNullOrEmpty(location)) {
@@ -184,31 +120,15 @@ namespace ApkShellext2.Registration {
             return location;
         }
 
-        //  -------------------------------------------------------------------------------------
-        //  COM server registration (the regasm /codebase shape)
-        //  -------------------------------------------------------------------------------------
+        // Leftovers of the first generation install
 
-        //  -------------------------------------------------------------------------------------
-        //  Leftovers of the first generation install
-        //  -------------------------------------------------------------------------------------
-
-        /// <summary>
-        /// Retires the class key, class id and <c>Approved</c> entry that an install of the first
-        /// generation handlers left behind. The class id those handlers registered is dead, but the
-        /// shell keeps offering the handler for <c>.apk</c> files for as long as the class key still
-        /// resolves, and no step of the registration below ever touches these keys: the install is the
-        /// only place that can remove them. A clean machine has none of them, so the pass writes
-        /// nothing there. A hive this process may not write leaves the registration itself intact -
-        /// the leftovers are cosmetic next to a missing handler - so a failure is logged, not thrown.
-        /// </summary>
+        /// <summary>Retires first-generation leftovers; failures are logged, not thrown.</summary>
         private static void RemoveLegacyInstallation(RegistryWriter writer, RegistryTarget target, RegistrationReport report) {
             try {
                 HashSet<string> classIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (string classRoot in target.ClassRoots()) {
                     string classKey = classRoot + "\\" + ShellGuids.LegacyHandlerClassName;
-                    // The class id is read before the key holding it is deleted; the reading works the
-                    // same on a key that is about to go away as on one that is shared with something
-                    // else, and an old install may have written it under either class root.
+                    // Read the class id before deleting its key; old installs used either class root.
                     string classId = writer.GetDefaultValue(classKey + "\\" + ShellGuids.ClsidKey);
                     if (!string.IsNullOrEmpty(classId)) {
                         classIds.Add(classId);
@@ -227,9 +147,7 @@ namespace ApkShellext2.Registration {
                             report.AddKey(classIdKey);
                         }
                     }
-                    // The shell lists approved handlers as values, but at least one early installer
-                    // wrote the class id as a subkey here; remove both shapes so the dead class id
-                    // cannot keep the handler enabled.
+                    // Some installers wrote the class id as a subkey: remove both shapes.
                     if (writer.DeleteValue(target.ApprovedPath, classId)) {
                         report.AddKey(target.ApprovedPath);
                     }
@@ -255,22 +173,14 @@ namespace ApkShellext2.Registration {
             }
         }
 
-        /// <summary>
-        /// Writes one server block in the shape regasm produces for <c>/codebase</c>:
-        /// <c>CLSID\{clsid}</c> with the class name, <c>InprocServer32</c> pointing at mscoree.dll,
-        /// the version subkey mscoree resolves the assembly from, and - for a class the shell
-        /// activates by name - the ProgID keys. The modern command has no ProgID: nothing creates it
-        /// from a string, the verb key names its CLSID directly.
-        /// </summary>
+        /// <summary>Writes one server block in the regasm /codebase shape.</summary>
         private static void WriteServerRegistration(RegistryWriter writer, string classRoot, string clsid, string className,
                                                    string progId, string assemblyFullName, string version, string codeBase,
                                                    RegistrationReport report) {
             string clsidKey = classRoot + "\\" + ShellGuids.ClsidKey + "\\" + clsid;
             string inprocKey = clsidKey + "\\" + ShellGuids.InprocServer32Key;
 
-            // The class and the class id name the native handler: regasm records the type full name
-            // in the CLSID key's default value and in the ProgID key's default value, and the shell
-            // reads InprocServer32\Class to decide which class to activate.
+            // The shell reads InprocServer32\Class to decide which class to activate.
             writer.SetDefaultValue(clsidKey, className);
             writer.SetDefaultValue(inprocKey, ShellGuids.InprocServerModule);
             writer.SetValue(inprocKey, ShellGuids.ValueThreadingModel, ShellGuids.ThreadingModel);
@@ -280,9 +190,7 @@ namespace ApkShellext2.Registration {
             writer.SetValue(inprocKey, ShellGuids.ValueCodeBase, codeBase);
             report.AddKey(clsidKey);
 
-            // regasm also writes the assembly version subkey (mscoree reads it when several
-            // versions of a server are installed). It carries the same four values but neither a
-            // default value nor ThreadingModel - 28 keys for the four handlers in total.
+            // mscoree reads the version subkey when several server versions are installed.
             string versionKey = inprocKey + "\\" + version;
             writer.SetValue(versionKey, ShellGuids.ValueClass, className);
             writer.SetValue(versionKey, ShellGuids.ValueAssembly, assemblyFullName);
@@ -312,19 +220,13 @@ namespace ApkShellext2.Registration {
                 report.AddKey(progIdKey);
             }
 
-            // Deleted whether or not this machine gated it in: regasm registers every ComVisible
-            // class in the assembly, so the block may exist from a registration whose verb was
-            // never written, and leaving it behind would keep a server for a verb that is gone.
+            // Deleted even when not gated in: regasm may have written the block without the verb.
             string commandClsidKey = classRoot + "\\" + ShellGuids.ClsidKey + "\\" + ShellGuids.ExplorerCommandClsid;
             writer.DeleteKey(commandClsidKey);
             report.AddKey(commandClsidKey);
         }
 
-        /// <summary>
-        /// Keeps only the current version subkey under <c>InprocServer32</c>. mscoree resolves the
-        /// assembly from whichever subkey carries its version, so an upgrade that left the previous
-        /// version's subkey behind would keep loading the old <c>CodeBase</c>.
-        /// </summary>
+        /// <summary>Keeps only the current version subkey so upgrades never load an old CodeBase.</summary>
         private static void RemoveStaleVersionKeys(RegistryWriter writer, string inprocKey, string currentVersion, RegistrationReport report) {
             foreach (string subKeyName in writer.GetSubKeyNames(inprocKey)) {
                 if (string.Equals(subKeyName, currentVersion, StringComparison.OrdinalIgnoreCase)) {
@@ -336,17 +238,9 @@ namespace ApkShellext2.Registration {
             }
         }
 
-        //  -------------------------------------------------------------------------------------
-        //  Approved / Blocked guard lists
-        //  -------------------------------------------------------------------------------------
+        // Approved / Blocked guard lists
 
-        /// <summary>
-        /// Clears the four CLSIDs from the target's <c>Shell Extensions\Blocked</c> list (and, for a
-        /// machine install, its 32 bit mirror too). A blocked CLSID is skipped by the shell no matter
-        /// how well it is registered, and Explorer's "disable this extension" UI is what usually put
-        /// it there. A machine list that this process may not write is left alone instead of failing
-        /// the registration.
-        /// </summary>
+        /// <summary>Unblocks our CLSIDs; the shell skips blocked ones however registered.</summary>
         private static void ClearBlockedEntries(RegistrationScope scope, RegistrationOptions options, RegistrationReport report) {
             foreach (RegistryLocation location in options.Target.BlockedLocations(scope)) {
                 RegistryWriter writer = new RegistryWriter(location.Hive, RegistryView.Registry64);
@@ -376,46 +270,6 @@ namespace ApkShellext2.Registration {
                 if (writer.DeleteValue(approvedPath, handler.Clsid)) {
                     report.AddKey(approvedPath);
                 }
-            }
-        }
-    }
-
-    /// <summary>
-    /// What one registration run touched. Used by the equivalence harness and by tests; the shell
-    /// never sees it.
-    /// </summary>
-    internal sealed class RegistrationReport {
-        private readonly List<string> _keys = new List<string>();
-        private readonly HashSet<string> _seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        internal RegistrationReport(RegistrationScope scope, int buildNumber) {
-            Scope = scope;
-            BuildNumber = buildNumber;
-        }
-
-        internal RegistrationScope Scope { get; }
-
-        /// <summary>The build number the Windows 11 gate was evaluated with.</summary>
-        internal int BuildNumber { get; }
-
-        /// <summary>True when the modern verb was written for at least one file class.</summary>
-        internal bool ExplorerCommandRegistered { get; set; }
-
-        /// <summary>
-        /// Absolute key paths this run wrote or deleted, in the order it touched them, without
-        /// duplicates. A key that already held the value this run would write is not rewritten and
-        /// therefore not reported, so a second identical run reports a subset of the first.
-        /// </summary>
-        internal IReadOnlyList<string> KeysWritten {
-            get { return _keys; }
-        }
-
-        internal void AddKey(string keyPath) {
-            if (string.IsNullOrEmpty(keyPath)) {
-                return;
-            }
-            if (_seen.Add(keyPath)) {
-                _keys.Add(keyPath);
             }
         }
     }

@@ -7,12 +7,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The configuration-split icon probe: a bundle whose base apk names an icon that
-    /// only the density splits carry must still show that icon, and a bundle whose
-    /// base resolves an icon must not pay for the probe. The probe is exercised
-    /// directly with a chosen icon path, so no manifest has to be synthesised.
-    /// </summary>
+    /// <summary>Config-split icon probe: split-only icons show; resolved bases skip it.</summary>
     [TestFixture]
     public class ConfigSplitIconTests
     {

@@ -1,9 +1,6 @@
 using System;
 
 namespace ApkShellext2.Interop {
-    //  Flag and enum types shared by the COM declarations in this directory. Values are copied
-    //  from the Windows headers (see the per-type remarks); the underlying type follows the Win32
-    //  typedef so that a member declared as UINT stays 4 bytes wide and unsigned.
 
     /// <summary>IContextMenu.QueryContextMenu flags (<c>CMF_*</c>, winuser.h).</summary>
     [Flags]
@@ -62,9 +59,7 @@ namespace ApkShellext2.Interop {
         ForceNoShield = 0x0400
     }
 
-    /// <summary>IThumbnailProvider alpha channel type (<c>WTS_ALPHATYPE</c>, thumbcache.h).</summary>
-    /// <remarks>thumbcache.h declares this enum without a fixed underlying type, i.e. int; a 4 byte
-    /// signed slot is what the header hands the shell.</remarks>
+    /// <summary>Thumbnail alpha type (WTS_ALPHATYPE); thumbcache.h gives it int.</summary>
     internal enum WTS_ALPHATYPE {
         Unknown = 0,
         Rgb = 1,
@@ -153,21 +148,6 @@ namespace ApkShellext2.Interop {
         Enabled = 0x00000000
     }
 
-    /// <summary>TrackPopupMenuEx flags (<c>TPM_*</c>).</summary>
-    [Flags]
-    internal enum TPM : uint {
-        LeftButton = 0x00000000,
-        RightButton = 0x00000002,
-        CenterAlign = 0x00000004,
-        RightAlign = 0x00000008,
-        TopAlign = 0x00000000,
-        BottomAlign = 0x00000020,
-        Horizontal = 0x00000000,
-        Vertical = 0x00000040,
-        NoNotify = 0x00000080,
-        ReturnCmd = 0x0100
-    }
-
     /// <summary>SHChangeNotify event ids (<c>SHCNE_*</c>); only the one the registrar needs.</summary>
     internal enum SHCNE : uint {
         AssocChanged = 0x08000000
@@ -185,10 +165,7 @@ namespace ApkShellext2.Interop {
         PathUnicode = 0xA000
     }
 
-    /// <summary>IShellItem.GetDisplayName name form (<c>SIGDN_*</c>, shobjidl_core.h).</summary>
-    /// <remarks>The high bit of every file system form is set, so the value is wider than an
-    /// <see cref="int"/> can hold: the member stays unsigned and the declaration takes the
-    /// enum, which marshals as the same 4 byte slot.</remarks>
+    /// <summary>IShellItem name form (SIGDN_*); high bit set, so the enum is uint.</summary>
     internal enum SIGDN : uint {
         NormalDisplay = 0x00000000,
         ParentRelativeParsing = 0x80018001,
@@ -202,9 +179,7 @@ namespace ApkShellext2.Interop {
         ParentRelativeForUI = 0x80094001
     }
 
-    /// <summary>IExplorerCommand.GetState command state (<c>EXPCMDSTATE</c>, shobjidl_core.h).</summary>
-    /// <remarks>A command that is not offered for the current selection reports
-    /// <see cref="Hidden"/> so the shell drops it instead of drawing a greyed row.</remarks>
+    /// <summary>IExplorerCommand state; Hidden drops a command instead of greying it.</summary>
     [Flags]
     internal enum EXPCMDSTATE : uint {
         Enabled = 0x00000000,
@@ -215,7 +190,7 @@ namespace ApkShellext2.Interop {
         RadioCheck = 0x00000010
     }
 
-    /// <summary>IExplorerCommand.GetFlags command traits (<c>EXPCMDFLAGS</c>, shobjidl_core.h).</summary>
+    /// <summary>IExplorerCommand.GetFlags traits (EXPCMDFLAGS, shobjidl_core.h).</summary>
     [Flags]
     internal enum EXPCMDFLAGS : uint {
         Default = 0x00000000,

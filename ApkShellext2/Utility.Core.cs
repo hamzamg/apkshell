@@ -9,9 +9,6 @@ using Microsoft.Win32;
 namespace ApkShellext2 {
     // Helpers shared by the parsers and the shell layer; no UI and no network here.
     public static partial class Utility {
-        // Settings always live in the registry; kept for older callers.
-        public const bool UseRegisteryForSettings = true;
-
         // Fixed name so every assembly reads the same key (ADR-006).
         public const string SettingsKeyName = "ApkShellext2";
 
@@ -33,16 +30,6 @@ namespace ApkShellext2 {
             return ResizeBitmap(original, new Size(width, width));
         }
 
-        public static void SetRegistrySetting(string key, int value) {
-            try {
-                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(SettingsKeyPath)) {
-                    k.SetValue(key, value);
-                }
-            } catch (Exception ex) {
-                ErrorLog.Error("Settings", "Error happens during write settings: " + key, ex);
-            }
-        }
-
         public static void setRegistrySettingString(string key, string value) {
             try {
                 using (RegistryKey k = Registry.CurrentUser.CreateSubKey(SettingsKeyPath)) {
@@ -61,10 +48,6 @@ namespace ApkShellext2 {
                 ErrorLog.Error("Settings", "Error happens during reading settings: " + key, ex);
                 return defValue;
             }
-        }
-
-        public static int getRegistrySetting(string key, int defValue = 0) {
-            return (int)getRegisterySetting(key, defValue);
         }
 
         public static string getRegistrySettingString(string key, string defValue = "") {
