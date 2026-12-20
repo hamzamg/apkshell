@@ -6,8 +6,7 @@
 > drive/paths.
 >
 > The build system is **SDK-style csproj** (§5), which is what makes both build routes
-> work with **zero extra MSBuild properties**. Companion document:
-> [中文对照版 compile_guidance.zh-CN.md](compile_guidance.zh-CN.md).
+> work with **zero extra MSBuild properties**.
 
 ## 0. Summary
 
@@ -126,7 +125,7 @@ Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -OutFile 'E:\src\apksh
 
 **Check the NuGet sources once.** A user-level `NuGet.Config` whose `<packageSources>`
 section exists but is *empty* silently disables the implicit nuget.org default, and
-restore dies with `error NU1100: 无法解析 net48 的 "System.Resources.Extensions (>= 6.0.0)"`
+restore dies with `error NU1100: Unable to resolve 'System.Resources.Extensions (>= 6.0.0)' for '.NETFramework,Version=v4.8'`
 (or the first PackageReference it tries):
 
 ```powershell
@@ -165,7 +164,7 @@ PowerShell 5.1 can produce the *same* key. Use this exact form:
 `New-Object System.Security.Cryptography.RSACryptoServiceProvider 1024` defaults to a
 *key-exchange* key (`aiKeyAlg=0xa400`). Roslyn/csc happily signs with it (dotnet route
 all green), but the classic `al.exe` that signs **satellite assemblies under Visual
-Studio's MSBuild** refuses: `ALINK : error AL1078 … 未知错误(8013141e)`. If you see
+Studio's MSBuild** refuses: `ALINK : error AL1078 … Unknown error (8013141e)`. If you see
 AL1078 on the VS route, regenerate the snk (gotcha 13) before suspecting your VS
 install.
 
@@ -564,7 +563,7 @@ Set-Location E:\src\apkshellext
 
 Two commands (restore is *not* implicit for classic MSBuild), still zero custom
 properties. Mind the colon: classic MSBuild wants `-v:m`, not `-v m` (gotcha 3). If
-restore/build fails with `MSB4236 找不到指定的 SDK“Microsoft.NET.Sdk”`, your VS install
+restore/build fails with `MSB4236: The SDK 'Microsoft.NET.Sdk' specified could not be found`, your VS install
 is broken — gotcha 2. `Bin\MSBuild.exe` is the **32-bit** launcher (64-bit lives in
 `Bin\amd64\`); either works here — the postbuild 7-Zip discovery is explicitly
 bitness-proof (gotcha 14). VS 18 additionally carries its own SDK under
@@ -767,7 +766,7 @@ official package in the same GAC/registration state.
 
    ```powershell
    $rm = New-Object System.Resources.ResourceManager('ApkShellext2.Properties.Resources', $ma)
-   $rm.GetString('btnOK', [cultureinfo]'zh-CN')              # → 确定   (from satellite)
+   $rm.GetString('btnOK', [cultureinfo]'zh-CN')              # → translated OK text (from satellite)
    $rm.GetString('btnOK', [cultureinfo]::InvariantCulture)   # → OK     (neutral, inside main dll)
    ```
 
@@ -832,7 +831,7 @@ the tests (and the packaged handler) break.
 1. **NU1100 on restore** → the machine has **zero NuGet sources** (an empty
    `<packageSources>` in user `NuGet.Config` kills the implicit default).
    `dotnet nuget list source` must show nuget.org; add it per §4.1.
-2. **`MSB4236 / MSB4276: 无法解析 SDK“Microsoft.NET.Sdk”` from VS's MSBuild** (often with
+2. **`MSB4236 / MSB4276: Could not resolve SDK "Microsoft.NET.Sdk"` from VS's MSBuild** (often with
    a silent `vswhere`) = broken/partial VS install — `MSBuild\Sdks` is empty. Proper fix:
    VS Installer → **Repair**, or reinstall with the *.NET desktop development* workload.
    After Repair or a clean reinstall, vswhere resolves and restore/build run with zero
@@ -868,7 +867,7 @@ the tests (and the packaged handler) break.
 12. **Four files differ from the upstream project** (§5): `.sln`, both csproj files,
     `postbuild.cmd`. Reverting any of them to its upstream version re-introduces the
     workarounds listed in §5.1 (flags, shim, pregen).
-13. **`ALINK : error AL1078 对程序集签名时出错 - 未知错误(8013141e)` on the VS route** =
+13. **`ALINK : error AL1078: Error signing assembly -- Unknown error (8013141e)` on the VS route** =
     the snk is a *key-exchange* blob (`aiKeyAlg=0xa400`, what a bare
     `RSACryptoServiceProvider 1024` produces). csc ignores the field, `al.exe` refuses it.
     Regenerate with `sn -k` or the §4.2 PowerShell snippet (`KeyNumber=Signature`,
@@ -948,7 +947,7 @@ $ma = [Reflection.Assembly]::LoadFrom('E:\src\apkshellext\ApkShellext2\bin\Relea
 $n = $ma.GetName()
 "MAIN: $($n.Name) $($n.Version) pkt=$((($n.GetPublicKeyToken() | % { '{0:x2}' -f $_ }) -join ''))"
 $rm = New-Object System.Resources.ResourceManager('ApkShellext2.Properties.Resources', $ma)
-"btnOK zh-CN = " + $rm.GetString('btnOK', [cultureinfo]'zh-CN')      # 确定
+"btnOK zh-CN = " + $rm.GetString('btnOK', [cultureinfo]'zh-CN')      # translated OK text
 "btnOK inv   = " + $rm.GetString('btnOK', [cultureinfo]::InvariantCulture)  # OK
 '@
 $tmp = "$env:TEMP\apkcheck.ps1"; Set-Content $tmp $check -Encoding UTF8
@@ -973,7 +972,3 @@ Test-Path "$R\ApkShellext2\bin\Release\System.Resources.Extensions.dll"   # expe
 Test-Path "$R\ApkShellext2\bin\Release\System.Memory.dll"                 # expect False
 & 'D:\Software\7-Zip\7z.exe' l "$R\ApkShellext2\bin\Release\ApkShellext2-4.0.0.7z"   # expect 28 files (adjust 7z path)
 ```
-
----
-
-*Companion document: [中文对照版 compile_guidance.zh-CN.md](compile_guidance.zh-CN.md).*

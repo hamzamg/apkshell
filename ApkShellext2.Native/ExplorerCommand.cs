@@ -7,7 +7,7 @@ using ApkShellext2.Diagnostics;
 using ApkShellext2.Shell.Commands;
 
 namespace ApkShellext2.Native {
-    // Windows 11 top-level menu entry; needs package identity, so it is registered by the MSIX manifest.
+    // Windows 11 top-level menu entry; needs package identity, so the MSIX manifest registers it.
     [GeneratedComClass]
     internal sealed partial class ExplorerCommand : IExplorerCommand {
         private const string ModuleName = "ExplorerCommandAot";

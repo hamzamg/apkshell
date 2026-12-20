@@ -6,7 +6,7 @@ using System.Linq;
 using Microsoft.Win32;
 
 namespace ApkShellext2 {
-    // Per-user registration of the icon and info tip handlers, which an MSIX manifest cannot declare (ADR-020).
+    // Per-user icon and info tip handlers, which an MSIX manifest cannot declare (ADR-020).
     public sealed class PerFileHandlers {
         public const string DefaultClassesPath = @"Software\Classes";
         private const string OwnerName = "ApkShellext2.Owner";

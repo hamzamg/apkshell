@@ -6,10 +6,10 @@ using ApkShellext2.Tests;
 using NUnit.Framework;
 
 namespace ApkShellext2.Core.Tests {
-    // Plan rule 7: comments in new code are English, one short line, with no separator lines.
+    // Repo rule: comments in new code are English, one line, at most 100 characters, no separators.
     [TestFixture]
     public sealed partial class CommentRuleTests {
-        private const int MaxCommentLength = 120;
+        private const int MaxCommentLength = 100;
 
         // New or rewritten sources only; inherited files follow ADR-008.
         private static readonly string[] NewCodeFiles = {

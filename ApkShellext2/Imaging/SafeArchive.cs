@@ -47,7 +47,7 @@ namespace ApkQuickReader {
         /// 65535 entries: above it a zip has to be zip64, which no real package in
         /// the corpus is. A tighter round number would be wrong: the 87-sample corpus
         /// contains packages that only fit here —
-        /// 南方航空_com.csair.mbp_4.6.4(20231214).apk declares 15349 entries and
+        /// com.csair.mbp 4.6.4 (China Southern Airlines) declares 15349 entries and
         /// com.ubercab's nested base apk 10074 — so the cap bounds work without
         /// rejecting legitimate packages.</summary>
         public const int MAX_ENTRIES = 65535;

@@ -5,8 +5,6 @@
 [![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](#build-from-source)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**English** | [简体中文](README.zh-CN.md)
-
 A Windows shell extension that shows the real app icon, package info tip and a management context menu for mobile app packages in File Explorer.
 
 ## Editions
@@ -71,11 +69,13 @@ Right-click a package → **ApkShellext2 → Preferences** (modeless, never bloc
 
 ## Build from source
 
-The full build & deploy guide — toolchain choice (VS vs dotnet CLI and why only one produces deployable binaries), packaging, libwebp rebuild, common pitfalls — is [compile_guidance.md](compile_guidance.md) ([简体中文](compile_guidance.zh-CN.md)).
+The full build & deploy guide — toolchain choice (VS vs dotnet CLI and why only one produces deployable binaries), packaging, libwebp rebuild, common pitfalls — is [compile_guidance.md](compile_guidance.md).
 
 Quick version for the 4.x edition: clone with `--recursive`, then `msbuild ApkShellext2\ApkShellext2.csproj -t:restore` and `msbuild ApkShellext2\ApkShellext2.csproj -p:Configuration=Release` (Visual Studio 2022 or later with *.NET desktop development*), or `dotnet build ApkShellext2\ApkShellext2.csproj -c Release`. Release builds sign with your own `sn -k` key; pass `-p:SignAssembly=false` for a local unsigned build.
 
 Modern edition: .NET 10 SDK (`global.json`) and Visual Studio with the C++ desktop workload, then `.\eng\build-package.ps1`, or `dotnet build ApkShellext2.sln -c Release -p:Platform=x64`. Details, tests and install steps are in [docs/modern-edition.md](docs/modern-edition.md).
+
+Contribution rules (English only, one-line comments of at most 100 characters) are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Project history & maintainers
 

@@ -79,7 +79,7 @@ internal static partial class AdbPlan {
         return devices;
     }
 
-    // Copies the installable splits of an XAPK/APKS/APKM to a folder; standalone APKs for old Android are skipped.
+    // Copies the installable splits of an XAPK/APKS/APKM; standalone APKs for old Android are skipped.
     public static List<string> ExtractSplits(string container, string folder, long maxBytes = 8L << 30) {
         using ZipArchive zip = ZipFile.OpenRead(container);
         var entries = zip.Entries

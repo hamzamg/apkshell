@@ -257,7 +257,7 @@ namespace ApkShellext2.Native {
         int GetDisplayName(uint sigdnName, out nint ppszName);
     }
 
-    // The slots up to GetItemAt are declared so the vtable lines up; only GetCount and GetItemAt are used.
+    // Slots up to GetItemAt keep the vtable aligned; only GetCount and GetItemAt are used.
     [GeneratedComInterface]
     [Guid("b63ea76d-1f85-456f-a19c-48159efa858b")]
     internal partial interface IShellItemArray {
