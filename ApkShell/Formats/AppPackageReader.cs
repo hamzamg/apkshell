@@ -20,6 +20,8 @@ namespace ApkShell {
         public const string extAPKS = ".apks";
         public const string extAPKM = ".apkm";
         public const string extXAPK = ".xapk";
+        // HarmonyOS module
+        public const string extHAP = ".hap";
 
         public enum AppType {
             AndroidApp,
@@ -27,7 +29,9 @@ namespace ApkShell {
             AndroidAab,
             iOSApp,
             WindowsPhoneAppBundle,
-            WindowsPhoneApp
+            WindowsPhoneApp,
+            // HarmonyOS module (.hap)
+            HarmonyApp
         }
         private Dictionary<string, object> Flags;
 

@@ -1,0 +1,73 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not attach packages you are not allowed to share.
+        Security problems go to SECURITY.md, not here.
+  - type: input
+    id: version
+    attributes:
+      label: ApkShell version
+      description: Shown on the About page of the app, or by `apkshellext --version`.
+      placeholder: 5.0.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Run `winver` and copy the version and build.
+      placeholder: Windows 11 24H2 (26100.1234)
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      options:
+        - Icons or thumbnails in File Explorer
+        - Info tip or preview pane
+        - Context menu
+        - Desktop app
+        - Command line (apkshellext)
+        - Install or update
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Package type
+      multiple: true
+      options:
+        - .apk
+        - .aab
+        - .apks / .apkm / .xapk
+        - .ipa
+        - .appx / .msix / bundles
+        - .hap
+        - Not related to a package
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a folder with ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnostics
+      description: The app's Diagnostics page can copy a report. Paste it here if you can.
+      render: text

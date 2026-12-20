@@ -59,6 +59,12 @@ namespace ApkQuickReader {
             inner = candidate;
         }
 
+        // Decoded AndroidManifest.xml of the base apk; inflates the base on first use.
+        public System.Xml.XmlDocument BaseManifest() {
+            EnsureInner();
+            return ((ApkReader)inner).ExtractCompressedXml("AndroidManifest.xml");
+        }
+
         private string selectBaseEntry() {
             // 1. xapk manifest.json: {"split_apks":[{"file":"...","id":"base"}, ...]}
             IArchiveEntry mf = outer.GetEntry("manifest.json");

@@ -55,6 +55,7 @@ namespace ApkShell {
             string ext = System.IO.Path.GetExtension(path).ToLowerInvariant();
             if (ext == ".ipa") return AppPackageReader.AppType.iOSApp;
             if (ext == ".appx" || ext == ".appxbundle") return AppPackageReader.AppType.WindowsPhoneApp;
+            if (ext == ".hap") return AppPackageReader.AppType.HarmonyApp;
             return AppPackageReader.AppType.AndroidApp;
         }
 

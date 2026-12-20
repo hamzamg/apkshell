@@ -12,6 +12,7 @@ namespace ApkShell.Native {
         public static readonly Guid PreviewHandlerClsid = new("3E468362-BB85-4A2C-8045-B7FE66954FDB");
         public static readonly Guid ContextMenuClsid = new("DCB629FC-F86F-456F-8E24-98B9B2643A9B");
         public static readonly Guid ExplorerCommandClsid = new("0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071");
+        public static readonly Guid PropertyHandlerClsid = new("CED1AC15-700D-4B8A-8489-A241284D6D9B");
 
         internal static readonly StrategyBasedComWrappers Wrappers = new();
 
@@ -27,6 +28,7 @@ namespace ApkShell.Native {
                 else if (*clsid == PreviewHandlerClsid) factory = new ClassFactory(static () => new PreviewHandler());
                 else if (*clsid == ContextMenuClsid) factory = new ClassFactory(static () => new ContextMenuHandler());
                 else if (*clsid == ExplorerCommandClsid) factory = new ClassFactory(static () => new ExplorerCommand());
+                else if (*clsid == PropertyHandlerClsid) factory = new ClassFactory(static () => new PropertyHandler());
                 else return HResults.CLASS_E_CLASSNOTAVAILABLE;
                 return QueryFor(factory, *riid, ppv);
             } catch (Exception ex) {

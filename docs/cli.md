@@ -11,6 +11,7 @@ Output is UTF-8.
 | Command | What it does |
 |---------|--------------|
 | [`info`](#info) | Shows what each package says about itself |
+| [`compare`](#compare) | Shows what changed between two packages |
 | [`icon`](#icon) | Saves the package icon as PNG |
 | [`csv`](#csv) | Writes one CSV row per package |
 | [`xml`](#xml) | Decodes a binary XML entry of an APK |
@@ -19,22 +20,42 @@ Output is UTF-8.
 | [`share`](#share) | Shares a file to a phone on the same network through a QR code |
 | [`repair`](#repair) | Shows the Explorer registration and can rebuild Explorer's caches |
 
-The package commands (`info`, `icon`, `csv`, `xml`, `rename`) only read files. They never use the network.
+The package commands (`info`, `compare`, `icon`, `csv`, `xml`, `rename`) only read files. They never use the network.
 
 ## info
 
 ```
-apkshellext info <files>... [--json]
+apkshellext info <files>... [--json] [--permissions]
 ```
 
 | Argument / option | Meaning |
 |-------------------|---------|
 | `files` | One or more package files |
 | `--json` | Write a JSON array instead of text |
+| `--permissions`, `-p` | Also list the requested permissions, each rated `dangerous`, `special` or `normal` |
 
 Fields: `file`, `type`, `name`, `package`, `version`, `revision`, `publisher`, `minSdk`, `targetSdk`,
 `debuggable`, `packer`, `icon`. Empty fields are left out, except `name`.
+With `--permissions`, JSON adds `permissions`: an array of `{ "name", "risk" }`, riskiest first.
+Android packages read `uses-permission` from the manifest; `.hap` files read `requestPermissions`.
 A file that cannot be read gets `file` and `error`. Exit code 1 if any file failed.
+
+## compare
+
+```
+apkshellext compare <old> <new> [--json] [--all]
+```
+
+| Argument / option | Meaning |
+|-------------------|---------|
+| `old`, `new` | The two package files |
+| `--json` | Write a JSON object instead of text |
+| `--all` | Also show the facts that are the same |
+
+Text output marks each changed fact with `*` as `old -> new`, then lists the permissions
+the new package added and removed. It warns when the package names differ.
+JSON fields: `samePackage`, `facts` (`key`, `old`, `new`, `same`), `added`, `removed`.
+Exit code 1 if either file cannot be read.
 
 ## icon
 

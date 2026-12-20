@@ -8,7 +8,7 @@ using Windows.Storage.Pickers;
 namespace ApkShell.App;
 
 internal static class UiHelpers {
-    public static readonly string[] PackageTypes = [".apk", ".aab", ".xapk", ".apks", ".apkm", ".ipa", ".appx", ".msix", ".appxbundle", ".msixbundle"];
+    public static readonly string[] PackageTypes = [".apk", ".aab", ".xapk", ".apks", ".apkm", ".ipa", ".appx", ".msix", ".appxbundle", ".msixbundle", ".hap"];
 
     public static async Task<BitmapImage?> ToImage(byte[]? png) {
         if (png == null) return null;

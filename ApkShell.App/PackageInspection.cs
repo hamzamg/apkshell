@@ -9,7 +9,7 @@ namespace ApkShell.App;
 internal sealed record PackageInspection(
     string Path,
     IReadOnlyList<KeyValuePair<string, string>> Facts,
-    IReadOnlyList<string> Permissions,
+    IReadOnlyList<PackagePermission> Permissions,
     string Verdict,
     string? Manifest,
     byte[]? IconPng) {
@@ -30,25 +30,8 @@ internal sealed record PackageInspection(
         Add("Packer", reader.Packer);
         Add("Size", Utility.getFileSize(path));
 
-        XmlDocument? manifest = null;
-        try {
-            manifest = reader switch {
-                ApkReader apk => apk.ExtractCompressedXml("AndroidManifest.xml"),
-                AabReader aab => aab.ExtractCompressedXml("base/manifest/AndroidManifest.xml"),
-                _ => null,
-            };
-        } catch (Exception ex) when (ex is IOException or InvalidDataException or XmlException or NotSupportedException) {
-            manifest = null;
-        }
-        var permissions = new List<string>();
-        if (manifest != null) {
-            foreach (XmlElement e in manifest.GetElementsByTagName("*").OfType<XmlElement>()) {
-                if (e.LocalName is not ("uses-permission" or "uses-permission-sdk-23")) continue;
-                string? name = e.Attributes.Cast<XmlAttribute>().FirstOrDefault(a => a.LocalName == "name")?.Value;
-                if (!string.IsNullOrEmpty(name) && !permissions.Contains(name)) permissions.Add(name);
-            }
-            permissions.Sort(StringComparer.Ordinal);
-        }
+        XmlDocument? manifest = AndroidPermissions.Manifest(reader);
+        IReadOnlyList<PackagePermission> permissions = AndroidPermissions.Read(reader);
 
         string verdict = Localization.Get("Verdict" + reader.Verdict);
         if (!string.IsNullOrEmpty(reader.VerdictEvidence)) verdict += " " + Localization.Isolate(reader.VerdictEvidence);

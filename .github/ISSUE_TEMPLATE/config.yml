@@ -1,1 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/hamzamg/apkshell/blob/main/SECURITY.md
+    about: Report security problems privately, as described in SECURITY.md.
+  - name: Website and documentation
+    url: https://hamzamg.github.io/apkshell/
+    about: Install steps, supported formats and the docs.

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ApkShell.App.Views.ComparePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ApkShell.App.ViewModels">
+    <Page.Resources>
+        <DataTemplate x:Key="PermissionTemplate" x:DataType="vm:PermissionItem">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind Label}" Foreground="{x:Bind LabelBrush}" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="1" Text="{x:Bind Name}" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+    <ScrollViewer Padding="24">
+        <StackPanel Spacing="16" MaxWidth="1000">
+            <TextBlock x:Uid="CompareHeader" Style="{StaticResource TitleTextBlockStyle}" />
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border AllowDrop="True" DragOver="OnDragOver" Drop="OnDropLeft" Padding="20" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <StackPanel Spacing="10">
+                        <TextBlock x:Uid="CompareOld" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind Model.LeftPath, Mode=OneWay}" TextWrapping="Wrap" FlowDirection="LeftToRight" />
+                        <Button x:Uid="BrowseButton" Click="OnBrowseLeft" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" AllowDrop="True" DragOver="OnDragOver" Drop="OnDropRight" Padding="20" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <StackPanel Spacing="10">
+                        <TextBlock x:Uid="CompareNew" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind Model.RightPath, Mode=OneWay}" TextWrapping="Wrap" FlowDirection="LeftToRight" />
+                        <Button x:Uid="BrowseButton" Click="OnBrowseRight" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <ProgressRing IsActive="{x:Bind Model.IsBusy, Mode=OneWay}" Width="24" Height="24" HorizontalAlignment="Left" />
+            <InfoBar Severity="Error" IsOpen="{x:Bind HasText(Model.Status), Mode=OneWay}" Message="{x:Bind Model.Status, Mode=OneWay}" IsClosable="False" />
+            <InfoBar Severity="Warning" IsOpen="{x:Bind HasText(Model.Warning), Mode=OneWay}" Message="{x:Bind Model.Warning, Mode=OneWay}" IsClosable="False" />
+            <StackPanel Spacing="16" Visibility="{x:Bind Model.HasResult, Mode=OneWay}">
+                <ItemsControl ItemsSource="{x:Bind Model.Rows}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CompareRow">
+                            <Grid ColumnSpacing="12" Padding="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind Label}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind Left}" FontWeight="{x:Bind Weight}" Foreground="{x:Bind Brush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock Grid.Column="2" Text="{x:Bind Right}" FontWeight="{x:Bind Weight}" Foreground="{x:Bind Brush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock x:Uid="CompareAdded" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <ItemsControl ItemsSource="{x:Bind Model.Added}" ItemTemplate="{StaticResource PermissionTemplate}" />
+                <TextBlock x:Uid="CompareRemoved" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <ItemsControl ItemsSource="{x:Bind Model.Removed}" ItemTemplate="{StaticResource PermissionTemplate}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

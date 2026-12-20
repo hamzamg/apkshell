@@ -2,7 +2,8 @@
 <Page
     x:Class="ApkShell.App.Views.DevicesPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ApkShell.App.ViewModels">
     <ScrollViewer Padding="24">
         <StackPanel Spacing="16" MaxWidth="1000">
             <TextBlock x:Uid="DevicesHeader" Style="{StaticResource TitleTextBlockStyle}" />
@@ -12,6 +13,26 @@
                 <Button x:Uid="RefreshButton" Click="OnRefresh" />
                 <ProgressRing IsActive="{x:Bind Model.IsBusy, Mode=OneWay}" Width="24" Height="24" />
             </StackPanel>
+            <TextBlock x:Uid="DropOnDevice" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="{x:Bind HasTargets(Model.Targets.Count), Mode=OneWay}" />
+            <ItemsControl ItemsSource="{x:Bind Model.Targets}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="12" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DeviceTarget">
+                        <Border AllowDrop="True" DragOver="OnDragOver" Drop="OnDeviceDrop" Tag="{x:Bind Serial}" Width="220" Padding="16" CornerRadius="8" BorderThickness="1"
+                                BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <StackPanel Spacing="6">
+                                <FontIcon Glyph="&#xE8EA;" FontSize="24" HorizontalAlignment="Left" />
+                                <TextBlock Text="{x:Bind Label}" TextWrapping="Wrap" FlowDirection="LeftToRight" />
+                                <TextBlock Text="{x:Bind Serial}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
             <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
