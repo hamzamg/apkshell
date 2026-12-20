@@ -122,11 +122,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>NonLocalizeResources.resx</DependentUpon>
     </Compile>
-    <Compile Update="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
 
     <!-- small vendored sources, pinned files -->
     <Compile Include="PlistCS\PlistCS\Src\Plist.cs" />
@@ -252,10 +247,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
     <None Include="Resources\**\*.png" />
   </ItemGroup>
 
