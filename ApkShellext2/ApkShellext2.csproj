@@ -112,6 +112,10 @@
     <Compile Update="Preferences\Preferences.Designer.cs">
       <DependentUpon>Preferences.cs</DependentUpon>
     </Compile>
+    <Compile Update="Preferences\Preferences.PatternVariables.cs;Preferences\Preferences.DarkMode.cs">
+      <DependentUpon>Preferences.cs</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Properties\Resources1.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
