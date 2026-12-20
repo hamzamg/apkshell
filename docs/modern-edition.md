@@ -1,6 +1,6 @@
 # ApkShellext2 modern edition (.NET 10, Windows 11)
 
-This edition rebuilds ApkShellext2 on .NET 10. It keeps the parsers and the behaviour of the 4.x line and adds a desktop app and a command line tool. It runs on Windows 11 only (build 22000 or later).
+This edition rebuilds ApkShellext2 on .NET 10. It keeps the parsers and the behaviour of the 4.x line and adds a desktop app and a command line tool. It runs on Windows 11 x64 only (build 22000 or later).
 
 ## Components
 
@@ -23,7 +23,7 @@ Settings live in `HKCU\Software\ApkShellext2` and are shared by the app, the DLL
 
 ## Build
 
-Requirements: the .NET 10 SDK (see `global.json`), Visual Studio 2022 or later with the C++ desktop workload (NativeAOT links with it), and the Windows SDK 10.0.26100.
+Requirements: the .NET 10 SDK (see `global.json`), Visual Studio 2022 or later with the *Desktop development with C++* workload (NativeAOT links with MSVC), and the Windows SDK 10.0.26100. If `dotnet publish` cannot find the linker, add `C:\Program Files (x86)\Microsoft Visual Studio\Installer` (the folder of `vswhere.exe`) to `PATH`.
 
 ```powershell
 .\eng\build-package.ps1
@@ -37,9 +37,18 @@ Other builds:
 dotnet publish ApkShellext2.Cli -c Release -o ApkShellext2.Cli\out
 ```
 
-```powershell
-dotnet test tests\ApkShellext2.Core.Tests
-```
+## Tests
+
+| What | Command |
+|------|---------|
+| Parsers and shared code on .NET 10 (also runs the inherited tests) | `dotnet test tests\ApkShellext2.Core.Tests` |
+| Command line tool | `dotnet test tests\ApkShellext2.Cli.Tests` |
+| Inherited .NET Framework 4.8 suite | `dotnet test tests\ApkShellext2.Tests -p:SignAssembly=false` |
+| JIT and NativeAOT give the same output | `tests\ApkShellext2.Core.AotSmoke\run-parity.ps1` |
+| Mutation fuzzing of the readers (NativeAOT build) | `tests\ApkShellext2.Fuzz\run-fuzz.ps1` |
+| Load the shell DLL the way Explorer does, without registering it | `tests\ApkShellext2.Native.Harness` |
+
+`ApkShellext2.Tests` and `ApkShellext2.Fuzz` are not in `ApkShellext2.sln`; run them by path.
 
 ## Install for testing
 
@@ -57,7 +66,13 @@ This installs the app only, without its Explorer handlers, and needs no certific
 
 A signed release needs a code signing certificate; that step is not set up yet.
 
-To test the shell DLL without installing anything, use the harness in `tests\ApkShellext2.Native.Harness` or Windows Sandbox with `eng\native\register.ps1`.
+To test the shell DLL without installing anything, use the harness in `tests\ApkShellext2.Native.Harness`, or Windows Sandbox: `eng\native\new-sandbox.ps1` prepares a `.wsb` file, and inside the Sandbox `eng\native\register.ps1` registers the DLL machine-wide (it refuses to run outside Windows Sandbox).
+
+## Known limitations
+
+- Not tested yet: the per-user icons and tooltips option on a normal (non-Sandbox) Windows, release signing, ADB with a real device, and drag and drop into the app.
+- Windows Sandbox runs elevated with UAC off, so COM ignores HKCU classes there; per-user registration cannot be checked in Sandbox.
+- No CI job builds or tests the .NET 10 projects yet; the workflows cover the 4.x edition only.
 
 ## Troubleshooting
 
@@ -74,7 +89,7 @@ To test the shell DLL without installing anything, use the harness in `tests\Apk
 | System.Drawing.Common | 10.0.16 | MIT | Shell DLL, CLI, App |
 | libwebp | 1.6.0, bundled in `ApkShellext2/LibWebP` | BSD-3-Clause | all |
 
-The components inherited from the 4.x line keep the licenses listed in the main README.
+The components inherited from the 4.x line keep the licenses listed in the [main README](../README.md#thanks).
 
 ## Changes from 4.2.0
 

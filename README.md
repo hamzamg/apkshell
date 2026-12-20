@@ -1,16 +1,22 @@
 # ApkShellext2
 
 [![release](https://img.shields.io/badge/release_4.2.0-blue)](https://github.com/nkh0472/apkshellext/releases)
-[![.NET](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](#build-from-source)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/modern-edition.md)
+[![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](#build-from-source)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **English** | [简体中文](README.zh-CN.md)
 
 A Windows shell extension that shows the real app icon, package info tip and a management context menu for mobile app packages in File Explorer.
 
-在资源管理器中为手机应用安装包显示真实图标、悬浮信息与右键管理菜单的 Windows 外壳扩展。支持 Windows 10 / 11，运行于 .NET Framework 4.8。
+## Editions
 
-> **Modern edition:** a .NET 10 build for Windows 11 with a desktop app, a command line tool and the Windows 11 context menu is in progress. See [docs/modern-edition.md](docs/modern-edition.md).
+| Edition | Runs on | Ships as | Guide |
+|---------|---------|----------|-------|
+| **4.x (current release)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | this page and [compile_guidance.md](compile_guidance.md) |
+| **Modern (in development)** | Windows 11 x64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [docs/modern-edition.md](docs/modern-edition.md) |
+
+Both editions share the package parsers in `ApkShellext2/`. Unless a section says otherwise, the rest of this page describes the 4.x edition.
 
 ## Supported file types
 
@@ -26,7 +32,7 @@ A Windows shell extension that shows the real app icon, package info tip and a m
 
 ## Features
 
-Everything below runs inside Explorer itself — one DLL, no service and no background process.
+Everything below runs inside Explorer itself — one DLL, no service and no background process. The modern edition adds a desktop app and a command line tool on top.
 
 | Area | What it does | Details |
 |------|--------------|---------|
@@ -45,8 +51,11 @@ Everything below runs inside Explorer itself — one DLL, no service and no back
 | **Own shell integration** | Icon, info-tip, thumbnail and context-menu handlers are implemented in this repository directly against the Windows shell interfaces — no third-party shell framework, no dependency on a menu helper |
 | **19 languages** | Every string ships in 19 languages; a guard test keeps each translation in step with the neutral resource, so a half-translated menu fails the build |
 | **Hardened parsing** | Every read path has a size and decompression-ratio cap, and hostile input is bounded before it allocates; libwebp 1.6.0 draws WebP icons |
-| **Small footprint** | One ~0.9 MB DLL plus two `libwebp` binaries, the install scripts and the language folders |
+| **Small footprint** | One ~0.9 MB DLL plus two `libwebp` binaries, the install scripts and the language folders (4.x edition) |
+
 ## Install
+
+This section is for the 4.x edition. The modern edition installs as an MSIX package; see [docs/modern-edition.md](docs/modern-edition.md#install-for-testing).
 
 1. Download the latest release archive and extract it to a permanent folder (e.g. `C:\Program Files\ApkShellext2\`).
 2. Run `install.bat` **as administrator** — it registers the extension for both 64-bit and 32-bit Explorer hosts and generates NGEN native images (faster first icons after boot). No admin rights? Run `install_user.bat` instead: per-user registration under `HKCU`, no UAC prompt (remove again with `uninstall_user.bat`); it skips NGEN by design, so only the very first icons after each boot JIT-compile slightly slower. A machine-wide registration always takes precedence over the per-user one. Note: `install.bat` refuses folders that ordinary users can write to (that would let any local account replace the DLL every other user's Explorer loads) — move the extracted folder to `%ProgramFiles%`, or just use `install_user.bat`.
@@ -58,13 +67,15 @@ Everything below runs inside Explorer itself — one DLL, no service and no back
 
 ## Settings
 
-Right-click a package → **ApkShellext2 → Preferences** (modeless, never blocks Explorer). Settings live under `HKCU\SOFTWARE\ApkShellext2`, including `SupportAdaptiveIcon`, `UseAppNameLanguage` / `AppNameLanguage`, `CheckForUpdates` (set to `False` to stop the daily background version check) and info-tip customization.
+Right-click a package → **ApkShellext2 → Preferences** (modeless, never blocks Explorer). Settings live under `HKCU\SOFTWARE\ApkShellext2`, including `SupportAdaptiveIcon`, `UseAppNameLanguage` / `AppNameLanguage`, `CheckForUpdates` (4.x only: set to `False` to stop the daily background version check; the modern DLL never uses the network) and info-tip customization. In the modern edition the same settings are edited in the app's Settings page.
 
 ## Build from source
 
 The full build & deploy guide — toolchain choice (VS vs dotnet CLI and why only one produces deployable binaries), packaging, libwebp rebuild, common pitfalls — is [compile_guidance.md](compile_guidance.md) ([简体中文](compile_guidance.zh-CN.md)).
 
-Quick version: clone with `--recursive`, then `msbuild ApkShellext2.sln /p:Configuration=Release /p:Platform="Any CPU"`. Requires Visual Studio 2019+ and the .NET Framework 4.8 targeting pack; release builds sign with your own `sn -k` key.
+Quick version for the 4.x edition: clone with `--recursive`, then `msbuild ApkShellext2\ApkShellext2.csproj -t:restore` and `msbuild ApkShellext2\ApkShellext2.csproj -p:Configuration=Release` (Visual Studio 2022 or later with *.NET desktop development*), or `dotnet build ApkShellext2\ApkShellext2.csproj -c Release`. Release builds sign with your own `sn -k` key; pass `-p:SignAssembly=false` for a local unsigned build.
+
+Modern edition: .NET 10 SDK (`global.json`) and Visual Studio with the C++ desktop workload, then `.\eng\build-package.ps1`, or `dotnet build ApkShellext2.sln -c Release -p:Platform=x64`. Details, tests and install steps are in [docs/modern-edition.md](docs/modern-edition.md).
 
 ## Project history & maintainers
 
@@ -114,6 +125,8 @@ The project stands on these open-source works:
 | [apk-info](https://github.com/delvinru/apk-info) | Split-APK container layout & anti-zip-bomb doctrine |
 | [apkspec](https://apkspec.readthedocs.io/) | Unofficial split-APK bundle specification |
 | [Ultimate Social](https://www.iconfinder.com/iconsets/ultimate-social) | Overlay icon set |
+
+The modern edition also uses the Windows App SDK, CommunityToolkit.Mvvm, System.CommandLine and QRCoder; versions and licenses are listed in [docs/modern-edition.md](docs/modern-edition.md#third-party-components).
 
 ## License
 

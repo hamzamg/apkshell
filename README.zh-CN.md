@@ -1,12 +1,22 @@
 # ApkShellext2
 
 [![release](https://img.shields.io/badge/release_4.2.0-blue)](https://github.com/nkh0472/apkshellext/releases)
-[![.NET](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](#从源码构建)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/modern-edition.md)
+[![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](#从源码构建)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 [English](README.md) | **简体中文**
 
-在资源管理器中为手机应用安装包显示真实图标、悬浮信息与右键管理菜单的 Windows 外壳扩展。支持 Windows 10 / 11，运行于 .NET Framework 4.8。
+在资源管理器中为手机应用安装包显示真实图标、悬浮信息与右键管理菜单的 Windows 外壳扩展。
+
+## 版本线
+
+| 版本线 | 运行环境 | 发布形式 | 文档 |
+|--------|----------|----------|------|
+| **4.x（当前发行版）** | Windows 10 / 11，.NET Framework 4.8 | 7z 压缩包 + `install.bat` | 本页与 [compile_guidance.zh-CN.md](compile_guidance.zh-CN.md) |
+| **现代版（开发中）** | Windows 11 x64（build 22000+），.NET 10 | MSIX：NativeAOT 外壳 DLL、WinUI 3 应用、`apkshellext` 命令行 | [docs/modern-edition.md](docs/modern-edition.md)（英文） |
+
+两条版本线共用 `ApkShellext2/` 中的安装包解析器。除非另有说明，本页其余内容描述 4.x 版本线。
 
 ## 支持的文件类型
 
@@ -44,6 +54,8 @@
 | **体积小** | 一个约 0.9 MB 的 DLL，加两个 `libwebp` 二进制、安装脚本与语言目录 |
 ## 安装
 
+本节适用于 4.x 版本线；现代版以 MSIX 包安装，见 [docs/modern-edition.md](docs/modern-edition.md#install-for-testing)。
+
 1. 下载最新 Release 压缩包，解压到固定目录（如 `C:\Program Files\ApkShellext2\`）。
 2. **以管理员身份**运行 `install.bat`——它会为 64 位与 32 位 Explorer 宿主注册扩展，并生成 NGEN 原生映像（开机后首次显示图标更快）。没有管理员权限？改用 `install_user.bat`：`HKCU` 下的每用户注册，无需 UAC（用 `uninstall_user.bat` 移除）；设计上跳过 NGEN，仅每次开机后的第一批图标 JIT 编译稍慢。机器级注册始终优先于每用户注册。注意：`install.bat` 会拒绝普通用户可写的目录（否则任何本地账户都能替换所有用户 Explorer 加载的 DLL）——请把解压目录移到 `%ProgramFiles%`，或直接用 `install_user.bat`。
 3. 图标没有刷新时，运行 `restart_explorer.bat`。
@@ -58,7 +70,9 @@
 
 完整构建与部署指南——工具链选择（VS 与 dotnet CLI，以及为何只有其一能产出可部署的产物）、打包、libwebp 重编、常见坑——见 [compile_guidance.zh-CN.md](compile_guidance.zh-CN.md)（[English](compile_guidance.md)）。
 
-速成版：`--recursive` 克隆后执行 `msbuild ApkShellext2.sln /p:Configuration=Release /p:Platform="Any CPU"`。需要 Visual Studio 2019+ 与 .NET Framework 4.8 targeting pack；发行构建使用自己的 `sn -k` 密钥签名。
+4.x 速成版：`--recursive` 克隆后执行 `msbuild ApkShellext2\ApkShellext2.csproj -t:restore` 与 `msbuild ApkShellext2\ApkShellext2.csproj -p:Configuration=Release`（Visual Studio 2022 或更新版本，含 *.NET 桌面开发*），或 `dotnet build ApkShellext2\ApkShellext2.csproj -c Release`。发行构建使用自己的 `sn -k` 密钥签名；本地无签名构建加 `-p:SignAssembly=false`。
+
+现代版：需要 .NET 10 SDK（见 `global.json`）与含 C++ 桌面开发工作负载的 Visual Studio，然后运行 `.\eng\build-package.ps1`，或 `dotnet build ApkShellext2.sln -c Release -p:Platform=x64`。测试与安装步骤见 [docs/modern-edition.md](docs/modern-edition.md)。
 
 ## 项目历史与维护者
 
