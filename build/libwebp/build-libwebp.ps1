@@ -5,6 +5,7 @@ param(
     [switch]$Gcc64,
     [switch]$Msvc32,
     [switch]$Msvc64,
+    [switch]$MsvcArm64,       # cross-built on an x64 host; needs the MSVC ARM64 build tools
     [string]$Smoke,           # build dir to smoke-test (uses gcc from $GccRoot)
     [switch]$Deploy,
     [string]$SrcDir  = "$PSScriptRoot\libwebp-1.6.0-src",
@@ -14,17 +15,24 @@ param(
 $ErrorActionPreference = 'Stop'
 $cmake = "$GccRoot\bin\cmake.exe"
 $ninja = "$GccRoot\bin\ninja.exe"
+# Without MSYS2, use the CMake and Ninja that ship with Visual Studio.
+if (-not (Test-Path $cmake)) {
+    $vsWhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+    $vsCMake = Join-Path (& $vsWhere -latest -prerelease -products * -property installationPath) 'Common7\IDE\CommonExtensions\Microsoft\CMake'
+    $cmake = "$vsCMake\CMake\bin\cmake.exe"
+    $ninja = "$vsCMake\Ninja\ninja.exe"
+}
 $repo  = Split-Path (Split-Path $PSScriptRoot -Parent)   # repo root
 $deployTarget = Join-Path $repo 'ApkShell\LibWebP'
 
 function Invoke-Vs([string]$arch, [string]$cmd) {
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-    $vs = & $vswhere -latest -prerelease -property installationPath
+    $vs = & $vswhere -latest -prerelease -products * -property installationPath
     if (-not $vs) { throw "VS not found via vswhere" }
     $devcmd = Join-Path $vs 'Common7\Tools\VsDevCmd.bat'
     if (-not (Test-Path $devcmd)) { throw "VsDevCmd.bat missing: $devcmd" }
-    # VS18: no vcvars32/64.bat; VsDevCmd -arch=x86|x64 sets the MSVC env.
-    $full = "`"$devcmd`" -arch=$arch -no_logo && $cmd"
+    # VS18: no vcvars32/64.bat; VsDevCmd -arch=x86|x64|arm64 sets the MSVC env on an x64 host.
+    $full = "`"$devcmd`" -arch=$arch -host_arch=amd64 -no_logo && $cmd"
     cmd /c $full
     if ($LASTEXITCODE) { throw "cmd failed ($LASTEXITCODE): $cmd" }
 }
@@ -70,8 +78,8 @@ if ($Gcc64) {
     CMake-Build "$SrcDir\..\lw-build-x64-gcc"
 }
 
-if ($Msvc64 -or $Msvc32) {
-    foreach ($arch in @(@{on=$Msvc64; a='x64'; d='lw-build-x64-msvc'}, @{on=$Msvc32; a='x86'; d='lw-build-x86-msvc'})) {
+if ($Msvc64 -or $Msvc32 -or $MsvcArm64) {
+    foreach ($arch in @(@{on=$Msvc64; a='x64'; d='lw-build-x64-msvc'}, @{on=$Msvc32; a='x86'; d='lw-build-x86-msvc'}, @{on=$MsvcArm64; a='arm64'; d='lw-build-arm64-msvc'})) {
         if (-not $arch.on) { continue }
         $buildDir = Join-Path (Split-Path $SrcDir -Parent) $arch.d
         $off = '-DWEBP_BUILD_ANIM_UTILS=OFF -DWEBP_BUILD_CWEB=OFF -DWEBP_BUILD_DWEB=OFF -DWEBP_BUILD_GIF2WEBP=OFF -DWEBP_BUILD_IMG2WEBP=OFF -DWEBP_BUILD_VWEBP=OFF -DWEBP_BUILD_WEBPINFO=OFF -DWEBP_BUILD_WEBPMUX=OFF -DWEBP_BUILD_EXTRAS=OFF -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded'
@@ -79,7 +87,7 @@ if ($Msvc64 -or $Msvc32) {
         Invoke-Vs $arch.a "`"$cmake`" --build `"$buildDir`" --target webp -j 12"
         # static CRT import check: no VCRUNTIME*.DLL
         $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-        $vsRoot = (& $vswhere -latest -prerelease -property installationPath | Select-Object -First 1)
+        $vsRoot = (& $vswhere -latest -prerelease -products * -property installationPath | Select-Object -First 1)
         $dumpbin = Get-ChildItem (Join-Path $vsRoot 'VC\Tools\MSVC\*\bin\Hostx64\*\dumpbin.exe') | Select-Object -First 1
         $imps = & $dumpbin.FullName /DEPENDENTS (Join-Path $buildDir 'libwebp.dll') | Select-String '\.dll'
         if ($imps -match 'VCRUNTIME|MSVCP|UCRTD?\.DLL') { throw "dynamic CRT leaked into $($arch.d): $imps" }
@@ -101,7 +109,7 @@ if ($Smoke) {
 }
 
 if ($Deploy) {
-    foreach ($p in @(@('lw-build-x64-msvc\libwebp.dll','libwebp_x64.dll'), @('lw-build-x86-msvc\libwebp.dll','libwebp_x86.dll'))) {
+    foreach ($p in @(@('lw-build-x64-msvc\libwebp.dll','libwebp_x64.dll'), @('lw-build-x86-msvc\libwebp.dll','libwebp_x86.dll'), @('lw-build-arm64-msvc\libwebp.dll','libwebp_arm64.dll'))) {
         $src = Join-Path (Split-Path $SrcDir -Parent) $p[0]
         if (-not (Test-Path $src)) { Write-Warning "missing $src"; continue }
         Copy-Item $src (Join-Path $deployTarget $p[1]) -Force

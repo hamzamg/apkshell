@@ -41,13 +41,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="$(Src)SVG\Generators\Svg.Generators.csproj" ReferenceOutputAssembly="false" OutputItemType="Analyzer" SetConfiguration="Configuration=Release" />
+    <ProjectReference Include="$(Src)SVG\Generators\Svg.Generators.csproj" ReferenceOutputAssembly="false" OutputItemType="Analyzer" SetConfiguration="Configuration=Release" SetPlatform="Platform=AnyCPU" />
     <PackageReference Include="System.Drawing.Common" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- libwebp 1.6.0 built by build/libwebp; loaded from the module folder at runtime. -->
-    <None Include="$(Src)LibWebP\libwebp_x64.dll" Link="libwebp_x64.dll" CopyToOutputDirectory="PreserveNewest" />
+    <!-- libwebp_x64.dll is the 64-bit slot the P/Invokes name; ARM64 builds put the ARM64 DLL there. -->
+    <None Include="$(Src)LibWebP\libwebp_$(ApkShellArch).dll" Link="libwebp_x64.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- NonLocalizeResources keeps only its strings; its bitmaps come from the raw PNGs above. -->
