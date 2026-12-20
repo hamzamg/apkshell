@@ -4,11 +4,11 @@
 
 [English](README.md) | **العربية**
 
-[![release](https://img.shields.io/badge/release_4.2.0-blue)](https://github.com/hamzamg/apkshellext/releases)
+[![release](https://img.shields.io/badge/release-5.0.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/modern-edition.md)
 [![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](compile_guidance.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshellext/)
+[![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshell/)
 
 ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع حزم تطبيقات الهاتف وحزم Windows.
 يعرض File Explorer أيقونة التطبيق الحقيقية، وتلميحاً بمعلومات الحزمة، ومعاينة، وقائمة سياق.
@@ -16,14 +16,14 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 الـ DLL الذي يعمل داخل Explorer لا يتصل بالشبكة أبداً.
 وتضيف النسخة الحديثة تطبيقاً لسطح المكتب وأداة سطر أوامر.
 
-موقع المشروع: <https://hamzamg.github.io/apkshellext/ar.html> (بدلاً من الموقع القديم apkshellext.com).
+موقع المشروع: <https://hamzamg.github.io/apkshell/ar.html> (بدلاً من الموقع القديم apkshellext.com).
 
 ## النسخ
 
 | النسخة | تعمل على | تُوزَّع بصيغة | الحالة |
 |--------|----------|---------------|--------|
-| **4.x (القديمة)** | Windows 10 و11، .NET Framework 4.8 | أرشيف 7z مع `install.bat` | الإصدار الحالي (4.2.0) |
-| **5.0 (الحديثة)** | Windows 11 x64 (build 22000 فأحدث)، .NET 10 | MSIX: DLL للواجهة مبني بـ NativeAOT، وتطبيق WinUI 3، وأداة `apkshellext` | قيد التطوير |
+| **4.x (القديمة)** | Windows 10 و11، .NET Framework 4.8 | أرشيف 7z مع `install.bat` | قديمة، [إصداراتها في nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
+| **5.0 (الحديثة)** | Windows 11 x64 (build 22000 فأحدث)، .NET 10 | MSIX: DLL للواجهة مبني بـ NativeAOT، وتطبيق WinUI 3، وأداة `apkshellext` | [الإصدار الحالي (5.0.0)](https://github.com/hamzamg/apkshell/releases/latest) |
 
 تشترك النسختان في محللات الحزم الموجودة في `ApkShell/`.
 
@@ -122,7 +122,9 @@ flowchart TD
 
 ## التثبيت
 
-**النسخة 5.0 (الحديثة):** لم تصدر بعد. لتجربة نسخة مبنية محلياً، فعّل Developer Mode، ثم شغّل `.\eng\build-package.ps1` و`.\eng\dev-install.ps1 -WithShellHandlers`.
+**النسخة 5.0 (الحديثة):** نزّل `ApkShell-5.0.0-x64.zip` من [آخر إصدار](https://github.com/hamzamg/apkshell/releases/latest) وفك ضغطه.
+الحزمة غير موقّعة بعد: فعّل Developer Mode، ثم شغّل `.\install.ps1 -WithShellHandlers` في ذلك المجلد.
+ولتجربة نسخة مبنية محلياً بدلاً من ذلك، شغّل `.\eng\build-package.ps1` و`.\eng\dev-install.ps1 -WithShellHandlers`.
 في التطبيق، افتح Settings وفعّل الخيار **Icons and tooltips in every Explorer view** لتظهر الأيقونات في كل العروض ويظهر التلميح.
 التفاصيل في [docs/installing.md](docs/installing.md).
 
@@ -171,7 +173,7 @@ dotnet build ApkShell.sln -c Release -p:Platform=x64
 | 2009 – | [kkguo](https://github.com/kkguo) | المؤلف الأصلي لـ ApkShell |
 | – 2023 | [1595901624](https://github.com/1595901624) | صيانة الإصدارات 3.x، وإنشاء الفرع `ApkShellext2_hy` (دعم .aab وغيره) |
 | 2026 – | [nkh0472](https://github.com/nkh0472) | المشرف الحالي: تحديث الاعتماديات (libwebp 1.6.0)، وإصلاح أيقونات Windows 11، والتسميات المترجمة، والحزم المقسّمة، وتحصين قراءة الأرشيفات |
-| 2026 – | [hamzamg](https://github.com/hamzamg) | مشرف النسخة الحديثة 5.0: مكتبة الواجهة NativeAOT على .NET 10، وتطبيق WinUI 3، وسطر الأوامر، وحزمة MSIX، والوثائق و[موقع المشروع](https://hamzamg.github.io/apkshellext/) |
+| 2026 – | [hamzamg](https://github.com/hamzamg) | مشرف النسخة الحديثة 5.0: مكتبة الواجهة NativeAOT على .NET 10، وتطبيق WinUI 3، وسطر الأوامر، وحزمة MSIX، والوثائق و[موقع المشروع](https://hamzamg.github.io/apkshell/) |
 
 ## الترخيص
 

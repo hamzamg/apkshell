@@ -2,11 +2,11 @@
 
 **English** | [العربية](README.ar.md)
 
-[![release](https://img.shields.io/badge/release_4.2.0-blue)](https://github.com/hamzamg/apkshellext/releases)
+[![release](https://img.shields.io/badge/release-5.0.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/modern-edition.md)
 [![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](compile_guidance.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshellext/)
+[![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshell/)
 
 ApkShell is a Windows shell extension for mobile and Windows app packages.
 File Explorer shows the real app icon, a tooltip with the package facts, a preview and a context menu.
@@ -14,14 +14,14 @@ It reads Android (`.apk`, `.aab`, split bundles), iOS (`.ipa`) and Windows (`.ap
 The DLL that runs inside Explorer never uses the network.
 The modern edition adds a desktop app and a command line tool.
 
-Website: <https://hamzamg.github.io/apkshellext/> (replaces the old apkshellext.com site).
+Website: <https://hamzamg.github.io/apkshell/> (replaces the old apkshellext.com site).
 
 ## Editions
 
 | Edition | Runs on | Ships as | Status |
 |---------|---------|----------|--------|
-| **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | Current release (4.2.0) |
-| **5.0 (modern)** | Windows 11 x64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | In development |
+| **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | Legacy, [releases on nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
+| **5.0 (modern)** | Windows 11 x64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (5.0.0)](https://github.com/hamzamg/apkshell/releases/latest) |
 
 Both editions share the package parsers in `ApkShell/`.
 
@@ -112,7 +112,9 @@ flowchart TD
 
 ## Install
 
-**5.0 (modern):** the edition is not released yet. To test a local build, turn on Developer Mode, then run `.\eng\build-package.ps1` and `.\eng\dev-install.ps1 -WithShellHandlers`.
+**5.0 (modern):** download `ApkShell-5.0.0-x64.zip` from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
+The package is not signed yet: turn on Developer Mode, then run `.\install.ps1 -WithShellHandlers` in that folder.
+To test a local build instead, run `.\eng\build-package.ps1` and `.\eng\dev-install.ps1 -WithShellHandlers`.
 In the app, open Settings and turn on **Icons and tooltips in every Explorer view** for icons in every view and the info tip.
 Details: [docs/installing.md](docs/installing.md).
 
@@ -155,7 +157,7 @@ Details: [docs/building.md](docs/building.md). The 4.x build guide is [compile_g
 | 2009 – | [kkguo](https://github.com/kkguo) | Original author of ApkShell |
 | – 2023 | [1595901624](https://github.com/1595901624) | Maintained v3.x, created the `ApkShellext2_hy` branch (.aab support and more) |
 | 2026 – | [nkh0472](https://github.com/nkh0472) | Current maintainer: dependency modernization (libwebp 1.6.0), Windows 11 icon fixes, localized labels, split-APK bundles, archive hardening |
-| 2026 – | [hamzamg](https://github.com/hamzamg) | Maintainer of the 5.0 modern edition: .NET 10 NativeAOT shell DLL, WinUI 3 app, CLI, MSIX, docs and the [project website](https://hamzamg.github.io/apkshellext/) |
+| 2026 – | [hamzamg](https://github.com/hamzamg) | Maintainer of the 5.0 modern edition: .NET 10 NativeAOT shell DLL, WinUI 3 app, CLI, MSIX, docs and the [project website](https://hamzamg.github.io/apkshell/) |
 
 ## License
 

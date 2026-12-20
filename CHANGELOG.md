@@ -2,10 +2,10 @@
 
 All notable changes to this project are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-Archives for 3.5.0 and later are on the [Releases page](https://github.com/hamzamg/apkshellext/releases). Earlier pre-releases and the full bilingual notes are on [nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases).
+5.0.0 is on the [Releases page](https://github.com/hamzamg/apkshell/releases). Release dates and notes for 4.x and earlier are on [nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases).
 Detailed notes for recent releases are in [release-notes/](release-notes/).
 
-## [Unreleased] - 5.0.0 (modern edition)
+## [5.0.0] - 2026-12-20 (modern edition)
 
 The modern edition rebuilds ApkShell on .NET 10 for Windows 11 x64.
 See [docs/modern-edition.md](docs/modern-edition.md).
@@ -201,15 +201,15 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
-[Unreleased]: docs/modern-edition.md
-[4.2.0]: https://github.com/hamzamg/apkshellext/releases/tag/v4.2.0
-[4.1.2]: https://github.com/hamzamg/apkshellext/releases/tag/v4.1.2
-[4.1.1]: https://github.com/hamzamg/apkshellext/releases/tag/v4.1.1
-[4.1.0]: https://github.com/hamzamg/apkshellext/releases/tag/v4.1.0
-[4.0.0]: https://github.com/hamzamg/apkshellext/releases/tag/v4.0.0
-[3.6.0]: https://github.com/hamzamg/apkshellext/releases/tag/v3.6.0
-[3.5.1]: https://github.com/hamzamg/apkshellext/releases/tag/v3.5.1
-[3.5.0]: https://github.com/hamzamg/apkshellext/releases/tag/v3.5.0
+[5.0.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.0.0
+[4.2.0]: https://github.com/nkh0472/apkshellext/releases
+[4.1.2]: https://github.com/nkh0472/apkshellext/releases
+[4.1.1]: https://github.com/nkh0472/apkshellext/releases
+[4.1.0]: https://github.com/nkh0472/apkshellext/releases
+[4.0.0]: https://github.com/nkh0472/apkshellext/releases
+[3.6.0]: https://github.com/nkh0472/apkshellext/releases
+[3.5.1]: https://github.com/nkh0472/apkshellext/releases
+[3.5.0]: https://github.com/nkh0472/apkshellext/releases
 [3.4.5]: https://github.com/nkh0472/apkshellext/releases
 [3.4.4]: https://github.com/nkh0472/apkshellext/releases
 [3.4.3]: https://github.com/nkh0472/apkshellext/releases
