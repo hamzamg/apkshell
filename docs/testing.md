@@ -114,6 +114,24 @@ Results are written to the mapped results folder and to `ApkShellext2-result.txt
 `unregister.ps1` removes only keys that carry its owner value.
 `eng\native\test-scripts.ps1` runs both scripts against a scratch registry root and checks that nothing is left.
 
+## Local checks (lefthook)
+
+GitHub Actions is off for this repository. Checks run on your machine through [lefthook](https://lefthook.dev),
+configured in `lefthook.yml`.
+
+```powershell
+winget install evilmartians.lefthook
+lefthook install
+```
+
+| Hook | Runs |
+|------|------|
+| `pre-commit` | `CommentRuleTests` and `LanguageRuleTests`, when `.cs`, `.md` or `.xaml` files are staged |
+| `pre-push` | `eng\build-solution.ps1`, then Core.Tests, Cli.Tests and the net48 suite; stops at the first failure |
+
+Run a hook by hand with `lefthook run pre-push`. Skip one in an emergency with `LEFTHOOK=0 git push`.
+
 ## Continuous integration
 
-The workflows are in `.github/workflows/`. See `ci.yml` for the jobs of each edition.
+The workflows are in `.github/workflows/` (`ci.yml` has a job for each edition). They are kept for when
+Actions is turned on again; until then lefthook is the gate.

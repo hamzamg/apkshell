@@ -54,9 +54,9 @@ ApkShellext2 امتداد لواجهة Windows (shell extension) يتعامل م
 
 ## لقطات الشاشة
 
-| أيقونات Explorer | قائمة Windows 11 | التلميح |
-|:--:|:--:|:--:|
-| ![أيقونات الحزم في File Explorer](docs/images/explorer-icons.png) | ![مدخل ApkShellext2 في قائمة Windows 11](docs/images/explorer-menu-win11.png) | ![تلميح بمعلومات الحزمة](docs/images/explorer-infotip.png) |
+أيقونات الحزم في File Explorer (APK وAPPX وIPA):
+
+![أيقونات الحزم في File Explorer](docs/images/explorer-icons.png)
 
 | الفاحص (بالإنجليزية) | الفاحص (بالعربية) | الأجهزة |
 |:--:|:--:|:--:|

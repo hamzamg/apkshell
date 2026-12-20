@@ -27,7 +27,8 @@ See [docs/modern-edition.md](docs/modern-edition.md).
 - IPA: `iTunesArtwork` is used when the plist icon is small.
 - Tests: JIT/NativeAOT parity check, mutation fuzzing of the NativeAOT readers, a harness that loads the
   shell DLL the way Explorer does, and Windows Sandbox scripts.
-- CI for the modern edition.
+- Local checks with lefthook (`lefthook.yml`): rule tests before each commit, build and all tests before each push.
+- CI job for the modern edition (kept off for now).
 - Repository rules: English-only files, one-line comments of at most 100 characters.
   `LanguageRuleTests` and `CommentRuleTests` enforce them. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Documentation: architecture, building, installing, CLI, testing and decision records under [docs/](docs/).

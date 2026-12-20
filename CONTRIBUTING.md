@@ -13,3 +13,8 @@ These rules apply to every file in the repository. Tests enforce them.
 - The 4.x edition builds with zero warnings: `msbuild ApkShellext2\ApkShellext2.csproj -p:Configuration=Release`.
 - For the modern edition: `dotnet build ApkShellext2.sln -c Release -p:Platform=x64` and the tests listed in [docs/modern-edition.md](docs/modern-edition.md#tests).
 - A file move goes in its own commit, with no logic change, so `git blame` keeps the history.
+
+## Local checks
+
+Install [lefthook](https://lefthook.dev) and run `lefthook install` once. It runs the rule tests before each commit
+and the build and all tests before each push. See [docs/testing.md](docs/testing.md#local-checks-lefthook).

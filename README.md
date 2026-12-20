@@ -52,9 +52,9 @@ In 5.0, the per-file icon and the info tip need an option in the app; see [Insta
 
 ## Screenshots
 
-| Explorer icons | Windows 11 menu | Info tip |
-|:--:|:--:|:--:|
-| ![Package icons in File Explorer](docs/images/explorer-icons.png) | ![ApkShellext2 entry in the Windows 11 context menu](docs/images/explorer-menu-win11.png) | ![Info tip with package facts](docs/images/explorer-infotip.png) |
+Package icons in File Explorer (APK, APPX, IPA):
+
+![Package icons in File Explorer](docs/images/explorer-icons.png)
 
 | Inspector (English) | Inspector (Arabic) | Devices |
 |:--:|:--:|:--:|
