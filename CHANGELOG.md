@@ -1,0 +1,220 @@
+# Changelog
+
+All notable changes to this project are listed here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Release dates and the full bilingual notes are on the [Releases page](https://github.com/nkh0472/apkshellext/releases).
+Detailed notes for recent releases are in [release-notes/](release-notes/).
+
+## [Unreleased] - 5.0.0 (modern edition)
+
+The modern edition rebuilds ApkShellext2 on .NET 10 for Windows 11 x64.
+See [docs/modern-edition.md](docs/modern-edition.md).
+
+### Added
+
+- Windows 11 top-level context menu (`IExplorerCommand`), declared by the MSIX package.
+- Preview pane handler: icon, name and package facts, mirrored for right-to-left languages.
+- WinUI 3 desktop app: package inspector, ADB devices, LAN sharing with a QR code, settings, diagnostics.
+  English, Arabic and French.
+- `apkshellext` command line tool: `info`, `icon`, `csv`, `xml`, `rename`, `adb`, `share`, `repair`.
+  ADB install and uninstall, including split bundles.
+- MSIX packaging. The package declares the thumbnail handler, the preview handler and the Windows 11 menu.
+- App option **Icons and tooltips in every Explorer view**: registers the icon and info tip handlers
+  for the current user, because an MSIX package cannot declare them.
+- Optional mask for Android adaptive icons: circle, rounded square or squircle.
+- Desktop MSIX packages read their largest logo. WebP icons stored under a `.png` name decode.
+- `.aab` files in the protobuf (aapt2) format are read.
+- IPA: `iTunesArtwork` is used when the plist icon is small.
+- Tests: JIT/NativeAOT parity check, mutation fuzzing of the NativeAOT readers, a harness that loads the
+  shell DLL the way Explorer does, and Windows Sandbox scripts.
+- CI for the modern edition.
+- Repository rules: English-only files, one-line comments of at most 100 characters.
+  `LanguageRuleTests` and `CommentRuleTests` enforce them. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- Documentation: architecture, building, installing, CLI, testing and decision records under [docs/](docs/).
+  Arabic README ([README.ar.md](README.ar.md)).
+
+### Changed
+
+- The shell DLL is built with NativeAOT: no .NET Framework, no regasm, faster first load.
+  Explorer no longer loads a CLR. See [docs/decisions/hosting-spike.md](docs/decisions/hosting-spike.md).
+- Windows 11 x64 only (build 22000 or later).
+- Icon cache keys include the drawing settings, so a new adaptive icon shape shows at once.
+- Commands that need a window (CSV export, XML extraction, preferences) moved from the Explorer menu
+  to the app and the CLI.
+- Large source files were split into smaller files along their types.
+- The changelog moved from the README to this file. Third-party licenses moved to
+  [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+### Removed
+
+- The update check. The DLL never uses the network.
+- Chinese documentation and Chinese text in source files. The user interface translations stay.
+- Unused code, resources and designer files.
+
+### Security
+
+- The vector drawable renderer is hardened against hostile input.
+- Parsers are fuzzed in their NativeAOT build.
+
+## [4.2.0]
+
+Notes: [release-notes/v4.2.0.md](release-notes/v4.2.0.md).
+
+- The context menu shows what a package is. CSV gains `MinSdk`, `TargetSdk`, `Debuggable`, `Packer`,
+  `Verdict` and `Evidence` columns.
+- An `.apks` reports the minimum SDK from its `toc.pb`.
+- A base package whose icon lives in a configuration split now shows that icon.
+- Locale names go through an ASCII guard, with tests.
+- A package whose icon reference has no resource table is graded `Tampered` instead of unreadable.
+- Sizes: DLL 943,104 B, 7z 717,249 B.
+
+## [4.1.2]
+
+Notes: [release-notes/v4.1.2.md](release-notes/v4.1.2.md).
+
+- Settings: every feature switch is read as a boolean. A DWORD (`1`/`0`) or `yes`/`on`/`1` written by hand
+  or by an older build no longer turns a feature off (overlay badges, thumbnail stretching, adaptive icons,
+  store entries, debug log).
+- 19 tests pin the accepted forms. The README features section became two tables.
+- Sizes: DLL 935,424 B, 7z 714,456 B.
+
+## [4.1.1]
+
+Notes: [release-notes/v4.1.1.md](release-notes/v4.1.1.md).
+
+- Translations: the 24 strings added by the 3.x/4.x commands (copy menu, VirusTotal entry, folder picker,
+  rename-variable descriptions) now exist in all 19 languages instead of falling back to English.
+- A test keeps every satellite in step with the neutral file.
+- Sizes: DLL 935,936 B (no change), 7z 708,473 B to 714,213 B.
+
+## [4.1.0]
+
+Notes: [release-notes/v4.1.0.md](release-notes/v4.1.0.md).
+
+- Context menu: **Copy info** submenu (file path, app name, package and version, one line per file).
+- **Extract information** submenu with the CSV export and both XML extractions, a folder picker and
+  rename-prefixed file names.
+- **Check the hash on VirusTotal** entry.
+- SHA-256 and XXH3-64 columns in the CSV.
+- Min/target SDK and packer facts in the info tip.
+- Menu bitmaps sized like the shell icons.
+- Sizes: DLL 909,312 B to 935,936 B, 7z 698,828 B to 708,473 B.
+
+## [4.0.0]
+
+Notes: [release-notes/v4.0.0.md](release-notes/v4.0.0.md).
+
+- Shell layer moved into the repository: the four handlers and the context menu are implemented against
+  the shell interfaces directly, instead of a vendored third-party shell framework.
+- `IExplorerCommand` supplies the Windows 11 22H2+ menu. Windows 10 and *Show more options* keep the
+  classic one.
+- New "Export info (CSV)…" command.
+- Preferences inserts rename variables by click.
+- `update.bat` reads all handler slots back, and `/rollback` restores exactly the previous file set.
+- Sizes: DLL 1,165,312 B to 909,312 B, 7z 746,997 B to 698,946 B.
+
+## [3.6.0]
+
+Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
+
+- The source-embedded SharpZipLib is replaced by the BCL `ZipArchive` behind one capped `ZipSafety` reader,
+  with a new 65,535-entry guard.
+- ExCSS is removed. Unused SVG text, filter, extensibility and raster-image code is trimmed.
+- Span-based parsers are rewritten on plain strings, which drops the System.Memory facade family.
+- Deployment 3.24 MiB to 2.24 MiB, 7z 1.00 MB to 0.73 MB. No behavior change (87 sample icons byte-identical).
+
+## [3.5.1]
+
+- Hardening: malformed packages no longer crash Explorer, and failures are logged.
+- 32-bit-view registration and per-store Preferences fixed.
+
+## [3.5.0]
+
+- Adaptive icons out of beta: Android-exact 1.5x zoom, framework color references, case-exact zip entries,
+  DPI-independent vector rendering.
+- `<bitmap>` support.
+
+## [3.4.5]
+
+- Fixed the NGEN steps of the scripts. `/quiet` is not an ngen.exe flag, so native images were never generated.
+
+## [3.4.4]
+
+- Security and performance audit hardening.
+- All 19 locales completed.
+- AssemblyVersion tracks the release.
+
+## [3.4.3]
+
+- NGEN native images.
+- Optional per-user (no admin) install.
+- Dark-theme Preferences.
+- Update check opt-out.
+
+## [3.4.2]
+
+- Modernized install and uninstall scripts: dual-bitness registration, offline registry sweep,
+  legacy COM-entry cleanup.
+- COM surface restricted to the four shell handlers.
+
+## [3.4.1]
+
+- VectorDrawable rendering re-based onto the embedded SVG engine: gradients (multi-stop, angle, radial),
+  nested groups, clip paths.
+- Indirect color references resolved.
+
+## [3.4.0]
+
+- Split-APK bundles (`.apks`, `.apkm`, `.xapk`).
+- Zip-bomb and overflow hardening in all readers.
+- MSIX bundle member-name decoding.
+
+## [3.3.1]
+
+- FacadeResolver: fixes a silent vector-icon failure inside Explorer.
+- Vector group transforms.
+- Adaptive-icon fallback chain.
+
+## [3.3.0]
+
+- Localized app names.
+- SVG and PNG icon regression fixes.
+- Modeless Preferences.
+
+## [3.2.0]
+
+- Case-insensitive icon extensions (#99).
+- `FileShare.Delete` (#103).
+- WOW64-safe elevation (#116).
+
+## [3.1.0]
+
+- Dependency modernization: libwebp 1.6.0 (CVE-2023-4863 and others), SharpZipLib 1.4.2, QRCoder 1.4.2,
+  SVG.NET 3.5.0.
+- This release had an SVG regression, fixed in 3.3.1.
+
+## [3.0.0]
+
+- Fixed the Chrome/Edge download crash.
+- Upgraded to .NET Framework 4.8.
+
+[Unreleased]: docs/modern-edition.md
+[4.2.0]: https://github.com/nkh0472/apkshellext/releases
+[4.1.2]: https://github.com/nkh0472/apkshellext/releases
+[4.1.1]: https://github.com/nkh0472/apkshellext/releases
+[4.1.0]: https://github.com/nkh0472/apkshellext/releases
+[4.0.0]: https://github.com/nkh0472/apkshellext/releases
+[3.6.0]: https://github.com/nkh0472/apkshellext/releases
+[3.5.1]: https://github.com/nkh0472/apkshellext/releases
+[3.5.0]: https://github.com/nkh0472/apkshellext/releases
+[3.4.5]: https://github.com/nkh0472/apkshellext/releases
+[3.4.4]: https://github.com/nkh0472/apkshellext/releases
+[3.4.3]: https://github.com/nkh0472/apkshellext/releases
+[3.4.2]: https://github.com/nkh0472/apkshellext/releases
+[3.4.1]: https://github.com/nkh0472/apkshellext/releases
+[3.4.0]: https://github.com/nkh0472/apkshellext/releases
+[3.3.1]: https://github.com/nkh0472/apkshellext/releases
+[3.3.0]: https://github.com/nkh0472/apkshellext/releases
+[3.2.0]: https://github.com/nkh0472/apkshellext/releases
+[3.1.0]: https://github.com/nkh0472/apkshellext/releases
+[3.0.0]: https://github.com/nkh0472/apkshellext/releases

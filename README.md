@@ -1,83 +1,151 @@
 # ApkShellext2
 
+**English** | [العربية](README.ar.md)
+
 [![release](https://img.shields.io/badge/release_4.2.0-blue)](https://github.com/nkh0472/apkshellext/releases)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/modern-edition.md)
-[![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](#build-from-source)
+[![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](compile_guidance.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-A Windows shell extension that shows the real app icon, package info tip and a management context menu for mobile app packages in File Explorer.
+ApkShellext2 is a Windows shell extension for mobile and Windows app packages.
+File Explorer shows the real app icon, a tooltip with the package facts, a preview and a context menu.
+It reads Android (`.apk`, `.aab`, split bundles), iOS (`.ipa`) and Windows (`.appx`, `.appxbundle`) packages.
+The DLL that runs inside Explorer never uses the network.
+The modern edition adds a desktop app and a command line tool.
 
 ## Editions
 
-| Edition | Runs on | Ships as | Guide |
-|---------|---------|----------|-------|
-| **4.x (current release)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | this page and [compile_guidance.md](compile_guidance.md) |
-| **Modern (in development)** | Windows 11 x64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [docs/modern-edition.md](docs/modern-edition.md) |
+| Edition | Runs on | Ships as | Status |
+|---------|---------|----------|--------|
+| **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | Current release (4.2.0) |
+| **5.0 (modern)** | Windows 11 x64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | In development |
 
-Both editions share the package parsers in `ApkShellext2/`. Unless a section says otherwise, the rest of this page describes the 4.x edition.
+Both editions share the package parsers in `ApkShellext2/`.
 
 ## Supported file types
 
-| Extension | Icon | Info tip | Context menu | Thumbnail |
-|-----------|:----:|:--------:|:------------:|:---------:|
-| `.apk`    | ✔ | ✔ | ✔ | ✔ |
-| `.apks` `.apkm` `.xapk` (split bundles, since 3.4.0) | ✔ | ✔ | ✔ | — |
-| `.aab`    | ✔ | — | — | — |
-| `.ipa`    | ✔ | ✔ | ✔ | — |
-| `.appx` `.appxbundle` | ✔ | ✔ | ✔ | — |
+| Extension | Icon | Info tip | Thumbnail | Preview pane (5.0) | Context menu |
+|-----------|:----:|:--------:|:---------:|:------------------:|:------------:|
+| `.apk` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `.apks` `.apkm` `.xapk` (split bundles) | ✔ | ✔ | — | ✔ | ✔ |
+| `.aab` | ✔ | — | — | ✔ | 5.0 only |
+| `.ipa` | ✔ | ✔ | — | ✔ | ✔ |
+| `.appx` `.appxbundle` | ✔ | ✔ | — | ✔ | ✔ |
 
 `.xap` is not supported.
+In 5.0, the per-file icon and the info tip need an option in the app; see [Install](#install).
 
 ## Features
 
-Everything below runs inside Explorer itself — one DLL, no service and no background process. The modern edition adds a desktop app and a command line tool on top.
+| Area | What it does |
+|------|--------------|
+| **Icons** | Real app icon at every Explorer size. Android adaptive icons use Android's 1.5x center crop. 5.0 can also mask them (circle, rounded square, squircle). |
+| **Thumbnails** | Preview of `.apk` files in the folder view. |
+| **Info tip** | Version, package, size, min/target SDK and packer. The pattern is configurable. |
+| **Preview pane (5.0)** | Icon, name and package facts in Explorer's preview pane. Right-to-left languages are mirrored. |
+| **Context menu** | Rename from a pattern, copy information, store pages (Google Play, Amazon, APKMirror, App Store, Microsoft Store) and a VirusTotal hash lookup. 4.x also exports CSV and extracts XML from the menu. |
+| **Windows 11 menu** | 4.x and 5.0 both add a top-level entry to the Windows 11 menu. The classic menu stays under *Show more options*. |
+| **Desktop app (5.0)** | Package inspector, ADB devices, LAN sharing with a QR code, settings and diagnostics. English, Arabic and French. |
+| **CLI (5.0)** | `apkshellext info`, `icon`, `csv`, `xml`, `rename`, `adb`, `share` and `repair`. See [docs/cli.md](docs/cli.md). |
+| **Hardened parsing** | Every read has size and compression-ratio limits. Readers are fuzzed. WebP icons use libwebp 1.6.0. |
+| **Languages** | The 4.x shell strings ship in 19 languages. |
 
-| Area | What it does | Details |
-|------|--------------|---------|
-| **Icons** | Real app icon at every Explorer zoom level | Android adaptive icons are drawn with Android's own 1.5x center-crop; when a variant cannot be drawn the legacy icon is used instead |
-| **Thumbnails** | Preview in the folder view for `.apk` files | Filled to the requested size; 256 px in the large-icon view |
-| **Info tip** | Version, package, size, Min/Max SDK and packer | A fact the package does not carry takes its whole line with it, label included |
-| **Context menu** | One menu, same items on Windows 10 and 11 | Windows 11 22H2+ gets the modern `IExplorerCommand` menu; Windows 10 and the Windows 11 *Show more options* entry keep the classic `IContextMenu` menu |
-| **Rename** | Batch rename from a pattern | `%AppName%`, `%Version%`, `%Package%`, `%Attr(tag,attr)` and more; Preferences lists the variables next to the field and inserts one at the caret |
-| **Extract information** | Export to CSV, or extract an XML entry | CSV: UTF-8 with BOM, one row per selected file, 20 columns in a fixed order — MinSdk, TargetSdk, Debuggable and Packer sit between Type and SizeBytes, and Verdict plus Evidence sit between Packer and SizeBytes — plus SHA-256 and XXH3 columns and a status column so an unreadable file still gets a row. Column order is part of the contract: read the header instead of hard-coding column numbers. XML: written into a folder you pick, file name prefixed with the rename pattern |
-| **Copy information** | File paths, app names, package names, versions | A multi-selection yields one value per line, in selection order |
-| **Store pages** | Google Play, Amazon Appstore, VirusTotal | The VirusTotal entry hashes the file in the background only when clicked, then opens `virustotal.com/gui/file/<sha256>` |
-| **Preferences** | One place for every switch | UI language, app-name language, overlay badges, per-store menu items, thumbnail and adaptive-icon switches, error log |
+## Screenshots
 
-| Built on | Detail |
-|----------|--------|
-| **Own shell integration** | Icon, info-tip, thumbnail and context-menu handlers are implemented in this repository directly against the Windows shell interfaces — no third-party shell framework, no dependency on a menu helper |
-| **19 languages** | Every string ships in 19 languages; a guard test keeps each translation in step with the neutral resource, so a half-translated menu fails the build |
-| **Hardened parsing** | Every read path has a size and decompression-ratio cap, and hostile input is bounded before it allocates; libwebp 1.6.0 draws WebP icons |
-| **Small footprint** | One ~0.9 MB DLL plus two `libwebp` binaries, the install scripts and the language folders (4.x edition) |
+| Explorer icons | Windows 11 menu | Info tip |
+|:--:|:--:|:--:|
+| ![Package icons in File Explorer](docs/images/explorer-icons.png) | ![ApkShellext2 entry in the Windows 11 context menu](docs/images/explorer-menu-win11.png) | ![Info tip with package facts](docs/images/explorer-infotip.png) |
+
+| Inspector (English) | Inspector (Arabic) | Devices |
+|:--:|:--:|:--:|
+| ![App inspector in English](docs/images/app-inspector-en.png) | ![App inspector in Arabic](docs/images/app-inspector-ar.png) | ![ADB devices page](docs/images/app-devices.png) |
+
+| Share | Settings | Diagnostics |
+|:--:|:--:|:--:|
+| ![LAN sharing with a QR code](docs/images/app-share.png) | ![Settings page](docs/images/app-settings.png) | ![Diagnostics page](docs/images/app-diagnostics.png) |
+
+## Architecture
+
+The modern edition has four projects. They all compile the shared parsers from `ApkShellext2/`.
+Details: [docs/architecture.md](docs/architecture.md).
+
+```mermaid
+flowchart LR
+    Src["ApkShellext2/<br/>parsers, imaging, vendored libraries<br/>also the 4.x net48 DLL"]
+    Core["ApkShellext2.Core<br/>net10 library"]
+    Native["ApkShellext2.Native<br/>NativeAOT shell DLL"]
+    Cli["ApkShellext2.Cli<br/>apkshellext.exe"]
+    App["ApkShellext2.App<br/>WinUI 3 app, MSIX"]
+    Tests["tests/<br/>NUnit, AOT parity, fuzzing, harness"]
+    Src -- "linked sources" --> Core
+    Core --> Native
+    Core --> Cli
+    Core --> App
+    Native -- "DLL packaged with" --> App
+    Tests -. "test" .-> Core
+    Tests -. "test" .-> Cli
+    Tests -. "load" .-> Native
+```
+
+How Explorer gets an icon from the modern DLL:
+
+```mermaid
+flowchart TD
+    Reg["Registration<br/>MSIX manifest, or the app's per-user option in HKCU"]
+    Clsid["Explorer looks up the handler CLSID for the file extension"]
+    Load["COM loads ApkShellext2.Native.dll<br/>and calls DllGetClassObject"]
+    Handler["IconHandler or ThumbnailHandler<br/>no CLR is loaded"]
+    Cache{"Icon in cache?"}
+    Reader["PackageReaderFactory picks the reader<br/>APK, AAB, split bundle, IPA, APPX"]
+    Chain["Icon source chain<br/>manifest reference, archive image, vector drawable"]
+    Bitmap["Resize, optional overlay<br/>HICON or HBITMAP to Explorer"]
+    Generic["Generic platform icon"]
+    Reg --> Clsid --> Load --> Handler --> Cache
+    Cache -- "yes" --> Bitmap
+    Cache -- "no" --> Reader --> Chain
+    Chain -- "bitmap" --> Bitmap
+    Chain -- "nothing readable" --> Generic
+```
 
 ## Install
 
-This section is for the 4.x edition. The modern edition installs as an MSIX package; see [docs/modern-edition.md](docs/modern-edition.md#install-for-testing).
+**5.0 (modern):** the edition is not released yet. To test a local build, turn on Developer Mode, then run `.\eng\build-package.ps1` and `.\eng\dev-install.ps1 -WithShellHandlers`.
+In the app, open Settings and turn on **Icons and tooltips in every Explorer view** for icons in every view and the info tip.
+Details: [docs/installing.md](docs/installing.md).
 
-1. Download the latest release archive and extract it to a permanent folder (e.g. `C:\Program Files\ApkShellext2\`).
-2. Run `install.bat` **as administrator** — it registers the extension for both 64-bit and 32-bit Explorer hosts and generates NGEN native images (faster first icons after boot). No admin rights? Run `install_user.bat` instead: per-user registration under `HKCU`, no UAC prompt (remove again with `uninstall_user.bat`); it skips NGEN by design, so only the very first icons after each boot JIT-compile slightly slower. A machine-wide registration always takes precedence over the per-user one. Note: `install.bat` refuses folders that ordinary users can write to (that would let any local account replace the DLL every other user's Explorer loads) — move the extracted folder to `%ProgramFiles%`, or just use `install_user.bat`.
-3. If icons do not refresh, run `restart_explorer.bat`.
+**4.x (legacy):** extract the release archive to a permanent folder, such as `C:\Program Files\ApkShellext2\`.
+Run `install.bat` as administrator, or `install_user.bat` without admin rights.
+`update.bat` upgrades in place and `uninstall.bat` removes it.
+Details: [docs/installing.md](docs/installing.md#4x-edition).
 
-**Upgrade:** extract the new archive anywhere and run `update.bat` from it (optional `/quiet` for scripting; `/ngen` also refreshes native images). It reuses the folder already recorded in the COM `CodeBase`, leaves that registry path unchanged, backs up the old files (including ones this version no longer ships), and can be undone with `update.bat /rollback` from that folder.
+## Build
 
-**Uninstall:** run `uninstall.bat` as administrator — it unregisters both 64-bit and 32-bit views, sweeps the registration even if the DLL was already deleted (safe to run from any install folder of this version), and removes the legacy COM entries left by pre-3.4.2 builds. If file icons persist afterwards, the leftover is the Windows icon cache (`IconCache.db` / `thumbcache_*.db`), not the extension; delete it and restart Explorer.
+5.0 needs the .NET 10 SDK, Visual Studio with the *Desktop development with C++* workload and the Windows SDK 10.0.26100.
 
-## Settings
+```powershell
+dotnet build ApkShellext2.sln -c Release -p:Platform=x64
+.\eng\build-package.ps1
+```
 
-Right-click a package → **ApkShellext2 → Preferences** (modeless, never blocks Explorer). Settings live under `HKCU\SOFTWARE\ApkShellext2`, including `SupportAdaptiveIcon`, `UseAppNameLanguage` / `AppNameLanguage`, `CheckForUpdates` (4.x only: set to `False` to stop the daily background version check; the modern DLL never uses the network) and info-tip customization. In the modern edition the same settings are edited in the app's Settings page.
+Details: [docs/building.md](docs/building.md). The 4.x build guide is [compile_guidance.md](compile_guidance.md).
 
-## Build from source
+## Documentation
 
-The full build & deploy guide — toolchain choice (VS vs dotnet CLI and why only one produces deployable binaries), packaging, libwebp rebuild, common pitfalls — is [compile_guidance.md](compile_guidance.md).
+| Document | Content |
+|----------|---------|
+| [docs/modern-edition.md](docs/modern-edition.md) | Index of the modern edition docs |
+| [docs/architecture.md](docs/architecture.md) | Projects, hosting model, COM handlers, registration |
+| [docs/building.md](docs/building.md) | Build the modern edition |
+| [docs/installing.md](docs/installing.md) | Install, remove and repair both editions |
+| [docs/cli.md](docs/cli.md) | Every `apkshellext` command and option |
+| [docs/testing.md](docs/testing.md) | Test projects, fuzzing, harness and Windows Sandbox |
+| [docs/decisions/README.md](docs/decisions/README.md) | Architecture decision records |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+| [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party components and licenses |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Language and comment rules |
+| [SECURITY.md](SECURITY.md) | How to report a vulnerability |
 
-Quick version for the 4.x edition: clone with `--recursive`, then `msbuild ApkShellext2\ApkShellext2.csproj -t:restore` and `msbuild ApkShellext2\ApkShellext2.csproj -p:Configuration=Release` (Visual Studio 2022 or later with *.NET desktop development*), or `dotnet build ApkShellext2\ApkShellext2.csproj -c Release`. Release builds sign with your own `sn -k` key; pass `-p:SignAssembly=false` for a local unsigned build.
-
-Modern edition: .NET 10 SDK (`global.json`) and Visual Studio with the C++ desktop workload, then `.\eng\build-package.ps1`, or `dotnet build ApkShellext2.sln -c Release -p:Platform=x64`. Details, tests and install steps are in [docs/modern-edition.md](docs/modern-edition.md).
-
-Contribution rules (English only, one-line comments of at most 100 characters) are in [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Project history & maintainers
+## Project history
 
 | Period | Maintainer | Contribution |
 |--------|-----------|--------------|
@@ -85,49 +153,7 @@ Contribution rules (English only, one-line comments of at most 100 characters) a
 | – 2023 | [1595901624](https://github.com/1595901624) | Maintained v3.x, created the `ApkShellext2_hy` branch (.aab support and more) |
 | 2026 – | [nkh0472](https://github.com/nkh0472) | Current maintainer: dependency modernization (libwebp 1.6.0), Windows 11 icon fixes, localized labels, split-APK bundles, archive hardening |
 
-## Changelog
-
-Full bilingual release notes are on the [Releases page](https://github.com/nkh0472/apkshellext/releases). Releases are published only by the tag-driven workflow; the tag, signing and dry-run procedure is in [compile_guidance.md §11](compile_guidance.md#11-releasing).
-
-| Version | Summary |
-|---------|---------|
-| 4.2.0 | The context menu shows what a package is: CSV gains `MinSdk`, `TargetSdk`, `Debuggable`, `Packer`, `Verdict` and `Evidence` columns; an `.apks` reports the minimum SDK from its `toc.pb`; a base package whose icon lives in a configuration split now shows that icon; locale names go through an ASCII guard with tests. A package whose icon reference has no resource table is graded `Tampered` instead of `unreadable` — dll 943,104 B, 7z 717,249 B |
-| 4.1.2 | Settings: every feature switch is read as a boolean, so a DWORD (`1`/`0`) or `yes`/`on`/`1` written by hand or by an older build no longer silently turns a feature off (overlay badges, thumbnail stretching, adaptive icons, store entries, debug log); 19 tests pin the accepted forms, and the README features section is now two tables — dll 935,424 B, 7z 714,456 B |
-| 4.1.1 | Translations: the 24 strings the 3.x/4.x commands added (copy menu, VirusTotal entry, folder picker, rename-variable descriptions) now exist in all 19 languages instead of falling back to English, and a test keeps every satellite in step with the neutral file — dll 935,936 B (no size change), 7z 708,473 B → 714,213 B |
-| 4.1.0 | Context menu: **Copy info** submenu (file path, app name, package and version, one line per file of a multi-selection), **Extract information** submenu that now holds the CSV export and both XML extractions with a folder picker and rename-prefixed file names, **Check the hash on VirusTotal** entry, SHA-256 and XXH3-64 columns in the CSV, min/target SDK and packer facts in the info tip, and menu bitmaps sized like the shell icons — dll 909,312 B → 935,936 B, 7z 698,828 B → 708,473 B | 
-| 4.0.0 | Shell layer moved in-repo: the four handlers and the context menu are implemented against the shell interfaces directly instead of a vendored third-party shell framework, `IExplorerCommand` supplies the modern Windows 11 22H2+ menu while Windows 10 and "Show more options" keep the classic one; new "Export info (CSV)…" command; Preferences inserts rename variables by click; `update.bat` reads all handler slots back and `/rollback` restores exactly the previous file set — dll 1,165,312 B → 909,312 B, 7z 746,997 B → 698,946 B |
-| 3.6.0 | Dependency modernization: the source-embedded SharpZipLib is replaced by the BCL `ZipArchive` behind one capped `ZipSafety` reader (new 65,535-entry guard), ExCSS is removed, the unused SVG text/filter/extensibility/raster-image subtrees are trimmed, and the Span-based parsers are rewritten on plain strings to drop the System.Memory facade family — deployment 3.24 MiB → 2.24 MiB, 7z 1.00 MB → 0.73 MB, no behavior change (87 sample icons byte-identical) |
-| 3.5.1 | Hardening pass: malformed packages no longer crash Explorer, failures are logged for diagnosis, 32-bit-view registration and per-store Preferences fixed |
-| 3.5.0 | Adaptive icons out of beta: Android-exact 1.5x zoom, framework color references, case-exact zip entries, DPI-independent vector rendering; `<bitmap>` support |
-| 3.4.5 | Fixed the scripts' NGEN steps (`/quiet` is not an ngen.exe flag — native images were never being generated) |
-| 3.4.4 | Security/perf audit hardening; all 19 locales completed; AssemblyVersion finally tracks the release |
-| 3.4.3 | NGEN native images; optional per-user (no-admin) install; dark-theme Preferences; update check opt-out |
-| 3.4.2 | Modernized install/uninstall scripts: dual-bitness registration, offline registry sweep, legacy COM-entry cleanup; COM surface restricted to the four shell handlers |
-| 3.4.1 | VectorDrawable rendering re-based onto the embedded SVG engine (gradients incl. multi-stop/angle/radial, nested groups, clip paths); indirect color references resolved |
-| 3.4.0 | Split-APK bundles (`.apks`/`.apkm`/`.xapk`); zip-bomb & overflow hardening in all readers; MSIX bundle member-name decoding |
-| 3.3.1 | FacadeResolver — fixes silent vector-icon failure inside Explorer; vector group transforms; adaptive-icon fallback chain |
-| 3.3.0 | Localized app names; SVG/PNG icon regression fixes; modeless Preferences |
-| 3.2.0 | Case-insensitive icon extensions (#99); FileShare.Delete (#103); WOW64-safe elevation (#116) |
-| 3.1.0 | Dependency modernization: libwebp 1.6.0 (CVE-2023-4863 et al.), SharpZipLib 1.4.2, QRCoder 1.4.2, SVG.NET 3.5.0 — *had an SVG regression, fixed in 3.3.1* |
-| 3.0.0 | Fixed Chrome/Edge download crash; upgraded to .NET Framework 4.8 |
-
-## Thanks
-
-The project stands on these open-source works:
-
-| Component | Role |
-|-----------|------|
-| [libwebp](https://chromium.googlesource.com/webm/libwebp) | WebP codec (1.6.0, built from source) |
-| [WebP-wrapper](https://github.com/JosePineiro/WebP-wrapper) | WebP C# bindings |
-| [SVG](https://github.com/vvvv/SVG) | SVG / vector-drawable rendering |
-| [PlistCS](https://github.com/animetrics/PlistCS) | iOS plist reader |
-| [PNGDecrush](https://github.com/MikeWeller/PNGDecrush) | PNG zlib re-encoding |
-| [apk-info](https://github.com/delvinru/apk-info) | Split-APK container layout & anti-zip-bomb doctrine |
-| [apkspec](https://apkspec.readthedocs.io/) | Unofficial split-APK bundle specification |
-| [Ultimate Social](https://www.iconfinder.com/iconsets/ultimate-social) | Overlay icon set |
-
-The modern edition also uses the Windows App SDK, CommunityToolkit.Mvvm, System.CommandLine and QRCoder; versions and licenses are listed in [docs/modern-edition.md](docs/modern-edition.md#third-party-components).
-
 ## License
 
-[MIT](LICENSE) — Copyright (c) 2015 Jingang Guo, KK; Copyright (c) 2023 1595901624; Copyright (c) 2026 nkh0472.
+[MIT](LICENSE). Copyright (c) 2015 Jingang Guo, KK; Copyright (c) 2023 1595901624; Copyright (c) 2026 nkh0472.
+Third-party components keep their own licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
