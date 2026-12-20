@@ -21,6 +21,13 @@ public sealed partial class DevicesPage : Page {
 
     private void OnDragOver(object sender, DragEventArgs e) => UiHelpers.AcceptFiles(e);
 
+    public Visibility HasTargets(int count) => count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    private async void OnDeviceDrop(object sender, DragEventArgs e) {
+        if (sender is not FrameworkElement { Tag: string serial }) return;
+        foreach (string file in await UiHelpers.DroppedFiles(e)) await Model.InstallAsync(file, serial);
+    }
+
     private async void OnInstallDrop(object sender, DragEventArgs e) {
         foreach (string file in await UiHelpers.DroppedFiles(e)) await Model.InstallAsync(file);
     }

@@ -6,6 +6,7 @@ public partial class App : Application {
     private Window? _window;
 
     public App() {
+        LegacySettings.Migrate();
         Localization.ApplyLanguageSetting();
         InitializeComponent();
     }

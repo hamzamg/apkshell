@@ -13,6 +13,7 @@
                 Copyright (c) 2015 Jingang Guo, KK<LineBreak />
                 Copyright (c) 2023 1595901624<LineBreak />
                 Copyright (c) 2026 nkh0472<LineBreak />
+                Copyright (c) 2026 hamzamg<LineBreak />
                 MIT License
             </TextBlock>
             <TextBlock x:Uid="LibrariesHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
@@ -24,7 +25,12 @@
                 Svg.NET (MS-PL)<LineBreak />
                 WebP-wrapper (MIT), libwebp (BSD-3-Clause)
             </TextBlock>
-            <HyperlinkButton x:Uid="SourceLink" NavigateUri="https://github.com/kkguo/apkshellext" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Uid="CheckUpdatesButton" Click="OnCheckUpdates" />
+                <TextBlock x:Name="UpdateStatus" VerticalAlignment="Center" />
+            </StackPanel>
+            <HyperlinkButton x:Uid="SourceLink" NavigateUri="https://github.com/hamzamg/apkshell" />
+            <HyperlinkButton x:Uid="IssuesLink" NavigateUri="https://github.com/hamzamg/apkshell/issues" />
         </StackPanel>
     </ScrollViewer>
 </Page>

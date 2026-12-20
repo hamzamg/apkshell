@@ -52,7 +52,7 @@
   <data name="AboutText.Text" xml:space="preserve"><value>يعرض الأيقونات والمصغّرات والمعاينات وتفاصيل حزم التطبيقات في مستكشف الملفات. لا يستخدم الشبكة داخل Explorer.</value></data>
   <data name="CreditsHeader.Text" xml:space="preserve"><value>الشكر</value></data>
   <data name="LibrariesHeader.Text" xml:space="preserve"><value>المكتبات</value></data>
-  <data name="SourceLink.Content" xml:space="preserve"><value>المشروع الأصلي على GitHub</value></data>
+  <data name="SourceLink.Content" xml:space="preserve"><value>المشروع على GitHub</value></data>
   <data name="FactName" xml:space="preserve"><value>الاسم</value></data>
   <data name="FactPackage" xml:space="preserve"><value>الحزمة</value></data>
   <data name="FactVersion" xml:space="preserve"><value>الإصدار</value></data>
@@ -116,4 +116,37 @@
   <data name="PerFileAction" xml:space="preserve"><value>إضافة</value></data>
   <data name="PerFileMissing" xml:space="preserve"><value>الـ DLL غير موجود في هذا البناء، فالخيار غير متاح.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>فشل التغيير: {0}</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>الإصدار {0} متاح.</value></data>
+  <data name="UpdateLink.Content" xml:space="preserve"><value>تنزيل</value></data>
+  <data name="SettingCheckForUpdates" xml:space="preserve"><value>التحقق من التحديثات مرة في اليوم</value></data>
+  <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>التحقق من التحديثات</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>لديك أحدث إصدار.</value></data>
+  <data name="UpdateFound" xml:space="preserve"><value>يتوفر إصدار جديد.</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>تعذّر الاتصال بـ GitHub.</value></data>
+  <data name="IssuesLink.Content" xml:space="preserve"><value>الإبلاغ عن مشكلة</value></data>
+  <data name="PermissionSummary" xml:space="preserve"><value>{0} صلاحية: {1} خطرة، و{2} وصول خاص.</value></data>
+  <data name="RiskDangerous" xml:space="preserve"><value>خطرة</value></data>
+  <data name="RiskSpecial" xml:space="preserve"><value>وصول خاص</value></data>
+  <data name="NavCompare.Content" xml:space="preserve"><value>المقارنة</value></data>
+  <data name="CompareButton.Content" xml:space="preserve"><value>مقارنة مع…</value></data>
+  <data name="CompareHeader.Text" xml:space="preserve"><value>مقارنة حزمتين</value></data>
+  <data name="CompareOld.Text" xml:space="preserve"><value>الحزمة القديمة</value></data>
+  <data name="CompareNew.Text" xml:space="preserve"><value>الحزمة الجديدة</value></data>
+  <data name="CompareAdded.Text" xml:space="preserve"><value>الصلاحيات المضافة</value></data>
+  <data name="CompareRemoved.Text" xml:space="preserve"><value>الصلاحيات المحذوفة</value></data>
+  <data name="CompareNone" xml:space="preserve"><value>لا شيء</value></data>
+  <data name="CompareDifferentPackages" xml:space="preserve"><value>هذان تطبيقان مختلفان: اسما الحزمتين مختلفان.</value></data>
+  <data name="Comparetype" xml:space="preserve"><value>النوع</value></data>
+  <data name="Comparename" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Comparepackage" xml:space="preserve"><value>الحزمة</value></data>
+  <data name="Compareversion" xml:space="preserve"><value>الإصدار</value></data>
+  <data name="Comparerevision" xml:space="preserve"><value>رمز الإصدار</value></data>
+  <data name="Comparepublisher" xml:space="preserve"><value>الناشر</value></data>
+  <data name="CompareminSdk" xml:space="preserve"><value>أدنى SDK</value></data>
+  <data name="ComparetargetSdk" xml:space="preserve"><value>SDK المستهدف</value></data>
+  <data name="Comparedebuggable" xml:space="preserve"><value>قابل للتصحيح</value></data>
+  <data name="Comparepacker" xml:space="preserve"><value>أداة الحزم</value></data>
+  <data name="Compareverdict" xml:space="preserve"><value>التقييم</value></data>
+  <data name="Comparesize" xml:space="preserve"><value>الحجم (بايت)</value></data>
+  <data name="DropOnDevice.Text" xml:space="preserve"><value>أو أسقط حزمة على أحد الأجهزة أدناه لتثبيتها عليه.</value></data>
 </root>

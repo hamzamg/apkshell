@@ -10,6 +10,7 @@ namespace ApkShell.Native {
         public const int E_INVALIDARG = unchecked((int)0x80070057);
         public const int E_FILE_TOO_LARGE = unchecked((int)0x800700DF);
         public const int CLASS_E_NOAGGREGATION = unchecked((int)0x80040110);
+        public const int STG_E_ACCESSDENIED = unchecked((int)0x80030005);
         public const int CLASS_E_CLASSNOTAVAILABLE = unchecked((int)0x80040111);
     }
 }

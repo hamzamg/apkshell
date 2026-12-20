@@ -18,6 +18,7 @@ internal static class PackageCommands {
         yield return Csv();
         yield return DumpXml();
         yield return Rename();
+        yield return Compare();
     }
 
     private static Argument<FileInfo[]> Files() => new("files") { Description = "Package files", Arity = ArgumentArity.OneOrMore };
@@ -25,18 +26,22 @@ internal static class PackageCommands {
     private static Command Info() {
         Argument<FileInfo[]> files = Files();
         Option<bool> json = new("--json") { Description = "Write JSON instead of text" };
-        Command command = new("info", "Shows what each package says about itself") { files, json };
+        Option<bool> permissions = new("--permissions", "-p") { Description = "Also list the requested permissions and their risk" };
+        Command command = new("info", "Shows what each package says about itself") { files, json, permissions };
         command.SetAction(result => {
             FileInfo[] paths = result.GetValue(files)!;
             bool asJson = result.GetValue(json);
+            bool withPermissions = result.GetValue(permissions);
             int failures = 0;
             using var stream = Console.OpenStandardOutput();
             using var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
             if (asJson) writer.WriteStartArray();
             foreach (FileInfo file in paths) {
                 IReadOnlyList<(string Key, string Value)> facts;
+                IReadOnlyList<PackagePermission> rated = [];
                 try {
                     facts = Facts(file.FullName);
+                    if (withPermissions) rated = PackageSummary.Load(file.FullName).Permissions;
                 } catch (Exception ex) {
                     failures++;
                     facts = new[] { ("file", file.FullName), ("error", ex.Message) };
@@ -44,16 +49,90 @@ internal static class PackageCommands {
                 if (asJson) {
                     writer.WriteStartObject();
                     foreach (var (key, value) in facts) writer.WriteString(key, value);
+                    if (withPermissions) WritePermissions(writer, "permissions", rated);
                     writer.WriteEndObject();
                 } else {
                     var text = new StringBuilder();
                     foreach (var (key, value) in facts) text.Append(key.PadRight(10)).Append(' ').AppendLine(value);
+                    if (withPermissions) AppendPermissions(text, "permissions", rated);
                     Console.Out.WriteLine(text.ToString());
                 }
             }
             if (asJson) writer.WriteEndArray();
             writer.Flush();
             return failures == 0 ? 0 : 1;
+        });
+        return command;
+    }
+
+    private static void WritePermissions(Utf8JsonWriter writer, string name, IReadOnlyList<PackagePermission> list) {
+        writer.WriteStartArray(name);
+        foreach (PackagePermission p in list) {
+            writer.WriteStartObject();
+            writer.WriteString("name", p.Name);
+            writer.WriteString("risk", p.Risk.ToString().ToLowerInvariant());
+            writer.WriteEndObject();
+        }
+        writer.WriteEndArray();
+    }
+
+    private static void AppendPermissions(StringBuilder text, string title, IReadOnlyList<PackagePermission> list) {
+        text.Append(title.PadRight(10)).Append(' ').Append(list.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)).AppendLine();
+        foreach (PackagePermission p in list) {
+            string risk = p.Risk == PermissionRisk.Normal ? "" : "[" + p.Risk.ToString().ToLowerInvariant() + "] ";
+            text.Append("  ").Append(risk).AppendLine(p.Name);
+        }
+    }
+
+    // Exit code 0 when both packages read; differences are output, not errors.
+    private static Command Compare() {
+        Argument<FileInfo> left = new("old") { Description = "Old package" };
+        Argument<FileInfo> right = new("new") { Description = "New package" };
+        Option<bool> json = new("--json") { Description = "Write JSON instead of text" };
+        Option<bool> all = new("--all") { Description = "Also show facts that are the same" };
+        Command command = new("compare", "Shows what changed between two packages") { left, right, json, all };
+        command.SetAction(result => {
+            PackageComparison diff;
+            try {
+                diff = PackageComparison.Compare(result.GetValue(left)!.FullName, result.GetValue(right)!.FullName);
+            } catch (Exception ex) when (ex is not OutOfMemoryException) {
+                // a broken file is a normal input here, not a crash
+                Console.Error.WriteLine("error: " + ex.Message);
+                return 1;
+            }
+            bool showAll = result.GetValue(all);
+            var facts = diff.Facts.Where(f => showAll || !f.Same).ToList();
+            if (result.GetValue(json)) {
+                using var stream = Console.OpenStandardOutput();
+                using var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+                writer.WriteStartObject();
+                writer.WriteBoolean("samePackage", diff.SamePackage);
+                writer.WriteStartArray("facts");
+                foreach (FactDifference f in facts) {
+                    writer.WriteStartObject();
+                    writer.WriteString("key", f.Key);
+                    writer.WriteString("old", f.Left);
+                    writer.WriteString("new", f.Right);
+                    writer.WriteBoolean("same", f.Same);
+                    writer.WriteEndObject();
+                }
+                writer.WriteEndArray();
+                WritePermissions(writer, "added", diff.Added);
+                WritePermissions(writer, "removed", diff.Removed);
+                writer.WriteEndObject();
+                writer.Flush();
+                return 0;
+            }
+            var text = new StringBuilder();
+            if (!diff.SamePackage) text.AppendLine("warning: the package names differ, these are two different apps");
+            foreach (FactDifference f in facts) {
+                text.Append(f.Same ? "  " : "* ").Append(f.Key.PadRight(10)).Append(' ').Append(f.Left).Append(" -> ").AppendLine(f.Right);
+            }
+            if (facts.Count == 0) text.AppendLine("No fact differs.");
+            AppendPermissions(text, "added", diff.Added);
+            AppendPermissions(text, "removed", diff.Removed);
+            Console.Out.Write(text.ToString());
+            return 0;
         });
         return command;
     }

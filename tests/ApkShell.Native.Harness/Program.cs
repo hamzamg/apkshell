@@ -13,6 +13,7 @@ internal static unsafe partial class Harness {
     private static readonly Guid IconClsid = new("1F869CEE-4FDA-35D9-896F-43975A87D1F6");
     private static readonly Guid ThumbnailClsid = new("D747C5A7-2F66-4B7D-8301-8531838E4ED3");
     private static readonly Guid InfoTipClsid = new("946435A5-FE96-416D-99DB-E94EE9FB46C8");
+    private static readonly Guid PropertyClsid = new("CED1AC15-700D-4B8A-8489-A241284D6D9B");
     private static readonly Guid IidPersistFile = new("0000010b-0000-0000-C000-000000000046");
     private static readonly Guid IidInitializeWithStream = new("b824b49d-22ac-4161-ac8a-9916e8fa3f7f");
     private static readonly string[] NetworkModules = { "WS2_32.DLL", "WININET.DLL", "WINHTTP.DLL", "IPHLPAPI.DLL", "WEBIO.DLL", "SYSTEM.NET" };
@@ -49,6 +50,7 @@ internal static unsafe partial class Harness {
                 stopwatch.Restart();
                 Icon(getClassObject, file, report);
                 Thumbnail(getClassObject, file, report);
+                Properties(getClassObject, file, report);
                 InfoTip(getClassObject, file, report);
                 Preview(getClassObject, file, report, null);
                 if (i % 10 == 0) ContextMenu(getClassObject, file, report, null);
@@ -114,6 +116,35 @@ internal static unsafe partial class Harness {
                 Check(hr >= 0, "GetThumbnail " + hr.ToString("X8"));
             }
             if (report) Console.WriteLine($"thumb {Path.GetFileName(file)} {result}");
+        } finally {
+            Release(instance);
+        }
+    }
+
+    private static void Properties(delegate* unmanaged<Guid*, Guid*, nint*, int> getClassObject, string file, bool report) {
+        int hr = SHCreateStreamOnFileEx(file, 0x20, 0, 0, 0, out nint stream);
+        if (hr < 0) return;
+        object instance = Create(getClassObject, PropertyClsid, IidInitializeWithStream);
+        try {
+            hr = ((IInitializeWithStream)instance).Initialize(stream, 0);
+            Marshal.Release(stream);
+            Check(hr == 0, "Property Initialize " + hr.ToString("X8"));
+            var store = (IPropertyStore)instance;
+            uint count;
+            Check(store.GetCount(&count) == 0, "GetCount");
+            var parts = new List<string>();
+            byte* variant = stackalloc byte[24];
+            for (uint i = 0; i < count; i++) {
+                PropertyKey key;
+                Check(store.GetAt(i, &key) == 0, "GetAt");
+                Check(store.GetValue(&key, variant) == 0, "GetValue");
+                nint text = *(nint*)(variant + 8);
+                if (*(ushort*)variant == 31 && text != 0) {
+                    parts.Add(key.PropertyId + "=" + Marshal.PtrToStringUni(text));
+                    Marshal.FreeCoTaskMem(text);
+                }
+            }
+            if (report) Console.WriteLine($"props {Path.GetFileName(file)} {string.Join(" | ", parts)}");
         } finally {
             Release(instance);
         }

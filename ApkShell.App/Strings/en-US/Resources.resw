@@ -52,7 +52,7 @@
   <data name="AboutText.Text" xml:space="preserve"><value>Shows icons, thumbnails, previews and details for app packages in File Explorer. No network use inside Explorer.</value></data>
   <data name="CreditsHeader.Text" xml:space="preserve"><value>Credits</value></data>
   <data name="LibrariesHeader.Text" xml:space="preserve"><value>Libraries</value></data>
-  <data name="SourceLink.Content" xml:space="preserve"><value>Original project on GitHub</value></data>
+  <data name="SourceLink.Content" xml:space="preserve"><value>Project on GitHub</value></data>
   <data name="FactName" xml:space="preserve"><value>Name</value></data>
   <data name="FactPackage" xml:space="preserve"><value>Package</value></data>
   <data name="FactVersion" xml:space="preserve"><value>Version</value></data>
@@ -116,4 +116,37 @@
   <data name="PerFileAction" xml:space="preserve"><value>Add</value></data>
   <data name="PerFileMissing" xml:space="preserve"><value>The shell DLL is not in this build, so this option is not available.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>The change failed: {0}</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Version {0} is available.</value></data>
+  <data name="UpdateLink.Content" xml:space="preserve"><value>Download</value></data>
+  <data name="SettingCheckForUpdates" xml:space="preserve"><value>Check for updates once a day</value></data>
+  <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>You have the latest version.</value></data>
+  <data name="UpdateFound" xml:space="preserve"><value>A new version is available.</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Could not reach GitHub.</value></data>
+  <data name="IssuesLink.Content" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="PermissionSummary" xml:space="preserve"><value>{0} permissions: {1} dangerous, {2} special access.</value></data>
+  <data name="RiskDangerous" xml:space="preserve"><value>Dangerous</value></data>
+  <data name="RiskSpecial" xml:space="preserve"><value>Special</value></data>
+  <data name="NavCompare.Content" xml:space="preserve"><value>Compare</value></data>
+  <data name="CompareButton.Content" xml:space="preserve"><value>Compare with…</value></data>
+  <data name="CompareHeader.Text" xml:space="preserve"><value>Compare two packages</value></data>
+  <data name="CompareOld.Text" xml:space="preserve"><value>Old package</value></data>
+  <data name="CompareNew.Text" xml:space="preserve"><value>New package</value></data>
+  <data name="CompareAdded.Text" xml:space="preserve"><value>Permissions added</value></data>
+  <data name="CompareRemoved.Text" xml:space="preserve"><value>Permissions removed</value></data>
+  <data name="CompareNone" xml:space="preserve"><value>None</value></data>
+  <data name="CompareDifferentPackages" xml:space="preserve"><value>These are two different apps: the package names differ.</value></data>
+  <data name="Comparetype" xml:space="preserve"><value>Type</value></data>
+  <data name="Comparename" xml:space="preserve"><value>Name</value></data>
+  <data name="Comparepackage" xml:space="preserve"><value>Package</value></data>
+  <data name="Compareversion" xml:space="preserve"><value>Version</value></data>
+  <data name="Comparerevision" xml:space="preserve"><value>Version code</value></data>
+  <data name="Comparepublisher" xml:space="preserve"><value>Publisher</value></data>
+  <data name="CompareminSdk" xml:space="preserve"><value>Min SDK</value></data>
+  <data name="ComparetargetSdk" xml:space="preserve"><value>Target SDK</value></data>
+  <data name="Comparedebuggable" xml:space="preserve"><value>Debuggable</value></data>
+  <data name="Comparepacker" xml:space="preserve"><value>Packer</value></data>
+  <data name="Compareverdict" xml:space="preserve"><value>Verdict</value></data>
+  <data name="Comparesize" xml:space="preserve"><value>Size (bytes)</value></data>
+  <data name="DropOnDevice.Text" xml:space="preserve"><value>Or drop a package on a device below to install it there.</value></data>
 </root>

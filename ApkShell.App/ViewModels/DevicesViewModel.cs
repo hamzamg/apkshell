@@ -13,6 +13,9 @@ public sealed partial class DevicesViewModel : ObservableObject {
     [ObservableProperty] public partial bool Replace { get; set; } = true;
 
     public ObservableCollection<string> Devices { get; } = [];
+
+    // Ready devices as drop targets: a package dropped on one installs on that device only.
+    public ObservableCollection<DeviceTarget> Targets { get; } = [];
     private readonly List<AdbDevice> _devices = [];
 
     private string? Serial => SelectedIndex >= 0 && SelectedIndex < _devices.Count ? _devices[SelectedIndex].Serial : null;
@@ -35,6 +38,7 @@ public sealed partial class DevicesViewModel : ObservableObject {
             var (exit, output, error) = await Task.Run(() => runner.Run(["devices", "-l"], echo: false));
             _devices.Clear();
             Devices.Clear();
+            Targets.Clear();
             if (exit != 0) {
                 Append(error);
                 return;
@@ -42,6 +46,7 @@ public sealed partial class DevicesViewModel : ObservableObject {
             foreach (AdbDevice d in AdbPlan.ParseDevices(output)) {
                 _devices.Add(d);
                 Devices.Add($"{d.Serial}  ·  {d.State}  ·  {d.Description}");
+                if (d.State == "device") Targets.Add(new DeviceTarget(d.Serial, string.IsNullOrEmpty(d.Description) ? d.Serial : d.Description));
             }
             SelectedIndex = _devices.FindIndex(d => d.State == "device");
             if (_devices.Count == 0) Append(Localization.Get("NoDevices"));
@@ -50,14 +55,15 @@ public sealed partial class DevicesViewModel : ObservableObject {
         }
     }
 
-    public async Task InstallAsync(string path) {
+    public Task InstallAsync(string path) => InstallAsync(path, Serial);
+
+    public async Task InstallAsync(string path, string? serial) {
         AdbRunner? runner = Runner();
         if (runner == null) return;
         IsBusy = true;
         string? temp = null;
         try {
-            Append(Localization.Format("Installing", Path.GetFileName(path)));
-            string? serial = Serial;
+            Append(Localization.Format("Installing", Path.GetFileName(path)) + (serial == null ? "" : " → " + serial));
             bool replace = Replace;
             var (exit, output, error) = await Task.Run(() => {
                 List<string> apks;
@@ -101,3 +107,6 @@ public sealed partial class DevicesViewModel : ObservableObject {
         }
     }
 }
+
+// A connected device shown as a drop target.
+public sealed record DeviceTarget(string Serial, string Label);

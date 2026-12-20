@@ -5,6 +5,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 5.0.0 is on the [Releases page](https://github.com/hamzamg/apkshell/releases). Release dates and notes for 4.x and earlier are on [nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases).
 Detailed notes for recent releases are in [release-notes/](release-notes/).
 
+## [Unreleased]
+
+### Added
+
+- HarmonyOS `.hap` packages: name, package, version, SDK levels, permissions and icon,
+  for both the stage model (`module.json`) and the FA model (`config.json`).
+- Thumbnails for `.ipa`, `.appx`, `.appxbundle` and `.hap`; the package type comes from the zip layout.
+- Explorer columns: app name (Title), package id (Subject), version (File version and Product version)
+  and publisher (Company), sortable and shown in the details pane. Read-only property handler.
+- Permissions in the app inspector and `apkshellext info --permissions`, with dangerous and special
+  permissions marked.
+- Compare two packages: a Compare page in the app and `apkshellext compare`.
+- Drop a package on a device card on the Devices page to install it on that device.
+- Update check against the latest GitHub release, once a day, with a setting to turn it off.
+- Issue forms for bug reports and feature requests.
+
+### Changed
+
+- Settings from the old `HKCU\Software\ApkShellext2` key are copied to `HKCU\Software\ApkShell`
+  the first time the app or the CLI starts. Values already set under the new key are kept.
+
 ## [5.0.0] - 2026-12-20 (modern edition)
 
 The modern edition rebuilds ApkShell on .NET 10 for Windows 11 x64.

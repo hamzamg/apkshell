@@ -64,6 +64,7 @@
               <com:Class Id="D747C5A7-2F66-4B7D-8301-8531838E4ED3" Path="ApkShell.Native.dll" ThreadingModel="Both" />
               <com:Class Id="3E468362-BB85-4A2C-8045-B7FE66954FDB" Path="ApkShell.Native.dll" ThreadingModel="STA" />
               <com:Class Id="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" Path="ApkShell.Native.dll" ThreadingModel="STA" />
+              <com:Class Id="CED1AC15-700D-4B8A-8489-A241284D6D9B" Path="ApkShell.Native.dll" ThreadingModel="Both" />
             </com:SurrogateServer>
           </com:ComServer>
         </com:Extension>
@@ -74,6 +75,7 @@
             </uap:SupportedFileTypes>
             <desktop2:ThumbnailHandler Clsid="D747C5A7-2F66-4B7D-8301-8531838E4ED3" />
             <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
+            <desktop2:DesktopPropertyHandler Clsid="CED1AC15-700D-4B8A-8489-A241284D6D9B" />
           </uap:FileTypeAssociation>
         </uap:Extension>
         <uap:Extension Category="windows.fileTypeAssociation">
@@ -92,7 +94,9 @@
             <uap:SupportedFileTypes>
               <uap:FileType>.ipa</uap:FileType>
             </uap:SupportedFileTypes>
+            <desktop2:ThumbnailHandler Clsid="D747C5A7-2F66-4B7D-8301-8531838E4ED3" />
             <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
+            <desktop2:DesktopPropertyHandler Clsid="CED1AC15-700D-4B8A-8489-A241284D6D9B" />
           </uap:FileTypeAssociation>
         </uap:Extension>
         <uap:Extension Category="windows.fileTypeAssociation">
@@ -103,7 +107,19 @@
               <uap:FileType>.appxbundle</uap:FileType>
               <uap:FileType>.msixbundle</uap:FileType>
             </uap:SupportedFileTypes>
+            <desktop2:ThumbnailHandler Clsid="D747C5A7-2F66-4B7D-8301-8531838E4ED3" />
             <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
+            <desktop2:DesktopPropertyHandler Clsid="CED1AC15-700D-4B8A-8489-A241284D6D9B" />
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="harmonypackage">
+            <uap:SupportedFileTypes>
+              <uap:FileType>.hap</uap:FileType>
+            </uap:SupportedFileTypes>
+            <desktop2:ThumbnailHandler Clsid="D747C5A7-2F66-4B7D-8301-8531838E4ED3" />
+            <desktop2:DesktopPreviewHandler Clsid="3E468362-BB85-4A2C-8045-B7FE66954FDB" />
+            <desktop2:DesktopPropertyHandler Clsid="CED1AC15-700D-4B8A-8489-A241284D6D9B" />
           </uap:FileTypeAssociation>
         </uap:Extension>
         <desktop4:Extension Category="windows.fileExplorerContextMenus">
@@ -136,6 +152,9 @@
               <desktop5:Verb Id="ApkShell" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
             </desktop5:ItemType>
             <desktop5:ItemType Type=".msixbundle">
+              <desktop5:Verb Id="ApkShell" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type=".hap">
               <desktop5:Verb Id="ApkShell" Clsid="0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071" />
             </desktop5:ItemType>
           </desktop4:FileExplorerContextMenus>

@@ -17,7 +17,9 @@ namespace ApkShell {
                 DbgLog.W("THUMB enter w=" + width + " stream=" + (stream == null ? "null" :
                     stream.Length + "B seek=" + stream.CanSeek + " pos=" + stream.Position));
                 string appName = "?";
-                using (AppPackageReader reader = new ApkReader(stream)) {
+                AppPackageReader.AppType type = AppPackageReader.AppType.AndroidApp;
+                using (AppPackageReader reader = PackageReaderFactory.Create(stream)) {
+                    type = reader.Type;
                     if (log != null) log("Reading stream from " + reader.AppName);
                     appName = reader.AppName;
                     DbgLog.W("THUMB reader ok app=" + reader.AppName);
@@ -36,7 +38,7 @@ namespace ApkShell {
                 if (Utility.GetSettingBool("ShowOverlayIcon", false)) {
                     if (log != null) log("Draw overlay");
                     composed = Utility.CombineBitmap(m_icon,
-                        Utility.AppTypeIcon(AppPackageReader.AppType.AndroidApp),
+                        Utility.AppTypeIcon(type),
                         new Rectangle(0, 0, outputSize, outputSize),
                         new Rectangle(0, (int)outputSize / 2, (int)outputSize / 2, (int)outputSize / 2),
                         new Size(outputSize, outputSize));

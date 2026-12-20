@@ -323,4 +323,37 @@ namespace ApkShell.Native {
         [PreserveSig]
         int Clone(out IEnumExplorerCommand? ppenum);
     }
+
+    // PROPERTYKEY from propsys.h.
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct PropertyKey {
+        public Guid FormatId;
+        public uint PropertyId;
+    }
+
+    [GeneratedComInterface]
+    [Guid("886d8eeb-8cf2-4446-8d02-cdba1dbdcf99")]
+    internal unsafe partial interface IPropertyStore {
+        [PreserveSig]
+        int GetCount(uint* cProps);
+
+        [PreserveSig]
+        int GetAt(uint iProp, PropertyKey* pkey);
+
+        [PreserveSig]
+        int GetValue(PropertyKey* key, void* pv);
+
+        [PreserveSig]
+        int SetValue(PropertyKey* key, void* propvar);
+
+        [PreserveSig]
+        int Commit();
+    }
+
+    [GeneratedComInterface]
+    [Guid("c8e2d566-186e-4d49-bf41-6909ead56acc")]
+    internal unsafe partial interface IPropertyStoreCapabilities {
+        [PreserveSig]
+        int IsPropertyWritable(PropertyKey* key);
+    }
 }

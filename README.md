@@ -32,8 +32,8 @@ Both editions share the package parsers in `ApkShell/`.
 | `.apk` | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `.apks` `.apkm` `.xapk` (split bundles) | ✔ | ✔ | — | ✔ | ✔ |
 | `.aab` | ✔ | — | — | ✔ | 5.0 only |
-| `.ipa` | ✔ | ✔ | — | ✔ | ✔ |
-| `.appx` `.appxbundle` | ✔ | ✔ | — | ✔ | ✔ |
+| `.ipa` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `.appx` `.appxbundle` | ✔ | ✔ | ✔ | ✔ | ✔ |
 
 `.xap` is not supported.
 In 5.0, the per-file icon and the info tip need an option in the app; see [Install](#install).
@@ -43,13 +43,13 @@ In 5.0, the per-file icon and the info tip need an option in the app; see [Insta
 | Area | What it does |
 |------|--------------|
 | **Icons** | Real app icon at every Explorer size. Android adaptive icons use Android's 1.5x center crop. 5.0 can also mask them (circle, rounded square, squircle). |
-| **Thumbnails** | Preview of `.apk` files in the folder view. |
+| **Thumbnails** | Preview of `.apk` files in the folder view. 5.0 also draws `.ipa`, `.appx` and `.hap`. |
 | **Info tip** | Version, package, size, min/target SDK and packer. The pattern is configurable. |
 | **Preview pane (5.0)** | Icon, name and package facts in Explorer's preview pane. Right-to-left languages are mirrored. |
 | **Context menu** | Rename from a pattern, copy information, store pages (Google Play, Amazon, APKMirror, App Store, Microsoft Store) and a VirusTotal hash lookup. 4.x also exports CSV and extracts XML from the menu. |
 | **Windows 11 menu** | 4.x and 5.0 both add a top-level entry to the Windows 11 menu. The classic menu stays under *Show more options*. |
-| **Desktop app (5.0)** | Package inspector, ADB devices, LAN sharing with a QR code, settings and diagnostics. English, Arabic and French. |
-| **CLI (5.0)** | `apkshellext info`, `icon`, `csv`, `xml`, `rename`, `adb`, `share` and `repair`. See [docs/cli.md](docs/cli.md). |
+| **Desktop app (5.0)** | Package inspector with permissions (dangerous ones highlighted), side-by-side comparison of two packages, ADB devices with drag-and-drop install on a chosen device, LAN sharing with a QR code, settings, diagnostics and an update check. English, Arabic and French. |
+| **CLI (5.0)** | `apkshellext info` (with `--permissions`), `compare`, `icon`, `csv`, `xml`, `rename`, `adb`, `share` and `repair`. See [docs/cli.md](docs/cli.md). |
 | **Hardened parsing** | Every read has size and compression-ratio limits. Readers are fuzzed. WebP icons use libwebp 1.6.0. |
 | **Languages** | The 4.x shell strings ship in 19 languages. |
 

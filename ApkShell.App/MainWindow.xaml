@@ -9,6 +9,7 @@
     <Grid x:Name="Root">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid x:Name="TitleBarArea" Height="36" Padding="16,0" FlowDirection="LeftToRight">
@@ -17,15 +18,21 @@
                 <TextBlock x:Name="TitleText" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" />
             </StackPanel>
         </Grid>
+        <InfoBar x:Name="UpdateBar" Grid.Row="1" Severity="Informational" IsOpen="False" Margin="12,0,12,6">
+            <InfoBar.ActionButton>
+                <HyperlinkButton x:Name="UpdateLink" x:Uid="UpdateLink" />
+            </InfoBar.ActionButton>
+        </InfoBar>
         <NavigationView
             x:Name="Nav"
-            Grid.Row="1"
+            Grid.Row="2"
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="False"
             PaneDisplayMode="Left"
             SelectionChanged="OnNavigationChanged">
             <NavigationView.MenuItems>
                 <NavigationViewItem x:Uid="NavInspector" Tag="Inspector" Icon="Zoom" />
+                <NavigationViewItem x:Uid="NavCompare" Tag="Compare" Icon="Switch" />
                 <NavigationViewItem x:Uid="NavDevices" Tag="Devices" Icon="CellPhone" />
                 <NavigationViewItem x:Uid="NavShare" Tag="Share" Icon="Share" />
             </NavigationView.MenuItems>

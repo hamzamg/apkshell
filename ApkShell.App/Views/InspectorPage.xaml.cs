@@ -50,4 +50,6 @@ public sealed partial class InspectorPage : Page {
     private void OnInstall(object sender, RoutedEventArgs e) => App.Main?.Navigate("Devices", Model.Path);
 
     private void OnShare(object sender, RoutedEventArgs e) => App.Main?.Navigate("Share", Model.Path);
+
+    private void OnCompare(object sender, RoutedEventArgs e) => App.Main?.Navigate("Compare", Model.Path);
 }

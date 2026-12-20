@@ -52,7 +52,7 @@
   <data name="AboutText.Text" xml:space="preserve"><value>Affiche icônes, miniatures, aperçus et détails des paquets d'applications dans l'Explorateur. Aucun accès réseau dans l'Explorateur.</value></data>
   <data name="CreditsHeader.Text" xml:space="preserve"><value>Remerciements</value></data>
   <data name="LibrariesHeader.Text" xml:space="preserve"><value>Bibliothèques</value></data>
-  <data name="SourceLink.Content" xml:space="preserve"><value>Projet d'origine sur GitHub</value></data>
+  <data name="SourceLink.Content" xml:space="preserve"><value>Projet sur GitHub</value></data>
   <data name="FactName" xml:space="preserve"><value>Nom</value></data>
   <data name="FactPackage" xml:space="preserve"><value>Paquet</value></data>
   <data name="FactVersion" xml:space="preserve"><value>Version</value></data>
@@ -116,4 +116,37 @@
   <data name="PerFileAction" xml:space="preserve"><value>Ajouter</value></data>
   <data name="PerFileMissing" xml:space="preserve"><value>La DLL n'est pas dans cette version ; l'option n'est pas disponible.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>La modification a échoué : {0}</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>La version {0} est disponible.</value></data>
+  <data name="UpdateLink.Content" xml:space="preserve"><value>Télécharger</value></data>
+  <data name="SettingCheckForUpdates" xml:space="preserve"><value>Rechercher les mises à jour une fois par jour</value></data>
+  <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Rechercher les mises à jour</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Vous avez la dernière version.</value></data>
+  <data name="UpdateFound" xml:space="preserve"><value>Une nouvelle version est disponible.</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Impossible de joindre GitHub.</value></data>
+  <data name="IssuesLink.Content" xml:space="preserve"><value>Signaler un problème</value></data>
+  <data name="PermissionSummary" xml:space="preserve"><value>{0} autorisations : {1} dangereuses, {2} accès spéciaux.</value></data>
+  <data name="RiskDangerous" xml:space="preserve"><value>Dangereuse</value></data>
+  <data name="RiskSpecial" xml:space="preserve"><value>Spéciale</value></data>
+  <data name="NavCompare.Content" xml:space="preserve"><value>Comparer</value></data>
+  <data name="CompareButton.Content" xml:space="preserve"><value>Comparer avec…</value></data>
+  <data name="CompareHeader.Text" xml:space="preserve"><value>Comparer deux paquets</value></data>
+  <data name="CompareOld.Text" xml:space="preserve"><value>Ancien paquet</value></data>
+  <data name="CompareNew.Text" xml:space="preserve"><value>Nouveau paquet</value></data>
+  <data name="CompareAdded.Text" xml:space="preserve"><value>Autorisations ajoutées</value></data>
+  <data name="CompareRemoved.Text" xml:space="preserve"><value>Autorisations retirées</value></data>
+  <data name="CompareNone" xml:space="preserve"><value>Aucune</value></data>
+  <data name="CompareDifferentPackages" xml:space="preserve"><value>Ce sont deux applications différentes : les noms de paquet diffèrent.</value></data>
+  <data name="Comparetype" xml:space="preserve"><value>Type</value></data>
+  <data name="Comparename" xml:space="preserve"><value>Nom</value></data>
+  <data name="Comparepackage" xml:space="preserve"><value>Paquet</value></data>
+  <data name="Compareversion" xml:space="preserve"><value>Version</value></data>
+  <data name="Comparerevision" xml:space="preserve"><value>Code de version</value></data>
+  <data name="Comparepublisher" xml:space="preserve"><value>Éditeur</value></data>
+  <data name="CompareminSdk" xml:space="preserve"><value>SDK min.</value></data>
+  <data name="ComparetargetSdk" xml:space="preserve"><value>SDK cible</value></data>
+  <data name="Comparedebuggable" xml:space="preserve"><value>Débogable</value></data>
+  <data name="Comparepacker" xml:space="preserve"><value>Empaqueteur</value></data>
+  <data name="Compareverdict" xml:space="preserve"><value>Verdict</value></data>
+  <data name="Comparesize" xml:space="preserve"><value>Taille (octets)</value></data>
+  <data name="DropOnDevice.Text" xml:space="preserve"><value>Ou déposez un paquet sur un appareil ci-dessous pour l’y installer.</value></data>
 </root>

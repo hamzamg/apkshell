@@ -18,6 +18,17 @@ public sealed partial class MainWindow : Window {
         AppWindow.Resize(new Windows.Graphics.SizeInt32(1100, 760));
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "AppIcon.ico"));
         Nav.SelectedItem = Nav.MenuItems[0];
+        _ = ShowUpdateAsync(force: false);
+    }
+
+    // Shows the update bar when GitHub has a newer release; returns whether one was found.
+    public async Task<bool> ShowUpdateAsync(bool force) {
+        UpdateChecker.Update? update = await UpdateChecker.CheckAsync(force);
+        if (update == null) return false;
+        UpdateBar.Title = Localization.Format("UpdateTitle", update.Version.ToString(3));
+        UpdateLink.NavigateUri = new Uri(update.Url);
+        UpdateBar.IsOpen = true;
+        return true;
     }
 
     public void Navigate(string tag, object? parameter = null) {
@@ -36,6 +47,7 @@ public sealed partial class MainWindow : Window {
     }
 
     private static Type PageType(string tag) => tag switch {
+        "Compare" => typeof(ComparePage),
         "Devices" => typeof(DevicesPage),
         "Share" => typeof(SharePage),
         "Diagnostics" => typeof(DiagnosticsPage),

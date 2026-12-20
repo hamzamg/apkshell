@@ -12,10 +12,11 @@ public sealed partial class InspectorViewModel : ObservableObject {
     [ObservableProperty] public partial BitmapImage? Icon { get; set; }
     [ObservableProperty] public partial bool HasPackage { get; set; }
     [ObservableProperty] public partial bool IsBusy { get; set; }
+    [ObservableProperty] public partial string PermissionSummary { get; set; } = "";
 
     public string? Path { get; private set; }
     public ObservableCollection<KeyValuePair<string, string>> Facts { get; } = [];
-    public ObservableCollection<string> Permissions { get; } = [];
+    public ObservableCollection<PermissionItem> Permissions { get; } = [];
 
     public async Task LoadAsync(string path) {
         IsBusy = true;
@@ -30,8 +31,10 @@ public sealed partial class InspectorViewModel : ObservableObject {
             Facts.Clear();
             foreach (var fact in result.Facts) Facts.Add(fact);
             Permissions.Clear();
-            foreach (string permission in result.Permissions) Permissions.Add(permission);
-            if (Permissions.Count == 0) Permissions.Add(Localization.Get("NoPermissions"));
+            foreach (PackagePermission permission in result.Permissions) Permissions.Add(new PermissionItem(permission));
+            if (Permissions.Count == 0) Permissions.Add(new PermissionItem(Localization.Get("NoPermissions")));
+            PermissionSummary = Localization.Format("PermissionSummary", result.Permissions.Count,
+                result.Permissions.Count(p => p.Risk == PermissionRisk.Dangerous), result.Permissions.Count(p => p.Risk == PermissionRisk.Special));
             HasPackage = true;
         } catch (Exception ex) {
             Status = Localization.Format("ReadFailed", System.IO.Path.GetFileName(path), ex.Message);
