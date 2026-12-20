@@ -7,20 +7,10 @@ using ApkShellext2;
 
 namespace ApkQuickReader
 {
-    /// <summary>
-    /// Shared parser for the binary resource table (resources.arsc).
-    ///
-    /// Every apk-side reader goes through this one walk; aab/appx/ipa containers carry no
-    /// resources table, so they never reach it. One implementation means the hard gates
-    /// below exist in a single place and every reader inherits them.
-    ///
-    /// Every length, offset and count read here comes from the file, so each one is
-    /// bounded before it is used; malformed input yields the values collected so far
-    /// instead of an exception or an allocation the file asked for.
-    /// </summary>
+    /// <summary>Bounded resources.arsc parser; malformed input returns what was read so far.</summary>
     internal sealed partial class ArscParser
     {
-        // ---- hard gates on every table read (the only copy) ------------------------
+        // Hard gates on every table read (the only copy).
         internal const int MaxResourceConfigSize = 1024;    // ResTable_config is 64 bytes today
         internal const int MaxResourcePackages = 256;       // a real table holds one package
         internal const int MaxResourceEntries = 0x10000;    // entry offset index is 16 bits
@@ -32,17 +22,13 @@ namespace ApkQuickReader
         // for handling loop reference
         private readonly Stack<UInt32> searchstack = new Stack<UInt32>();
 
-        /// <param name="readStringPool">string pool reader (owned by AxmlParser): (bytes, id) -&gt; text</param>
         public ArscParser(byte[] table, Func<byte[], uint, string> readStringPool)
         {
             this.table = table;
             this.readStringPool = readStringPool;
         }
 
-        // Skip one chunk that starts at chunkPos and must end at or before limit.
-        // The chunk size is file-declared, so it is only trusted after it has been
-        // checked to advance and stay inside the parent. Returns the position of
-        // the next chunk, or -1 when the header cannot be trusted.
+        // Skips a file-declared chunk; returns the next chunk position, or -1 if untrusted.
         private static long SkipChunk(MemoryStream ms, BinaryReader br, long chunkPos, long limit)
         {
             if (chunkPos < 0 || chunkPos + 8 > limit) return -1;
@@ -54,16 +40,11 @@ namespace ApkQuickReader
             return next;
         }
 
-        /// <summary>
-        /// Find the requested resource, according to config setting, if the config was set.
-        /// </summary>
-        /// <param name="id">resourceID</param>
-        /// <returns>the resource, in string format, if resource id not found, return null value</returns>
+        /// <summary>Finds the resource for the configured settings; null when the id is absent.</summary>
         public ApkResource QuickSearchResource(UInt32 id)
         {
             ApkResource res = new ApkResource(id);
-            // a TYPE_REFERENCE entry may point at another reference, and the chain
-            // length is chosen by the file: stop before it can exhaust the stack
+            // Reference chains are file-chosen: stop before they can exhaust the stack.
             if (searchstack.Count >= MaxResourceRefDepth)
                 return res;
             searchstack.Push(id);
@@ -113,16 +94,14 @@ namespace ApkQuickReader
                         long keyStringsPos = SkipChunk(ms, br, typeStringsPos, packEnd);
                         if (keyStringsPos < 0) return res;
 
-                        // come to typespec chunks and type chunks
-                        // typespec and type chunks may happen in a row.
+                        // Typespec and type chunks may follow each other in a row.
                         long chunkPos = keyStringsPos;
                         while (chunkPos + 8 <= packEnd) {
                             ms.Seek(chunkPos, SeekOrigin.Begin);
                             short chunkType = br.ReadInt16();
                             short chunkHeaderSize = br.ReadInt16();
                             int chunkSize = br.ReadInt32();
-                            // chunkSize < 8 would make the walk stand still, and a
-                            // chunk crossing the package end would read foreign bytes
+                            // Tiny chunks stall the walk; chunks past the package read foreign bytes.
                             if (chunkHeaderSize < 8 || chunkSize < 8 ||
                                 chunkPos + chunkSize > packEnd)
                                 break;
@@ -139,8 +118,7 @@ namespace ApkQuickReader
                                     // read the config section: 4-byte size prefix + payload
                                     int config_size = br.ReadInt32();
                                     int configBytes = config_size - 4;
-                                    // entry counts and the config block drive a seek and
-                                    // an allocation, so both must fit this chunk and the caps
+                                    // Entry counts and config drive a seek and allocation: bound both.
                                     if (entryCount < 0 || entryCount > MaxResourceEntries ||
                                         entryStart < 0 || entryStart > chunkSize ||
                                         configBytes < 0 || config_size > MaxResourceConfigSize ||
@@ -165,16 +143,14 @@ namespace ApkQuickReader
                                         if (dataType == (byte)DATA_TYPE.TYPE_STRING) {
                                             res.Add(conf, readStringPool(table, data));
                                         } else if (dataType == (byte)DATA_TYPE.TYPE_REFERENCE) {
-                                            // self reference: the entry points back at itself and the chain
-                                            // would circle here. searchstack already stops the loop; the log
-                                            // line is what keeps a missing icon diagnosable.
+                                            // Self reference: searchstack stops it; the log keeps it diagnosable.
                                             if (data == id) {
                                                 ApkShellext2.DbgLog.W("ARSC self reference 0x" + id.ToString("X8") + " ignored");
                                             } else if (data != 0x00000000 && !searchstack.Contains(data)) {
                                                 // the entry is null, or it's referencing in loop, skip it
                                                 res.Add(QuickSearchResource((UInt32)data));
                                             }
-                                        } else { // I would like to expect we only will receive TYPE_STRING/TYPE_REFERENCE/any integer type, complex is not considering here,yet
+                                        } else { // Only string, reference and integer types are expected; complex is not handled
                                             res.Add(conf, data.ToString());
                                         }
                                     }
@@ -186,24 +162,14 @@ namespace ApkQuickReader
                 }
                 return res;
             } catch (Exception ex) when (!(ex is OutOfMemoryException)) {
-                // malformed table: return what was collected (- neither a truncated
-                // value nor a partially parsed key may escape to the shell UI thread)
+                // Malformed table: return what was collected, never a partial value.
                 return res;
             } finally {
                 searchstack.Pop();
             }
         }
 
-        /// <summary>
-        /// Look a resource up by name.
-        ///
-        /// <paramref name="entryName"/> is the key inside the type (for example
-        /// "ic_launcher"); <paramref name="typeName"/> is the parent type ("mipmap").
-        /// The same name can appear in several packages, and in several config chunks of
-        /// one type: the smallest id of all candidates wins, which is what makes the
-        /// choice stable when a table ships duplicated names. Returns 0 when the name is
-        /// not in this table.
-        /// </summary>
+        /// <summary>Finds a resource id by type and key name; smallest id wins, 0 if absent.</summary>
         public uint FindResourceId(string typeName, string entryName)
         {
             if (table == null || table.Length < 12 ||
@@ -237,9 +203,7 @@ namespace ApkQuickReader
                             break;
                         long packEnd = packPos + packChunkSize;
 
-                        // ResTable_package hides the two pool offsets behind the 256-byte
-                        // name field: typeStrings at +268 and keyStrings at +276, both
-                        // relative to the package start and only present in a full header
+                        // Pool offsets sit after the 256-byte name (+268, +276); need a full header.
                         if (headerSize < 284 || packEnd - packPos < 284) {
                             ms.Seek(packEnd, SeekOrigin.Begin);
                             continue;
@@ -283,9 +247,7 @@ namespace ApkQuickReader
             }
         }
 
-        // Walks one ResTable_type chunk and records the smallest resource id whose key
-        // equals entryName. Every count and offset below comes from the file, so each is
-        // checked against the chunk before it is used to seek.
+        // Records the smallest id whose key equals entryName; file offsets checked before seeking.
         private void FindEntryIdInTypeChunk(MemoryStream ms, BinaryReader br, uint packID,
             long typePoolPos, long keyPoolPos, long chunkPos, long chunkEnd,
             short chunkHeaderSize, string typeName, string entryName, ref uint best)
@@ -317,8 +279,7 @@ namespace ApkQuickReader
                 uint entryId;
                 long offset;
                 if (sparse) {
-                    // a sparse chunk stores the real entry id next to the offset: the
-                    // position in the vector is not the entry id
+                    // A sparse chunk stores the real entry id next to the offset.
                     ms.Seek(indexPos + (long)i * 4, SeekOrigin.Begin);
                     entryId = br.ReadUInt16();
                     offset = (long)br.ReadUInt16() * 4; // offsets are in 4-byte units
@@ -343,8 +304,7 @@ namespace ApkQuickReader
                 if (ReadPoolString(keyPoolPos, key) != entryName) continue;
 
                 uint id = (packID << 24) | (typeId << 16) | entryId;
-                // the same id can appear in several config chunks, and a name can exist
-                // in several packages: the smallest id is the stable answer
+                // Same id may repeat across configs and packages: the smallest id is stable.
                 if (best == 0 || id < best) best = id;
             }
         }

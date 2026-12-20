@@ -7,25 +7,13 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The icon source chain is the single funnel every package reader's getIcon goes
-    /// through. Two contracts matter and are pinned here:
-    ///
-    /// 1. Ordering and failure: the first source that produces a bitmap wins, a source
-    ///    that declines is skipped, and a source that throws (attacker bytes reach every
-    ///    decoder) is logged and skipped instead of escaping into the shell as a COM
-    ///    exception.
-    /// 2. Byte discipline: every source reads through SafeArchive.ReadEntryBounded and
-    ///    refuses a declared size over the icon limits *before* a decoder allocates.
-    /// </summary>
+    /// <summary>Pins chain order, failure policy and bounded reads of icon sources.</summary>
     [TestFixture]
     public class IconSourceChainTests
     {
         private static readonly Size Icon64 = new Size(64, 64);
 
-        // ------------------------------------------------------------------
         // Helpers
-        // ------------------------------------------------------------------
 
         /// <summary>A real, decodable PNG (GDI+ writes a valid IHDR/IDAT/IEND set).</summary>
         private static byte[] Png(int width, int height)
@@ -55,11 +43,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// A PNG whose IHDR honestly declares a 5000x5000 bitmap but carries no pixel
-        /// data. The CRC is irrelevant: the gate reads the header only, and a decoder
-        /// must never be reached.
-        /// </summary>
+        /// <summary>A PNG declaring a large size with no pixels; no decoder may run.</summary>
         private static byte[] PngWithDeclaredSize(uint width, uint height, bool cgbiFirst)
         {
             using (MemoryStream stream = new MemoryStream())
@@ -81,10 +65,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// A WebP whose VP8X canvas declares 16384x16384. The vendored wrapper's
-        /// ValidateDeclaredSize rejects it before libwebp is asked to decode.
-        /// </summary>
+        /// <summary>A WebP declaring 16384x16384, rejected before libwebp decodes.</summary>
         private static byte[] OversizedWebp()
         {
             byte[] bytes = new byte[40];
@@ -179,9 +160,7 @@ namespace ApkShellext2.Tests
             return new Bitmap(32, 32);
         }
 
-        // ------------------------------------------------------------------
         // Chain ordering, failure policy, logging
-        // ------------------------------------------------------------------
 
         [Test]
         public void Chain_RunsSourcesInOrder_AndStopsAtFirstSuccess()
@@ -288,8 +267,7 @@ namespace ApkShellext2.Tests
             Bitmap icon;
             Assert.That(chain.TryGetIcon(new IconRequest(Icon64), out icon), Is.True);
 
-            // a disposed Bitmap throws ObjectDisposedException-ish (ArgumentException on
-            // the GDI+ path) when its surface is touched
+            // A disposed Bitmap throws ArgumentException on GDI+ when touched.
             Assert.Throws<ArgumentException>(() => { int unused = declining.Leaked.Width; });
             icon.Dispose();
         }
@@ -384,9 +362,7 @@ namespace ApkShellext2.Tests
             icon.Dispose();
         }
 
-        // ------------------------------------------------------------------
-        // ① arsc/axml reference resolution
-        // ------------------------------------------------------------------
+        // 1. arsc/axml reference resolution
 
         private sealed class FakeManifestLookup : IManifestIconLookup
         {
@@ -484,9 +460,7 @@ namespace ApkShellext2.Tests
             Assert.That(source.Attempted, Is.False);
         }
 
-        // ------------------------------------------------------------------
-        // ② archive path -> direct decode (png / webp) and ③ xml drawables
-        // ------------------------------------------------------------------
+        // 2. archive path -> direct decode (png / webp) and 3. xml drawables
 
         [Test]
         public void ArchiveImage_DecodesPngAtResPath()
@@ -659,9 +633,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        // ------------------------------------------------------------------
-        // ④ iOS plist icon names
-        // ------------------------------------------------------------------
+        // 4. iOS plist icon names
 
         private const string IpaRoot = "Payload/Test.app/";
 
@@ -779,9 +751,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        // ------------------------------------------------------------------
-        // ⑤ Appx / Appxbundle manifest logo
-        // ------------------------------------------------------------------
+        // 5. Appx / Appxbundle manifest logo
 
         private static ProductApi.ArchiveHandle AppxArchive(params ZipBuilder.EntrySpec[] specs)
         {
@@ -852,9 +822,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        // ------------------------------------------------------------------
-        // split-bundle root icon
-        // ------------------------------------------------------------------
+        // Split-bundle root icon
 
         [Test]
         public void BundleRoot_PicksTheLargestRootIcon()
@@ -894,9 +862,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        // ------------------------------------------------------------------
         // PNG declared-size gate and the shared limits
-        // ------------------------------------------------------------------
 
         [Test]
         public void PngHeader_ReadsTheIhdrSize()

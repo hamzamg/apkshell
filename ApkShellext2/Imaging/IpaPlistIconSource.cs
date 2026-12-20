@@ -9,11 +9,7 @@ using WebPWrapper;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// ④ An iOS icon: an Info.plist key chain (or a bare icon name) resolves to a file
-    /// in the .app root. The bytes are PNG-crushed Apple variants, so the decrushing
-    /// decoder runs first and the plain PNG decoder is the fallback - each decoded once.
-    /// </summary>
+    /// <summary>iOS icon from Info.plist in the .app root; decrushing decoder runs first.</summary>
     public sealed class IpaPlistIconSource : IIconSource
     {
         public bool TryGetIcon(IconRequest request, out Bitmap icon)

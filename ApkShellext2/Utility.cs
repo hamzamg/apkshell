@@ -21,11 +21,7 @@ namespace ApkShellext2 {
     public static partial class Utility {
         private static Mutex checkUpdateMutex = new Mutex(false, @"Local\ApkShellextCheckUpdate");
 
-        /// <summary>
-        /// Load Resource Dll and set the culture info
-        /// Resource Dll is buffered in static byte array in this class
-        /// This is needed before any thread loading localize string
-        /// </summary>
+        /// <summary>Loads the resource dll and culture; call before any thread localizes text.</summary>
         public static void Localize() {
             string lang = Utility.GetSetting("Language", "en-US");
             if (lang != Thread.CurrentThread.CurrentUICulture.Name) {
@@ -43,10 +39,7 @@ namespace ApkShellext2 {
             
         }
 
-        /// <summary>
-        ///  Enumerate satallite dll folders, get lang code
-        /// </summary>
-        /// <returns></returns>
+        /// <summary>Enumerates satellite dll folders to get supported language codes.</summary>
         public static CultureInfo[] getSupportedLanguages() {
             List<CultureInfo> result = new List<CultureInfo>();
             result.Add(new CultureInfo("en-US")); //default is en-US
@@ -66,11 +59,9 @@ namespace ApkShellext2 {
         }
 
         public static void CheckUpdate() {
-            // Opt-out: HKCU\SOFTWARE\ApkShellext2 "CheckForUpdates"=dword 0 / "False"
-            // stops the daily background request to GitHub entirely.
+            // Opt-out: HKCU\SOFTWARE\ApkShellext2 CheckForUpdates=0 stops the daily GitHub request.
             if (!Utility.GetSettingBool("CheckForUpdates", true)) return;
-            // Menu building must never wait on this: the mutex, the registry
-            // and the network all move to a fire-and-forget background thread.
+            // Menu building must never wait: mutex, registry and network run on a background thread.
             Thread thUpdate = new Thread(new ThreadStart(() => {
                 try {
                     if (!checkUpdateMutex.WaitOne(TimeSpan.FromSeconds(5))) return;
@@ -89,10 +80,7 @@ namespace ApkShellext2 {
             thUpdate.Start();
         }
 
-        // The date is stored as an invariant ISO 8601 day (yyyy-MM-dd) so a change
-        // of the Windows display language or calendar (ar-SA uses Hijri) cannot
-        // make the stored value unreadable. Values written by older versions in
-        // the current culture are still accepted once.
+        // Stored as invariant yyyy-MM-dd so a display language or calendar change stays readable.
         public static string FormatLastCheckUpdateTime(DateTime day) {
             return day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         }
@@ -121,8 +109,7 @@ namespace ApkShellext2 {
                     s = Encoding.ASCII.GetString(buf, 0, count);
                 }
                 s = Regex.Replace(s, @"\t|\n|\r", "").Trim();
-                // whatever comes back lands in HKCU and feeds NewVersionAvailible;
-                // store only something shaped like a version, never the raw body
+                // Response lands in HKCU: store only a version-shaped value, never the raw body.
                 if (!Regex.IsMatch(s, @"^\d+(\.\d+){0,3}$")) {
                     ErrorLog.Warn("Update", "Unexpected update-check response, ignored: " +
                         (s.Length > 80 ? s.Substring(0, 80) + "..." : s));
@@ -144,8 +131,7 @@ namespace ApkShellext2 {
             float latest, current;
             for (int i = 0; i < latestV.Length; i++) {
                 if (latestV[i] != curV[i]) {
-                    // the registry value is only version-shaped by convention,
-                    // never let a hand-edited/corrupt value throw into the menu
+                    // A hand-edited or corrupt registry value must never throw into the menu.
                     if (!float.TryParse(latestV[i], out latest) || !float.TryParse(curV[i], out current))
                         return false;
                     if (latest > current)

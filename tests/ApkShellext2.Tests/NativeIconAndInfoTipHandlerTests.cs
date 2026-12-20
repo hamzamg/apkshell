@@ -7,12 +7,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Drives the native icon handler the way the shell does: IPersistFile::Load first, then
-    /// IExtractIconW, and reads the HICON sizes back so a handler that ignored the requested size
-    /// cannot pass. The info-tip tests pin the exact tooltip text for a fixed corpus, so a change
-    /// that users would see while hovering a package cannot slip through unnoticed.
-    /// </summary>
+    /// <summary>Drives icon and info tip handlers like the shell; pins sizes and tip text.</summary>
     [TestFixture]
     public class NativeIconAndInfoTipHandlerTests
     {
@@ -139,11 +134,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// The patched icon handler answers for the CLSID and ProgID the registrar writes; the
-        /// attribute values are bare literals because GuidAttribute rejects the braced constants
-        /// in ShellGuids, so this is the test that catches a typo in either one.
-        /// </summary>
+        /// <summary>Catches typos in the bare CLSID/ProgID literals of the icon handler.</summary>
         [Test]
         public void IconHandlerCarriesTheRegisteredIdentity()
         {
@@ -178,22 +169,13 @@ namespace ApkShellext2.Tests
             return (string)field.GetRawConstantValue();
         }
 
-        /// <summary>
-        /// Pins the exact tip text of the corpus. The tooltip is the first thing a user reads when
-        /// hovering a package, so the expected strings are written out here rather than derived from
-        /// the code they check. The first two samples carry the resources of a real package, which is
-        /// what makes their name, package id and version rows meaningful; the rest cover the shapes
-        /// that have no package to read. The default pattern lists the size and the SDK levels, so a
-        /// line whose only fact is missing must not leave its label behind.
-        /// </summary>
+        /// <summary>Pins the exact tip text of the corpus, written out rather than derived.</summary>
         [Test]
         public void TipTextIsThePackageSummary()
         {
             using (new SettingsScope().Set("Language", "en-US"))
             {
-                // The default pattern in the English resources: name, package id, version, size and
-                // the SDK levels. A fact the package does not carry takes its whole line with it, so
-                // an unreadable field shows the name but no "Packer: " line.
+                // A fact the package lacks drops its whole line, so no bare "Packer: " appears.
                 string plain = MenuFixtures.PlainApkPath();
                 AssertTip("a plain apk", plain,
                     "Spectroid\r\norg.intoorbit.spectrum\r\nVersion: 1.1.2 31\r\nSize: " +

@@ -5,11 +5,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The day of the last update check is stored culture-free. Before, it was written with
-    /// DateTime.ToString() and read with DateTime.TryParse in the current culture, so a change
-    /// of the Windows display language or calendar could make the stored value unreadable.
-    /// </summary>
+    /// <summary>The last update check day is stored culture-free to survive locale changes.</summary>
     [TestFixture]
     public sealed class UpdateCheckDateTests
     {

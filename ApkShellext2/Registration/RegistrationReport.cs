@@ -7,10 +7,7 @@ using ApkShellext2.Interop;
 using Microsoft.Win32;
 
 namespace ApkShellext2.Registration {
-    /// <summary>
-    /// What one registration run touched. Used by the equivalence harness and by tests; the shell
-    /// never sees it.
-    /// </summary>
+    /// <summary>What one registration run touched; for harness and tests only.</summary>
     internal sealed class RegistrationReport {
         private readonly List<string> _keys = new List<string>();
         private readonly HashSet<string> _seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -28,11 +25,7 @@ namespace ApkShellext2.Registration {
         /// <summary>True when the modern verb was written for at least one file class.</summary>
         internal bool ExplorerCommandRegistered { get; set; }
 
-        /// <summary>
-        /// Absolute key paths this run wrote or deleted, in the order it touched them, without
-        /// duplicates. A key that already held the value this run would write is not rewritten and
-        /// therefore not reported, so a second identical run reports a subset of the first.
-        /// </summary>
+        /// <summary>Key paths written or deleted, in order; unchanged keys are not reported.</summary>
         internal IReadOnlyList<string> KeysWritten {
             get { return _keys; }
         }

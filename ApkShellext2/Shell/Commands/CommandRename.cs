@@ -6,23 +6,13 @@ using ApkQuickReader;
 using ApkShellext2.Properties;
 
 namespace ApkShellext2.Shell.Commands {
-    /// <summary>
-    /// Turns a package path into its rename target and expands the <c>%name%</c> variables of
-    /// the rename pattern. Shared by the menu preview (shown while the menu is built) and the
-    /// rename action itself, so the preview always matches what the action will do.
-    /// </summary>
+    /// <summary>Rename target and pattern expansion shared by menu preview and action.</summary>
     public static class CommandRename {
-        // The %Attr(tag,attr)% pattern, built once on first use instead of for every
-        // token of every rename and menu preview. Lazy so a resource failure stays
-        // inside the caller's try block rather than breaking the type initializer.
+        // Lazy so a resource failure stays in the caller's try, not the type initializer.
         private static readonly Lazy<Regex> AttributeVariable = new Lazy<Regex>(() =>
             new Regex(NonLocalizeResources.varAttribute, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)));
 
-        /// <summary>
-        /// The full target path for <paramref name="path"/>, or an empty string when the
-        /// package cannot be parsed. The result never leaves the package's own folder and is
-        /// made unique by appending <c>_(n)</c> when the target already exists.
-        /// </summary>
+        /// <summary>Unique target path in the package's folder, or "" if unparsable.</summary>
         public static string GetNewFileName(string path, IReadOnlyList<string> selectedPaths, IPackageReader reader = null) {
             string suffix = Path.GetExtension(path);
             string newFileName = "";
@@ -46,8 +36,7 @@ namespace ApkShellext2.Shell.Commands {
                 }
                 string oldFileName = Path.GetFileName(path);
                 string folderPath = Path.GetDirectoryName(path);
-                // GetFileName: belt-and-braces, the rename target stays in the
-                // package's own folder no matter what the pattern produced
+                // GetFileName keeps the rename target in the package's own folder.
                 string tmpFileName = Path.GetFileName(newFileName) + suffix;
 
                 int i = 0;
@@ -63,22 +52,14 @@ namespace ApkShellext2.Shell.Commands {
             return newFileName;
         }
 
-        /// <summary>
-        /// Replaces the <c>%variable%</c> tokens of a name pattern with the values read from the
-        /// package. Unknown tokens expand to an empty string; a single unpaired <c>%</c> keeps
-        /// the literal text and is reported to the diagnostic log.
-        /// </summary>
+        /// <summary>Expands %variable% tokens; unknown ones become "", a lone % stays literal.</summary>
         public static string ReplaceVariables(string ori, IPackageReader reader) {
             bool sawToken;
             bool allTokenEmpty;
             return ReplaceVariables(ori, reader, out sawToken, out allTokenEmpty);
         }
 
-        /// <summary>
-        /// Replaces the tokens and also reports whether the text held a token and whether every
-        /// token expanded to an empty string. A tip can use this to omit a line that only carried
-        /// facts the package does not provide.
-        /// </summary>
+        /// <summary>Expands tokens and reports whether any appeared and all were empty.</summary>
         internal static string ReplaceVariables(string ori, IPackageReader reader,
             out bool sawToken, out bool allTokenEmpty) {
             string[] tokens = ori.Split(new char[] { '%' });

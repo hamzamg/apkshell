@@ -9,12 +9,7 @@ using WebPWrapper;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// ③ An Android XML drawable (vector, adaptive-icon, layer-list, shape, bitmap).
-    /// The source only recognises the case and defers to the reader's renderer: the apk
-    /// and aab drawing code intentionally differ (the apk pins Svg PointsPerInch, has a
-    /// recursion guard and a bitmap-drawable branch the aab renderer does not).
-    /// </summary>
+    /// <summary>Recognises Android XML drawables and defers to the reader's own renderer.</summary>
     public sealed class VectorDrawableIconSource : IIconSource
     {
         public bool TryGetIcon(IconRequest request, out Bitmap icon)

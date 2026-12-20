@@ -9,21 +9,7 @@ namespace ApkQuickReader
 {
     internal sealed partial class ArscParser
     {
-        /// <summary>
-        /// Resolves a manifest icon attribute to an archive path. <paramref name="value"/>
-        /// is what the attribute already rendered to, <paramref name="referenceId"/> is its
-        /// original TYPE_REFERENCE payload (0 when the attribute is not a reference).
-        ///
-        /// A value that starts with "res/" is a file path inside the apk: take the file and
-        /// never consult the table, because a table lookup could hand back a different,
-        /// "nicer" name and change the icon of apps whose resources are renamed.
-        /// An exact reference id is tried before the name.
-        /// "android:" names the framework package, not an app resource, so it is refused.
-        /// Self references are stopped inside QuickSearchResource().
-        ///
-        /// Returns <paramref name="value"/> unchanged when nothing resolves, so the caller
-        /// keeps its original failure path.
-        /// </summary>
+        /// <summary>Resolves a manifest icon value to an archive path, else returns it unchanged.</summary>
         public string ResolveIconValue(string value, UInt32 referenceId,
             bool densityRequested, bool ignoreXmlDensity)
         {
@@ -31,8 +17,7 @@ namespace ApkQuickReader
 
             // a res/ value is a zip entry path, not a resource name
             if (value.StartsWith("res/", StringComparison.OrdinalIgnoreCase)) return value;
-            // packers rename the res/ prefix away (r/w/x6.png): anything that looks like a
-            // file is a path as well, and looking it up by name would only break it
+            // Packers rename res/ away (r/w/x6.png): file-like values are paths; a name lookup breaks them.
             if (LooksLikeFilePath(value)) return value;
 
             // the exact reference id wins over any name
@@ -57,9 +42,7 @@ namespace ApkQuickReader
             return resolved;
         }
 
-        // Reads one string out of a string pool that lives *inside* a package chunk.
-        // AxmlParser.QuickSearchStringPool can only start at a file/pool boundary, and
-        // these pools sit at an arbitrary offset, so the same checks are repeated here.
+        // Reads a string from a pool inside a package chunk, at an arbitrary offset, with full checks.
         private string ReadPoolString(long poolPos, uint index)
         {
             if (table == null || poolPos < 0 || poolPos + 28 > table.Length) return "";
@@ -107,8 +90,7 @@ namespace ApkQuickReader
             }
         }
 
-        // Resolves an id and applies the density/locale preference the same way
-        // convertData() does for a TYPE_REFERENCE attribute.
+        // Resolves an id and applies density/locale preference like convertData() for TYPE_REFERENCE.
         private string ResolveIdToValue(uint id, bool densityRequested, bool ignoreXmlDensity)
         {
             ApkResource r = QuickSearchResource(id);
@@ -120,8 +102,7 @@ namespace ApkQuickReader
             return v == null ? null : v.ToString();
         }
 
-        // Accepts "@type/name", "?type/name", "type/name" and "pkg:type/name".
-        // Returns null when the value is not a resource name this table may answer for.
+        // Accepts @type/name, ?type/name, type/name, pkg:type/name; null when not answerable here.
         private string NormalizeResourceName(string value)
         {
             string v = value.Trim();
@@ -160,8 +141,7 @@ namespace ApkQuickReader
             return false;
         }
 
-        // The package name from the package header (128 UTF-16 characters). Used to tell
-        // "ownpkg:type/name" from a foreign one.
+        // Package name from the header (128 UTF-16 chars), used to tell own pkg: prefixes from foreign.
         private string PackageName()
         {
             if (table == null || table.Length < 12) return null;

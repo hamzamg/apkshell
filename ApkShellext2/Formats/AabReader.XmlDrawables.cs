@@ -85,10 +85,7 @@ namespace ApkShellext2
 
         private Bitmap parseVectorDrawable(XmlNode node, Size size)
         {
-            // Preferred path: translate the VectorDrawable to SVG and let the vendored
-            // Svg.NET renderer do the drawing (transforms, gradients, clips are mature
-            // there). parseVectorDrawableLegacy draws with GDI+ for anything the
-            // translator refuses. Mirrors ApkQuickReader.parseVectorDrawable.
+            // Prefer VectorDrawable-to-SVG via Svg.NET; the legacy GDI+ path draws what it refuses.
             try
             {
                 XmlElement vec = node as XmlElement;
@@ -130,18 +127,12 @@ namespace ApkShellext2
             {
                 XmlElement vector = (XmlElement)node.SelectSingleNode("/vector");
                 float viewportWidth = 0, viewportHeight = 0;
-                // hostile XML may carry "NaN"/garbage where a float is expected -
-                // parse leniently and let ClampCanvas decide, never crash the icon thread
+                // Hostile XML may hold NaN or garbage floats: parse leniently, ClampCanvas decides.
                 viewportWidth = GetXmlFloat(vector, "viewportWidth", 0f);
                 viewportHeight = GetXmlFloat(vector, "viewportHeight", 0f);
                 if (viewportWidth == 0) viewportWidth = viewportHeight;
                 if (viewportHeight == 0) viewportHeight = viewportWidth;
-                // android:width/android:height and their units are advisory only here: the
-                // canvas is sized from the clamped viewport below and resized to the
-                // caller's icon size afterwards. Those attributes are not read at all,
-                // because a hostile width value must not reach the parse.
-                // viewport comes from attacker XML: a huge/NaN value would OOM explorer's
-                // process via the intermediate canvas. Real adaptive vectors are ≤ 108dp.
+                // Viewport comes from attacker XML: clamp it so a huge or NaN value cannot OOM explorer.
                 Bitmap b = new Bitmap(ClampCanvas(viewportWidth), ClampCanvas(viewportHeight));
                 using (Graphics g = Graphics.FromImage(b))
                 {
@@ -160,9 +151,7 @@ namespace ApkShellext2
         private static int ClampCanvas(float v)
         {
             if (float.IsNaN(v) || float.IsInfinity(v) || v <= 1f) return 1;
-            // icons are rasterised at <=256px by every caller; 1024 keeps even
-            // 8x supersampling honest while a hostile viewport can no longer
-            // demand a 4096x4096 (64 MB) bitmap
+            // Callers raster at <=256px; 1024 allows 8x supersampling but blocks a 64 MB bitmap.
             return (int)Math.Min(v, 1024f);
         }
 
@@ -174,12 +163,7 @@ namespace ApkShellext2
                 System.Globalization.CultureInfo.InvariantCulture, out v) ? v : def;
         }
 
-        /// <summary>
-        /// Fills paths of a &lt;vector&gt; or nested &lt;group&gt;, honouring the group
-        /// transforms (scale/rotation about pivot, then translation) defined by Android
-        /// VectorDrawable. Ignoring them misplaces artwork: the adaptive foreground of
-        /// 'Light Start', for example, lands upper-left instead of centered.
-        /// </summary>
+        /// <summary>Fills vector or group paths, honouring Android group transforms.</summary>
         private void DrawVectorGroup(Graphics g, XmlElement parent, Matrix world)
         {
             foreach (XmlNode child in parent.ChildNodes)
@@ -212,7 +196,7 @@ namespace ApkShellext2
                             else
                             {
                                 try { fill = new SolidBrush(stringToColor(fillcolor)); }
-                                catch { /* color resource ref - painted black below */ }
+                                catch { } // color resource ref: painted black below
                             }
                         }
                         if (fill == null) fill = new SolidBrush(System.Drawing.Color.Black);
@@ -232,8 +216,7 @@ namespace ApkShellext2
                     float sx = GetXmlFloat(elem, "scaleX", 1f);
                     float sy = GetXmlFloat(elem, "scaleY", 1f);
                     float rot = GetXmlFloat(elem, "rotation", 0f);
-                    // Android applies scale then rotation about the pivot, then translation;
-                    // appending mirrors that order for point transformation.
+                    // Android order: scale, rotate about pivot, then translate; Append mirrors that.
                     if (sx != 1f || sy != 1f) m.Scale(sx, sy, MatrixOrder.Append);
                     if (pivotX != 0f || pivotY != 0f) m.Translate(-pivotX, -pivotY, MatrixOrder.Append);
                     if (rot != 0f) m.Rotate(rot, MatrixOrder.Append);
@@ -248,15 +231,7 @@ namespace ApkShellext2
 
         private Bitmap parseAdaptiveIcon(XmlNode node, Size size)
         {
-            /// Get adaptive - icon
-            /// 
-            /*
-            <?xml version="1.0" encoding="utf-8"?>
-            <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-            <background android:drawable="@drawable/ic_launcher_background" />
-            <foreground android:drawable="@drawable/ic_launcher_foreground" />
-            </adaptive-icon>
-            */
+            // Expects <adaptive-icon> with <background> and <foreground> drawable children.
             try
             {
                 XmlElement elem = (XmlElement)node.SelectSingleNode("/adaptive-icon/background");

@@ -3,13 +3,7 @@ using System.Drawing;
 using System.Globalization;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// Contract every package reader exposes to the shell extension layer:
-    /// identity/version metadata, the platform facts the manifest declares,
-    /// the icon and per-file flags.
-    /// AppPackageReader is the base implementation; PackageReaderFactory is
-    /// the only place that decides which concrete reader is used.
-    /// </summary>
+    /// <summary>Package metadata, platform facts, icon and flags exposed to the shell layer.</summary>
     public interface IPackageReader : IDisposable {
         string FileName { get; }
         // App name
@@ -26,31 +20,19 @@ namespace ApkShellext2 {
         Bitmap Icon { get; }
         string AppID { get; }
         AppPackageReader.AppType Type { get; }
-        // android:minSdkVersion as the manifest writes it: "21", or a codename such
-        // as "S". Empty when the attribute is absent or the container has no android
-        // manifest. Kept as text on purpose - a codename carries information that an
-        // integer conversion would throw away.
+        // android:minSdkVersion as written ("21" or a codename like "S"); kept as text, empty if absent
         string MinSdk { get; }
         // android:targetSdkVersion, same rules as MinSdk
         string TargetSdk { get; }
-        // android:debuggable. Null when the attribute is not written at all, which is
-        // not the same thing as an explicit false.
+        // android:debuggable; null when the attribute is absent, which differs from an explicit false
         bool? Debuggable { get; }
-        // Packer/hardening tool named by the APK signing block; empty when the
-        // container has no signing block or it names none of the known tools
+        // Packer named by the APK signing block; empty when there is no block or no known tool
         string Packer { get; }
-        // The archive path the manifest's icon reference resolves to, e.g.
-        // "res/mipmap-xxhdpi/ic_launcher.png": what the container says, not what it
-        // holds. Empty when the container has no icon reference or the reference
-        // cannot be resolved. Read-only, and the path is not guaranteed to exist in
-        // the archive (a split bundle resolves it against the base apk only).
+        // Archive path the icon reference resolves to; empty if unresolved, and may not exist in the zip
         string IconEntryPath { get; }
-        // The conclusion the shell shows the user: normal, suspicious or tampered,
-        // graded only from structural facts the container itself carries. A hint for
-        // the user, not a security guarantee: no signature chain is verified.
+        // Structural hint shown to the user (normal/suspicious/tampered); no signature chain is verified
         PackageVerdict Verdict { get; }
-        // The one-line reason(s) behind Verdict, joined with "; " and never longer
-        // than PackageVerdictRules.MaxEvidenceItems; empty when Verdict is Info.
+        // Reasons behind Verdict joined with "; " (at most MaxEvidenceItems); empty when Verdict is Info
         string VerdictEvidence { get; }
 
         // use for other information, or file type specific info

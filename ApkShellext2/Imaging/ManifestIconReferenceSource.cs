@@ -9,13 +9,7 @@ using WebPWrapper;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// ① The AndroidManifest icon attribute: the shared AxmlParser/ArscParser rules
-    /// resolve tag.attribute to an archive path, then the same chain decodes that path.
-    ///
-    /// The resolved path is exposed even when decoding fails: ApkReader needs it to keep
-    /// its legacy xml-density fallback and its "cannot find image" contract.
-    /// </summary>
+    /// <summary>Resolves the manifest icon to a path; exposes it even if decoding fails.</summary>
     public sealed class ManifestIconReferenceSource : IIconSource
     {
         /// <summary>The path the parser resolved, or "" when the manifest carries none.</summary>

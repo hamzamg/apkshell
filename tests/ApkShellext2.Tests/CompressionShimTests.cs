@@ -7,21 +7,14 @@ using PNGDecrush;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The pinned PNGDecrush submodule names three SharpZipLib types (a zlib compressor
-    /// and an incremental CRC-32), which SharpZipLibShim.cs provides on
-    /// System.IO.Compression. These tests pin the parts
-    /// the decrushing path actually depends on, because a broken shim would silently
-    /// corrupt every crushed iOS PNG instead of failing loudly.
-    /// </summary>
+    /// <summary>Pins the SharpZipLib shim; a broken shim would silently corrupt crushed PNGs.</summary>
     [TestFixture]
     public class CompressionShimTests
     {
         [Test]
         public void Crc32MatchesThePngIendChunk()
         {
-            // The canonical PNG IEND chunk CRC: type "IEND" with an empty payload, which is
-            // exactly how PNGDecrusher.CalculateCRCForChunk is called when it rebuilds chunks.
+            // Canonical IEND CRC: type "IEND" with an empty payload, as PNGDecrusher calls it.
             Assert.That(PNGDecrusher.CalculateCRCForChunk("IEND", new byte[0]), Is.EqualTo(0xAE426082u));
         }
 
@@ -34,9 +27,7 @@ namespace ApkShellext2.Tests
             Array.Copy(data, 0, head, 0, head.Length);
             Array.Copy(data, head.Length, tail, 0, tail.Length);
 
-            // CalculateCRCForChunk seeds the CRC with the chunk type, so the expected value
-            // is the CRC of type-then-data; feeding it through the incremental type in two
-            // pieces must land on the same value (that is how PNGDecrusher uses it).
+            // CRC is seeded with the chunk type; two incremental pieces must reach the same value.
             Assert.That(PNGDecrusher.CalculateCRCForChunk("tEXt", data),
                 Is.EqualTo(Crc32Of(Concat(new byte[] { (byte)'t', (byte)'E', (byte)'X', (byte)'t' }, data))));
 
@@ -56,9 +47,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ConvertDeflateToZlibProducesAValidRfc1950Stream()
         {
-            // This is the exact call the shim exists for: the decrushing path turns Apple's
-            // headerless IDAT deflate data back into a zlib stream. The method stays private
-            // in the pinned submodule, so it is reached by reflection.
+            // The call the shim exists for, reached by reflection since it is private in the submodule.
             byte[] plain = Payload(20000);
             byte[] rawDeflate = DeflateRaw(plain);
 
@@ -92,9 +81,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void ConvertDeflateToZlibPrefersBestCompression()
         {
-            // PNGDecrush passes level 9 (formerly Ionic's BestCompression default). The level
-            // only picks the zlib FLEVEL bits in the BCL implementation, so assert the framing
-            // the shim promises instead of a compressed size.
+            // Level only sets the zlib FLEVEL bits, so assert the framing, not a compressed size.
             byte[] rawDeflate = DeflateRaw(Payload(4096));
 
             MethodInfo convert = typeof(PNGDecrusher).GetMethod(

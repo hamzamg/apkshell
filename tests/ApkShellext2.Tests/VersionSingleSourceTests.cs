@@ -7,14 +7,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// version.txt is the single source of the product version: the
-    /// GenerateVersionAssemblyInfo target feeds it to WriteCodeFragment, and
-    /// Properties/AssemblyInfo.cs deliberately declares no AssemblyVersion or
-    /// FileVersion of its own. These tests pin that wiring - if the target is
-    /// dropped, or a literal version creeps back into a source file, the build
-    /// fails here instead of shipping a dll whose version contradicts version.txt.
-    /// </summary>
+    /// <summary>Pins version.txt as the single version source; no literal version in sources.</summary>
     [TestFixture]
     public class VersionSingleSourceTests
     {

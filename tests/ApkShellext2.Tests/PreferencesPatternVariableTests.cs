@@ -11,13 +11,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Drives the real Settings window on an STA thread. The pattern-variable panels are
-    /// built in code instead of by the designer (their content is product data), so only
-    /// opening the window proves that both pages carry them, that they are not clipped, and
-    /// that clicking a token inserts it into the pattern box. The layout numbers are written
-    /// to preferences-layout.txt in the test working directory for the construction log.
-    /// </summary>
+    /// <summary>Opens the real Settings window on STA to check pattern-variable panels.</summary>
     [TestFixture]
     public sealed class PreferencesPatternVariableTests
     {
@@ -40,8 +34,7 @@ namespace ApkShellext2.Tests
             using (Preferences form = new Preferences())
             {
                 form.CreateControl();
-                // Load is not run (it polls the network and localizes the whole form), so reset the
-                // pages the way Load does before a page is shown: all pages hidden, the right pane on.
+                // Load is not run (network, localization): reset pages as Load does before showing one.
                 MethodInfo disablePenels = typeof(Preferences).GetMethod("DisablePenels", InstanceAnyVisibility);
                 Assert.That(disablePenels, Is.Not.Null, "Preferences.DisablePenels was renamed");
                 disablePenels.Invoke(form, null);
@@ -111,8 +104,7 @@ namespace ApkShellext2.Tests
             Assert.That(list.Bottom, Is.LessThanOrEqualTo(moreInfo.Top),
                 panelName + " list overlaps the more-info link (" + Bound(list) + " / " + Bound(moreInfo) + ")");
 
-            // no clipped content: the auto-sized page has to contain the whole panel, and the
-            // grown form has to contain the page
+            // No clipping: the page must contain the panel and the form must contain the page.
             Assert.That(panel.Bottom, Is.LessThanOrEqualTo(page.ClientSize.Height),
                 panelName + " is clipped by " + pageName + " (" + Bound(panel) + " in " + Bound(page) + ")");
             Assert.That(strip.Width, Is.LessThanOrEqualTo(page.ClientSize.Width), panelName + " strip is wider than the page");

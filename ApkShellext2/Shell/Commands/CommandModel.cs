@@ -3,12 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace ApkShellext2.Shell.Commands {
-    /// <summary>
-    /// The context menu as data for one selection: the root item, its descendants and the
-    /// pre-order walk that turns the tree into command ids. The model is UI-free and
-    /// side-effect free apart from the action it is asked to invoke, so both the WinForms
-    /// adapter and the native <c>IContextMenu</c> handler render exactly the same menu.
-    /// </summary>
+    /// <summary>UI-free context menu data for one selection, rendered by both menu adapters.</summary>
     public sealed class CommandModel {
         internal CommandModel(CommandItem root, IReadOnlyList<string> selectedPaths) {
             Root = root;
@@ -42,12 +37,7 @@ namespace ApkShellext2.Shell.Commands {
             return Items.FirstOrDefault(i => string.Equals(i.Verb, verb, StringComparison.Ordinal));
         }
 
-        /// <summary>
-        /// Runs the item's action on the model's selection. Unknown items return false; a
-        /// separator, a submenu parent or a disabled item is a valid id that does nothing, so
-        /// those return true without running an action (the shell treats an id it handed out
-        /// as always acceptable).
-        /// </summary>
+        /// <summary>Runs the item's action; false for unknown items, true for inert valid ids.</summary>
         public bool Invoke(CommandItem item) {
             if (item == null) return false;
             if (item.IsCommand && item.Enabled) {

@@ -16,10 +16,7 @@ using ApkShellext2.Aapt2;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// A Android App Bundler Reader
-    /// Not implemented yet
-    /// </summary>
+    /// <summary>Android App Bundle (.aab) reader.</summary>
     public partial class AabReader : AppPackageReader, IVectorIconRenderer
     {
         private IArchive zip;
@@ -49,7 +46,7 @@ namespace ApkShellext2
         {
             Log("create AabReader new");
             FileName = path;
-            // FileShare.Delete so Explorer can delete/rename the package while handlers are alive (kkguo/apkshellext#103)
+            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
             openStream(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
         }
 
@@ -58,8 +55,7 @@ namespace ApkShellext2
             zip = SafeArchive.Open(stream);
             IArchiveEntry en = zip.GetEntry(AndroidManifestXML);
             Log("find manifest: " + (en == null).ToString());
-            // bounded read: attacker-declared entry sizes must never drive
-            // (int) casts or buffer allocation in explorer's process
+            // Bounded read: attacker-declared entry sizes must never drive casts or allocations.
             manifest = zip.ReadEntryBounded(en, SafeArchive.MAX_MANIFEST, "AndroidManifest.xml");
             if (Aapt2Xml.LooksLikeProto(manifest))
             {
@@ -169,15 +165,10 @@ namespace ApkShellext2
         public override string TargetSdk => Facts().TargetSdk;
         public override bool? Debuggable => Facts().Debuggable;
 
-        // a bundle carries no APK Signing Block: the zip signature lives in a v2/v3
-        // apk built by bundletool, never in the .aab itself
+        // A bundle has no APK Signing Block; signatures live only in bundletool-built apks.
         public override string Packer => "";
 
-        /// <summary>
-        /// The sdk levels and the debuggable flag, walked once from the base module
-        /// manifest this reader already decoded. A manifest that does not walk leaves the
-        /// facts empty instead of failing the identity attributes, which have their own paths.
-        /// </summary>
+        /// <summary>Sdk levels and debuggable flag from the base manifest; empty if it fails.</summary>
         private ManifestFacts Facts()
         {
             if (facts == null)

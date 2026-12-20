@@ -1,15 +1,7 @@
 using System;
 
 namespace ApkShellext2.Interop {
-    /// <summary>
-    /// The HRESULT values used by the shell handlers, plus the two packing helpers the shell
-    /// contract needs.
-    ///
-    /// Every COM method declared in <c>Interop\</c> is <c>[PreserveSig]</c>, so a failure is
-    /// returned as a negative value instead of being translated into an exception by the CLR.
-    /// Compare with <see cref="Succeeded"/> / <see cref="Failed"/> rather than testing for
-    /// equality against <see cref="S_OK"/>.
-    /// </summary>
+    /// <summary>Shell HRESULTs; all PreserveSig, so test Succeeded/Failed, not S_OK.</summary>
     internal static class HResult {
         internal const int S_OK = 0;
         internal const int S_FALSE = 1;
@@ -28,10 +20,7 @@ namespace ApkShellext2.Interop {
         internal const int E_FILENOTFOUND = unchecked((int)0x80070002);
         internal const int E_PATHNOTFOUND = unchecked((int)0x80070003);
 
-        /// <summary>
-        /// <c>HRESULT_FROM_WIN32(ERROR_FILE_TOO_LARGE)</c>: the data the caller offered is larger
-        /// than the limit this component accepts for it.
-        /// </summary>
+        /// <summary>HRESULT_FROM_WIN32(ERROR_FILE_TOO_LARGE): input exceeds our limit.</summary>
         internal const int E_FILE_TOO_LARGE = unchecked((int)0x800700DF);
 
         internal const int CLASS_E_NOAGGREGATION = unchecked((int)0x80040110);
@@ -54,20 +43,12 @@ namespace ApkShellext2.Interop {
             return (hr & SeverityFailure) != 0;
         }
 
-        /// <summary>
-        /// <c>MAKE_HRESULT(SEVERITY_SUCCESS, FACILITY_NULL, code)</c>. This is what
-        /// <c>IContextMenu.QueryContextMenu</c> returns: the number of items added to the menu,
-        /// not an error code. The shell only looks at the low 16 bits, so the count is masked.
-        /// </summary>
+        /// <summary>MAKE_HRESULT success with a count; the shell reads only the low 16 bits.</summary>
         internal static int MakeSuccess(int code) {
             return code & 0xFFFF;
         }
 
-        /// <summary>
-        /// Same packing as <see cref="MakeSuccess"/>, but saturates instead of wrapping when the
-        /// menu builder overflows the 16 bit slot (the shell would otherwise see a wrong count,
-        /// and a negative value would be read as a failure HRESULT).
-        /// </summary>
+        /// <summary>Like MakeSuccess but saturates at 16 bits, never a failure value.</summary>
         internal static int MakeItemCount(int itemCount) {
             if (itemCount <= 0) {
                 return 0;

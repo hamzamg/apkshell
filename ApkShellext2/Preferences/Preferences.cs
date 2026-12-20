@@ -19,9 +19,7 @@ namespace ApkShellext2 {
     public partial class Preferences : Form {
         public Preferences() {
             InitializeComponent();
-            // the variable panels are product data, not layout, so they are built here
-            // instead of in the designer; Preferences_Load rebuilds them once the UI
-            // language is known
+            // Variable panels are product data; Preferences_Load rebuilds them once language is known.
             ApplyPatternVariables();
         }
 
@@ -171,8 +169,7 @@ namespace ApkShellext2 {
             
             btnResetInfoTipPattern.Text = Resources.btnResetPattern;
 
-            // the token descriptions and the list are localized, so rebuild both panels
-            // with the UI language that was just selected
+            // Token descriptions are localized: rebuild both panels with the new UI language.
             ApplyPatternVariables();
             #endregion
 
@@ -345,8 +342,7 @@ namespace ApkShellext2 {
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Exclamation) == DialogResult.Yes) {
                 Process process = new Process();
-                // random file name: a fixed %TEMP%\clearcache.bat lets another
-                // same-user process rewrite it between our write and Start()
+                // Random name: a fixed %TEMP% file could be rewritten by another process before Start().
                 string path = Path.Combine(Path.GetTempPath(), "clearcache" + Path.GetRandomFileName() + ".bat");
                 File.WriteAllText(path, NonLocalizeResources.cmdClearCache);
                 process.StartInfo.FileName = path;

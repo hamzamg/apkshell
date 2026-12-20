@@ -3,14 +3,7 @@ using System.Runtime.InteropServices;
 using ApkShellext2.Interop;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// The item path the shell hands a handler before querying it, plus the parts of IPersistFile a
-    /// read-only handler has to answer.
-    ///
-    /// Explorer always initialises with IPersistFile::Load and only then calls the handler; a
-    /// handler that ignored Load would answer every query with a null path and keep drawing the
-    /// generic icon. Save and GetCurFile are no-ops because the handler never writes anything back.
-    /// </summary>
+    /// <summary>Takes the item path from IPersistFile.Load; Save/GetCurFile are no-ops.</summary>
     public abstract class PersistFileNativeServer : IPersistFileNative {
         /// <summary>The path the shell is asking about, or null before Load.</summary>
         protected string SelectedPath { get; private set; }

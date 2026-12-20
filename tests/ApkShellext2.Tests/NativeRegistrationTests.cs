@@ -11,15 +11,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The registration side of the native handlers: the hooks regasm calls, the batch entry point
-    /// behind them, and the evidence that a regasm run and the registrar describe the same
-    /// installation.
-    ///
-    /// Every registration here lands in a sandbox under HKCU\Software\ApksS3aNative. The machine
-    /// these tests run on has a real per-user installation (3.5.1.0 under D:\Software), and nothing
-    /// in this file may touch it.
-    /// </summary>
+    /// <summary>Native registration; writes only to an HKCU sandbox, never the real install.</summary>
     [TestFixture]
     public class NativeRegistrationTests
     {
@@ -40,8 +32,7 @@ namespace ApkShellext2.Tests
             ".apk", ".ipa", ".aab", ".appx", ".appxbundle", ".apks", ".apkm", ".xapk",
         };
 
-        // The four class ids the product registers, hard-coded the way ShellRegistrarTests does it:
-        // a mistake in ShellGuids must not be able to agree with itself here.
+        // Class ids hard-coded so a mistake in ShellGuids cannot agree with itself.
         private const string ContextMenuClsid = "{DCB629FC-F86F-456F-8E24-98B9B2643A9B}";
         private const string IconHandlerClsid = "{1F869CEE-4FDA-35D9-896F-43975A87D1F6}";
         private const string InfoTipClsid = "{946435A5-FE96-416D-99DB-E94EE9FB46C8}";
@@ -93,9 +84,7 @@ namespace ApkShellext2.Tests
             _sandboxes.Clear();
         }
 
-        //  -----------------------------------------------------------------------------------------
-        //  The hooks regasm calls
-        //  -----------------------------------------------------------------------------------------
+        // The hooks regasm calls
 
         [Test]
         public void EveryNativeHandlerDeclaresTheComRegistrationHooks()
@@ -120,8 +109,7 @@ namespace ApkShellext2.Tests
                     Assert.That(parameters[0].ParameterType, Is.EqualTo(typeof(Type)), what + " must take a System.Type.");
                 }
 
-                // The class ids must stay what the product registers, otherwise a regasm run writes
-                // a class id nothing points at.
+                // The class ids must match the product, or regasm writes ids nothing points at.
                 Assert.That(type.GUID.ToString("B"), Is.EqualTo(clsid).IgnoreCase, typeName + " carries the wrong class id.");
             }
         }
@@ -148,9 +136,7 @@ namespace ApkShellext2.Tests
                 "the batch entry point is ShellRegistrar.UnregisterAssembly.");
         }
 
-        //  -----------------------------------------------------------------------------------------
-        //  The batch entry point
-        //  -----------------------------------------------------------------------------------------
+        // The batch entry point
 
         [Test]
         public void TheBatchEntryPointWritesWhatOneRegistrarCallWrites()
@@ -168,8 +154,7 @@ namespace ApkShellext2.Tests
             Assert.That(actual.Length, Is.GreaterThan(0), "the batch entry point wrote nothing.");
             Assert.That(actual, Is.EquivalentTo(expected), "registering through the assembly must write the same tree as registering a path.");
 
-            // KeysWritten holds absolute paths, so the two sandbox roots have to come off before the
-            // two runs can be compared; the tree comparison above already proves the same content.
+            // KeysWritten holds absolute paths, so strip both sandbox roots before comparing.
             Assert.That(
                 batch.KeysWritten.Select(key => key.Replace(viaAssembly, string.Empty)).ToList(),
                 Is.EquivalentTo(single.KeysWritten.Select(key => key.Replace(viaPath, string.Empty)).ToList()),
@@ -196,27 +181,18 @@ namespace ApkShellext2.Tests
             Assembly dynamicAssembly = AppDomain.CurrentDomain.DefineDynamicAssembly(
                 new AssemblyName("ApksS3aNoFile"), AssemblyBuilderAccess.Run);
 
-            // A dynamic assembly has no file, and reading its Location throws instead of returning an
-            // empty string, so the batch entry point has to turn that into a useful error.
+            // A dynamic assembly's Location throws, so the entry point must give a useful error.
             Assert.Throws<ArgumentException>(() =>
                 RegistrationApi.RegisterAssembly("User", dynamicAssembly, RegistrationApi.Sandbox(NewSandbox())));
         }
 
-        //  -----------------------------------------------------------------------------------------
-        //  regasm and the registrar describe the same installation
-        //  -----------------------------------------------------------------------------------------
+        // regasm and the registrar describe the same installation
 
-        /// <summary>
-        /// The server registration is what a regasm run and what the registrar write. Both describe
-        /// the same four classes, the same InprocServer32 values, the same version sub key and the
-        /// same ProgId links, down to every value: both name the native handler that declares the
-        /// class id, so an import of either record points the class id at the class that owns it.
-        /// </summary>
+        /// <summary>regasm and the registrar write identical server registrations.</summary>
         [Test]
         public void TheRegasmFileAndTheRegistrarDescribeTheSameServerRegistration()
         {
-            // /regfile only writes a file: the probe in this repository showed that regasm does not
-            // run the [ComRegisterFunction] for it, so this test performs no registration.
+            // /regfile only writes a file and skips [ComRegisterFunction], so nothing is registered.
             string regFile = GenerateRegasmFile();
             try
             {
@@ -233,8 +209,7 @@ namespace ApkShellext2.Tests
                 Assert.That(regasmOnly, Is.Empty, "regasm writes server values the registrar does not: " + string.Join("; ", regasmOnly));
                 Assert.That(registrarOnly, Is.Empty, "the registrar writes server values regasm does not: " + string.Join("; ", registrarOnly));
 
-                // The two records must agree down to every value: regasm and the registrar both
-                // name the native handler that declares the class id.
+                // Both records name the native handler that declares the class id, so they must agree.
                 List<string> differing = fromRegistrar.Keys
                     .Where(k => !string.Equals(fromRegistrar[k], fromRegasm[k], StringComparison.OrdinalIgnoreCase))
                     .OrderBy(k => k, StringComparer.OrdinalIgnoreCase)
@@ -256,8 +231,7 @@ namespace ApkShellext2.Tests
                     Assert.That(fromRegasm[inproc + "::Class"], Is.EqualTo(nativeType), "regasm names the native handler: " + clsid);
                 }
 
-                // One class declares each class id, so regasm writes one block per class id: a .reg
-                // import has no second block for the same class id that could win.
+                // One class per class id, so the .reg file has no duplicate block that could win.
                 string[] lines = File.ReadAllLines(regFile);
                 foreach (string clsid in s_clsids)
                 {
@@ -274,10 +248,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// The registrar keeps the 32 bit view in step with the 64 bit view, because a 32 bit host
-        /// reads only that view. A .reg file has no mirror: it is imported into one view at a time.
-        /// </summary>
+        /// <summary>The registrar mirrors the 64 bit view into 32 bit; a .reg file cannot.</summary>
         [Test]
         public void TheRegistrarMirrorsTheWholeTreeIntoTheThirtyTwoBitView()
         {
@@ -293,11 +264,7 @@ namespace ApkShellext2.Tests
             Assert.That(mirror, Is.EquivalentTo(main), "the Wow6432Node mirror must be a copy of the 64 bit tree.");
         }
 
-        /// <summary>
-        /// A 32 bit host reads the class tree through Wow6432Node, so these defaults are what the
-        /// 32 bit shell finds for the .apk class after a per-user install. Read back the way such a
-        /// host reads them: the default value of each handler key, not a value on ShellEx.
-        /// </summary>
+        /// <summary>Defaults a 32 bit shell reads via Wow6432Node after a per-user install.</summary>
         [Test]
         public void TheMirrorHoldsTheHandlerClsidsForAThirtyTwoBitHost()
         {
@@ -319,21 +286,14 @@ namespace ApkShellext2.Tests
             (ThumbnailClsid, "ApkShellext2.Shell.Native.ThumbnailHandlerNative"),
         };
 
-        /// <summary>
-        /// The association slots of a per-user install, restated from the shell's rules rather than from
-        /// ShellGuids: a handler slot is a <b>subkey</b> whose default value is the class id. The shell
-        /// ignores the same name as a value, so an independent restatement is the only thing that can
-        /// catch a shape regression the registrar's own tests would happily agree with.
-        /// </summary>
+        /// <summary>Slots per shell rules: a subkey whose default value is the class id.</summary>
         [Test]
         public void TheAssociationSlotsMatchThePerUserInstallScript()
         {
             string replayRoot = NewSandbox();
             string registrarRoot = NewSandbox();
 
-            // A normal machine already points each extension at a file class but has no shell slots
-            // for our handlers yet. Both sides start from that state, so the comparison covers the
-            // slots and the DefaultIcon bookkeeping and nothing else.
+            // Both sides start with file classes but no handler slots, so only slots are compared.
             foreach (string extension in s_extensions)
             {
                 SeedExtension(replayRoot, extension);
@@ -349,9 +309,7 @@ namespace ApkShellext2.Tests
             Assert.That(actual, Is.EquivalentTo(expected), "the association slots must be what the per-user installer writes.");
         }
 
-        //  -----------------------------------------------------------------------------------------
-        //  Helpers
-        //  -----------------------------------------------------------------------------------------
+        // Helpers
 
         private static string ProductDllPath
         {
@@ -426,10 +384,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Splits `key::name=value` records. The split point is the first '=' after the separator
-        /// because a value may contain one - the Assembly value carries its own key/value pairs.
-        /// </summary>
+        /// <summary>Splits key::name=value at the first '=' after the separator.</summary>
         private static Dictionary<string, string> ToRecords(string[] records)
         {
             Dictionary<string, string> result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -511,11 +466,7 @@ namespace ApkShellext2.Tests
             return "s3a" + extension.Substring(1) + ".1";
         }
 
-        /// <summary>
-        /// Writes the association slots the way the shell reads them: resolve the file class of each
-        /// extension, give it a slot subkey whose default value is the class id, and point its
-        /// DefaultIcon at the handler after backing up the icon that was there before.
-        /// </summary>
+        /// <summary>Writes slots as the shell reads them and backs up DefaultIcon first.</summary>
         private static void ReplayInstallScript(string root)
         {
             string classes = root + @"\Classes";
@@ -585,11 +536,7 @@ namespace ApkShellext2.Tests
             WriteValue(keyPath, string.Empty, value);
         }
 
-        /// <summary>
-        /// The .reg file regasm writes for the product assembly. <c>/regfile</c> only records the
-        /// registration in a file, and it never runs the [ComRegisterFunction] (a probe in this
-        /// repository checked that), so this performs no registry write at all.
-        /// </summary>
+        /// <summary>regasm /regfile output; never runs [ComRegisterFunction], writes no registry.</summary>
         private static string GenerateRegasmFile()
         {
             string regasm = Path.Combine(RuntimeEnvironment.GetRuntimeDirectory(), "regasm.exe");
@@ -623,11 +570,7 @@ namespace ApkShellext2.Tests
             return regFile;
         }
 
-        /// <summary>
-        /// The .reg file as "path::name=value" records, last value wins the way a `reg import`
-        /// would apply it. Only the shapes regasm emits for this assembly are handled: strings,
-        /// a default value and key headers, with backslash continuation.
-        /// </summary>
+        /// <summary>Parses a regasm .reg file into path::name=value records, last value wins.</summary>
         private static SortedDictionary<string, string> ReadRegFile(string path)
         {
             string[] lines = File.ReadAllLines(path);

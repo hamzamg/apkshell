@@ -4,12 +4,7 @@ using ApkShellext2;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins the XXH3-64 digests against vectors produced by the reference implementation
-    /// (python xxhash 4.1.0). The content is the same fixed pseudo-random sequence in
-    /// every case, and the expected values cover each input range of the specification:
-    /// short, mid, the 129..240 range and the block based path, including block edges.
-    /// </summary>
+    /// <summary>Pins XXH3-64 digests to python xxhash 4.1.0 vectors for every range.</summary>
     [TestFixture]
     public class Xxh3Tests
     {

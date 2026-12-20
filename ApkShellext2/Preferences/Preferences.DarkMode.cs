@@ -17,9 +17,7 @@ using System.Diagnostics;
 namespace ApkShellext2 {
     public partial class Preferences {
         #region Windows 10/11 dark mode
-        // Follows the per-user "Choose your app mode" (Settings → Personalization → Colors).
-        // HKCU\...\Personalize\AppsUseLightTheme = 0 means the shell runs apps in dark mode;
-        // a light WinForms dialog inside dark Explorer is the classic "forgot the theme" look.
+        // AppsUseLightTheme = 0 means the user runs apps in dark mode.
         private static bool AppsUseDarkTheme() {
             try {
                 using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(
@@ -74,7 +72,7 @@ namespace ApkShellext2 {
                 int on = 1;
                 if (DwmSetWindowAttribute(this.Handle, 20, ref on, sizeof(int)) != 0)
                     DwmSetWindowAttribute(this.Handle, 19, ref on, sizeof(int));
-            } catch { /* dwmapi missing on ancient builds - stay light */ }
+            } catch { } // dwmapi missing on ancient builds: stay light
         }
 
         [System.Runtime.InteropServices.DllImport("dwmapi.dll", PreserveSig = true)]

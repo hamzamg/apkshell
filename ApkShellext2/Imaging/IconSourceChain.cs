@@ -9,17 +9,7 @@ using WebPWrapper;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// Ordered list of <see cref="IIconSource"/>s: the first source that produces a
-    /// bitmap wins, the rest are not asked. This is the single funnel every reader's
-    /// getIcon/getImage goes through, so the lookup order and the failure handling
-    /// live in one place instead of once per reader.
-    ///
-    /// Failure policy: a source may throw (attacker-controlled bytes reach every
-    /// decoder), the chain catches it, logs it and moves on. The chain itself never
-    /// throws, so an unrenderable icon is a null - never a COM exception escaping into
-    /// Explorer.
-    /// </summary>
+    /// <summary>Ordered icon sources, first bitmap wins; never throws, failures are logged.</summary>
     public sealed class IconSourceChain
     {
         private readonly List<IIconSource> sources = new List<IIconSource>();
@@ -51,18 +41,14 @@ namespace ApkShellext2
             return this;
         }
 
-        /// <summary>
-        /// Runs the chain. Returns true with the first bitmap produced; false when every
-        /// source declined or failed. No source exception escapes this method.
-        /// </summary>
+        /// <summary>Runs the chain; false when every source declined. No exception escapes.</summary>
         public bool TryGetIcon(IconRequest request, out Bitmap icon)
         {
             if (request == null)
             {
                 throw new ArgumentNullException("request");
             }
-            // Let sources that resolve a reference (the manifest lookup) continue the
-            // walk with the path they found: ForPath keeps this chain.
+            // Lets reference-resolving sources continue the walk with the path they found.
             request.Chain = this;
 
             foreach (IIconSource source in sources)
@@ -81,8 +67,7 @@ namespace ApkShellext2
                     ReportFailure(request, source, ex);
                 }
 
-                // A source that said "not mine" must not leak the bitmap it allocated
-                // on the way (a failed layer-list, a rejected decode...).
+                // A declining source must not leak the bitmap it allocated on the way.
                 if (candidate != null)
                 {
                     candidate.Dispose();
@@ -93,10 +78,7 @@ namespace ApkShellext2
             return false;
         }
 
-        /// <summary>
-        /// Convenience for sources that resolved a concrete archive path and want the
-        /// decode half of the same chain to run it (the manifest reference source).
-        /// </summary>
+        /// <summary>Runs the decode half of this chain on an already resolved archive path.</summary>
         public bool TryDecode(IconRequest request, string path, out Bitmap icon)
         {
             if (request == null)

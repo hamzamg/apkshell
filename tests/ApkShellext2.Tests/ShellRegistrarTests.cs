@@ -8,17 +8,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins what the self-hosted registrar writes: the regasm-equivalent COM registration, the
-    /// per-user association slots of install_user.bat, the 32 bit mirror that fixes the
-    /// 0x80040154 bug that a per-user install hits without the WOW6432Node mirror, the DefaultIcon backup rule, idempotency, the Win11 build
-    /// gate and a symmetric Unregister.
-    ///
-    /// Every test runs against a sandbox root under HKCU\Software\ApkShellext2\RegistrationTests,
-    /// never against a real installation, and reads the result back with Microsoft.Win32.Registry
-    /// so the assertions compare against hard-coded key paths and GUIDs rather than against the
-    /// product's own ShellGuids table.
-    /// </summary>
+    /// <summary>Pins registrar output in a sandbox HKCU root against hard-coded keys.</summary>
     [TestFixture]
     internal sealed class ShellRegistrarTests
     {
@@ -52,8 +42,7 @@ namespace ApkShellext2.Tests
             (ThumbnailClsid, ThumbnailProgId)
         };
 
-        // The native handler that declares each class id: the type mscoree activates, which is what
-        // regasm records in the CLSID key's default value, InprocServer32\Class and the ProgID key.
+        // The native type declaring each class id, as regasm records it.
         private static readonly (string Clsid, string NativeType)[] s_nativeTypes =
         {
             (ContextMenuClsid, "ApkShellext2.Shell.Native.ContextMenuHandler"),
@@ -240,7 +229,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>Every value in the classes tree as "relative\key\path :: name = value", sorted, for tree equality assertions.</summary>
+        /// <summary>Every value in the classes tree as sorted "key :: name = value" lines.</summary>
         private string[] DumpValues(string root = null)
         {
             List<string> records = new List<string>();
@@ -453,12 +442,7 @@ namespace ApkShellext2.Tests
                 "mscoree resolves the assembly from whichever version subkey it finds, so an upgrade must not leave the previous one behind");
         }
 
-        /// <summary>
-        /// An install of the first generation handlers left its class key behind. The class id it
-        /// points at has no server any more, but the shell keeps offering the dead handler for as long
-        /// as the class key resolves, so the install removes the class key, the orphaned class id and
-        /// the <c>Approved</c> entry - in both class roots, because regasm wrote the 32 bit one too.
-        /// </summary>
+        /// <summary>Install removes the dead first-generation class key in both class roots.</summary>
         [Test]
         public void RegisterRemovesTheClassKeyOfAnEarlierVersion()
         {
@@ -575,11 +559,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// The three named slots are ours, so uninstall removes the slot keys and both shapes of the
-        /// old value, and leaves the extension key itself alone: an empty extension key belongs to
-        /// the user.
-        /// </summary>
+        /// <summary>Uninstall removes our slot keys but leaves the user's extension key alone.</summary>
         [Test]
         public void UnregisterRemovesTheSlotKeysAndTheOldValueShape()
         {

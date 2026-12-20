@@ -3,15 +3,7 @@ using System.Text;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Appx / AppxBundle fixtures assembled in memory.
-    ///
-    /// The readers only need XML plus a nested zip, so the fixtures stay hermetic and
-    /// no signed package (which would drag in a certificate and a sample library) is
-    /// involved. Keep the manifests structurally identical to what Windows emits:
-    /// the readers index children by qualified name and require Identity,
-    /// Properties/DisplayName, Properties/Logo and mp:PhoneIdentity to exist.
-    /// </summary>
+    /// <summary>Hermetic in-memory Appx fixtures; keep manifests shaped like Windows emits.</summary>
     internal static class AppxFixtures
     {
         public const string AppxManifestEntry = "AppxManifest.xml";

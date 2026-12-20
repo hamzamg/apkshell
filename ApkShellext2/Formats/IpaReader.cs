@@ -23,9 +23,7 @@ namespace ApkShellext2
         private IArchive zip;
 
         private const string iTunesMetadataPath = @"iTunesMetadata.plist";
-        // Built once instead of per archive entry; the timeout keeps a crafted
-        // entry name from stalling Explorer. [GeneratedRegex] is not an option:
-        // this file also builds for net48.
+        // Built once; the timeout stops a crafted entry name stalling Explorer (no GeneratedRegex: net48).
         private static readonly Regex InfoPlistPath = new Regex(
             @"(Payload/.*\.app/)Info\.plist",
             RegexOptions.CultureInvariant,
@@ -46,7 +44,7 @@ namespace ApkShellext2
 
         public IpaReader(string path) {
             FileName = path;
-            // FileShare.Delete so Explorer can delete/rename the package while handlers are alive (kkguo/apkshellext#103)
+            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
             openStream(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
         }
 

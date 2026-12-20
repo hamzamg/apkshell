@@ -12,7 +12,7 @@ Each line is a short English summary. "Owner" marks a decision the project owner
 | ADR-005 | Base of the work | Accepted (owner) | Build on the maintainer fork `nkh0472/apkshellext`, v4.2.0 (`83a7c11`), tagged `baseline-maintainer`, on branch `modernize`. |
 | ADR-006 | Keep the identifiers | Accepted | Same handler CLSIDs, settings key `HKCU\SOFTWARE\ApkShellext2` and value names, for a clean upgrade. |
 | ADR-007 | Where the spike lives | Superseded | The spike was kept in `spikes/hosting`. It is now removed from the tree and kept under the git tag `spike-hosting`. |
-| ADR-008 | Comment rule for inherited code | Accepted | One-line English comments are required in new and rewritten files. Files carried over unchanged keep their comments until they are rewritten. |
+| ADR-008 | Comment rule for inherited code | Superseded | Inherited files were brought in line in 5.0.0; the rule now covers all first-party code. Long explanations moved to `docs/architecture.md`. |
 | ADR-009 | Explorer tests in Windows Sandbox only | Accepted (owner) | Every Explorer registration of the DLL happens inside Windows Sandbox, never on the main machine. |
 | ADR-010 | NativeAOT inventory | Accepted | Parsers, SVG.NET and PlistCS build under NativeAOT without trimming warnings. WinForms is removed from the DLL path, and a few `Marshal`/`Assembly.Location` calls are replaced. |
 | ADR-011 | Core layout and tests | Accepted | `ApkShellext2.Core` links the files of `ApkShellext2/` instead of moving them. Differences stay in `#if NETFULL`. NUnit 5 for the net10 tests. |

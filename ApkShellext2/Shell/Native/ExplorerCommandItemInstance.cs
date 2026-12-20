@@ -5,15 +5,7 @@ using ApkShellext2.Interop;
 using ApkShellext2.Shell.Commands;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// One subcommand of the modern context menu.
-    /// </summary>
-    /// <remarks>
-    /// The shell asks each item for its own title, state and flags, so this class is only a
-    /// projection of a <see cref="CommandItem"/>: the text, the order, the enabled state and the
-    /// action all come from <see cref="CommandCatalog"/>, which is the same model the classic
-    /// HMENU handler renders. Nothing about the menu is decided here.
-    /// </remarks>
+    /// <summary>One modern-menu subcommand, a pure projection of a CommandItem.</summary>
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.None)]
     public sealed class ExplorerCommandItemInstance : IExplorerCommandNative {
@@ -53,17 +45,7 @@ namespace ApkShellext2.Shell.Native {
             return HResult.S_OK;
         }
 
-        /// <summary>
-        /// Runs the action through <see cref="CommandModel.Invoke"/>, i.e. through
-        /// <see cref="CommandActions"/> - the same path a click on the classic menu takes, so the
-        /// two menus cannot drift apart.
-        /// </summary>
-        /// <remarks>
-        /// The selection the model was built from is the one acted on; the array handed back by
-        /// the shell is ignored on purpose so the command can only do what the menu it was built
-        /// for promised. No exception may cross the COM boundary: a throw here becomes an
-        /// explorer.exe crash, not an error dialog.
-        /// </remarks>
+        /// <summary>Runs the classic menu's action path; no exception may cross COM.</summary>
         public int Invoke(IntPtr psiItemArray, IntPtr pbc) {
             try {
                 return model.Invoke(item) ? HResult.S_OK : HResult.E_FAIL;

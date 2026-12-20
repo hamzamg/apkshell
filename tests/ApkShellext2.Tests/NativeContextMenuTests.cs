@@ -10,12 +10,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Drives the native handler the way the shell does: IShellExtInit with a CF_HDROP data
-    /// object, then IContextMenu against a real popup menu. Every menu is compared item by
-    /// item with the table the command model describes, so the two menu implementations
-    /// cannot drift apart.
-    /// </summary>
+    /// <summary>Drives the native handler like the shell and compares it with the model.</summary>
     [TestFixture]
     public class NativeContextMenuTests
     {
@@ -299,8 +294,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void InvokeCommand_TakesTheAnsiVerbOfAnExtendedStruct()
         {
-            //  The shape the shell sends: the extended size and the Unicode flag, but the
-            //  command itself in lpVerb and lpVerbW left null.
+            // The shape the shell sends: extended size and Unicode flag, but lpVerb and lpVerbW null
             AssertCopiesFilePath((uint)Marshal.SizeOf(typeof(CMINVOKECOMMANDINFOEX)), CmicUnicode,
                 new IntPtr(3), IntPtr.Zero);
         }
@@ -332,10 +326,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Invokes the Copy File Path command through a hand-laid-out command info block and
-        /// checks both the result and the clipboard text the action produced.
-        /// </summary>
+        /// <summary>Invokes Copy File Path via a raw info block and checks the clipboard.</summary>
         private static void AssertCopiesFilePath(uint cbSize, uint fMask, IntPtr lpVerb, IntPtr lpVerbW)
         {
             string path = MenuFixtures.PlainApkPath();
@@ -494,11 +485,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Lays a command info block out by hand, so a test can send exactly the bytes a caller
-        /// sends: the cbSize the caller claims, the flag word it claims, and whichever of the two
-        /// verb pointers it actually filled.
-        /// </summary>
+        /// <summary>Lays out a command info block by hand with caller-claimed fields.</summary>
         private static int InvokeStruct(ContextMenuHandler handler, uint cbSize, uint fMask,
             IntPtr lpVerb, IntPtr lpVerbW)
         {

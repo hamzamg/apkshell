@@ -3,15 +3,7 @@ using System.Collections.Generic;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Builds the bytes of a bundletool table of contents (toc.pb, a BuildApksResult
-    /// message) for the tests. The tests need the same wire shapes bundletool writes -
-    /// BuildApksResult.variant(1) → Variant.targeting(1) →
-    /// Targeting.sdk_version_targeting(1) → SdkVersionTargeting.value(1) →
-    /// Value.min(1) → Int32Value.value(1) - and the raw writers below so a test can
-    /// splice the broken links (a wrong wire type, a length past the end, deep nesting, a
-    /// field flood) the tolerant reader must refuse.
-    /// </summary>
+    /// <summary>Builds toc.pb bytes, plus raw writers to splice broken shapes.</summary>
     internal static class TocPbBuilder
     {
         /// <summary>A plain protobuf varint; negative int32 levels travel as ten bytes.</summary>

@@ -6,16 +6,9 @@ using ApkShellext2.Diagnostics;
 using ApkShellext2.Properties;
 
 namespace ApkShellext2.Shell.Commands {
-    /// <summary>
-    /// Resolves a <see cref="CommandIcon"/> to a bitmap. Both UI layers call this, so the
-    /// WinForms menu and the native menu show the same images at the same size; the native
-    /// layer only converts the bitmap to an <c>HBITMAP</c> afterwards.
-    /// </summary>
+    /// <summary>Resolves a CommandIcon to a bitmap, shared by both menu layers.</summary>
     public static class CommandIconResolver {
-        /// <summary>
-        /// The image for an icon token at the given edge size, or null for
-        /// <see cref="CommandIcon.None"/>. Each call returns a new bitmap the caller owns.
-        /// </summary>
+        /// <summary>Icon bitmap at the given size (null for None); the caller owns it.</summary>
         public static Bitmap Resolve(CommandIcon icon, int size, IReadOnlyList<string> selectedPaths) {
             switch (icon) {
                 case CommandIcon.Rename:
@@ -41,10 +34,7 @@ namespace ApkShellext2.Shell.Commands {
             }
         }
 
-        /// <summary>
-        /// The root image: up to three package icons stacked diagonally, falling back to the
-        /// product logo when a package cannot supply one.
-        /// </summary>
+        /// <summary>Up to three package icons stacked diagonally, else the logo.</summary>
         private static Bitmap ComposePackageIcons(int size, IReadOnlyList<string> selectedPaths) {
             try { // draw multiple icons
                 int totalIconToDraw = (selectedPaths.Count > 3) ? 3 : selectedPaths.Count;

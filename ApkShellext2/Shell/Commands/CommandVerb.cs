@@ -1,10 +1,5 @@
 namespace ApkShellext2.Shell.Commands {
-    /// <summary>
-    /// Canonical verb strings. <c>GetCommandString(GCS_VERBW)</c> returns the verb of the
-    /// item whose id the shell asks about, and <c>InvokeCommand</c> accepts the same strings,
-    /// so a caller can drive the menu either by id or by verb. Verbs are stable across
-    /// processes and builds; they never appear in the menu text.
-    /// </summary>
+    /// <summary>Stable verb strings for GetCommandString and InvokeCommand; never shown.</summary>
     public static class CommandVerb {
         public const string Rename = "ApkShellext2.Rename";
         public const string ExportCsv = "ApkShellext2.ExportCsv";
@@ -22,10 +17,7 @@ namespace ApkShellext2.Shell.Commands {
         public const string CopyVersion = "ApkShellext2.CopyVersion";
         public const string OpenVirusTotal = "ApkShellext2.OpenVirusTotal";
 
-        /// <summary>
-        /// The verb for an action, or <see cref="string.Empty"/> when the action is not a
-        /// leaf command (separators, submenu parents).
-        /// </summary>
+        /// <summary>The verb for an action, or empty when it is not a leaf command.</summary>
         public static string For(CommandAction action) {
             switch (action) {
                 case CommandAction.Rename: return Rename;

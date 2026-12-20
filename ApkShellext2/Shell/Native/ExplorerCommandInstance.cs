@@ -7,33 +7,15 @@ using ApkShellext2.Registration;
 using ApkShellext2.Shell.Commands;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// The modern context menu verb: the class the shell activates through
-    /// <c>shell\&lt;verb&gt;\ExplorerCommandHandler</c>.
-    /// </summary>
-    /// <remarks>
-    /// This is the root command only. It carries the label and the visibility of the whole menu
-    /// and returns the individual commands from <see cref="EnumSubCommands"/>, which is how the
-    /// Windows 11 menu shows one top level entry with a list of actions underneath.
-    ///
-    /// The menu itself is still <see cref="CommandCatalog"/>: the titles, their order, the enabled
-    /// state and the action of every entry come from there, exactly as in the classic handler.
-    ///
-    /// No [ComRegisterFunction] here on purpose. The registrar writes the command CLSID only when
-    /// the OS build supports modern verbs, while regasm would register it on every machine - so
-    /// this class stays a passive server and <see cref="Registration.ShellRegistrar"/> decides.
-    /// </remarks>
+    /// <summary>Root Windows 11 menu verb; ShellRegistrar registers it, not regasm.</summary>
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.None)]
-    //  Same value as ShellGuids.ExplorerCommandClsid, written without braces because the
-    //  attribute requires the plain form; a test pins the two together.
+    // Same as ShellGuids.ExplorerCommandClsid without braces; a test pins the two together
     [Guid("0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071")]
     public sealed class ExplorerCommandInstance : IExplorerCommandNative {
         private const string ModuleName = "ExplorerCommand";
 
-        //  The shell only hands the selection to GetTitle/GetState/Invoke; EnumSubCommands and
-        //  GetFlags take no array. The selection described by the last call is therefore kept so
-        //  that the enumerator the shell asks for next describes the same files.
+        // Kept from the last call so EnumSubCommands, which gets no array, sees the same files
         private IReadOnlyList<string> selection;
         private CommandModel menu;
 
@@ -41,10 +23,7 @@ namespace ApkShellext2.Shell.Native {
         public ExplorerCommandInstance() {
         }
 
-        /// <summary>
-        /// A command that already knows its selection, so the menu can be examined without a shell
-        /// item array. COM activation keeps using the parameterless constructor above.
-        /// </summary>
+        /// <summary>A command with a known selection, for tests without a shell array.</summary>
         internal ExplorerCommandInstance(IReadOnlyList<string> selectedPaths) {
             if (selectedPaths == null) throw new ArgumentNullException("selectedPaths");
             selection = selectedPaths;
@@ -74,10 +53,7 @@ namespace ApkShellext2.Shell.Native {
             return HResult.S_OK;
         }
 
-        /// <summary>
-        /// Shows the verb for a selection that contains at least one package the extension
-        /// understands and hides it otherwise, so the menu does not appear on unrelated files.
-        /// </summary>
+        /// <summary>Shows the verb only when the selection holds a supported package.</summary>
         public int GetState(IntPtr psiItemArray, bool fOkToBeSlow, out uint pCmdState) {
             pCmdState = (uint)EXPCMDSTATE.Hidden;
             try {
@@ -90,10 +66,7 @@ namespace ApkShellext2.Shell.Native {
             }
         }
 
-        /// <summary>
-        /// The verb has no action of its own: everything it offers is a subcommand, and the shell
-        /// runs those through <see cref="ExplorerCommandItemInstance.Invoke"/>.
-        /// </summary>
+        /// <summary>No action of its own; the shell invokes the subcommands.</summary>
         public int Invoke(IntPtr psiItemArray, IntPtr pbc) {
             return HResult.S_OK;
         }
@@ -116,16 +89,7 @@ namespace ApkShellext2.Shell.Native {
             }
         }
 
-        /// <summary>
-        /// Reads the selection of this call and forgets the menu built for the previous one: one
-        /// instance describes one context menu, and a rebuilt menu is the only way the shell can
-        /// see a changed folder or a changed set of files.
-        /// </summary>
-        /// <remarks>
-        /// A missing array keeps the selection already known: the shell always passes one for a
-        /// real selection, and the calls that pass none (a title asked for without items) should
-        /// not make the menu describe nothing.
-        /// </remarks>
+        /// <summary>Reads this call's selection and drops the old menu; null keeps it.</summary>
         private IReadOnlyList<string> Remember(IntPtr psiItemArray) {
             if (psiItemArray != IntPtr.Zero) selection = ShellItemSelection.Read(psiItemArray);
             menu = null;

@@ -5,12 +5,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Builds the APK Signing Block that packers stamp into the bytes directly before the
-    /// central directory, and splices a block into a plain zip so the tail reader can be
-    /// driven over crafted files: the five known ids, an unknown id, a pair that overruns
-    /// its block, a size that disagrees with the footer, a block over the reader's cap.
-    /// </summary>
+    /// <summary>Builds an APK Signing Block and splices it into a zip for tail tests.</summary>
     internal static class SigningBlockBuilder
     {
         internal const uint Walle = 0x71777777;
@@ -79,7 +74,7 @@ namespace ApkShellext2.Tests
             return block.ToArray();
         }
 
-        /// <summary>Splices the block in before the central directory and moves the record's offset.</summary>
+        /// <summary>Splices the block before the central directory and fixes the offset.</summary>
         internal static byte[] Insert(byte[] zip, byte[] block)
         {
             int endOfCentralDirectory = EndOfCentralDirectory(zip);

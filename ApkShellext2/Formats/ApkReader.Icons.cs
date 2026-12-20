@@ -24,18 +24,10 @@ namespace ApkQuickReader
 
         private bool iconEntryPathRead;
         private string iconEntryPath = "";
-        // the manifest named the icon by resource id rather than by file path: the
-        // verdict needs that distinction to tell "no table" apart from "no icon path"
+        // Icon named by resource id, not path: tells "no table" apart from "no icon path".
         private bool iconIsReference;
 
-        /// <summary>
-        /// The path the manifest icon attribute resolves to through the same
-        /// AxmlParser/ArscParser rules the icon chain uses. Resolved once and kept: a
-        /// bundle reader needs the path to look for the file in the configuration
-        /// splits, and parsing the manifest again for every candidate would be waste.
-        /// A missing, unreadable or unresolvable reference answers with the empty
-        /// string instead of throwing - this is a lookup hint, not a decoding step.
-        /// </summary>
+        /// <summary>Resolved manifest icon path, cached; empty string when it cannot resolve.</summary>
         public override string IconEntryPath {
             get {
                 if (iconEntryPathRead) return iconEntryPath;
@@ -55,27 +47,12 @@ namespace ApkQuickReader
                 return iconEntryPath;
             }
         }
-        /// <summary>
-        /// Get a Image object from manifest and resources
-        /// </summary>
-        /// <param name="tag"></param>
-        /// <param name="attr"></param>
-        /// <returns></returns>
+        /// <summary>Gets the manifest icon image through the shared icon source chain.</summary>
         public Bitmap getImage(string tag, string attr, Size size) {
             if (getFlag("Density") == null) {
                 setFlag("Density", 1);
             }
-            // QuickSearchManifestXml already resolves a TYPE_REFERENCE by its exact id
-            // (that is what convertData does), so the value the manifest source gets here
-            // is the exact-id answer when there is one. The source takes the raw typed
-            // value from the same walk and lets the shared parser handle the name fallback
-            // when the id resolves to nothing, the "android:" refusal, the "res/" path
-            // shortcut and the smallest-id choice for duplicated names. A value it cannot
-            // improve comes back unchanged, so the failure path below is untouched.
-            //
-            // Every icon lookup runs through one source chain (manifest reference, package
-            // entry, xml drawable). Sources never throw, so a decode failure is a null
-            // unless the manifest itself names no icon at all.
+            // One source chain (reference, entry, xml drawable); sources never throw, failures are null.
             ManifestIconReferenceSource reference = new ManifestIconReferenceSource();
             IconSourceChain chain = new IconSourceChain(Log)
                 .Add(reference)
@@ -104,10 +81,7 @@ namespace ApkQuickReader
             Log("Image path : " + path);
             Log("Error happens during extracting image");
             ApkShellext2.DbgLog.W("GETIMG tag " + attr + " FAIL");
-            // adaptive/anydpi drawables may use constructs we cannot render (widget
-            // layouts as drawable, unsupported gradients...). Android itself falls back
-            // to the legacy bitmap density for such apps - do the same instead of
-            // giving up with a null icon: re-resolve the attribute ignoring xml entries.
+            // Unrenderable adaptive xml: fall back to the legacy bitmap like Android does.
             if (path.EndsWith(".xml")) {
                 try {
                     _ignoreXmlDensity = true;
@@ -129,10 +103,7 @@ namespace ApkQuickReader
             return null;
         }
 
-        /// <summary>
-        /// The manifest half of the icon chain: the shared AxmlParser rules that turn the
-        /// icon attribute into an archive path (see <see cref="IManifestIconLookup"/>).
-        /// </summary>
+        /// <summary>Manifest half of the icon chain: icon attribute to archive path.</summary>
         string IManifestIconLookup.ResolveIconPath(string tag, string attr, out uint referenceId, out int dataType) {
             AxmlParser iconParser = NewAxmlParser();
             DATA_TYPE iconType;
@@ -150,12 +121,7 @@ namespace ApkQuickReader
         private bool _ignoreXmlDensity = false;
         private IconSourceChain imageDecodeChain;
 
-        /// <summary>
-        /// return the bitmap of a image file path located in apk zip
-        /// accepting .png, adaptive-icon or vectordrawable
-        /// </summary>
-        /// <param name="path">png or xml file within apk zip</param>
-        /// <returns>Bitmap or </returns>
+        /// <summary>Bitmap of a png, adaptive-icon or vector drawable path inside the apk.</summary>
         public Bitmap getImage(string path, Size size) {
             IconSourceChain chain = ImageDecodeChain();
             IconRequest request = new IconRequest(size, zip) {
@@ -169,11 +135,7 @@ namespace ApkQuickReader
             return chain.TryGetIcon(request, out icon) ? icon : null;
         }
 
-        /// <summary>
-        /// Decode half of the icon chain: package entries (png/jpeg/gif/webp) and Android
-        /// XML drawables. Nested drawable references (adaptive layer, layer-list item,
-        /// bitmap src) call getImage(path, size) again and re-enter this same chain.
-        /// </summary>
+        /// <summary>Decode half of the icon chain; nested drawable refs re-enter it.</summary>
         private IconSourceChain ImageDecodeChain() {
             if (imageDecodeChain == null) {
                 imageDecodeChain = new IconSourceChain(Log)

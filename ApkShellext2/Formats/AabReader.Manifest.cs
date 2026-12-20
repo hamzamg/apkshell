@@ -28,22 +28,12 @@ namespace ApkShellext2
             return QuickSearchManifestXml(tag, attr);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="tag"></param>
-        /// <param name="attribute"></param>
-        /// <returns></returns>
         public string QuickSearchManifestXml(string tag, string attribute)
         {
             return QuickSearchCompressedXml(manifest, tag, attribute);
         }
 
-        /// <summary>
-        /// The binary XML walk lives in the shared AxmlParser. An aab carries no
-        /// resources.arsc, so reference attributes keep their bare number instead of
-        /// resolving through a table that does not exist.
-        /// </summary>
+        /// <summary>Shared AXML walk; an aab has no resources.arsc, so references keep bare ids.</summary>
         private AxmlParser NewAxmlParser()
         {
             return new AxmlParser(null, false, false, false, Log);

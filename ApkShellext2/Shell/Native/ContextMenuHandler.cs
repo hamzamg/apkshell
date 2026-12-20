@@ -7,22 +7,7 @@ using ApkShellext2.Registration;
 using ApkShellext2.Shell.Commands;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// The native context menu handler. It answers <c>IShellExtInit</c> and the three
-    /// <c>IContextMenu</c> versions the shell may ask for, and it builds the menu entirely out of
-    /// window menu handles - no WinForms object is created on this path.
-    ///
-    /// The items come from <see cref="CommandCatalog"/>, the same model the WinForms handler walks,
-    /// so both renderings show the same texts, the same order, the same enable states and the same
-    /// pre-order command ids. Command ids are <c>idCmdFirst + item.Index</c>; separators consume an
-    /// index like any other item but are inserted without an id.
-    ///
-    /// Every entry point catches its own exceptions: an escaping exception would unwind through the
-    /// shell's COM call and tear the Explorer thread down, so each one logs with
-    /// <see cref="ErrorLog"/> and returns a failure the shell understands instead. Each entry also
-    /// releases the submenus of the previous call, because the shell may ask for a new menu for a
-    /// different selection while it still holds the object.
-    /// </summary>
+    /// <summary>Native context menu built from menu handles; every entry catches.</summary>
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.None)]
     [Guid("DCB629FC-F86F-456F-8E24-98B9B2643A9B")]
@@ -37,9 +22,7 @@ namespace ApkShellext2.Shell.Native {
         private CommandModel model;
         private int idCmdFirst = CommandIds.First;
 
-        //  ------------------------------------------------------------------------------------
-        //  IShellExtInit
-        //  ------------------------------------------------------------------------------------
+        // IShellExtInit
 
         public int Initialize(IntPtr pidlFolder, IntPtr pDataObj, IntPtr hKeyProgID) {
             try {
@@ -55,9 +38,7 @@ namespace ApkShellext2.Shell.Native {
             }
         }
 
-        //  ------------------------------------------------------------------------------------
-        //  IContextMenu
-        //  ------------------------------------------------------------------------------------
+        // IContextMenu
 
         public int QueryContextMenu(IntPtr hMenu, uint indexMenu, int idCmdFirst, int idCmdLast, uint uFlags) {
             try {
@@ -108,9 +89,7 @@ namespace ApkShellext2.Shell.Native {
                 if (pici == IntPtr.Zero) return HResult.E_INVALIDARG;
 
                 var info = (CMINVOKECOMMANDINFO)Marshal.PtrToStructure(pici, typeof(CMINVOKECOMMANDINFO));
-                //  The caller's cbSize decides which fields are really there. cbSize alone is not
-                //  trusted to mean "Unicode verb": the shell may send the extended size while it
-                //  fills only the ANSI lpVerb for an integer command.
+                // cbSize alone does not mean Unicode: the shell may fill only the ANSI lpVerb.
                 bool hasExtendedFields = info.cbSize >= (uint)InvokeInfoExSize && info.cbSize >= (uint)InvokeInfoSize;
                 var extendedInfo = new CMINVOKECOMMANDINFOEX();
                 if (hasExtendedFields) {
@@ -123,17 +102,13 @@ namespace ApkShellext2.Shell.Native {
                     return HResult.E_FAIL;
                 }
 
-                //  Take whichever verb pointer the caller actually filled. A pointer that is zero
-                //  says nothing on its own: the shell declares the Unicode flag but sends the
-                //  command in lpVerb, and the previous "fMask decides the field" rule dropped it.
+                // Take whichever verb pointer the caller filled; the shell may set Unicode yet use lpVerb.
                 bool wideVerb = hasExtendedFields && extendedInfo.lpVerbW != IntPtr.Zero;
                 IntPtr verbPointer = wideVerb ? extendedInfo.lpVerbW : info.lpVerb;
 
                 CommandItem item;
                 if (verbPointer == IntPtr.Zero) {
-                    //  MAKEINTRESOURCE(0) is the root command: CommandIds.First is zero, so offset
-                    //  zero is a legal id rather than "no command". The line stays in the log so a
-                    //  click that lands here can still be reconstructed from the caller's bytes.
+                    // MAKEINTRESOURCE(0) is the root command and a legal id; it is logged for reconstruction.
                     ErrorLog.Warn(ModuleName, string.Format(
                         "Invoke without a verb pointer; treating it as command id {0} (cbSize={1} fMask=0x{2:X} lpVerb=0x{3:X} lpVerbW=0x{4:X}).",
                         CommandIds.First, info.cbSize, (uint)info.fMask, info.lpVerb.ToInt64(),
@@ -142,8 +117,7 @@ namespace ApkShellext2.Shell.Native {
                 } else {
                     long raw = verbPointer.ToInt64();
                     if ((raw >> 16) == 0) {
-                        //  An integer verb is the command's offset from idCmdFirst, not the item id
-                        //  the menu stored. Callers that do hand over the absolute id are accepted too.
+                        // An integer verb is the offset from idCmdFirst; absolute ids are accepted too.
                         int offset = (int)(raw & 0xFFFF);
                         item = current.FindByIndex(offset) ?? current.FindByIndex(offset - idCmdFirst);
                     } else {
@@ -167,14 +141,11 @@ namespace ApkShellext2.Shell.Native {
                 CommandModel current = model;
                 if (current == null) return HResult.E_FAIL;
 
-                //  The shell sends the command id the menu reported (idCmdFirst + offset); a caller
-                //  that sends the bare offset instead is accepted as well.
+                // The shell sends idCmdFirst + offset; a bare offset is accepted as well.
                 CommandItem item = current.FindByIndex(idCmd - idCmdFirst) ?? current.FindByIndex(idCmd);
                 if (item == null || item.IsSeparator || item.HasChildren) return HResult.E_FAIL;
 
-                //  GCS_VERBW is 4 and GCS_HELPTEXTW is 5: the wide flag is bit 2, the help flag bit 0.
-                //  The ANSI spellings would need an ANSI copy of the text, which the shell does not ask
-                //  for on a Unicode build, so those requests are refused rather than filled with UTF-16.
+                // Wide flag is bit 2, help flag bit 0; ANSI requests are refused, not filled with UTF-16.
                 if ((uFlags & (uint)GCS.Unicode) == 0) return HResult.E_FAIL;
                 string value = (uFlags & (uint)GCS.HelpTextA) != 0 ? item.HelpText : item.Verb;
                 return WriteCommandString(value, pszName, cchMax);
@@ -184,9 +155,7 @@ namespace ApkShellext2.Shell.Native {
             }
         }
 
-        //  ------------------------------------------------------------------------------------
-        //  IContextMenu2 / IContextMenu3
-        //  ------------------------------------------------------------------------------------
+        // IContextMenu2 / IContextMenu3
 
         public int HandleMenuMsg(uint uMsg, IntPtr wParam, IntPtr lParam) {
             try {
@@ -199,8 +168,7 @@ namespace ApkShellext2.Shell.Native {
 
         public int HandleMenuMsg2(uint uMsg, IntPtr wParam, IntPtr lParam, IntPtr plResult) {
             try {
-                //  The shell passes the address of the window procedure's result. An owner draw
-                //  handler may write to it; this menu is not owner drawn, so it only clears it.
+                // The menu is not owner drawn, so the window procedure result is only cleared.
                 if (plResult != IntPtr.Zero) Marshal.WriteIntPtr(plResult, IntPtr.Zero);
                 return HResult.S_OK;
             } catch (Exception ex) {
@@ -209,9 +177,7 @@ namespace ApkShellext2.Shell.Native {
             }
         }
 
-        //  ------------------------------------------------------------------------------------
-        //  Menu construction
-        //  ------------------------------------------------------------------------------------
+        // Menu construction
 
         private void InsertChildren(IntPtr hMenu, CommandItem parent, int size, int firstId) {
             uint position = 0;
@@ -282,14 +248,9 @@ namespace ApkShellext2.Shell.Native {
             return HResult.S_OK;
         }
 
-        //  ------------------------------------------------------------------------------------
-        //  Lifetime
-        //  ------------------------------------------------------------------------------------
+        // Lifetime
 
-        /// <summary>
-        /// Destroys the submenus this instance created. The shell owns <c>hMenu</c> and destroys it
-        /// itself; only the nested popups handed to it through <c>hSubMenu</c> are ours to free.
-        /// </summary>
+        /// <summary>Destroys our submenus; the shell owns and frees hMenu itself.</summary>
         private void ReleaseMenus() {
             foreach (IntPtr menu in subMenus) {
                 NativeMethods.DestroyMenu(menu);
@@ -305,11 +266,7 @@ namespace ApkShellext2.Shell.Native {
             }
         }
 
-        /// <summary>
-        /// regasm runs this once for every class it registers. The batch entry point writes the
-        /// handlers the product owns - this class is reachable only through the class id a caller
-        /// chooses for it, so registering it here would write a class id nothing points at.
-        /// </summary>
+        /// <summary>Called by regasm per class; skips this class since no id points at it.</summary>
         [ComRegisterFunction]
         public static void Register(Type serverType) {
             ShellRegistrar.RegisterFromComRegistration(serverType);

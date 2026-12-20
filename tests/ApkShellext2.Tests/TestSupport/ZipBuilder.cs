@@ -6,15 +6,7 @@ using System.Text;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Minimal in-memory zip writer for the archives System.IO.Compression cannot
-    /// produce: genuinely STORED entries (its NoCompression still deflates on
-    /// .NET Framework), entries with a chosen general-purpose flag word, entries
-    /// whose name bytes are not UTF-8, zip64 archives, and byte-level damage.
-    ///
-    /// Hermetic by design - every archive is assembled here, so the safety tests
-    /// never depend on a sample library or the network.
-    /// </summary>
+    /// <summary>Hermetic zip writer for archives System.IO.Compression cannot produce.</summary>
     internal static class ZipBuilder
     {
         /// <summary>One entry to write.</summary>
@@ -32,13 +24,10 @@ namespace ApkShellext2.Tests
             /// <summary>Write a raw-deflate payload (method 8) instead of storing it.</summary>
             public bool Deflate;
 
-            /// <summary>Declare the 0xFFFFFFFF size sentinel in both headers without a
-            /// zip64 extra field: a container that hides its sizes.</summary>
+            /// <summary>Declare 0xFFFFFFFF size sentinels without a zip64 extra field.</summary>
             public bool SentinelSizes;
 
-            /// <summary>Uncompressed size to declare in both headers; -1 declares
-            /// <see cref="Data"/>.Length. A larger declared size lets a test exercise a
-            /// declared-length gate without materialising (or deflating) that payload.</summary>
+            /// <summary>Declared uncompressed size; -1 uses the data length.</summary>
             public long DeclaredUncompressedSize = -1;
 
             public byte[] Data = new byte[0];
@@ -140,11 +129,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Build a single-entry zip64 archive: 0xFFFFFFFF size/offset sentinels, a
-        /// zip64 extra field, zip64 end of central directory record and locator, and
-        /// the legacy record with its "look in the zip64 record" sentinels.
-        /// </summary>
+        /// <summary>Builds a single-entry zip64 archive with all sentinels and records.</summary>
         internal static byte[] BuildZip64(EntrySpec entry)
         {
             if (entry.Deflate)
@@ -233,12 +218,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Build an archive holding <paramref name="count"/> empty stored entries, for the
-        /// entry-count gate. More than 65535 entries does not fit the legacy record, so
-        /// those archives get the zip64 end of central directory (with 64-bit counts) and
-        /// the legacy record keeps its "see the zip64 record" sentinels.
-        /// </summary>
+        /// <summary>Archive of empty entries for the count gate; zip64 above 65535.</summary>
         internal static byte[] BuildWithEntryCount(int count, bool zip64)
         {
             using (MemoryStream buffer = new MemoryStream())

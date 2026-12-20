@@ -7,11 +7,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The two XML extraction actions write beside the package today; these tests pin the new
-    /// contract: the user picks a folder, every selected package writes
-    /// &lt;rename prefix&gt;.&lt;entry&gt;.xml into it, and a cancelled dialog writes nothing.
-    /// </summary>
+    /// <summary>XML extraction writes prefix.entry.xml to a folder; cancel writes nothing.</summary>
     [TestFixture]
     public sealed class XmlExtractionTests
     {

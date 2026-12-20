@@ -3,15 +3,7 @@ using System.IO;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// A pass-through stream that counts how many bytes the code under test pulls
-    /// from the archive. SafeArchive reads a Stored entry straight out of the
-    /// stream handed to it, so the counter measures exactly how much entry
-    /// data SafeArchive.ReadEntryBounded materialised - the only portable way on
-    /// .NET Framework 4.8 to prove "it stopped at the cap" (net48 has no
-    /// GC.GetAllocatedBytesForCurrentThread, and surviving-heap deltas would hide
-    /// a buffer that the throwing path immediately drops).
-    /// </summary>
+    /// <summary>Pass-through stream counting bytes read, to prove reads stop at the cap.</summary>
     internal sealed class CountingStream : Stream
     {
         private readonly Stream _inner;

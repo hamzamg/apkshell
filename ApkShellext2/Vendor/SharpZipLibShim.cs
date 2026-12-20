@@ -1,19 +1,4 @@
-// SharpZipLib compatibility shim — the three SharpZipLib types the product still
-// references, provided by System.IO.Compression.
-//
-// The only remaining references live in the pinned PNGDecrush submodule
-// (ApkShellext2\PNGDecrush\PNGDecrush\PNGDecrusher.cs), which asks for them by
-// fully-qualified name: ConvertDeflateToZlib() needs a zlib (RFC 1950) recompressor with
-// a Finish() hook, and CalculateCRCForChunk() needs an incremental CRC-32. The submodule
-// is pinned to an upstream commit outside this repository, so the parent keeps it
-// byte-identical and satisfies those three names here rather than forking it.
-//
-// Scope is exactly what PNGDecrusher calls (constructor, Write, Finish, Update, Value),
-// not a general SharpZipLib reimplementation. Zip container work runs on ZipArchive
-// through SafeArchive.
-//
-// Air-gapped provenance: RFC 1950 and CRC-32 are implemented here from their
-// specifications; this file contains no third-party source.
+// Minimal SharpZipLib types the pinned PNGDecrush submodule needs, on System.IO.Compression.
 
 using System;
 using System.IO;
@@ -59,7 +44,7 @@ namespace ApkShellext2.Compression
         }
     }
 
-    /// <summary>CRC-32 (IEEE 802.3, the PNG/zlib polynomial 0xEDB88320) with incremental updates.</summary>
+    /// <summary>Incremental CRC-32 (IEEE, polynomial 0xEDB88320).</summary>
     internal sealed class Crc32Calculator
     {
         private static readonly uint[] Table = BuildTable();
@@ -105,10 +90,7 @@ namespace ApkShellext2.Compression
 
 namespace ICSharpCode.SharpZipLib.Zip.Compression
 {
-    /// <summary>
-    /// Compression-level carrier for <see cref="Streams.DeflaterOutputStream"/>. Kept in
-    /// the SharpZipLib namespace only because the pinned PNGDecrush source names it that way.
-    /// </summary>
+    /// <summary>Compression level carrier, named as the pinned PNGDecrush source expects.</summary>
     internal sealed class Deflater
     {
         public Deflater(int level)
@@ -123,11 +105,7 @@ namespace ICSharpCode.SharpZipLib.Zip.Compression
 
 namespace ICSharpCode.SharpZipLib.Zip.Compression.Streams
 {
-    /// <summary>
-    /// Minimal zlib (RFC 1950) compressor: 2-byte header on construction, raw deflate
-    /// from System.IO.Compression in the middle, Adler-32 trailer on Finish().
-    /// PNGDecrush only needs <c>Write</c> + <c>Finish</c> + disposal.
-    /// </summary>
+    /// <summary>Minimal zlib (RFC 1950): header, raw deflate, Adler-32 trailer on Finish.</summary>
     internal sealed class DeflaterOutputStream : Stream
     {
         private readonly Stream baseOutputStream;
@@ -145,8 +123,7 @@ namespace ICSharpCode.SharpZipLib.Zip.Compression.Streams
             this.baseOutputStream = baseOutputStream;
             adler = ApkShellext2.Compression.Adler32.Create();
 
-            // CMF 0x78 = deflate, 32 KiB window. FLG's FCHECK byte must make
-            // (CMF << 8 | FLG) a multiple of 31: 0x789C (default) / 0x78DA (best).
+            // CMF 0x78 = deflate 32 KiB; (CMF << 8 | FLG) must be a multiple of 31.
             baseOutputStream.WriteByte(0x78);
             baseOutputStream.WriteByte(deflater != null && deflater.Level >= 9 ? (byte)0xDA : (byte)0x9C);
 

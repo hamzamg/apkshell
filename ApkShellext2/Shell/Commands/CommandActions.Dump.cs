@@ -10,12 +10,7 @@ using ApkShellext2.Properties;
 
 namespace ApkShellext2.Shell.Commands {
     public static partial class CommandActions {
-        /// <summary>
-        /// Extracts one XML entry from every selected apk into the folder the user chooses.
-        /// The folder is picked first; the second dump entry asks for the entry name after
-        /// the folder so the dialog is not shown when the picker was cancelled. A cancelled
-        /// picker or prompt writes nothing and stays silent.
-        /// </summary>
+        /// <summary>Extracts one XML entry from every selected apk into a chosen folder.</summary>
         private static void dumpXMLFiles(IReadOnlyList<string> selectedPaths, string entry, string outputToken) {
             string folder = FolderHandler();
             if (string.IsNullOrEmpty(folder)) return;
@@ -38,8 +33,7 @@ namespace ApkShellext2.Shell.Commands {
             try {
                 using (ApkReader reader = PackageReaderFactory.Create(apk) as ApkReader) {
                     if (reader == null) {
-                        // mixed selection contained a non-apk (ipa/appx):
-                        // dump only works on android binary xml, skip quietly
+                        // Mixed selection: dump only works on Android binary XML, so skip non-apks quietly.
                         Log(selectedPaths, "Not an apk, skipping dump: " + apk);
                         return;
                     }
@@ -65,11 +59,7 @@ namespace ApkShellext2.Shell.Commands {
             return prefix.Length > 0 ? prefix : Path.GetFileNameWithoutExtension(apk);
         }
 
-        /// <summary>
-        /// Turns an entry name into a file-name component: separators become underscores and
-        /// an <c>.xml</c> extension is added once, so the default <c>AndroidManifest.xml</c>
-        /// does not grow a second one.
-        /// </summary>
+        /// <summary>Turns an entry name into a file-name token with one .xml extension.</summary>
         private static string fileNameToken(string entry) {
             string token = (entry ?? "").Replace('/', '_').Replace('\\', '_');
             if (token.Length == 0) token = "xml";

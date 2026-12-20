@@ -42,14 +42,10 @@ namespace ApkQuickReader
             SvgSafety.Ensure();
         }
 
-        /// <summary>
-        /// extract the manifext
-        /// </summary>
-        /// <param name="filename">full path to the file</param>
-        /// <param name="culture"></param>
+        /// <summary>Opens an apk and reads its manifest and resource table.</summary>
         public ApkReader(string filename, string culture = "") {
             FileName = filename;
-            // FileShare.Delete so Explorer can delete/rename the package while our icon/infotip handles are alive (kkguo/apkshellext#103)
+            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
             openStream(new FileStream(filename, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
         }
 
@@ -61,13 +57,10 @@ namespace ApkQuickReader
         private void openStream(Stream stream) {
             archiveStream = stream;
             zip = SafeArchive.Open(stream);
-            // bounded reads: attacker-declared entry sizes must never drive
-            // (int) casts or buffer allocation in explorer's process
+            // Bounded reads: attacker-declared entry sizes must never drive casts or allocations.
             manifest = zip.ReadEntryBounded(zip.GetEntry(AndroidManifestXML),
                 SafeArchive.MAX_MANIFEST, "AndroidManifest.xml");
-            // a repacked apk can lose its table: that is a finding the verdict reports,
-            // not a reason to make the whole package unreadable, so only a missing
-            // manifest still aborts the reader
+            // A missing table is a verdict finding, not fatal; only a missing manifest aborts.
             IArchiveEntry resourceTable = zip.GetEntry(Resources_arsc);
             resources = resourceTable == null
                 ? null
@@ -111,12 +104,7 @@ namespace ApkQuickReader
         public override string TargetSdk => Facts().TargetSdk;
         public override bool? Debuggable => Facts().Debuggable;
 
-        /// <summary>
-        /// The packer that left its id-value pair in the signing block. The block is
-        /// read from the file the reader opened, so the zip view already in memory is
-        /// not disturbed; a reader built from a stream has its position restored after
-        /// the tail read.
-        /// </summary>
+        /// <summary>The packer id found in the signing block, read without disturbing the zip.</summary>
         public override string Packer {
             get {
                 if (!packerRead) {
@@ -138,12 +126,7 @@ namespace ApkQuickReader
         private PackageVerdict verdict;
         private string verdictEvidence = "";
 
-        /// <summary>
-        /// The structural verdict, graded once from what this reader already parsed. It
-        /// is a hint for the user, not a security guarantee; every fact below is
-        /// optional, so a getter that fails leaves that fact out and the rules grade the
-        /// evidence collected so far instead of throwing into the shell.
-        /// </summary>
+        /// <summary>Structural verdict hint (not a guarantee); failing facts are left out.</summary>
         public override PackageVerdict Verdict {
             get { EnsureVerdict(); return verdict; }
         }
@@ -160,9 +143,7 @@ namespace ApkQuickReader
                 string iconPath = IconEntryPath;
                 evidence.IconReferenceWithoutResourceTable =
                     iconIsReference && resources == null;
-                // a missing table resolves the reference to a pseudo path such as
-                // "(0x7F080000)": that is not an archive path, and the missing-table
-                // rule above names the real problem, so it is not reported twice
+                // A missing table yields a pseudo path like "(0x7F080000)": already reported, not twice.
                 evidence.IconEntryMissing = resources != null && iconPath.Length > 0 &&
                     zip.GetEntry(iconPath) == null;
                 evidence.Packer = Packer;
@@ -189,11 +170,7 @@ namespace ApkQuickReader
             }
         }
 
-        /// <summary>
-        /// The sdk levels and the debuggable flag, walked once from the manifest this
-        /// reader already decoded. A manifest that does not walk leaves the facts empty
-        /// instead of failing the identity attributes, which have their own paths.
-        /// </summary>
+        /// <summary>Sdk levels and debuggable flag from the manifest; empty if it fails.</summary>
         private ManifestFacts Facts() {
             if (facts == null) {
                 try {
@@ -206,12 +183,7 @@ namespace ApkQuickReader
             return facts;
         }
 
-        /// <summary>
-        /// get a string from manifest.xml
-        /// </summary>
-        /// <param name="tag"></param>
-        /// <param name="attr"></param>
-        /// <returns></returns>
+        /// <summary>Gets an attribute value of a manifest tag.</summary>
         public string getAttribute(string tag, string attr) {
             return getAttribute(tag, attr, false);
         }
@@ -243,9 +215,7 @@ namespace ApkQuickReader
         }
 
         ~ApkReader() {
-            // never touch managed objects from a finalizer: they may already be
-            // gone and a throw here would take down the process; the owned
-            // streams release their handles via their own finalizers
+            // Never touch managed objects from a finalizer: owned streams release via their own.
             Dispose(false);
         }
         #endregion

@@ -3,18 +3,7 @@ using System.IO;
 using System.Text;
 
 namespace ApkQuickReader {
-    /// <summary>
-    /// Names the packer that produced an apk from the APK Signing Block. Walle,
-    /// ByteDance's apk tooling, Frosting, PackerNG and VasDollyV2 each write one
-    /// known id-value pair into that block, so the id alone identifies the tool
-    /// without touching a certificate or a signature.
-    ///
-    /// The block is reached from the end of the file: the end of central directory
-    /// record points at the central directory, and the block sits directly before it.
-    /// Only the tail window and the block itself are read, and every count, length
-    /// and offset is capped, so a crafted file can neither pull the whole apk into
-    /// memory nor make the walk revisit bytes.
-    /// </summary>
+    /// <summary>Names an apk's packer from its signing block id, with capped reads.</summary>
     internal static class SigningBlockReader {
         private static void Log(string message) {
             ApkShellext2.DbgLog.W(message);
@@ -38,8 +27,7 @@ namespace ApkQuickReader {
         private const int BlockMagicSize = 16;
         private const long MinimumBlockSize = 32;   // leading size + footer, no pairs
 
-        // hard caps: a real signing block is a few kilobytes, the tail window is
-        // bounded by the largest zip comment any producer writes
+        // Hard caps: a real signing block is a few KB; the tail window bounds the largest zip comment
         private const long MaxBlockSize = 1024 * 1024;
         private const int MaxPairs = 64;
         private const int TailWindow = 64 * 1024;
@@ -90,13 +78,11 @@ namespace ApkQuickReader {
 
                 ulong blockSize = BitConverter.ToUInt64(footer, 0);
                 if (blockSize < (ulong)MinimumBlockSize || blockSize > (ulong)MaxBlockSize) return "";
-                // the size counts the pairs and the 24-byte footer, so the block begins eight
-                // bytes before the footer's start minus the size, i.e. at centralDir - size - 8
+                // The size covers the pairs and 24-byte footer, so the block starts at centralDir - size - 8
                 long blockStart = footerOffset - (long)blockSize + 16;
                 if (blockStart < 0) return "";
 
-                // the block repeats its size in the leading field; a pair that disagrees
-                // with the footer means the file was patched and the pairs cannot be trusted
+                // The leading size must match the footer; a mismatch means the file was patched
                 byte[] block = ReadAt(stream, blockStart, (int)blockSize + 8);
                 if (BitConverter.ToUInt64(block, 0) != blockSize) return "";
 
@@ -137,12 +123,7 @@ namespace ApkQuickReader {
             }
         }
 
-        /// <summary>
-        /// The end of central directory record sits inside the last 64 KiB, after the
-        /// archive comment. Scanning backwards from the end finds the record a truncated
-        /// or padded file still carries, and the comment length is checked against the
-        /// real file length so a chance signature inside compressed data cannot win.
-        /// </summary>
+        /// <summary>Scans the last 64 KiB backwards for the EOCD record.</summary>
         private static long FindEndOfCentralDirectory(Stream stream, long length)
         {
             int windowLength = (int)Math.Min(length, TailWindow);

@@ -10,12 +10,7 @@ using ApkShellext2.Properties;
 
 namespace ApkShellext2.Shell.Commands {
     public static partial class CommandActions {
-        /// <summary>
-        /// Opens the VirusTotal report for each selected package's SHA-256. The menu never
-        /// computes a hash: this runs after the click, reads at most ten packages on a
-        /// background thread, and opens one page per package. A file that cannot be read or
-        /// opened is logged and does not stop the rest.
-        /// </summary>
+        /// <summary>Opens VirusTotal reports by SHA-256 for up to ten packages after the click.</summary>
         private static void openVirusTotal(IReadOnlyList<string> selectedPaths) {
             var paths = new List<string>();
             foreach (var path in selectedPaths) {

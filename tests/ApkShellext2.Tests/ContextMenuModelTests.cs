@@ -10,12 +10,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins the data model behind the context menu: the items, their ids, verbs, flags and
-    /// nesting for every package kind, the two shipped languages, and the rename pattern
-    /// expansion. The native handler renders this model, so these tests pin the contract between
-    /// the model and the menu the shell sees.
-    /// </summary>
+    /// <summary>Pins the context menu model: items, ids, verbs, flags, languages, rename.</summary>
     [TestFixture]
     public class ContextMenuModelTests
     {
@@ -620,9 +615,7 @@ namespace ApkShellext2.Tests
         {
             using (Chinese())
             {
-                // None of these files exists. If building the menu read them, it would learn no
-                // app name and could only offer the path, so the four items prove the build does
-                // not open the selection.
+                // These files do not exist: four items prove the menu build never opens them.
                 string folder = Path.Combine(Path.GetTempPath(), "no-such-packages-" + Guid.NewGuid().ToString("N"));
                 string[] paths =
                 {

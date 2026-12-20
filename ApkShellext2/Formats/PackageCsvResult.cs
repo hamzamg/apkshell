@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading;
 
 namespace ApkShellext2 {
-    /// <summary>What one export produced: rows written, rows that are not <c>ok</c>, and whether the user cancelled.</summary>
+    /// <summary>Result of one export: rows written, non-ok rows, and cancellation.</summary>
     public sealed class PackageCsvResult {
         public int Rows { get; internal set; }
         public int Errors { get; internal set; }

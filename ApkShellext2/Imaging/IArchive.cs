@@ -3,13 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 
 namespace ApkQuickReader {
-    /// <summary>
-    /// One entry of an <see cref="IArchive"/>. The declared sizes come from the
-    /// container's central directory, i.e. they are attacker data: they are exposed
-    /// here for messages and ordering decisions only, never for allocation or for a
-    /// bound. Only <see cref="IArchive.ReadEntryBounded"/> materialises bytes, and
-    /// only it applies the caps and the cumulative budget.
-    /// </summary>
+    /// <summary>Archive entry; declared sizes are attacker data, never used to allocate.</summary>
     internal interface IArchiveEntry {
         /// <summary>The full stored path (zip "FullName": directories end in '/').</summary>
         string FullName { get; }
@@ -20,37 +14,16 @@ namespace ApkQuickReader {
         /// <summary>The compressed size the container declares (may be a sentinel).</summary>
         long CompressedLength { get; }
 
-        /// <summary>
-        /// Opens the raw entry stream. Callers inside the product must not read it
-        /// directly: it is unbounded. <see cref="IArchive.ReadEntryBounded"/> is the
-        /// single sanctioned consumer.
-        /// </summary>
+        /// <summary>Raw unbounded stream; only IArchive.ReadEntryBounded may consume it.</summary>
         Stream Open();
     }
 
-    /// <summary>
-    /// Read-only view over one archive container as the package readers need it:
-    /// bounded entry reads plus the name semantics the readers rely on
-    /// (case-insensitive first-hit lookup, ordinal-exact lookup with a fuzzy
-    /// fallback, directory detection). SafeArchive is the only implementation; the
-    /// readers depend on this interface so the container itself, and with it every
-    /// cap, lives in exactly one place.
-    ///
-    /// No static "open" lives on this interface: C# 10 has no static abstract
-    /// members, so SafeArchive.Open is the factory and the only way a reader obtains
-    /// an IArchive.
-    /// </summary>
+    /// <summary>Read-only archive view; SafeArchive is the only implementation and factory.</summary>
     internal interface IArchive : IDisposable {
-        /// <summary>
-        /// The number of central-directory entries the container declares, already
-        /// gated against SafeArchive.MAX_ENTRIES before construction succeeds.
-        /// </summary>
+        /// <summary>Declared entry count, already gated against SafeArchive.MAX_ENTRIES.</summary>
         int DeclaredEntryCount { get; }
 
-        /// <summary>
-        /// Every central-directory entry in container order. Enumerating allocates a
-        /// short-lived wrapper per entry; the entries themselves are not buffered.
-        /// </summary>
+        /// <summary>Central-directory entries in container order; entries are not buffered.</summary>
         IEnumerable<IArchiveEntry> Entries { get; }
 
         /// <summary>First case-insensitive match, else null.</summary>
@@ -68,10 +41,7 @@ namespace ApkQuickReader {
         /// <summary>The declared uncompressed size, or -1 when unknown (sentinel).</summary>
         long DeclaredLength(IArchiveEntry entry);
 
-        /// <summary>
-        /// Reads one entry under the hard cap, the compression-ratio allowance and the
-        /// per-archive cumulative budget. Throws InvalidDataException when a cap is hit.
-        /// </summary>
+        /// <summary>Reads one entry under all caps; throws InvalidDataException on a hit.</summary>
         byte[] ReadEntryBounded(IArchiveEntry entry, long hardCap, string what);
     }
 }

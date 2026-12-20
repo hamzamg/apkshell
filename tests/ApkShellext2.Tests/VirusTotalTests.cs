@@ -8,11 +8,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins the VirusTotal entry: the menu offers it for a supported selection without
-    /// touching the files, and a click hashes the selection off the menu thread and opens
-    /// one report address per package.
-    /// </summary>
+    /// <summary>Pins the VirusTotal entry: no file access on menu, hashing off-thread.</summary>
     [TestFixture]
     public class VirusTotalTests
     {

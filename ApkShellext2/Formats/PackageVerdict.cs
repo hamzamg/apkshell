@@ -1,15 +1,7 @@
 using System.Collections.Generic;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// What a package looks like to the shell at a glance: nothing structural stands
-    /// out, something marks it as repacked or debuggable, or the container contradicts
-    /// its own manifest or resource table.
-    ///
-    /// This is a hint for the user, not a security guarantee. The readers only look at
-    /// the structure the container itself carries; no signature chain is verified and
-    /// no reputation feed is consulted, so a package graded Info can still be hostile.
-    /// </summary>
+    /// <summary>Structural at-a-glance hint for the user, not a security guarantee.</summary>
     public enum PackageVerdict {
         /// <summary>No structural evidence of repacking or tampering.</summary>
         Info,
@@ -19,16 +11,9 @@ namespace ApkShellext2 {
         Tampered
     }
 
-    /// <summary>
-    /// The structural facts the verdict is graded from. A reader fills them in from what
-    /// it already parsed, which keeps <see cref="PackageVerdictRules"/> a pure function
-    /// of these flags and testable without a package file.
-    /// </summary>
+    /// <summary>Facts the verdict is graded from, keeping the rules a pure function.</summary>
     public sealed class PackageVerdictEvidence {
-        /// <summary>
-        /// The manifest names the icon by resource id, but the package carries no
-        /// resources.arsc, so there is no table the reference could ever resolve against.
-        /// </summary>
+        /// <summary>Icon named by resource id, but the package has no resources.arsc.</summary>
         public bool IconReferenceWithoutResourceTable { get; set; }
 
         /// <summary>The resolved icon path is not an entry of the archive.</summary>
@@ -41,24 +26,12 @@ namespace ApkShellext2 {
         public bool Debuggable { get; set; }
     }
 
-    /// <summary>
-    /// Turns the evidence into one verdict and one line of text. Keeping the grading in
-    /// one place means the CSV, the future infotip template and the tests agree on what
-    /// a fact means, and the order the reasons are listed in cannot drift per caller.
-    /// </summary>
+    /// <summary>Grades evidence in one place so CSV, infotip and tests agree.</summary>
     public static class PackageVerdictRules {
-        /// <summary>
-        /// The evidence text never grows past three items: the user reads one line, and a
-        /// longer list would be truncated by the shell anyway.
-        /// </summary>
+        /// <summary>Evidence text is capped at three items; the user reads one line.</summary>
         public const int MaxEvidenceItems = 3;
 
-        /// <summary>
-        /// Grades the evidence and renders the user-facing line. The order is fixed: the
-        /// tampered facts come first because they name a contradiction inside the
-        /// package, then the suspicious markers, so trimming to three keeps the strongest
-        /// reason. The line is empty exactly when the verdict is Info.
-        /// </summary>
+        /// <summary>Grades evidence, tampered facts first; text is empty exactly for Info.</summary>
         public static PackageVerdict Grade(PackageVerdictEvidence evidence, out string text) {
             text = "";
             if (evidence == null) return PackageVerdict.Info;

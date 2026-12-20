@@ -3,13 +3,7 @@ using System.IO;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Locates the repository root from the directory the test assembly runs in
-    /// (tests\ApkShellext2.Tests\bin\&lt;Configuration&gt;\net48). Tests must read the
-    /// checked-in files themselves - a copy dropped into the output directory would
-    /// defeat a "single source" assertion - so we walk up until the marker pair
-    /// (version.txt + ApkShellext2\ApkShellext2.csproj) is found.
-    /// </summary>
+    /// <summary>Walks up to the repo root so tests read checked-in files, not output copies.</summary>
     internal static class RepoLayout
     {
         private static readonly Lazy<string> s_root = new Lazy<string>(Locate);

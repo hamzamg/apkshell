@@ -5,19 +5,7 @@ using System.Text;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Minimal writer for the resource-compiled AndroidManifest.xml (AXML) the readers
-    /// consume. The real manifests in fixtures are Spectroid's; these helpers build the
-    /// variants that sample does not contain: a numeric or a codename minSdk, no
-    /// uses-sdk at all, an explicit true/false debuggable, the same attribute name in a
-    /// non-android namespace, and an element whose attribute table claims more entries
-    /// than its own chunk holds.
-    ///
-    /// Layout follows aapt: RES_XML header, a UTF-8 string pool, namespace chunks, then
-    /// the element tree. Attributes are 20 bytes (namespace ref, name ref, raw value,
-    /// typed value). Keep the shape identical to what aapt emits, because the readers
-    /// walk it byte by byte.
-    /// </summary>
+    /// <summary>Minimal aapt-shaped AXML writer for manifest variants the fixtures lack.</summary>
     internal static class AxmlBuilder
     {
         public const string AndroidNamespace = "http://schemas.android.com/apk/res/android";
@@ -54,9 +42,7 @@ namespace ApkShellext2.Tests
                 throw new ArgumentNullException("root");
             }
 
-            // One pool collects the strings in the order the body writes them (namespace
-            // uris first, then element and attribute names, then values), so the references
-            // in the body and the pool at the front of the stream agree.
+            // One pool in body write order, so body references and the leading pool agree
             Pool pool = new Pool();
             byte[] body = Body(root, pool);
             byte[] poolBytes = pool.Encode();
@@ -158,8 +144,7 @@ namespace ApkShellext2.Tests
             {
                 WriteAttribute(writer, pool, attribute);
             }
-            // A declared count above the written one leaves the header promising entries
-            // past the end of this chunk - the shape the readers must reject, not follow.
+            // A declared count above the written one is the shape the readers must reject, not follow
 
             // Children sit between this element's start and its end, the way aapt nests them.
             foreach (Element child in element.Children)
@@ -221,8 +206,7 @@ namespace ApkShellext2.Tests
                 get { return children; }
             }
 
-            /// <summary>Overrides the attribute count in the element header without writing
-            /// the entries: an element whose attribute table runs past its own chunk.</summary>
+            /// <summary>Overrides the header attribute count without writing the entries.</summary>
             public int DeclaredAttributeCount { get; set; } = -1;
 
             public Element Add(string name)
@@ -393,8 +377,7 @@ namespace ApkShellext2.Tests
                 }
             }
 
-            /// <summary>The pool stores lengths in one byte below 0x80 and in two above it,
-            /// the first one carrying the high bits.</summary>
+            /// <summary>Pool length: one byte below 0x80, two above (high bits first).</summary>
             private static void WriteLength(BinaryWriter writer, int length)
             {
                 if (length > 0x7fff)

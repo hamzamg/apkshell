@@ -8,13 +8,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The COM shape of the modern command classes: the shell finds them by IID, calls them by
-    /// slot, and only reaches the code behind a public interface. The layout is therefore pinned
-    /// here the same way the classic handlers are pinned in NativeHandlerLayoutTests: the flat
-    /// server declarations must match the shell's IIDs and slot order, and they must agree with the
-    /// ComImport declarations the callers use.
-    /// </summary>
+    /// <summary>Pins modern command IIDs and slot order against the ComImport declarations.</summary>
     [TestFixture]
     internal sealed class ExplorerCommandLayoutTests
     {
@@ -86,8 +80,7 @@ namespace ApkShellext2.Tests
         public void ExplorerCommandSlotsAgreeWithTheInteropDeclarations()
         {
             foreach (KeyValuePair<string, string[]> pair in s_shellSlots) {
-                //  The ComImport counterpart lives next to the other caller side declarations and
-                //  keeps the historical "Flat" name without the Native suffix.
+                // The ComImport counterpart keeps the historical "Flat" name without the Native suffix.
                 string interopName = "ApkShellext2.Interop." + pair.Key.Replace("Native", string.Empty) + "Flat";
                 Assert.That(SlotNames(NativeType(interopName)), Is.EqualTo(SlotNames(ServerType(pair.Key))),
                             interopName + " is what callers and the layout tests see, so it must describe the same vtable");

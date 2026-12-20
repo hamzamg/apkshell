@@ -10,12 +10,7 @@ using ApkShellext2.Properties;
 
 namespace ApkShellext2.Shell.Commands {
     public static partial class CommandActions {
-        /// <summary>
-        /// Puts one value of the selection on the clipboard. A selection where every file
-        /// lacks the value writes nothing, and a reader or clipboard failure is logged instead
-        /// of escaping into the shell. A multi-file selection is read in the background so the
-        /// invocation returns at once; the clipboard write still happens where it is allowed.
-        /// </summary>
+        /// <summary>Copies one selection value to the clipboard; failures are logged.</summary>
         private static void copyToClipboard(PackageClipboardText.Field field, IReadOnlyList<string> selectedPaths) {
             if (selectedPaths.Count > 1) {
                 string[] paths = new string[selectedPaths.Count];

@@ -1,17 +1,7 @@
 using System;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// XXH3-64 with a zero seed and the default secret, implemented from the xxHash
-    /// specification. The one-shot entry point hashes a byte array, and
-    /// <see cref="Create"/> returns an incremental instance for streamed input.
-    /// </summary>
-    /// <remarks>
-    /// The public contract is the 64-bit digest of the unseeded XXH3 function. The
-    /// implementation keeps the four input ranges of the specification apart because
-    /// each one mixes the input differently: up to 16 bytes, 17 to 128 bytes, 129 to
-    /// 240 bytes, and the block based path above 240 bytes.
-    /// </remarks>
+    /// <summary>XXH3-64, zero seed, default secret; one-shot or incremental via Create.</summary>
     public sealed class Xxh3 {
         private const int StripeLength = 64;
         private const int InternalBufferLength = 256;

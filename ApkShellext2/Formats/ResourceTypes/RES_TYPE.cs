@@ -15,9 +15,7 @@ using WebPWrapper;
 
 namespace ApkQuickReader
 {
-    /// <summary>
-    /// from ResourceTypes.h
-    /// </summary>
+    /// <summary>From ResourceTypes.h.</summary>
     public enum RES_TYPE : UInt16
     {
         RES_NULL_TYPE = 0x0000,
@@ -33,8 +31,7 @@ namespace ApkQuickReader
         RES_XML_END_ELEMENT_TYPE = 0x0103,
         RES_XML_CDATA_TYPE = 0x0104,
         RES_XML_LAST_CHUNK_TYPE = 0x017f,
-        // This contains a uint32_t array mapping strings in the string
-        // pool back to resource identifiers.  It is optional.
+        // Optional uint32_t array mapping string pool entries back to resource identifiers
         RES_XML_RESOURCE_MAP_TYPE = 0x0180,
 
         // Chunk types in RES_TABLE_TYPE

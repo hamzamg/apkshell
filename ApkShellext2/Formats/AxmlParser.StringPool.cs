@@ -37,8 +37,7 @@ namespace ApkQuickReader
                     chunkType = (RES_TYPE)br.ReadInt16();
                     headerSize = br.ReadInt16();
                     int chunkSize = br.ReadInt32();
-                    // each walk step must land on a later chunk inside the buffer,
-                    // otherwise a forged size would make this loop spin forever
+                    // Each step must land on a later chunk in the buffer, or a forged size would loop forever
                     if (headerSize < 8 || chunkSize < headerSize ||
                         chunkPos + chunkSize > ms.Length)
                         return "";
@@ -50,8 +49,7 @@ namespace ApkQuickReader
                         int flags = br.ReadInt32();
                         bool isUTF_8 = (flags & (1 << 8)) != 0;
                         int stringStart = br.ReadInt32();
-                        // the offset array must contain id, and the declared data
-                        // base must stay inside this chunk
+                        // The offset array must contain id and the declared data base must stay inside this chunk
                         if (stringcount < 0 || id >= (uint)stringcount ||
                             stringStart < 0 || stringStart > chunkSize ||
                             (long)id * 4 + 32 > chunkSize)
@@ -74,8 +72,7 @@ namespace ApkQuickReader
                             {// larger than 128
                                 u8len = ((u8len & 0x7F) << 8) + br.ReadByte();
                             }
-                            // hostile pool entry may claim more bytes than the pool
-                            // holds; ReadBytes would pre-allocate the claimed size (OOM)
+                            // A hostile entry may claim more bytes than the pool holds; ReadBytes would preallocate it
                             if (u8len > ms.Length - ms.Position)
                                 throw new InvalidDataException("string pool entry out of bounds");
                             return Encoding.UTF8.GetString(br.ReadBytes(u8len));

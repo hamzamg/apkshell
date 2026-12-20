@@ -161,6 +161,28 @@ Feature switches accept `True`/`False`, `1`/`0` and `yes`/`on`.
 | CSV export, XML extraction | CLI and app | Not in the Explorer menu. |
 | Cache repair | CLI | `apkshellext repair`. |
 
+## Parser safety limits
+
+Code comments are one line, so the reasoning behind the parser limits lives here.
+
+- `SafeArchive` reads every ZIP as hostile input inside `explorer.exe`.
+  - A deflate stream cannot expand more than 1032:1, so a larger ratio marks a zip bomb.
+    The approach follows [apk-info](https://github.com/delvinru/apk-info) (Apache-2.0).
+  - `MAX_ENTRIES` is 65,535. In a corpus of 87 real packages the largest had 15,349 entries
+    (`com.csair.mbp`), the next 10,074 (`com.ubercab`).
+  - Total reads stop at 1 GiB (`MaxTotalReadBytes`).
+  - A `0xFFFFFFFF` size with no ZIP64 record counts as unknown, so only the hard cap bounds it.
+- `TocPb` reads `toc.pb` from `.apks` bundles along the chain
+  `BuildApksResult.variant(1)` down to `Int32Value.value(1)`, after apk-info's `toc.rs`.
+  Split `.apks` files report MinSdk 21 because Android supports split APKs from API 21.
+- `SharpZipLibShim` holds only the zlib framing (RFC 1950), Adler-32 and CRC-32 that the
+  pinned PNGDecrush source calls. They are written from the specifications, with no
+  third-party source.
+- Svg.NET is global state. `SvgSafety` turns off DTDs and external images and elements once,
+  and every render takes `SvgSafety.RenderLock`.
+- `<shape><size>` canvases are clamped before a `Bitmap` is created, and `adb` runs with a
+  10-minute timeout that kills the whole process tree.
+
 ## See also
 
 - [decisions/README.md](decisions/README.md): all decision records.

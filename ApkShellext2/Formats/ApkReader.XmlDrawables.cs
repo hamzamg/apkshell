@@ -17,12 +17,7 @@ namespace ApkQuickReader
 {
     public partial class ApkReader
     {
-        /// <summary>
-        /// Renders one Android XML drawable entry. The depth guard lives here (not in the
-        /// source) because only a renderer recurses: an adaptive icon layer may reference
-        /// another xml drawable, and a self/mutually-referencing drawable would otherwise
-        /// recurse until StackOverflow - uncatchable, and it kills Explorer.
-        /// </summary>
+        /// <summary>Renders an XML drawable; a depth guard stops self-reference overflow.</summary>
         private Bitmap renderXmlDrawable(string path, Size size) {
             if (++_xmlDepth > 8) {
                 _xmlDepth--;
@@ -49,7 +44,7 @@ namespace ApkQuickReader
             }
         }
 
-        // recursion guard for xml drawable references (adaptive/layer -> getImage -> xml…)
+        // recursion guard for xml drawable references (adaptive/layer -> getImage -> xml...)
         private int _xmlDepth = 0;
 
         private Bitmap parseLayerDrawable(XmlNode node, Size size) {
@@ -84,13 +79,7 @@ namespace ApkQuickReader
             }
         }
 
-        /// <summary>
-        /// &lt;bitmap android:src="..." [android:round="true"]&gt; — a BitmapDrawable declared in
-        /// XML (Storage Isolation's launcher icon is &lt;bitmap&gt; pointing at a png). Resolve the
-        /// referenced drawable exactly like a layer-list item; round="true" maps to a circular
-        /// mask (round-icon variant). gravity/tileMode are display options irrelevant for
-        /// icon-sized rendering.
-        /// </summary>
+        /// <summary>Renders a &lt;bitmap&gt; drawable; round="true" maps to a circular mask.</summary>
         private Bitmap parseBitmapDrawable(XmlNode node, Size size) {
             XmlElement bmp = node as XmlElement;
             if (bmp == null) bmp = node.SelectSingleNode("/bitmap") as XmlElement;
@@ -116,9 +105,7 @@ namespace ApkQuickReader
         }
 
         private Bitmap parseVectorDrawable(XmlNode node, Size size) {
-            // Preferred path: translate the VectorDrawable to SVG and let the vendored
-            // Svg.NET renderer do the drawing (transforms, gradients, clips are mature
-            // there). The GDI+ walker below draws anything the translator refuses.
+            // Preferred: translate to SVG for Svg.NET; the GDI+ walker below draws what it refuses.
             try {
                 XmlElement vec = node as XmlElement;
                 if (vec == null) vec = node.SelectSingleNode("/vector") as XmlElement;
@@ -126,10 +113,7 @@ namespace ApkQuickReader
                     SvgSafety.Ensure();
                     lock (SvgSafety.RenderLock) {
                     int ppiBefore = Svg.SvgDocument.PointsPerInch;
-                    // Icon rasterization must be host-DPI independent: Svg.NET converts
-                    // pt->px with PointsPerInch (=GetSystemDpi() cached static), which is
-                    // 144 in a PM-aware explorer/dllhost at 150% scale but 96 elsewhere -
-                    // pin it so the same APK yields the same pixels in every process.
+                    // Pin DPI to 96: Svg.NET caches the system DPI, which differs per host process.
                     Svg.SvgDocument.PointsPerInch = 96;
                     string svg = VectorDrawableToSvg.Translate(vec, new Func<string, XmlDocument>(ExtractCompressedXml));
                     ApkShellext2.DbgLog.W("VEC step=translate len=" + (svg == null ? -1 : svg.Length));
@@ -168,18 +152,12 @@ namespace ApkQuickReader
             try {
                 XmlElement vector = (XmlElement)node.SelectSingleNode("/vector");
                 float viewportWidth = 0, viewportHeight = 0;
-                // hostile XML may carry "NaN"/garbage where a float is expected -
-                // parse leniently and let ClampCanvas decide, never crash the icon thread
+                // Hostile XML may hold "NaN"/garbage: parse leniently and let ClampCanvas decide.
                 viewportWidth = GetXmlFloat(vector, "viewportWidth", 0f);
                 viewportHeight = GetXmlFloat(vector, "viewportHeight", 0f);
                 if (viewportWidth == 0) viewportWidth = viewportHeight;
                 if (viewportHeight == 0) viewportHeight = viewportWidth;
-                // android:width/android:height and their units are advisory only here: the
-                // canvas is sized from the clamped viewport below and resized to the
-                // caller's icon size afterwards. Those attributes are not read at all,
-                // because a hostile width value must not reach the parse.
-                // viewport comes from attacker XML: a huge/NaN value would OOM explorer's
-                // process via the intermediate canvas. Real adaptive vectors are ≤ 108dp.
+                // Canvas comes from the clamped viewport; a huge/NaN hostile value would OOM explorer.
                 Bitmap b = new Bitmap(ClampCanvas(viewportWidth), ClampCanvas(viewportHeight));
                 using (Graphics g = Graphics.FromImage(b)) {
                     DrawVectorGroup(g, vector, new System.Drawing.Drawing2D.Matrix());
@@ -194,18 +172,11 @@ namespace ApkQuickReader
 
         private static int ClampCanvas(float v) {
             if (float.IsNaN(v) || float.IsInfinity(v) || v <= 1f) return 1;
-            // icons are rasterised at <=256px by every caller; 1024 keeps even
-            // 8x supersampling honest while a hostile viewport can no longer
-            // demand a 4096x4096 (64 MB) bitmap
+            // Icons render at <=256px; 1024 allows 8x supersampling but blocks a 64 MB canvas.
             return (int)Math.Min(v, 1024f);
         }
 
-        /// <summary>
-        /// Fills paths of a &lt;vector&gt; or nested &lt;group&gt;, honouring the group
-        /// transforms (scale/rotation about pivot, then translation) defined by Android
-        /// VectorDrawable. Ignoring them misplaces artwork: the adaptive foreground of
-        /// 'Light Start', for example, lands upper-left instead of centered.
-        /// </summary>
+        /// <summary>Fills paths of a vector or group, applying Android group transforms.</summary>
         private void DrawVectorGroup(Graphics g, XmlElement parent, System.Drawing.Drawing2D.Matrix world) {
             foreach (XmlNode child in parent.ChildNodes) {
                 XmlElement elem = child as XmlElement;
@@ -244,8 +215,7 @@ namespace ApkQuickReader
                     float sx = GetXmlFloat(elem, "scaleX", 1f);
                     float sy = GetXmlFloat(elem, "scaleY", 1f);
                     float rot = GetXmlFloat(elem, "rotation", 0f);
-                    // Android applies scale then rotation about the pivot, then translation;
-                    // appending mirrors that order for point transformation.
+                    // Android applies scale, rotation about the pivot, then translation; Append mirrors that.
                     if (sx != 1f || sy != 1f) m.Scale(sx, sy, System.Drawing.Drawing2D.MatrixOrder.Append);
                     if (pivotX != 0f || pivotY != 0f) m.Translate(-pivotX, -pivotY, System.Drawing.Drawing2D.MatrixOrder.Append);
                     if (rot != 0f) m.Rotate(rot, System.Drawing.Drawing2D.MatrixOrder.Append);
@@ -266,26 +236,13 @@ namespace ApkQuickReader
         }
         
         private Bitmap parseAdaptiveIcon(XmlNode node, Size size) {
-            /// Get adaptive - icon
-            /// 
-            /*
-            <?xml version="1.0" encoding="utf-8"?>
-            <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-            <background android:drawable="@drawable/ic_launcher_background" />
-            <foreground android:drawable="@drawable/ic_launcher_foreground" />
-            </adaptive-icon>
-            */
+            // Renders an <adaptive-icon> with background and foreground layers.
             try {
                 Bitmap bmp = new Bitmap(size.Width, size.Height);
                 bool anyFailed = false;
-                // Android masks the CENTER 72dp of the 108dp layer canvas, so artwork is
-                // designed 1.5x larger than the final silhouette. Rendering each layer
-                // edge-to-edge at the icon size shrinks everything to 2/3 of its on-device
-                // scale; request layers 1.5x oversized and let drawAdaptiveLayer center
-                // them so the masked area fills the icon like on the phone.
+                // Android masks the center 72 of 108dp: render layers 1.5x so the masked area fills the icon.
                 Size layerSize = new Size(size.Width + size.Width / 2, size.Height + size.Height / 2);
-                // the layer canvases allocate 1.5x the icon surface: gate them too, not
-                // just the target the chain already checked
+                // Layer canvases are 1.5x the icon surface: validate them too.
                 IconDecodeLimits.ValidateRenderTarget(layerSize, "adaptive icon layer");
                 using (Graphics g = Graphics.FromImage(bmp)) {
                     XmlElement elem = (XmlElement)node.SelectSingleNode("/adaptive-icon/background");
@@ -298,10 +255,7 @@ namespace ApkQuickReader
                     }
                 }
                 if (anyFailed) {
-                    // a missing/broken layer shows as a solid blob or cut artwork; apps that
-                    // abuse layouts as adaptive layers (e.g. widget XML) are unrenderable by
-                    // design - propagate so the caller falls back to the legacy bitmap entry,
-                    // which is exactly what Android devices use for such apps
+                    // Unrenderable layer: throw so the caller falls back to the legacy bitmap, as Android does.
                     throw new Exception("adaptive layer could not be rendered");
                 }
                 return AdaptiveIconMask.Apply(bmp);
@@ -310,14 +264,7 @@ namespace ApkQuickReader
             }
         }
 
-        /// <summary>
-        /// Draws one adaptive-icon layer: bitmap drawable, or solid color when the layer
-        /// references a color resource. A failing layer is skipped instead of killing the
-        /// whole icon (Android would still show the other layers). The layer bitmap holds
-        /// the full 108dp canvas while target is the 72dp-visible frame: draw it centered
-        /// and oversized by target/layer*1.5 so the masked area fills the icon (Android
-        /// clips the layer instead of shrinking it; edge-to-edge drew it at 2/3 scale).
-        /// </summary>
+        /// <summary>Draws one adaptive layer centered and 1.5x oversized; failures skip it.</summary>
         private bool drawAdaptiveLayer(Graphics g, string drawableRef, Size layerSize, Size target) {
             try {
                 Bitmap layer = getImage(drawableRef, layerSize);
@@ -329,8 +276,7 @@ namespace ApkQuickReader
                         float dw = layer.Width * s, dh = layer.Height * s;
                         var oldInterp = g.InterpolationMode;
                         g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-                        // pixel srcRect so the layer bitmap's DPI metadata (Android PNGs carry
-                        // density dpi, e.g. 72/300) can never alter the fitted geometry
+                        // Pixel srcRect so the layer's DPI metadata cannot alter the fitted geometry.
                         g.DrawImage(layer,
                             new RectangleF((w - dw) / 2f, (h - dh) / 2f, dw, dh),
                             new RectangleF(0, 0, layer.Width, layer.Height),
@@ -356,10 +302,7 @@ namespace ApkQuickReader
         }
 
         private Brush parseGradient(XmlNode node) {
-            // Android <gradient> drawables come in two flavours: the legacy
-            // startColor/centerColor/endColor attributes and the item-list form
-            // <item color offset/> which modern (Material You / adaptive icon) apps use.
-            // 'type' is optional and defaults to linear; many files carry only 'angle'.
+            // Supports legacy start/center/end colors and the <item color offset/> form; type defaults linear.
             try {
                 XmlElement gradient = (XmlElement)node.FirstChild;
                 gradientType type = gradientType.linear;
@@ -399,11 +342,7 @@ namespace ApkQuickReader
                 }
                 if (colors.Count == 1) return new SolidBrush(colors[0]);
 
-                // GDI+ ColorBlend rejects position sets not starting at 0 / ending at 1 /
-                // strictly ascending (Steam's adaptive background gradient uses stops
-                // 0.01..0.57 -> the whole path was silently skipped, icon stayed white).
-                // Android holds the edge colors constant outside the stop range, which is
-                // mirrored by duplicating the edge colors onto the bounds.
+                // GDI+ needs stops from 0 to 1: duplicate edge colors onto the bounds, as Android holds them.
                 if (offsets[0] > 0f) { colors.Insert(0, colors[0]); offsets.Insert(0, 0f); }
                 if (offsets[offsets.Count - 1] < 1f) { colors.Add(colors[colors.Count - 1]); offsets.Add(1f); }
                 for (int i = 1; i < offsets.Count; i++)
@@ -417,8 +356,7 @@ namespace ApkQuickReader
                         float.TryParse(gradient.GetAttribute("endX"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out endX) &&
                         float.TryParse(gradient.GetAttribute("endY"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out endY);
                     if (!haveLine) {
-                        // 'angle' only (degrees, 0 = left→right, counter-clockwise); without a
-                        // shape bounds the best approximation is a horizontal gradient of unit length
+                        // Angle only (0 = left to right, CCW): approximate with a unit-length gradient.
                         float angle = 0f;
                         float.TryParse(gradient.GetAttribute("angle"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out angle);
                         double rad = angle * Math.PI / 180.0;
@@ -441,8 +379,7 @@ namespace ApkQuickReader
                         float.TryParse(gradient.GetAttribute("centerY"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out cy) &&
                         float.TryParse(gradient.GetAttribute("gradientRadius"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out radius) &&
                         radius > 0f) {
-                        // circle outline as the focus point set -> radial falloff with full
-                        // multi-stop support through InterpolationColors
+                        // Circle outline as the focus path gives a radial falloff with multi-stop colors.
                         RectangleF circle = new RectangleF(cx - radius, cy - radius, radius * 2, radius * 2);
                         GraphicsPath ring = new GraphicsPath();
                         ring.AddEllipse(circle);
@@ -468,12 +405,7 @@ namespace ApkQuickReader
             }
         }
 
-        /// <summary>
-        /// Resolves a non-gradient xml color indirection used as a paint:
-        /// &lt;selector&gt;&lt;item color&gt;, &lt;vector&gt; first path fillColor,
-        /// &lt;shape&gt;&lt;solid color&gt; or &lt;color&gt;. Follows nested .xml
-        /// references up to 3 levels; null when nothing resolvable.
-        /// </summary>
+        /// <summary>Resolves an xml color paint (selector, vector, shape, color); null if none.</summary>
         private Brush TryParseColorRef(string path, int depth) {
             if (depth > 3 || string.IsNullOrEmpty(path) || !path.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)) return null;
             XmlDocument doc;
@@ -572,8 +504,7 @@ namespace ApkQuickReader
         private Color stringToColor(string color) {
             color = color.Trim();
             Color fw;
-            // adaptive layers may reference a framework color by id (fallback text
-            // "(0x0106000b)" for @android:color/white); same table as the SVG path
+            // Adaptive layers may reference a framework color by id; same table as the SVG path.
             if (VectorDrawableToSvg.FrameworkColors.TryResolve(color, out fw)) return fw;
             if (color.StartsWith("#")) {
                 return Color.FromArgb((int)uint.Parse(color.Substring(1), NumberStyles.HexNumber));

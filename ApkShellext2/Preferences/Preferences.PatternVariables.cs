@@ -17,10 +17,7 @@ using System.Diagnostics;
 namespace ApkShellext2 {
     public partial class Preferences {
         #region Pattern variable insertion
-        // Both pattern pages list exactly the tokens CommandRename.ReplaceVariables
-        // expands, taken from RenameVariableCatalog, so the UI cannot drift from the
-        // command. The wikilink is kept as the MoreInfo entry, but the variables are now
-        // offered in place and can be copied whole.
+        // Pattern pages list exactly RenameVariableCatalog's tokens so the UI cannot drift.
         private void ApplyPatternVariables() {
             pnlRenamePatternVariables = ReplacePatternVariablePanel(pnlRenaming, 4,
                 pnlRenamePatternVariables, "pnlRenamePatternVariables", txtRenamePattern,
@@ -69,8 +66,7 @@ namespace ApkShellext2 {
             list.ScrollBars = ScrollBars.Vertical;
             list.WordWrap = false;
             list.TabStop = true;
-            // a docked multiline textbox always asks for one line: the minimum size is
-            // what keeps the whole catalog visible
+            // A docked multiline textbox asks for one line: the minimum size keeps the catalog visible.
             list.MinimumSize = new Size(0, 96);
             list.Text = RenameVariableCatalog.Describe(page);
             toolTip1.SetToolTip(list, Resources.strPatternVariableListHint);
@@ -99,8 +95,7 @@ namespace ApkShellext2 {
             strip.Dock = DockStyle.Fill;
             strip.WrapContents = true;
             toolTip1.SetToolTip(strip, Resources.strPatternVariableInsertHint);
-            // the column is auto-sized from its widest child, so the strip has to be
-            // bounded by the pattern box width or it would widen the whole page
+            // The column auto-sizes to its widest child: bound the strip to the pattern box width.
             strip.MaximumSize = new Size(patternBox.Width, 0);
             foreach (PatternVariable variable in RenameVariableCatalog.For(page)) {
                 LinkLabel link = new LinkLabel();
@@ -116,11 +111,7 @@ namespace ApkShellext2 {
             return strip;
         }
 
-        /// <summary>
-        /// Applies a token click: the catalog's PatternInsertion replaces the selection
-        /// when there is one, otherwise it inserts at the caret, and the caret is placed
-        /// right after the inserted token so typing can continue there.
-        /// </summary>
+        /// <summary>Inserts a token at the caret or over the selection; the caret goes after it.</summary>
         private static void InsertPatternVariable(TextBox patternBox, string token) {
             PatternInsertion insertion = RenameVariableCatalog.Insert(patternBox.Text,
                 patternBox.SelectionStart, patternBox.SelectionLength, token);

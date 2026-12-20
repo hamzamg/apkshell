@@ -5,17 +5,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Behaviour pin for the SVG parsers, which read string slices (TextSlice) instead of
-    /// Span&lt;char&gt;. These tests assert the numbers, unit kinds, path segments and
-    /// transform text those parsers produce - including the odd corners (an unknown
-    /// transform name is skipped silently, a truncated path stops without throwing,
-    /// "NONE" is not the same token as "none").
-    ///
-    /// Everything goes through the shipped public Parse(string) entry points by
-    /// reflection, the same way the other guard tests reach non-public product code:
-    /// the product sources stay untouched by the test project.
-    /// </summary>
+    /// <summary>Pins the SVG parsers' output, including their odd corners.</summary>
     [TestFixture]
     public class SvgParserTests
     {
@@ -103,8 +93,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void RejectsAnUnknownUnitSuffix()
         {
-            // The keyword table is case sensitive, so "NONE" falls through to the number
-            // parse of an empty value and surfaces as a plain format error.
+            // Keywords are case sensitive, so "NONE" becomes a plain format error.
             FormatException unknownSuffix = Assert.Throws<FormatException>(() => ProductApi.ParseSvg(UnitType, "12foo"));
             Assert.That(unknownSuffix.Message, Is.EqualTo("Unit is in an invalid format '12foo'."));
 
@@ -126,8 +115,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void DropsTheNoneKeywordFromUnitLists()
         {
-            // "none" means "no dash array", so the converter yields an empty collection
-            // instead of a single None unit.
+            // "none" means no dash array, so the result is empty.
             Assert.That(UnitDescriptions("none"), Is.Empty);
             Assert.That(UnitDescriptions(string.Empty), Is.Empty);
         }
@@ -162,8 +150,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void SkipsTransformsWithAnUnknownName()
         {
-            // The name lookup compares seven known names exactly; anything else is
-            // dropped silently, and an empty list is a valid "no transform" answer.
+            // Unknown transform names are dropped; an empty list means no transform.
             Assert.That(TransformStrings("foo(1)"), Is.Empty);
             Assert.That(TransformStrings(string.Empty), Is.Empty);
         }
@@ -257,9 +244,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void TruncatedOrEmptyPathDataStopsWithoutThrowing()
         {
-            // The path parser historically tolerated partial data: it consumes what it
-            // can and leaves the rest. Pinning it keeps a stricter rewrite from turning
-            // a broken icon into a failed thumbnail.
+            // The path parser tolerates partial data; a stricter rewrite must not fail thumbnails.
             Assert.That(Segments(string.Empty), Is.Empty);
             Assert.That(Segments("M"), Is.Empty);
             Assert.That(Segments("10 20 30 40"), Is.Empty, "numbers without a command produce no segment");

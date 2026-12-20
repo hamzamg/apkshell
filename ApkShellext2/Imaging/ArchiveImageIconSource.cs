@@ -9,15 +9,7 @@ using WebPWrapper;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// ② A file entry inside the package, decoded straight from its bytes: the bitmap
-    /// formats GDI+ reads (png/jpg/jpeg/gif/tif/tiff) and WebP through the vendored
-    /// wrapper whose size gate (MaxWebPDecodeSide/MaxWebPDecodePixels) always applies.
-    ///
-    /// Every byte read goes through SafeArchive.ReadEntryBounded, the only sanctioned
-    /// materialisation path, and the bytes are fully buffered before GDI+ sees them: a
-    /// scaled DrawImage over a non-seekable zip entry stream renders blank pixels.
-    /// </summary>
+    /// <summary>Decodes an image entry, fully buffered via ReadEntryBounded.</summary>
     public sealed class ArchiveImageIconSource : IIconSource
     {
         public bool TryGetIcon(IconRequest request, out Bitmap icon)
@@ -60,8 +52,7 @@ namespace ApkShellext2
 
             if (ext == ".png")
             {
-                // a small file may honestly declare an enormous bitmap; refuse it before
-                // GDI+ allocates the surface
+                // A small file may declare an enormous bitmap; refuse it before GDI+ allocates the surface
                 IconDecodeLimits.ValidatePng(raw, "image " + request.Path);
             }
             using (MemoryStream ms = new MemoryStream(raw, 0, raw.Length, false, false))

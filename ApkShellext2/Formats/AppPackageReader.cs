@@ -9,11 +9,7 @@ using ApkQuickReader;
 using System.IO;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// This is the base class for package reader
-    /// defines common method a package reader should have
-    /// for reusing and simplify in the code
-    /// </summary>
+    /// <summary>Base class with the members every package reader shares.</summary>
     public class AppPackageReader : IPackageReader {
         public const string extAPK = ".apk";
         public const string extAAB = ".aab";
@@ -53,25 +49,20 @@ namespace ApkShellext2 {
 
         public virtual Bitmap Icon { get { return null; } }
 
-        // Containers that do not parse a manifest icon reference answer with the
-        // empty path; ApkReader resolves it and SplitApkBundleReader forwards the
-        // base apk's answer.
+        // Readers without a manifest icon answer empty; ApkReader resolves it, bundles forward it.
         public virtual string IconEntryPath { get { return ""; } }
 
         public virtual string AppID { get { return ""; } }
 
         public virtual AppType Type { get { return AppType.AndroidApp; } }
 
-        // Platform facts. A container that does not declare them answers with the
-        // empty value; the readers that do parse a manifest override all four.
+        // Platform facts: containers without a manifest answer empty; manifest readers override.
         public virtual string MinSdk { get { return ""; } }
         public virtual string TargetSdk { get { return ""; } }
         public virtual bool? Debuggable { get { return null; } }
         public virtual string Packer { get { return ""; } }
 
-        // A container reader that can prove nothing about its own structure must not
-        // accuse its input, so the base answer stays neutral; ApkReader grades the
-        // facts it parsed and SplitApkBundleReader forwards the base apk's verdict.
+        // A container that proves nothing stays neutral; ApkReader grades, bundles forward the verdict.
         public virtual PackageVerdict Verdict { get { return PackageVerdict.Info; } }
         public virtual string VerdictEvidence { get { return ""; } }
 

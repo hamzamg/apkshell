@@ -3,10 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Win32;
 
 namespace ApkShellext2.Registration {
-    /// <summary>
-    /// Which registration tree is written: the machine wide one under HKLM (needs elevation, visible
-    /// to every user) or the per user one under HKCU (no elevation, this user only).
-    /// </summary>
+    /// <summary>Machine-wide HKLM tree (needs elevation) or per-user HKCU tree.</summary>
     internal enum RegistrationScope {
         Machine,
         User
@@ -28,18 +25,7 @@ namespace ApkShellext2.Registration {
         }
     }
 
-    /// <summary>
-    /// The hive and class root paths one registration writes. Every registration writes <b>two</b>
-    /// class roots: the 64 bit view and its <c>Wow6432Node</c> mirror.
-    ///
-    /// A per user registration that only writes
-    /// <c>HKCU\Software\Classes\CLSID</c> is invisible to 32 bit processes - a 32 bit
-    /// <c>CoCreateInstance</c> returns <c>0x80040154</c> (REGDB_E_CLASSNOTREG) because such a process
-    /// looks at <c>HKCU\Software\Classes\Wow6432Node\CLSID</c>. The 32 bit mirror therefore has to be
-    /// written explicitly, and it is written <b>by path</b> through a 64 bit view (see
-    /// <see cref="View"/>), so the result does not depend on the bitness of the process that runs the
-    /// registrar.
-    /// </summary>
+    /// <summary>Class roots: the 64 bit view plus its Wow6432Node mirror, always both.</summary>
     internal sealed class RegistryTarget {
         internal RegistryTarget(RegistryHive hive, string classesPath64, string classesPath32, string blockedPath, string approvedPath) {
             if (string.IsNullOrEmpty(classesPath64)) {
@@ -63,16 +49,12 @@ namespace ApkShellext2.Registration {
 
         internal RegistryHive Hive { get; }
 
-        /// <summary>
-        /// Always <see cref="RegistryView.Registry64"/>: the 32 bit tree is reached by its
-        /// <c>Wow6432Node</c> path inside the 64 bit view, never by switching the view. Switching the
-        /// view would make the written location depend on the bitness of the calling process.
-        /// </summary>
+        /// <summary>Always Registry64; the 32 bit tree is reached by its Wow6432Node path.</summary>
         internal RegistryView View {
             get { return RegistryView.Registry64; }
         }
 
-        /// <summary>Class root of the 64 bit view (<c>Software\Classes</c> / <c>SOFTWARE\Classes</c>).</summary>
+        /// <summary>Class root of the 64 bit view.</summary>
         internal string ClassesPath64 { get; }
 
         /// <summary>Class root of the 32 bit mirror (<c>...\Classes\Wow6432Node</c>).</summary>
@@ -81,7 +63,7 @@ namespace ApkShellext2.Registration {
         /// <summary>Where "this extension is disabled" entries live for this target.</summary>
         internal string BlockedPath { get; }
 
-        /// <summary>Where "this extension is approved" entries live; only the machine scope writes there.</summary>
+        /// <summary>Where approved-extension entries live; only machine scope writes there.</summary>
         internal string ApprovedPath { get; }
 
         /// <summary>The class roots to write, 64 bit first.</summary>
@@ -89,7 +71,7 @@ namespace ApkShellext2.Registration {
             return new[] { ClassesPath64, ClassesPath32 };
         }
 
-        /// <summary>Defaults for a real installation; mirrors <c>install.bat</c> (machine) and <c>install_user.bat</c> (user).</summary>
+        /// <summary>Real install defaults; mirrors install.bat and install_user.bat.</summary>
         internal static RegistryTarget ForScope(RegistrationScope scope) {
             switch (scope) {
                 case RegistrationScope.Machine:
@@ -111,12 +93,7 @@ namespace ApkShellext2.Registration {
             }
         }
 
-        /// <summary>
-        /// A throw-away tree under HKCU for tests and for the equivalence harness: the same two class
-        /// roots (the 32 bit one nested under the 64 bit one, exactly like the real tree) plus its own
-        /// Blocked and Approved keys, so nothing touches the real registry locations.
-        /// </summary>
-        /// <param name="rootPath">Absolute key path below HKCU, e.g. <c>Software\ApkShellext2\TestSandbox</c>.</param>
+        /// <summary>Throw-away HKCU tree mirroring the real layout, for tests and the harness.</summary>
         internal static RegistryTarget Sandbox(string rootPath) {
             if (string.IsNullOrEmpty(rootPath)) {
                 throw new ArgumentException("A sandbox root path is required.", nameof(rootPath));
@@ -130,15 +107,7 @@ namespace ApkShellext2.Registration {
                 root + @"\Approved");
         }
 
-        /// <summary>
-        /// The <c>Shell Extensions\Blocked</c> lists this registration must clear: the target's own
-        /// list (<c>HKCU</c> for a per-user install, <c>HKLM</c> for a machine install, the sandbox
-        /// key for tests) and, for a machine install, the 32 bit mirror of the machine list.
-        ///
-        /// A per-user install deliberately does not try the machine lists: a blocked entry there
-        /// makes a handler invisible, but a non-elevated process cannot remove it, and failing the
-        /// whole registration over it would be worse than leaving it to the elevated installer.
-        /// </summary>
+        /// <summary>Blocked lists to clear; per-user installs skip the machine lists.</summary>
         internal IEnumerable<RegistryLocation> BlockedLocations(RegistrationScope scope) {
             yield return new RegistryLocation(Hive, BlockedPath);
             if (scope == RegistrationScope.Machine) {

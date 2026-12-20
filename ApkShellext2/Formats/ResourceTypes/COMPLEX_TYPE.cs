@@ -15,13 +15,10 @@ using WebPWrapper;
 
 namespace ApkQuickReader
 {
-    /// <summary>
-    /// from ResourceTypes.h
-    /// </summary>
+    /// <summary>From ResourceTypes.h.</summary>
     enum COMPLEX_TYPE : UInt32
     {
-        // Where the unit type information is.  This gives us 16 possible
-        // types, as defined below.
+        // Where the unit type information is: 16 possible types, defined below
         COMPLEX_UNIT_SHIFT = 0,
         COMPLEX_UNIT_MASK = 0xf,
         // TYPE_DIMENSION: Value is raw pixels.
@@ -40,9 +37,7 @@ namespace ApkQuickReader
         COMPLEX_UNIT_FRACTION = 0,
         // TYPE_FRACTION: A fraction of the parent size.
         COMPLEX_UNIT_FRACTION_PARENT = 1,
-        // Where the radix information is, telling where the decimal place
-        // appears in the mantissa.  This give us 4 possible fixed point
-        // representations as defined below.
+        // Where the radix (decimal place in the mantissa) is: 4 fixed point representations below
         COMPLEX_RADIX_SHIFT = 4,
         COMPLEX_RADIX_MASK = 0x3,
         // The mantissa is an integral number -- i.e., 0xnnnnnn.0
@@ -53,8 +48,7 @@ namespace ApkQuickReader
         COMPLEX_RADIX_8p15 = 2,
         // The mantissa magnitude is 0 bits -- i.e, 0x0.nnnnnn
         COMPLEX_RADIX_0p23 = 3,
-        // Where the actual value is.  This gives us 23 bits of
-        // precision.  The top bit is the sign.
+        // Where the actual value is: 23 bits of precision, the top bit is the sign
         COMPLEX_MANTISSA_SHIFT = 8,
         COMPLEX_MANTISSA_MASK = 0xffffff
     };

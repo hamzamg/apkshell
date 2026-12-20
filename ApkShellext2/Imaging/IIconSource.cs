@@ -3,11 +3,7 @@ using System.Drawing;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// Which package reader asked for the icon. Sources use it to decide whether a
-    /// request belongs to them at all (the iOS plist source, for example, only runs
-    /// for <see cref="IconReaderKind.Ipa"/>).
-    /// </summary>
+    /// <summary>Which package reader asked, so sources can skip foreign requests.</summary>
     public enum IconReaderKind
     {
         Unknown = 0,
@@ -19,19 +15,7 @@ namespace ApkShellext2
         SplitApk
     }
 
-    /// <summary>
-    /// What the request carries into the chain, i.e. the shape of the lookup the
-    /// reader needs:
-    /// <list type="bullet">
-    /// <item><see cref="ReferenceAttribute"/>: an AndroidManifest tag/attribute that the
-    /// shared AxmlParser/ArscParser rules resolve to an archive path (apk).</item>
-    /// <item><see cref="ArchivePath"/>: a concrete path inside the package (or an IPA
-    /// icon name without extension).</item>
-    /// <item><see cref="PListKeys"/>: an Info.plist key chain naming the IPA icon (ipa).</item>
-    /// <item><see cref="ManifestLogo"/>: the logo path declared by an Appx manifest.</item>
-    /// <item><see cref="BundleRootIcon"/>: the root-level icon.png of a split bundle.</item>
-    /// </list>
-    /// </summary>
+    /// <summary>The shape of the lookup the reader needs.</summary>
     public enum IconLookupKind
     {
         None = 0,
@@ -42,14 +26,7 @@ namespace ApkShellext2
         BundleRootIcon
     }
 
-    /// <summary>
-    /// Everything one icon lookup needs, and nothing a source has to know about the
-    /// concrete reader that created it.
-    ///
-    /// A request is immutable in spirit: <see cref="ForPath"/> / <see cref="ForSize"/>
-    /// clone it so a nested lookup (an adaptive-icon layer referencing another drawable,
-    /// say) cannot corrupt the request its caller is still walking.
-    /// </summary>
+    /// <summary>One icon lookup; ForPath/ForSize clone it so nested lookups stay safe.</summary>
     public sealed class IconRequest
     {
         public IconRequest(Size size)
@@ -57,11 +34,7 @@ namespace ApkShellext2
             Size = size;
         }
 
-        /// <summary>
-        /// The container the request reads from. Object-typed on purpose: the archive
-        /// abstraction (ApkQuickReader.IArchive) is internal and stays that way; only
-        /// this assembly turns the handle back into an IArchive.
-        /// </summary>
+        /// <summary>Container is object-typed so the internal IArchive stays internal.</summary>
         public IconRequest(Size size, object container)
             : this(size)
         {
@@ -119,10 +92,7 @@ namespace ApkShellext2
         /// <summary>How many nested drawable references were already resolved.</summary>
         public int Depth { get; set; }
 
-        /// <summary>
-        /// A clone of this request asking for the entry at <paramref name="path"/>,
-        /// keeping size, container, renderer and logging.
-        /// </summary>
+        /// <summary>A clone asking for <paramref name="path"/>, keeping everything else.</summary>
         public IconRequest ForPath(string path)
         {
             IconRequest nested = (IconRequest)MemberwiseClone();
@@ -164,47 +134,24 @@ namespace ApkShellext2
         }
     }
 
-    /// <summary>
-    /// One way to turn an icon request into a bitmap. A source returns false when the
-    /// request is not its business (wrong lookup kind, path without a matching
-    /// extension, entry missing...); a failure is a false, never an exception the
-    /// caller has to handle.
-    /// </summary>
+    /// <summary>Turns an icon request into a bitmap; returns false, never throws.</summary>
     public interface IIconSource
     {
-        /// <summary>
-        /// True when this source produced the icon. Implementations must not throw for
-        /// ordinary bad input; <see cref="IconSourceChain"/> still swallows whatever
-        /// escapes so one broken source cannot take the whole icon down.
-        /// </summary>
+        /// <summary>True when this source produced the icon; must not throw for bad input.</summary>
         bool TryGetIcon(IconRequest request, out Bitmap icon);
     }
 
-    /// <summary>
-    /// Renders an Android XML drawable (vector, adaptive-icon, layer-list, shape,
-    /// bitmap drawable) that a reader owns. The drawing code stays with the reader
-    /// because each container resolves its drawables differently (an aab has no
-    /// resource table); the source only decides that the request is an XML drawable
-    /// this reader can render.
-    /// </summary>
+    /// <summary>Renders an Android XML drawable owned by a reader.</summary>
     public interface IVectorIconRenderer
     {
         /// <summary>Bitmap for the drawable entry at <paramref name="path"/>, or null.</summary>
         Bitmap RenderXmlDrawable(IconRequest request, string path);
     }
 
-    /// <summary>
-    /// Resolves the AndroidManifest icon attribute through the shared AxmlParser /
-    /// ArscParser rules: an exact-id reference wins, then the name fallback, with
-    /// "android:" refused, the res/ shorthand taken as a path and the smallest of
-    /// duplicated ids chosen.
-    /// </summary>
+    /// <summary>Resolves the manifest icon attribute: exact id first, then the name fallback.</summary>
     public interface IManifestIconLookup
     {
-        /// <summary>
-        /// Resolved icon path (may be ""), plus the raw typed value and reference id the
-        /// parser saw, for logging/diagnostics.
-        /// </summary>
+        /// <summary>Resolved icon path (may be ""), plus the raw type and reference id seen.</summary>
         string ResolveIconPath(string tag, string attr, out uint referenceId, out int dataType);
 
         /// <summary>The manifest value found when XML drawables are ignored (legacy fallback).</summary>

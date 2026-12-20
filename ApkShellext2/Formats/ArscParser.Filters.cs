@@ -9,11 +9,7 @@ namespace ApkQuickReader
 {
     internal sealed partial class ArscParser
     {
-        /// <summary>
-        /// Picks the config entry to use for the icon/app-name. <paramref name="densityRequested"/>
-        /// mirrors the reader's "Density" flag; <paramref name="ignoreXmlDensity"/> mirrors the
-        /// reader's legacy-drawable retry.
-        /// </summary>
+        /// <summary>Picks the config entry for the icon/app name, honouring density flags.</summary>
         public int ApplyFilter(ApkResource r, bool densityRequested, bool ignoreXmlDensity)
         {
             int best = 0;
@@ -39,12 +35,7 @@ namespace ApkQuickReader
             return best;
         }
 
-        /// <summary>
-        /// Picks the entry whose locale best matches the requested app-name language (localized names
-        /// feature, kkguo/apkshellext). Ranking: exact language+region > region-neutral entry of the
-        /// same language > same language with a different region > locale-less default config > 0.
-        /// Returns ApplyFilter() when the feature is off, so the density-only choice stands.
-        /// </summary>
+        /// <summary>Picks the entry best matching the requested app-name locale.</summary>
         public int ApplyLocaleFilter(ApkResource r, bool densityRequested, bool ignoreXmlDensity)
         {
             CultureInfo want = Utility.requestedNameCulture();
@@ -85,11 +76,7 @@ namespace ApkQuickReader
             return 0;
         }
 
-        /// <summary>
-        /// Get culture info from string
-        /// </summary>
-        /// <param name="code"></param>
-        /// <returns></returns>
+        /// <summary>Gets culture info from a locale code.</summary>
         internal static CultureInfo GetCulture(byte[] code)
         {
             string language;

@@ -5,18 +5,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 
 namespace ApkShellext2.Interop {
-    /// <summary>
-    /// The executable form of the vtable contract: every flat COM declaration and every marshalled
-    /// structure in this namespace is compared against the Win32 layout, and <see cref="Verify"/>
-    /// returns the list of mismatches (empty means "the declarations are what the shell expects").
-    ///
-    /// This exists because a wrong slot or a wrong field offset does not fail at compile time - it
-    /// corrupts the call at run time: a slot error is an access violation in the shell process when
-    /// Explorer calls <c>HandleMenuMsg2</c>, and a wrong struct size with 64 bit
-    /// <c>FORMATETC</c>/<c>STGMEDIUM</c> makes <c>ReleaseStgMedium</c> free the wrong pointer.
-    /// <c>InteropLayoutTests</c> asserts that this returns nothing, which turns both classes of
-    /// defect into a test failure.
-    /// </summary>
+    /// <summary>Checks COM vtables and struct layouts against Win32; empty result means OK.</summary>
     internal static class ComLayout {
         private sealed class InterfaceContract {
             internal InterfaceContract(Type type, string iid, params string[] methods) {
@@ -57,10 +46,7 @@ namespace ApkShellext2.Interop {
             return new FieldContract { Name = field, OffsetX86 = x86, OffsetX64 = x64 };
         }
 
-        /// <summary>
-        /// Vtable contract per declaration. The IID strings are the Win32 literals; each declaration
-        /// documents the interface it mirrors.
-        /// </summary>
+        /// <summary>Vtable contract per declaration, with the Win32 IID literals.</summary>
         private static readonly InterfaceContract[] InterfaceContracts = {
             new InterfaceContract(typeof(IContextMenuFlat), "000214e4-0000-0000-c000-000000000046",
                 "QueryContextMenu", "InvokeCommand", "GetCommandString"),
@@ -92,10 +78,7 @@ namespace ApkShellext2.Interop {
                 "Next", "Skip", "Reset", "Clone")
         };
 
-        /// <summary>
-        /// Structure contract per marshalled struct: size and the offsets that a wrong alignment
-        /// (for example an explicit <c>Pack = 4</c>) would move. Offsets are given for x86 and x64.
-        /// </summary>
+        /// <summary>Struct size and alignment-sensitive offsets for x86 and x64.</summary>
         private static readonly StructContract[] StructContracts = {
             new StructContract(typeof(POINT), 8, 8,
                 Offset("X", 0, 0), Offset("Y", 4, 4)),
@@ -122,9 +105,7 @@ namespace ApkShellext2.Interop {
                 Offset("wServicePackMajor", 276, 276), Offset("wProductType", 282, 282))
         };
 
-        /// <summary>
-        /// All contract violations, or an empty list when every declaration matches Win32.
-        /// </summary>
+        /// <summary>All contract violations, or an empty list when everything matches.</summary>
         internal static IReadOnlyList<string> Verify() {
             var violations = new List<string>();
             VerifyInterfaces(violations);
@@ -162,8 +143,7 @@ namespace ApkShellext2.Interop {
                         "; a flat declaration must inherit nothing, or the base methods shift every slot.");
                 }
 
-                //  Metadata tokens are assigned in declaration order, which is the order the CLR
-                //  emits the vtable entries in - the only reliable reading order for a COM interface.
+                // Metadata tokens follow declaration order, the order the CLR emits vtable entries in
                 MethodInfo[] methods = type
                     .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
                     .OrderBy(m => m.MetadataToken)
@@ -185,8 +165,7 @@ namespace ApkShellext2.Interop {
                 }
             }
 
-            //  Anything declared later without a contract entry would be unchecked, so it fails here
-            //  instead. This is the check that catches "new interop file, forgot the layout test".
+            // A COM type with no contract entry fails here, catching a new interop file without a test
             foreach (Type type in typeof(ComLayout).Assembly.GetTypes()) {
                 if (type.Namespace != typeof(ComLayout).Namespace || !type.IsInterface) {
                     continue;
@@ -198,11 +177,7 @@ namespace ApkShellext2.Interop {
             }
         }
 
-        /// <summary>
-        /// <c>[PreserveSig]</c> is a method *implementation* flag (MethodImplAttributes.PreserveSig),
-        /// not a plain custom attribute; check both so a future compiler change cannot make the
-        /// audit pass silently.
-        /// </summary>
+        /// <summary>Checks both the impl flag and the attribute for [PreserveSig].</summary>
         private static bool HasPreserveSig(MethodInfo method) {
             return (method.GetMethodImplementationFlags() & MethodImplAttributes.PreserveSig) != 0
                 || method.GetCustomAttribute<PreserveSigAttribute>() != null;
@@ -222,9 +197,7 @@ namespace ApkShellext2.Interop {
 
                 StructLayoutAttribute layout = type.StructLayoutAttribute;
                 if (layout != null && layout.Pack != 0 && layout.Pack != 8) {
-                    //  Pack = 8 is what Sequential means when the attribute names no pack size, so
-                    //  only an explicit non default pack is worth reporting. On x86 the natural pack
-                    //  happens to be 4, which the offset checks below already accept.
+                    // Sequential without a size means Pack = 8, so only an explicit non-default pack is reported
                     violations.Add(type.Name + ": declares Pack = " + layout.Pack + "; the Win32 layout needs the natural alignment.");
                 }
 

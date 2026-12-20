@@ -24,12 +24,7 @@ namespace ApkShellext2
             Bitmap icon = Utility.AppTypeIcon(AppPackageReader.AppType.AndroidApp);
             return icon;
         }
-        /// <summary>
-        /// Get a Image object from manifest and resources
-        /// </summary>
-        /// <param name="tag"></param>
-        /// <param name="attr"></param>
-        /// <returns></returns>
+        /// <summary>Gets an icon bitmap referenced by a manifest tag attribute.</summary>
         public Bitmap getImage(string tag, string attr, Size size)
         {
             Log(tag+ "..." + attr + "..." + size.ToString());
@@ -38,9 +33,7 @@ namespace ApkShellext2
                 Bitmap protoIcon = ProtoIcon(size);
                 if (protoIcon != null) return protoIcon;
             }
-            // An aab icon is the fixed resource name "ic_launcher.png": the container has
-            // no resource table, so the manifest reference rules have nothing to resolve
-            // against. The lookup goes through the one source chain like every other reader.
+            // An aab icon is the fixed name "ic_launcher.png": no resource table exists to resolve against.
             IconSourceChain chain = ImageDecodeChain();
             IconRequest request = new IconRequest(size, zip)
             {
@@ -60,12 +53,7 @@ namespace ApkShellext2
             return null;
         }
 
-        /// <summary>
-        /// return the bitmap of a image file path located in apk zip
-        /// accepting .png, adaptive-icon or vectordrawable
-        /// </summary>
-        /// <param name="path">png or xml file within apk zip</param>
-        /// <returns>Bitmap or </returns>
+        /// <summary>Returns the bitmap of a png, adaptive-icon or vector drawable inside the zip.</summary>
         public Bitmap getImage(string path, Size size)
         {
             IconSourceChain chain = ImageDecodeChain();
@@ -83,11 +71,7 @@ namespace ApkShellext2
 
         private IconSourceChain imageDecodeChain;
 
-        /// <summary>
-        /// Decode half of the icon chain: package entries (png/jpeg/webp) and the XML
-        /// drawables this reader can render. An aab carries no resources.arsc, so its
-        /// renderer walks the drawable xml directly.
-        /// </summary>
+        /// <summary>Decode half of the icon chain; no resources.arsc, so xml is walked.</summary>
         private IconSourceChain ImageDecodeChain()
         {
             if (imageDecodeChain == null)

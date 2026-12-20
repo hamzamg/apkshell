@@ -9,16 +9,9 @@ using ApkShellext2.Diagnostics;
 using ApkShellext2.Properties;
 
 namespace ApkShellext2.Shell.Commands {
-    /// <summary>
-    /// Executes a <see cref="CommandAction"/> against a selection. Everything that does not
-    /// need a window runs directly on the calling thread; the two windowed actions (the XML
-    /// dump prompt and the Preferences form) are handed to <see cref="StaUiHost"/>, so the
-    /// menu itself never has to touch WinForms.
-    /// </summary>
+    /// <summary>Runs a command action; windowed actions are handed to StaUiHost.</summary>
     public static partial class CommandActions {
-        // Utility.Log labels a line with the caller's type name. The menu's informational
-        // lines carry the <ApkContextMenu> label today, so the model logs through a marker of
-        // that name instead of introducing a second label for the same menu.
+        // Log marker so the menu keeps the existing <ApkContextMenu> log label.
         private sealed class ApkContextMenu { }
 
         private static readonly ApkContextMenu LogCaller = new ApkContextMenu();
@@ -64,13 +57,13 @@ namespace ApkShellext2.Shell.Commands {
             set { exportHandler = value; }
         }
 
-        /// <summary>Asks the user for the XML entry to extract; replaceable so tests never show a dialog.</summary>
+        /// <summary>Asks for the XML entry to extract; replaceable for tests.</summary>
         public static Func<string, string, string> PromptHandler {
             get { return promptHandler ?? (promptHandler = DefaultPrompt); }
             set { promptHandler = value; }
         }
 
-        /// <summary>Asks the user for the destination folder; replaceable so tests never show a dialog.</summary>
+        /// <summary>Asks for the destination folder; replaceable for tests.</summary>
         public static Func<string> FolderHandler {
             get { return folderHandler ?? (folderHandler = DefaultFolder); }
             set { folderHandler = value; }

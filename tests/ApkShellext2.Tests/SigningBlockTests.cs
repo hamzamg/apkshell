@@ -5,13 +5,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The packer name comes from the id-value pairs of the APK Signing Block. The block is
-    /// spliced into a plain zip here, so the cases a real corpus rarely holds (an unknown id,
-    /// a pair that overruns its block, a footer size that disagrees with the leading size, a
-    /// block past the reader's cap, a missing end record) are still exercised against the
-    /// shipped tail reader.
-    /// </summary>
+    /// <summary>Packer name from APK Signing Block pairs, spliced into a plain zip.</summary>
     [TestFixture]
     public class SigningBlockTests
     {
@@ -125,8 +119,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void TheFirstKnownPairWins()
         {
-            // A store re-signs a packed apk and its own pair lands first; the first known id
-            // names the tool, a later one is not consulted.
+            // A store re-sign puts its pair first; the first known id names the tool.
             byte[] block = SigningBlockBuilder.Block(
                 SigningBlockBuilder.Pair.Of(SigningBlockBuilder.Unknown, new byte[] { 9 }),
                 SigningBlockBuilder.Pair.Of(SigningBlockBuilder.Walle),
@@ -152,8 +145,7 @@ namespace ApkShellext2.Tests
         [Test]
         public void AFooterSizeThatDisagreesWithTheBlockIsIgnored()
         {
-            // the trailing size says the block is eight bytes longer than it is, so the
-            // leading size field no longer matches and the pairs cannot be trusted
+            // Trailing size is 8 bytes too long, so sizes disagree and the pairs are untrusted.
             byte[] block = SigningBlockBuilder.Block(8, SigningBlockBuilder.Pair.Of(SigningBlockBuilder.Walle));
             Assert.That(PackerOf(block), Is.Empty);
         }

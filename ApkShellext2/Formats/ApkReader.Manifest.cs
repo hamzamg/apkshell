@@ -17,12 +17,6 @@ namespace ApkQuickReader
 {
     public partial class ApkReader
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="tag"></param>
-        /// <param name="attribute"></param>
-        /// <returns></returns>
         public string QuickSearchManifestXml(string tag, string attribute) {
             return QuickSearchCompressedXml(manifest, tag, attribute, false);
         }
@@ -31,12 +25,7 @@ namespace ApkQuickReader
             return QuickSearchCompressedXml(manifest, tag, attribute, preferLocale);
         }
 
-        /// <summary>
-        /// The binary XML walk (string pool, resource map, chunk walker, attribute
-        /// renderer) now lives in the shared AxmlParser; what is left here only decides
-        /// which table a reference attribute resolves against and which density bucket
-        /// is requested.
-        /// </summary>
+        /// <summary>Picks the resource table and density for the shared AxmlParser walk.</summary>
         private AxmlParser NewAxmlParser() {
             return new AxmlParser(resources, true, getFlag("Density") != null, _ignoreXmlDensity, Log);
         }

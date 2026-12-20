@@ -3,41 +3,22 @@ using System.Runtime.InteropServices;
 using System.Text;
 
 namespace ApkShellext2.Interop {
-    /// <summary>
-    /// The Win32 entry points this layer needs, one region per DLL.
-    ///
-    /// Conventions (house style, keep them when adding a declaration):
-    /// <list type="bullet">
-    /// <item>every import sets <c>CharSet = CharSet.Unicode</c> and, where Win32 has an A/W pair,
-    /// names the W entry point explicitly, so a 32 bit build can never pick the ANSI variant;</item>
-    /// <item>DLLs without an A/W pair (ole32, ntdll) use <c>ExactSpelling = true</c>;</item>
-    /// <item><c>bool</c> is always <c>[MarshalAs(UnmanagedType.Bool)]</c>, both for parameters and
-    /// for the return value (a bare C# <c>bool</c> would be marshalled as VARIANT_BOOL on some
-    /// paths and as a 1 byte value under <c>UnmanagedType.I1</c>);</item>
-    /// <item>COM style APIs return <c>int</c> HRESULTs and are not translated into exceptions;</item>
-    /// <item><c>SetLastError = true</c> on everything that can fail and report through
-    /// <c>Marshal.GetLastWin32Error</c>.</item>
-    /// </list>
-    /// </summary>
+    /// <summary>Win32 imports: Unicode W entry points, Bool marshalled, HRESULTs as int.</summary>
     internal static class NativeMethods {
         #region ole32.dll
 
-        /// <summary>
-        /// Creates a COM object from its CLSID. Callers should prefer the generic overloads below,
-        /// which take the IID from the interface declaration (<c>typeof(T).GUID</c>) instead of
-        /// repeating a literal.
-        /// </summary>
+        /// <summary>Creates a COM object by CLSID; prefer the generic overloads below.</summary>
         [DllImport("ole32.dll", ExactSpelling = true, SetLastError = false)]
         internal static extern int CoCreateInstance(ref Guid rclsid, IntPtr pUnkOuter, uint dwClsContext, ref Guid riid, out IntPtr ppv);
 
-        /// <summary>CoCreateInstance against <typeparamref name="TInterface"/>'s IID, in-proc only.</summary>
+        /// <summary>In-proc CoCreateInstance using the IID of TInterface.</summary>
         internal static int CreateInstance<TInterface>(Guid clsid, out IntPtr instance) where TInterface : class {
             Guid classId = clsid;
             Guid iid = typeof(TInterface).GUID;
             return CoCreateInstance(ref classId, IntPtr.Zero, (uint)CLSCTX.InprocServer, ref iid, out instance);
         }
 
-        /// <summary>Same as the <see cref="Guid"/> overload, for a CLSID that is only known as text.</summary>
+        /// <summary>Same as the Guid overload, for a CLSID given as text.</summary>
         internal static int CreateInstance<TInterface>(string clsid, out IntPtr instance) where TInterface : class {
             return CreateInstance<TInterface>(new Guid(clsid), out instance);
         }
@@ -45,11 +26,7 @@ namespace ApkShellext2.Interop {
         [DllImport("ole32.dll", ExactSpelling = true, SetLastError = false)]
         internal static extern IntPtr CoTaskMemAlloc(IntPtr byteCount);
 
-        /// <summary>
-        /// Frees the payload of a <see cref="STGMEDIUM"/> through COM, honouring
-        /// <c>pUnkForRelease</c>. Never call <c>GlobalFree</c> / <c>CloseHandle</c> on the medium
-        /// yourself - for an IStream medium the stream is reference counted, not a handle.
-        /// </summary>
+        /// <summary>Frees a STGMEDIUM via COM; never GlobalFree or CloseHandle it yourself.</summary>
         [DllImport("ole32.dll", ExactSpelling = true, SetLastError = false)]
         internal static extern void ReleaseStgMedium(ref STGMEDIUM medium);
 
@@ -57,25 +34,18 @@ namespace ApkShellext2.Interop {
 
         #region shell32.dll
 
-        /// <summary>
-        /// <c>IShellItem</c> from a file system path. The thumbnail/icon path resolver needs such an
-        /// item to reach <c>IShellItemImageFactory</c>.
-        /// </summary>
+        /// <summary>IShellItem from a file system path, for IShellItemImageFactory.</summary>
         [DllImport("shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHCreateItemFromParsingName", SetLastError = true)]
         internal static extern int SHCreateItemFromParsingName([MarshalAs(UnmanagedType.LPWStr)] string pszPath, IntPtr pbc, ref Guid riid, out IntPtr ppv);
 
         [DllImport("shell32.dll", ExactSpelling = true, SetLastError = false)]
         internal static extern void ILFree(IntPtr pidl);
 
-        /// <summary>
-        /// Tells the shell that associations changed, so icon caches are dropped after a
-        /// registration or unregistration run. No item pointers are passed, hence
-        /// <c>SHCNF.Flush</c> only.
-        /// </summary>
+        /// <summary>Notifies association changes so icon caches drop after registration.</summary>
         [DllImport("shell32.dll", ExactSpelling = true, SetLastError = false)]
         internal static extern void SHChangeNotify(uint wEventId, uint uFlags, IntPtr dwItem1, IntPtr dwItem2);
 
-        /// <summary>Convenience wrapper: <c>SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_FLUSH, ...)</c>.</summary>
+        /// <summary>Wraps SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_FLUSH).</summary>
         internal static void NotifyAssociationsChanged() {
             SHChangeNotify((uint)SHCNE.AssocChanged, (uint)SHCNF.Flush, IntPtr.Zero, IntPtr.Zero);
         }
@@ -111,11 +81,7 @@ namespace ApkShellext2.Interop {
 
         #region kernel32.dll
 
-        /// <summary>
-        /// Module handle by name (or of the current module when <paramref name="lpModuleName"/> is
-        /// null). An <c>@{path},-id</c> icon location names a module that owns the icon resources,
-        /// so the icon path resolver needs the handle of this module.
-        /// </summary>
+        /// <summary>Module handle by name, or the current module when the name is null.</summary>
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetModuleHandleExW", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         internal static extern bool GetModuleHandleExW(uint dwFlags, [MarshalAs(UnmanagedType.LPWStr)] string lpModuleName, out IntPtr phModule);
@@ -127,12 +93,7 @@ namespace ApkShellext2.Interop {
 
         #region ntdll.dll
 
-        /// <summary>
-        /// The only truthful source for the OS build number: <c>Environment.OSVersion</c> reports
-        /// 6.2 on Windows 10+ unless the process has a manifest that opts into the newer version
-        /// lies, and the registrar may run from an unmanifested host. Returns an NTSTATUS
-        /// (0 = STATUS_SUCCESS).
-        /// </summary>
+        /// <summary>True OS build (OSVersion lies without a manifest); returns NTSTATUS.</summary>
         [DllImport("ntdll.dll", ExactSpelling = true, SetLastError = false)]
         internal static extern int RtlGetVersion(ref OSVERSIONINFOEXW versionInfo);
 

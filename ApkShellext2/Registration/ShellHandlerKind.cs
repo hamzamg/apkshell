@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 
 namespace ApkShellext2.Registration {
-    /// <summary>
-    /// The one COM class a registration entry can point at.
-    /// </summary>
+    /// <summary>The one COM class a registration entry can point at.</summary>
     internal enum ShellHandlerKind {
         /// <summary>Context menu handler (<c>ShellEx\ContextMenuHandlers</c>) - classic verbs.</summary>
         ContextMenu,

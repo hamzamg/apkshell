@@ -10,17 +10,7 @@ using WebPWrapper;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The one place that knows the product's internal/private member names.
-    ///
-    /// The parser guards are not public API: WebPWrapper.ValidateDecodeSize is
-    /// private and SafeArchive is internal. A friend-assembly declaration is not an option
-    /// here because the product is strong-named with a key that is not in the repository
-    /// (each checkout generates its own, and CI builds unsigned when the key secret is
-    /// absent), so [InternalsVisibleTo] can carry no portable public key and would not
-    /// compile (CS1726). Reflection keeps the guards non-public, and a renamed guard fails
-    /// one test with a clear message instead of silently losing coverage.
-    /// </summary>
+    /// <summary>Reflection access to internal guards; InternalsVisibleTo fails (CS1726).</summary>
     internal static class ProductApi
     {
         private const BindingFlags StaticAnyVisibility = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
@@ -48,11 +38,7 @@ namespace ApkShellext2.Tests
             return type;
         }
 
-        /// <summary>
-        /// Calls WebPWrapper.WebP.ValidateDecodeSize and lets the guard's own exception
-        /// type (InvalidDataException) escape unwrapped - reflection wraps it in
-        /// TargetInvocationException, which would hide what the caller asserts on.
-        /// </summary>
+        /// <summary>Calls ValidateDecodeSize, rethrowing the guard's own exception unwrapped.</summary>
         public static void ValidateDecodeSize(int width, int height)
         {
             MethodInfo method = RequireMethod(typeof(WebP), "ValidateDecodeSize");
@@ -67,10 +53,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Reads a guard constant (MaxWebPDecodeSide / MaxWebPDecodePixels) so the tests
-        /// can pin the exact limits, not just the behaviour around them.
-        /// </summary>
+        /// <summary>Reads a WebP decode limit constant so tests pin the exact limits.</summary>
         public static object DecodeLimitConstant(string name)
         {
             FieldInfo field = typeof(WebP).GetField(name, StaticAnyVisibility);
@@ -78,11 +61,7 @@ namespace ApkShellext2.Tests
             return field.GetRawConstantValue();
         }
 
-        /// <summary>
-        /// Opens an in-memory archive with ApkQuickReader.SafeArchive.Open, the entry point
-        /// every reader uses: it applies the entry-count gate and the legacy entry-name
-        /// encoding, so guards tested through it are the ones that actually ship.
-        /// </summary>
+        /// <summary>Opens via SafeArchive.Open, the shipped entry point with all its gates.</summary>
         public static ArchiveHandle OpenArchive(byte[] bytes)
         {
             return new ArchiveHandle(InvokeSafeArchiveStatic(
@@ -94,12 +73,7 @@ namespace ApkShellext2.Tests
             return new ArchiveHandle(InvokeSafeArchiveStatic("Open", stream));
         }
 
-        /// <summary>
-        /// Opens with an explicit cumulative read budget instead of the shipped
-        /// MaxTotalReadBytes, so the budget path can be driven with a few kilobytes.
-        /// Production readers never call this overload: they go through Open, which
-        /// passes the 1 GiB constant.
-        /// </summary>
+        /// <summary>Opens with an explicit read budget; production uses the 1 GiB constant.</summary>
         public static ArchiveHandle OpenArchiveWithBudget(byte[] bytes, long maxTotalReadBytes)
         {
             return OpenArchiveWithBudget(
@@ -126,11 +100,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// A disposable handle around one internal SafeArchive instance. Every member goes
-        /// through the reflection helpers above, so a renamed guard fails with a clear
-        /// message instead of a compile error, and the product surface stays internal.
-        /// </summary>
+        /// <summary>Disposable reflection handle around one internal SafeArchive.</summary>
         public sealed class ArchiveHandle : IDisposable
         {
             private readonly object handle;
@@ -187,10 +157,7 @@ namespace ApkShellext2.Tests
                 return (long)InvokeArchive(handle, "DeclaredLength", entry);
             }
 
-            /// <summary>
-            /// Calls SafeArchive.ReadEntryBounded, the single sanctioned way the readers
-            /// materialise an attacker-controlled zip entry.
-            /// </summary>
+            /// <summary>Calls SafeArchive.ReadEntryBounded, the sanctioned bounded entry read.</summary>
             public byte[] ReadEntryBounded(object entry, long hardCap, string what)
             {
                 return (byte[])InvokeArchive(handle, "ReadEntryBounded", entry, hardCap, what);
@@ -211,11 +178,7 @@ namespace ApkShellext2.Tests
                 return (long)GetInstanceProperty(entry, "CompressedLength");
             }
 
-            /// <summary>
-            /// The raw internal SafeArchive instance, for callers that must hand the archive to
-            /// another product type taking it as an object (IconRequest.Container): it is the
-            /// only instance implementing ApkQuickReader.IArchive, which stays internal.
-            /// </summary>
+            /// <summary>The raw internal SafeArchive, for product types that take it as an object.</summary>
             public object Internal
             {
                 get { return handle; }
@@ -233,10 +196,7 @@ namespace ApkShellext2.Tests
             return (long)InvokeSafeArchiveStatic("EntryByteLimit", compressedLength, hardCap);
         }
 
-        /// <summary>
-        /// Reads a SafeArchive const (MAX_ENTRIES, RATIO_LIMIT, …) so tests pin the limit
-        /// that ships rather than restating the number.
-        /// </summary>
+        /// <summary>Reads a SafeArchive constant so tests pin the shipped limit.</summary>
         public static long SafeArchiveConstant(string name)
         {
             FieldInfo field = SafeArchiveType.GetField(name, StaticAnyVisibility);
@@ -244,20 +204,14 @@ namespace ApkShellext2.Tests
             return Convert.ToInt64(field.GetRawConstantValue());
         }
 
-        // ------------------------------------------------------------------
         // bundletool table of contents (ApkQuickReader.TocPb)
-        // ------------------------------------------------------------------
 
         private static Type TocPbType
         {
             get { return RequireType("ApkQuickReader.TocPb"); }
         }
 
-        /// <summary>
-        /// Calls ApkQuickReader.TocPb.TryReadMinSdk(byte[], out int), the parser that decides
-        /// which minimum sdk an .apks reports. It is internal, and the fixture must see both
-        /// the answer and the out value; a guard exception escapes unwrapped.
-        /// </summary>
+        /// <summary>Calls internal TocPb.TryReadMinSdk; guard exceptions escape unwrapped.</summary>
         public static bool TryReadTocMinSdk(byte[] data, out int minSdk)
         {
             minSdk = 0;
@@ -285,13 +239,7 @@ namespace ApkShellext2.Tests
             return Convert.ToInt64(field.GetRawConstantValue());
         }
 
-        /// <summary>
-        /// Calls an SVG parser's public Parse(string) entry point (number list, unit,
-        /// unit list, transform list, path data). The converters also carry an internal
-        /// Parse(TextSlice) overload that the public one forwards to, so the method is
-        /// selected by its exact string parameter rather than by name alone
-        /// (GetMethod(name) would report an ambiguous match).
-        /// </summary>
+        /// <summary>Calls an SVG parser's public Parse(string), matched by exact parameter type.</summary>
         public static object ParseSvg(string typeName, string value)
         {
             Type type = RequireType(typeName);
@@ -328,7 +276,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>Reads a public instance property of a parsed SVG object (SvgUnit.Value, a segment's End, ...).</summary>
+        /// <summary>Reads a public instance property of a parsed SVG object.</summary>
         public static object ReadSvgProperty(object instance, string name)
         {
             PropertyInfo property = instance.GetType().GetProperty(name, BindingFlags.Instance | BindingFlags.Public);
@@ -339,7 +287,7 @@ namespace ApkShellext2.Tests
             return property.GetValue(instance, null);
         }
 
-        /// <summary>Calls a public parameterless string-returning method on a parsed SVG object (SvgTransform.WriteToString).</summary>
+        /// <summary>Calls a public parameterless string method on a parsed SVG object.</summary>
         public static string CallSvgMethod(object instance, string name)
         {
             MethodInfo method = instance.GetType().GetMethod(name, BindingFlags.Instance | BindingFlags.Public);
@@ -350,10 +298,7 @@ namespace ApkShellext2.Tests
             return (string)method.Invoke(instance, null);
         }
 
-        /// <summary>
-        /// Element count of a parsed SVG collection. SvgPathSegmentList implements only
-        /// IList&lt;SvgPathSegment&gt;, not the non-generic IList, so the tests cannot cast.
-        /// </summary>
+        /// <summary>Element count; SvgPathSegmentList is only generic IList, so no cast.</summary>
         public static int SvgCount(object list)
         {
             return (int)ReadSvgProperty(list, "Count");
@@ -397,10 +342,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Calls an instance method on a SafeArchive handle and lets the guard's own
-        /// exception escape unwrapped (reflection would hide it in TargetInvocationException).
-        /// </summary>
+        /// <summary>Invokes a SafeArchive method, rethrowing the guard's exception unwrapped.</summary>
         private static object InvokeArchive(object archive, string name, params object[] arguments)
         {
             MethodInfo method = archive.GetType().GetMethod(
@@ -420,15 +362,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        // ------------------------------------------------------------------
-        // Shared binary format parsers.
-        //
-        // AxmlParser and ArscParser are internal, and they are the only place where the
-        // resource-table caps and the icon lookup rules live. The fixtures under
-        // tests/ApkShellext2.Tests/fixtures are real byte ranges cut out of a real apk
-        // (fixtures/README.md lists the offsets and the patches applied to them); the
-        // tests drive the shipped parsers over those bytes.
-        // ------------------------------------------------------------------
+        // Shared binary format parsers: internal AxmlParser and ArscParser over real fixtures.
 
         private static Type AxmlParserType
         {
@@ -445,12 +379,7 @@ namespace ApkShellext2.Tests
             get { return RequireType("ApkQuickReader.ApkResource"); }
         }
 
-        /// <summary>
-        /// Creates the parser the way ApkReader.createImage does: the resource table may be
-        /// null (an .aab carries no resources.arsc, so referenced attributes stay numeric).
-        /// densityRequested/ignoreXmlDensity are fixed to the shipping icon defaults here so
-        /// a test asserts on the same config filter the shell uses.
-        /// </summary>
+        /// <summary>Creates the parser like ApkReader.createImage, with shipping icon defaults.</summary>
         public static object NewAxmlParser(byte[] table, bool resolveReferences)
         {
             ConstructorInfo ctor = AxmlParserType.GetConstructor(
@@ -482,7 +411,7 @@ namespace ApkShellext2.Tests
             return field.GetValue(axmlParser);
         }
 
-        /// <summary>QuickSearchCompressedXml(xml, xpath, attribute, preferLocale): the rendered attribute value.</summary>
+        /// <summary>QuickSearchCompressedXml: the rendered attribute value.</summary>
         public static string AxmlAttribute(object parser, byte[] xml, string xpath, string attribute)
         {
             return (string)InvokeInstance(parser, "QuickSearchCompressedXml", xml, xpath, attribute, false);
@@ -508,8 +437,7 @@ namespace ApkShellext2.Tests
             return (System.Xml.XmlDocument)InvokeInstance(parser, "ExtractCompressedXml", xml);
         }
 
-        /// <summary>ResolveIconValue(value, referenceId): the typed reference id wins, then the name
-        /// fallback; an "android:" reference is refused and a "res/" value is a zip path, not a name.</summary>
+        /// <summary>ResolveIconValue: id first, then name; "android:" refused, "res/" is a path.</summary>
         public static string AxmlResolveIconValue(object parser, string value, uint referenceId)
         {
             return (string)InvokeInstance(parser, "ResolveIconValue", value, referenceId);
@@ -540,7 +468,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>FindResourceId(typeName, entryName): name lookup across packages, smallest id wins.</summary>
+        /// <summary>FindResourceId: name lookup across packages, smallest id wins.</summary>
         public static uint ArscFindResourceId(object arsc, string typeName, string entryName)
         {
             return (uint)InvokeInstance(arsc, "FindResourceId", typeName, entryName);
@@ -559,8 +487,7 @@ namespace ApkShellext2.Tests
 
         public static string ResourceValue(object resource, int index)
         {
-            // ApkResource exposes "values" as a public *field*, not a property; List<object>
-            // exposes its indexer as "Item".
+            // ApkResource exposes "values" as a public field; List indexer is named "Item".
             FieldInfo valuesField = resource.GetType().GetField("values", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
             Assert.That(valuesField, Is.Not.Null, resource.GetType().Name + ".values was not found; update TestSupport/ProductApi.cs.");
             object values = valuesField.GetValue(resource);
@@ -569,7 +496,7 @@ namespace ApkShellext2.Tests
             return (string)item.GetValue(values, new object[] { index });
         }
 
-        /// <summary>Reads one of the parser caps (MaxResourceConfigSize, MaxResourcePackages, ...).</summary>
+        /// <summary>Reads one of the parser caps (MaxResourceConfigSize, ...).</summary>
         public static long ArscConstant(string name)
         {
             FieldInfo field = ArscParserType.GetField(name, StaticAnyVisibility);
@@ -723,10 +650,7 @@ namespace ApkShellext2.Tests
             return (string)describe.Invoke(null, new[] { Enum.Parse(pages, pageName) });
         }
 
-        /// <summary>
-        /// The catalog's pure insertion: returns the resulting text plus the caret
-        /// position, so tests can pin both without touching a control.
-        /// </summary>
+        /// <summary>Pure catalog insertion returning text and caret, no control needed.</summary>
         public static object RenameVariableInsert(string text, int selectionStart, int selectionLength, string token)
         {
             MethodInfo insert = RenameVariableCatalogType.GetMethod("Insert", StaticAnyVisibility);
@@ -758,11 +682,7 @@ namespace ApkShellext2.Tests
 
         // --- %variable% constants ReplaceVariables compares against (NonLocalizeResources.resx) ---
 
-        /// <summary>
-        /// The var* string constants of Properties.NonLocalizeResources, name to value.
-        /// CommandRename.ReplaceVariables compares a pattern token against these, so a
-        /// renamed constant is exactly the drift the catalog cross-check must catch.
-        /// </summary>
+        /// <summary>NonLocalizeResources var* constants, the tokens ReplaceVariables compares.</summary>
         public static IReadOnlyDictionary<string, string> NonLocalizeVariableConstants()
         {
             Type type = RequireType("ApkShellext2.Properties.NonLocalizeResources");

@@ -5,11 +5,7 @@ using System.Windows.Forms;
 using ApkShellext2.Properties;
 
 namespace ApkShellext2.Shell {
-    /// <summary>
-    /// Modeless progress window for a CSV export. It runs on the <see cref="StaUiHost"/> pump
-    /// thread so the export itself can continue on a background thread; closing the window or
-    /// pressing Cancel stops the export after the file that is being read.
-    /// </summary>
+    /// <summary>Modeless CSV export progress on the StaUiHost pump; closing cancels.</summary>
     internal sealed class CsvExportProgressForm : Form {
         private readonly CancellationTokenSource cancellation;
         private readonly Label status;

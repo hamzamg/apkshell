@@ -7,10 +7,7 @@ namespace ApkQuickReader
 {
     internal sealed partial class AxmlParser
     {
-        /// <summary>
-        /// Dump a binary XML document into a DOM. Throws with the byte offset of the
-        /// failure, which is the only hint a bug report will carry.
-        /// </summary>
+        /// <summary>Dumps binary XML into a DOM; throws with the failing byte offset.</summary>
         internal XmlDocument ExtractCompressedXml(byte[] bytes)
         {
             using (MemoryStream ms = new MemoryStream(bytes))
@@ -100,8 +97,7 @@ namespace ApkQuickReader
                 case DATA_TYPE.TYPE_STRING:
                     return QuickSearchStringPool(bytes, data);
                 case DATA_TYPE.TYPE_REFERENCE:
-                    // an aab carries no resources.arsc: a reference keeps the bare
-                    // number it was rendered as before the parsers were merged
+                    // An aab has no resources.arsc: a reference keeps its bare number.
                     if (!resolveReferences)
                         return data.ToString();
                     try

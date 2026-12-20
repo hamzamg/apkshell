@@ -4,18 +4,7 @@ using System.Text;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Assembles a binary plist ("bplist00") from raw object bodies.
-    ///
-    /// The point of hand-writing the bytes is that these tests pin the parser's own
-    /// limits: a malformed file cannot be produced through Plist.writeBinary, and
-    /// adding a plist-writing dependency to test a parser would be backwards. The
-    /// layout follows the reader in PlistCS\PlistCS\Src\Plist.cs: the 8-byte magic
-    /// header, the object table (object offsets are ABSOLUTE file positions), the
-    /// offset table, then the 32-byte trailer
-    /// (6 unused bytes, offset size, object reference size, object count BE64,
-    /// top object BE64, offset table offset BE64).
-    /// </summary>
+    /// <summary>Hand-assembles a bplist00 so tests can pin the parser's own limits.</summary>
     internal static class BinaryPlistBuilder
     {
         public static byte[] Build(IList<byte[]> objects, int topObject = 0, int objRefSize = 1)
@@ -67,8 +56,7 @@ namespace ApkShellext2.Tests
             return new byte[] { 0x10, value };
         }
 
-        /// <summary>An ASCII string object (literal, so the tests stay readable). Uses the
-        /// extended-length form (0x5F followed by an integer object) past 14 bytes.</summary>
+        /// <summary>ASCII string object; extended length form (0x5F) past 14 bytes.</summary>
         public static byte[] StringObject(string value)
         {
             if (value == null) throw new ArgumentNullException("value");
@@ -87,10 +75,7 @@ namespace ApkShellext2.Tests
             return bytes.ToArray();
         }
 
-        /// <summary>
-        /// A dictionary object. References arrive in key/value pairs; the binary
-        /// format stores all key references first, then all value references.
-        /// </summary>
+        /// <summary>Dictionary object: all key references first, then all values.</summary>
         public static byte[] DictionaryObject(params byte[] keyValueRefs)
         {
             if (keyValueRefs == null) throw new ArgumentNullException("keyValueRefs");
@@ -103,8 +88,7 @@ namespace ApkShellext2.Tests
             }
             else
             {
-                // The reader computes the reference offset as marker + 2 + one length byte,
-                // so the extended form must stay under 256 pairs.
+                // The reader takes marker + 2 + one length byte, so the extended form stays under 256 pairs
                 if (pairs > byte.MaxValue) throw new ArgumentOutOfRangeException("keyValueRefs", "the builder emits a one-byte extended count");
                 bytes.Add(0xDF);
                 bytes.AddRange(IntObject((byte)pairs));

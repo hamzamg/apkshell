@@ -6,16 +6,9 @@ using ApkQuickReader;
 using ApkShellext2.Properties;
 
 namespace ApkShellext2.Shell.Commands {
-    /// <summary>
-    /// Builds the context menu model for a selection. This is the single place that owns the
-    /// menu's texts, visibility rules, verbs and structure; both UI layers render what it
-    /// returns and neither re-implements any of these decisions.
-    /// </summary>
+    /// <summary>Builds the context menu model; the single owner of texts, rules and verbs.</summary>
     public static class CommandCatalog {
-        /// <summary>
-        /// Describes the menu for the selected paths. The current UI culture is applied first,
-        /// so the returned texts match the user's language preference.
-        /// </summary>
+        /// <summary>Describes the menu for the selected paths in the user's UI culture.</summary>
         public static CommandModel Build(IEnumerable<string> selectedPaths) {
             if (selectedPaths == null) throw new ArgumentNullException("selectedPaths");
 
@@ -52,10 +45,7 @@ namespace ApkShellext2.Shell.Commands {
                     });
                 }
             } else {
-                // A multi-file selection can hold hundreds of packages and the shell waits for
-                // this method before it can draw the menu, so the values are not read here. The
-                // selected types decide which items are offered; the command reads the files
-                // once the user picks one, which keeps the menu instant and the text exact.
+                // Values are not read here so the menu stays instant; the command reads files after a pick.
                 copyValues = PackageClipboardText.JoinPaths(paths, canExport);
             }
 
@@ -80,8 +70,7 @@ namespace ApkShellext2.Shell.Commands {
             var copy = CopySubmenu(copyValues);
             if (copy != null) children.Add(copy);
 
-            // Extract information: CSV export for every readable package, the XML entries for
-            // Android packages. The parent appears only when it has at least one child.
+            // Extract information: CSV for readable packages, XML for Android; parent only with children.
             var extractChildren = new List<CommandItem>();
             if (canExport) {
                 extractChildren.Add(Leaf(Resources.menuExportCsv, CommandAction.Export));
@@ -157,12 +146,7 @@ namespace ApkShellext2.Shell.Commands {
             return new CommandModel(root, paths);
         }
 
-        /// <summary>
-        /// The label of the whole menu. The classic handler draws it as the submenu title and the
-        /// modern verb returns it from IExplorerCommand.GetTitle, so both menus read the same
-        /// resource and the same optional new-version suffix. The language setting is applied here
-        /// because GetTitle reaches this method without building the menu first.
-        /// </summary>
+        /// <summary>The menu label, shared by the classic submenu and IExplorerCommand.GetTitle.</summary>
         internal static string RootTitle() {
             Utility.Localize();
 
@@ -172,11 +156,7 @@ namespace ApkShellext2.Shell.Commands {
             return Resources.menuMain + newVerAvai;
         }
 
-        /// <summary>
-        /// True when at least one of the selected paths is a package the extension handles. This
-        /// is what decides whether the menu is offered at all, so the rule lives with the menu
-        /// model instead of in a shell adapter.
-        /// </summary>
+        /// <summary>True when any selected path is a package the extension handles.</summary>
         internal static bool IsSupportedSelection(IEnumerable<string> selectedPaths) {
             if (selectedPaths == null) return false;
             foreach (string path in selectedPaths) {
@@ -185,11 +165,7 @@ namespace ApkShellext2.Shell.Commands {
             return false;
         }
 
-        /// <summary>
-        /// The copy submenu. It exists only when at least one value is available for the whole
-        /// selection, and every item is offered only when the selection can fill it, so an
-        /// unsupported or unreadable selection still gets the path it was selected by.
-        /// </summary>
+        /// <summary>The copy submenu, present when any value is available for the selection.</summary>
         private static CommandItem CopySubmenu(PackageClipboardTextSet values) {
             var items = new List<CommandItem>();
             foreach (PackageClipboardText.Field field in PackageClipboardText.Fields) {

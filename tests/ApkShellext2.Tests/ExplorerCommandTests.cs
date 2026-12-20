@@ -12,12 +12,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The modern command served through <c>IExplorerCommand</c>: what it reports for a selection,
-    /// what it enumerates, and what an invocation does. The wording and the visibility rules come
-    /// from <see cref="CommandCatalog"/>, so these tests compare against the same model the classic
-    /// context menu renders instead of restating the text.
-    /// </summary>
+    /// <summary>The IExplorerCommand modern command, checked against CommandCatalog.</summary>
     [TestFixture]
     [NonParallelizable]
     internal sealed class ExplorerCommandTests
@@ -36,8 +31,7 @@ namespace ApkShellext2.Tests
         private const uint FlagsHasSubCommands = 1;
         private const uint FlagsIsSeparator = 8;
 
-        /// <summary>Two paths are enough to stay away from the file system: a single selection
-        /// makes the menu model open the package to name the rename target.</summary>
+        /// <summary>Two paths avoid the file system; one would open the package.</summary>
         private static readonly string[] TwoPaths = { @"C:\fake\first.apk", @"C:\fake\second.apk" };
 
         private static readonly Type ErrorLogType = ProductApi.Assembly.GetType("ApkShellext2.Diagnostics.ErrorLog", true);
@@ -87,8 +81,7 @@ namespace ApkShellext2.Tests
             Thread.CurrentThread.CurrentUICulture = originalUICulture;
         }
 
-        /// <summary>Makes the thread culture look like the host the shell extension runs on,
-        /// while the language setting stays under the test's control.</summary>
+        /// <summary>Uses the host culture while the language setting stays test-controlled.</summary>
         private static void UseHostCulture(string name)
         {
             CultureInfo culture = new CultureInfo(name);
@@ -122,7 +115,7 @@ namespace ApkShellext2.Tests
                 .Set("ShowMSStore", "True");
         }
 
-        // ---- title, state and flags -------------------------------------------------------
+        // Title, state and flags
 
         [Test]
         public void TheTitleIsTheSameTextTheClassicMenuShows()
@@ -240,7 +233,7 @@ namespace ApkShellext2.Tests
                         "activation of the root only opens the submenu");
         }
 
-        // ---- enumeration -----------------------------------------------------------------
+        // Enumeration
 
         [Test]
         public void TheEnumeratorYieldsTheTopLevelMenuItemsInOrder()
@@ -341,8 +334,7 @@ namespace ApkShellext2.Tests
                         Marshal.FreeCoTaskMem(buffer);
                     }
 
-                    //  The original is now three items in; a clone made before that would not be a
-                    //  clone. What a clone must guarantee is that moving one does not move the other.
+                    // A clone must not move when the original moves.
                     Assert.That(ReadTitles(clone, 1)[0], Is.EqualTo(model.Root.Children[1].Text));
                 } finally {
                     Marshal.Release(clone);
@@ -373,7 +365,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        // ---- items -----------------------------------------------------------------------
+        // Items
 
         [Test]
         public void ItemTitlesComeFromTheMenuModel()
@@ -497,13 +489,10 @@ namespace ApkShellext2.Tests
         {
             using (Chinese()) {
                 CommandModel model = CommandCatalog.Build(TwoPaths);
-                //  The extraction action opens the package before it guards anything, so a path that
-                //  does not exist makes the call throw where no other action would: exactly the case
-                //  the item has to absorb instead of letting it cross the COM boundary.
+                // A missing path makes extraction throw; the item must absorb it before the COM boundary.
                 CommandItem manifest = model.Items.First(item => item.Action == CommandAction.DumpManifest);
                 Func<string> previousFolder = CommandActions.FolderHandler;
-                //  The extraction action starts with the folder picker; a picker that throws stands
-                //  for any failure and must be absorbed instead of crossing the COM boundary.
+                // A throwing folder picker must be absorbed instead of crossing the COM boundary.
                 CommandActions.FolderHandler = () => throw new InvalidOperationException("the folder picker failed");
                 try {
                     Assert.That(NewItem(model, manifest).Invoke(IntPtr.Zero, IntPtr.Zero), Is.EqualTo(E_FAIL),
@@ -518,7 +507,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        // ---- the selection reader ---------------------------------------------------------
+        // The selection reader
 
         [Test]
         public void TheSelectionReaderReadsARealShellItemArray()
@@ -563,7 +552,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        // ---- helpers -----------------------------------------------------------------------
+        // Helpers
 
         private static uint StateOf(params string[] paths)
         {
@@ -618,10 +607,7 @@ namespace ApkShellext2.Tests
             return (IEnumExplorerCommandNative)ctor.Invoke(new object[] { model, model.Root.Children });
         }
 
-        /// <summary>
-        /// A model item with the disabled state an unreadable selection produces, made without a
-        /// file system: the state mapping is what is under test, not the rename target scan.
-        /// </summary>
+        /// <summary>A disabled model item made without touching the file system.</summary>
         private static CommandItem DisabledItemFor(CommandModel model)
         {
             Type itemType = typeof(CommandItem);

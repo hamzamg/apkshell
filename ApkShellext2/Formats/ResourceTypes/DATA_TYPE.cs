@@ -15,9 +15,7 @@ using WebPWrapper;
 
 namespace ApkQuickReader
 {
-    /// <summary>
-    /// from ResourceTypes.h
-    /// </summary>
+    /// <summary>Value data types, from ResourceTypes.h.</summary>
     public enum DATA_TYPE : byte
     {
         // Contains no data.
@@ -26,11 +24,9 @@ namespace ApkQuickReader
         TYPE_ATTRIBUTE = 0x02,
         // The 'data' holds a single-precision floating point number.
         TYPE_FLOAT = 0x04,
-        // The 'data' holds a complex number encoding a dimension value,
-        // such as "100in".
+        // The 'data' holds a complex number encoding a dimension value, such as "100in".
         TYPE_DIMENSION = 0x05,
-        // The 'data' holds a complex number encoding a fraction of a
-        // container.
+        // The 'data' holds a complex number encoding a fraction of a container.
         TYPE_FRACTION = 0x06,
         // The 'data' is a raw integer value of the form n..n.
         TYPE_INT_DEC = 0x10,

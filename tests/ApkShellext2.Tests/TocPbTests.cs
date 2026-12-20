@@ -9,14 +9,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Pins both layers of the bundletool minimum-sdk support: the tolerant toc.pb walker
-    /// (ApkQuickReader.TocPb) and the bundle reader that prefers the table of contents
-    /// over the split's raised manifest value (bundletool writes 21 into every split).
-    /// The wire bytes are built here so each broken link in the chain - an absent field, a
-    /// wrong wire type, a truncated varint, a length past the end, deeper nesting, a field
-    /// flood - is driven against the shipping parser.
-    /// </summary>
+    /// <summary>Pins the toc.pb walker and the bundle reader preferring it.</summary>
     [TestFixture]
     public class TocPbTests
     {

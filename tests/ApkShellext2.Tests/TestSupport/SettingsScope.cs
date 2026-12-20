@@ -4,10 +4,7 @@ using Microsoft.Win32;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// Saves the HKCU\Software\ApkShellext2 values a test touches and puts them back on Dispose,
-    /// so a run never leaves the machine's language or store preferences changed.
-    /// </summary>
+    /// <summary>Saves the HKCU settings a test touches and restores them on Dispose.</summary>
     internal sealed class SettingsScope : IDisposable
     {
         private const string KeyPath = @"Software\ApkShellext2";

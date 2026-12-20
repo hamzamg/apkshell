@@ -9,11 +9,7 @@ using WebPWrapper;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// A split bundle (apks/apkm/xapk) ships a root-level icon.png next to the split
-    /// apks. It is the cheap high-quality path the bundle reader prefers; the largest
-    /// root variant wins. Nested icons belong to the base apk reader.
-    /// </summary>
+    /// <summary>Root icon.png of a split bundle; largest variant wins, nested icons excluded.</summary>
     public sealed class BundleRootIconSource : IIconSource
     {
         public bool TryGetIcon(IconRequest request, out Bitmap icon)
@@ -71,8 +67,7 @@ namespace ApkShellext2
             return icon != null;
         }
 
-        // an entry that declares no usable size (the 0xFFFFFFFF sentinel without a zip64
-        // record) scores 0 instead of four gigabytes - same rule the bundle reader uses
+        // No usable size (0xFFFFFFFF without zip64) scores 0 instead of 4 GB, as the bundle reader does.
         private static long SizeOf(IArchive archive, IArchiveEntry entry)
         {
             long declared = archive.DeclaredLength(entry);

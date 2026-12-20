@@ -9,11 +9,7 @@ using WebPWrapper;
 
 namespace ApkShellext2
 {
-    /// <summary>
-    /// ⑤ An Appx / Appxbundle logo: the manifest declares a base logo path and the
-    /// package ships scale-qualified variants (logo.scale-100.png, ...). An exact match
-    /// wins, otherwise the biggest declared scale does.
-    /// </summary>
+    /// <summary>Appx logo source: exact scale match wins, else the biggest declared scale.</summary>
     public sealed class AppxManifestLogoIconSource : IIconSource
     {
         public bool TryGetIcon(IconRequest request, out Bitmap icon)
@@ -40,8 +36,7 @@ namespace ApkShellext2
             iconPath = logo.FullName;
             string extension = iconPath.Substring(iconPath.LastIndexOf('.') + 1);
 
-            // buffer fully: a Bitmap over the live zip stream decodes lazily and turns
-            // blank once the reader/stream is disposed (the shell draws later)
+            // Buffer fully: a Bitmap over the live zip stream turns blank once it is disposed.
             byte[] imageBytes = archive.ReadEntryBounded(logo, SafeArchive.MAX_ICON, "logo " + iconPath);
             if (string.Equals(extension, "png", StringComparison.OrdinalIgnoreCase))
             {

@@ -7,18 +7,9 @@ using ApkShellext2.Properties;
 using ApkShellext2.Shell.Commands;
 
 namespace ApkShellext2 {
-    /// <summary>
-    /// The tooltip text the info tip handler shows.
-    ///
-    /// The text is whatever the localised ToolTipPattern setting expands to for the package; a
-    /// package that cannot be read still produces text (the "read failed" resource) because the
-    /// shell draws the tooltip either way and an empty string looks like a broken handler.
-    /// </summary>
+    /// <summary>Tooltip text; unreadable packages still get the "read failed" text.</summary>
     internal static class InfoTipRenderer {
-        /// <summary>
-        /// Returns the tooltip for the package at <paramref name="path"/>.
-        /// <paramref name="module"/> names the handler in the failure log.
-        /// </summary>
+        /// <summary>Returns the tooltip for the package at <paramref name="path"/>.</summary>
         internal static string Render(string path, string module) {
             try {
                 Utility.Localize();
@@ -31,8 +22,7 @@ namespace ApkShellext2 {
                         bool allTokenEmpty;
                         string expanded = CommandRename.ReplaceVariables(line, reader, out sawToken, out allTokenEmpty);
                         sawAnyToken |= sawToken;
-                        // a line that only carried facts this package does not have is omitted,
-                        // so "Size: " does not appear without a size
+                        // Omit a line whose tokens are all empty, so "Size: " never stands alone.
                         if (sawToken && allTokenEmpty) {
                             continue;
                         }

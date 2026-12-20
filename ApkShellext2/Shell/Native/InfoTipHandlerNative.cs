@@ -5,13 +5,7 @@ using ApkShellext2.Interop;
 using ApkShellext2.Registration;
 
 namespace ApkShellext2.Shell.Native {
-    /// <summary>
-    /// The info-tip handler: IQueryInfo returns the tooltip and IPersistFile carries the item path.
-    ///
-    /// There is one tip per package, so the QITIPF flags (single line, use name, use shortcut
-    /// target) do not change the text - the pattern in the settings decides it. A tip is allocated
-    /// with CoTaskMemAlloc by the marshaler because the shell frees it with CoTaskMemFree.
-    /// </summary>
+    /// <summary>Info-tip handler: IQueryInfo returns the tip, IPersistFile the path.</summary>
     [ComVisible(true)]
     [Guid("946435A5-FE96-416D-99DB-E94EE9FB46C8")]
     [ProgId(ShellGuids.InfoTipProgId)]
@@ -40,10 +34,7 @@ namespace ApkShellext2.Shell.Native {
             return HResult.S_OK;
         }
 
-        /// <summary>
-        /// regasm runs this once for every class it registers. The batch entry point writes every
-        /// handler in the assembly, so one run registers the whole product, not just this class.
-        /// </summary>
+        /// <summary>regasm calls this per class; one run registers the whole product.</summary>
         [ComRegisterFunction]
         public static void Register(Type serverType) {
             ShellRegistrar.RegisterFromComRegistration(serverType);

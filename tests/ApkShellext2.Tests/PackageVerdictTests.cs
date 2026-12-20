@@ -5,13 +5,7 @@ using NUnit.Framework;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// The completeness hint a package carries: the rules themselves, the reader that
-    /// collects the structural evidence, and the containers that only forward it. The
-    /// healthy cases use the real Spectroid bytes; every hostile case is a synthetic
-    /// archive built with ZipBuilder/AxmlBuilder, so the tests never depend on a local
-    /// package directory.
-    /// </summary>
+    /// <summary>Verdict rules, evidence collection and forwarding, on synthetic archives.</summary>
     [TestFixture]
     public class PackageVerdictTests
     {
@@ -226,8 +220,7 @@ namespace ApkShellext2.Tests
         [TestCase(typeof(AppxBundleReader))]
         public void OnlyTheApkReadersGradeTheirInput(Type container)
         {
-            // Aab/Ipa/Appx/Appxbundle have no apk manifest, so they must inherit the neutral
-            // verdict instead of pretending to grade something they cannot see.
+            // Aab/Ipa/Appx/Appxbundle have no apk manifest, so they inherit the neutral verdict.
             Assert.That(container.GetProperty("Verdict").DeclaringType, Is.EqualTo(typeof(AppPackageReader)), container.Name);
             Assert.That(container.GetProperty("VerdictEvidence").DeclaringType, Is.EqualTo(typeof(AppPackageReader)), container.Name);
         }

@@ -9,10 +9,7 @@ using Microsoft.Win32;
 
 namespace ApkShellext2.Tests
 {
-    /// <summary>
-    /// A CF_HDROP data object carrying the selected files, which is the only format the
-    /// context menu handler reads from IShellExtInit.
-    /// </summary>
+    /// <summary>A CF_HDROP data object carrying the selected files.</summary>
     [ComVisible(true)]
     public sealed class FileDropDataObject : IDataObject
     {
@@ -81,7 +78,7 @@ namespace ApkShellext2.Tests
             throw new NotSupportedException();
         }
 
-        /// <summary>Builds the DROPFILES block: 20 byte header, fWide, then a double terminated list.</summary>
+        /// <summary>Builds DROPFILES: 20 byte header, fWide, then a double terminated list.</summary>
         public static IntPtr CreateDropFiles(string[] files)
         {
             byte[] list = Encoding.Unicode.GetBytes(string.Join("\0", files) + "\0\0");
@@ -118,10 +115,7 @@ namespace ApkShellext2.Tests
         private static extern bool GlobalUnlock(IntPtr memory);
     }
 
-    /// <summary>
-    /// Reads a popup menu back as text lines, and renders the same lines from the command
-    /// model, so the native menu can be compared item by item against the model.
-    /// </summary>
+    /// <summary>Reads a popup menu as text lines to compare against the command model.</summary>
     internal static class MenuTable
     {
         internal const uint MiimState = 0x00000001;
@@ -188,10 +182,7 @@ namespace ApkShellext2.Tests
             }
         }
 
-        /// <summary>
-        /// Renders the menu the model describes. Separators carry no id and the menu manager
-        /// reports them disabled, which is why their state is pinned to 0x3 here.
-        /// </summary>
+        /// <summary>Renders the model's menu; separators are pinned to state 0x3.</summary>
         public static string[] Expected(CommandModel model, int idCmdFirst)
         {
             List<string> lines = new List<string>();
