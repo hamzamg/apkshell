@@ -297,11 +297,4 @@ namespace ApkShellext2 {
             return "\"" + value.Replace("\"", "\"\"") + "\"";
         }
     }
-
-    /// <summary>What one export produced: rows written, rows that are not <c>ok</c>, and whether the user cancelled.</summary>
-    public sealed class PackageCsvResult {
-        public int Rows { get; internal set; }
-        public int Errors { get; internal set; }
-        public bool Cancelled { get; internal set; }
-    }
 }
