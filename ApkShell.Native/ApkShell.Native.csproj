@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\eng\Modern.props" />
+
+  <!-- The Explorer handlers as a NativeAOT DLL: no CLR is loaded into the host (ADR-004). -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>ApkShell.Native</AssemblyName>
+    <RootNamespace>ApkShell.Native</RootNamespace>
+    <Nullable>disable</Nullable>
+    <PublishAot>true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NativeLib>Shared</NativeLib>
+    <OptimizationPreference>Size</OptimizationPreference>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <!-- No network in the DLL (plan rule 2): lets the trimmer drop XmlUrlResolver downloads. -->
+    <XmlResolverIsNetworkingEnabledByDefault>false</XmlResolverIsNetworkingEnabledByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <!-- The maintainer's render pipelines, shared with the net48 handlers. -->
+    <Compile Include="..\ApkShell\Shell\IconRenderer.cs" Link="Inherited\IconRenderer.cs" />
+    <Compile Include="..\ApkShell\Shell\ThumbnailRenderer.cs" Link="Inherited\ThumbnailRenderer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ApkShell.Core\ApkShell.Core.csproj" />
+  </ItemGroup>
+</Project>

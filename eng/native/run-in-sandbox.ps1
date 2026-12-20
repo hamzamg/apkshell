@@ -1,26 +1,26 @@
 # Runs inside Windows Sandbox: register, check through the shell, unregister, check, register again.
 $ErrorActionPreference = 'Stop'
 $staged = Split-Path $PSScriptRoot
-$work = 'C:\ApkShellext2'
+$work = 'C:\ApkShell'
 function Invoke-ShellCheck([string[]] $Files) { & $harness --shell @Files }
 
-$log = Join-Path ([Environment]::GetFolderPath('Desktop')) 'ApkShellext2-result.txt'
+$log = Join-Path ([Environment]::GetFolderPath('Desktop')) 'ApkShell-result.txt'
 Start-Transcript $log | Out-Null
 try {
     if ($env:USERNAME -ne 'WDAGUtilityAccount') { throw 'This script is for Windows Sandbox only.' }
     Copy-Item $staged $work -Recurse -Force
-    New-Item 'HKCU:\Software\ApkShellext2' -Force | Set-ItemProperty -Name EnableThumbnail -Value 'True'
-    $harness = "$work\harness\ApkShellext2.Native.Harness.exe"
+    New-Item 'HKCU:\Software\ApkShell' -Force | Set-ItemProperty -Name EnableThumbnail -Value 'True'
+    $harness = "$work\harness\ApkShell.Native.Harness.exe"
     $samples = @(Get-ChildItem "$work\samples" -File | Where-Object Extension -ne '.py' | ForEach-Object FullName)
 
     $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
     "elevated: $(([Security.Principal.WindowsPrincipal]$identity).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) uac: $((Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System).EnableLUA)"
     '--- direct COM harness'
-    & $harness "$work\bin\ApkShellext2.Native.dll" 200 @samples
+    & $harness "$work\bin\ApkShell.Native.dll" 200 @samples
     '--- shell before registration'
     $before = Invoke-ShellCheck $samples
     $before
-    & "$work\scripts\register.ps1" -DllPath "$work\bin\ApkShellext2.Native.dll"
+    & "$work\scripts\register.ps1" -DllPath "$work\bin\ApkShell.Native.dll"
     Start-Sleep -Seconds 2
     '--- shell after registration'
     $after = Invoke-ShellCheck $samples
@@ -46,7 +46,7 @@ try {
     # Elevated processes ignore per-user COM classes, so repeat the check with a machine-wide registration.
     '--- shell after machine-wide registration'
     $env:APKSHELLEXT_TEST_ROOT = 'HKLM:\Software\Classes'
-    & "$work\scripts\register.ps1" -DllPath "$work\bin\ApkShellext2.Native.dll"
+    & "$work\scripts\register.ps1" -DllPath "$work\bin\ApkShell.Native.dll"
     Start-Sleep -Seconds 2
     $machine = Invoke-ShellCheck $samples
     $machine
@@ -59,18 +59,18 @@ try {
 
     # The MSIX path: the package declares thumbnail, preview and the Windows 11 menu.
     $package = $true
-    $msix = "$staged\package\ApkShellext2.msix"
+    $msix = "$staged\package\ApkShell.msix"
     if (Test-Path $msix) {
         '--- package install'
         $appModel = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock'
         New-Item $appModel -Force | Out-Null
         New-ItemProperty $appModel -Name AllowDevelopmentWithoutDevLicense -Value 1 -PropertyType DWord -Force | Out-Null
-        $layout = 'C:\ApkShellext2Package'
+        $layout = 'C:\ApkShellPackage'
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         [IO.Compression.ZipFile]::ExtractToDirectory($msix, $layout)
         Remove-Item "$layout\AppxBlockMap.xml", "$layout\[[]Content_Types[]].xml", "$layout\AppxSignature.p7x" -Force -ErrorAction SilentlyContinue
         Add-AppxPackage -Register "$layout\AppxManifest.xml"
-        $installed = Get-AppxPackage -Name ApkShellext2
+        $installed = Get-AppxPackage -Name ApkShell
         "installed: $($installed.PackageFullName)"
         [xml]$manifest = Get-Content "$layout\AppxManifest.xml" -Raw
         $verbs = @($manifest.GetElementsByTagName('desktop5:Verb')).Count
@@ -83,7 +83,7 @@ try {
         $genericThumb = ($before | Select-String 'png-icon.apk' | ForEach-Object Line)
         $packageThumb = $apkThumb -and $apkThumb -ne $genericThumb -and $apkThumb -notmatch 'thumbnail=hr='
         "package thumbnail for .apk differs from generic: $packageThumb"
-        Get-AppxPackage -Name ApkShellext2 | Remove-AppxPackage
+        Get-AppxPackage -Name ApkShell | Remove-AppxPackage
         Start-Sleep -Seconds 3
         '--- shell after package removal'
         $gone = Invoke-ShellCheck $samples
@@ -103,6 +103,6 @@ try {
     "ERROR: $_"
 } finally {
     Stop-Transcript | Out-Null
-    $results = Join-Path ([Environment]::GetFolderPath('Desktop')) 'ApkShellext2-results'
+    $results = Join-Path ([Environment]::GetFolderPath('Desktop')) 'ApkShell-results'
     if (Test-Path $results) { Copy-Item $log $results -Force }
 }

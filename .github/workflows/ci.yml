@@ -31,15 +31,15 @@ jobs:
       - name: Build the solution
         shell: pwsh
         run: |
-          dotnet build ApkShellext2.sln -c Release -p:Platform=x64 -p:SignAssembly=false -nologo -v:m
+          dotnet build ApkShell.sln -c Release -p:Platform=x64 -p:SignAssembly=false -nologo -v:m
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Test Core and CLI
         shell: pwsh
         run: |
-          dotnet test tests\ApkShellext2.Core.Tests -c Release -nologo
+          dotnet test tests\ApkShell.Core.Tests -c Release -nologo
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          dotnet test tests\ApkShellext2.Cli.Tests -c Release -nologo
+          dotnet test tests\ApkShell.Cli.Tests -c Release -nologo
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build the MSIX package
@@ -87,25 +87,25 @@ jobs:
       - name: Restore strong-name key (optional secret)
         shell: pwsh
         env:
-          SNK_B64: ${{ secrets.APKSHELLEXT2_SNK_B64 }}
+          SNK_B64: ${{ secrets.APKSHELL_SNK_B64 }}
         run: |
           if ([string]::IsNullOrWhiteSpace($env:SNK_B64)) {
             "SIGNING=off" | Out-File -FilePath $env:GITHUB_ENV -Append
             "signing skipped: no secret" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
             Write-Host 'signing skipped: no secret'
           } else {
-            $keyPath = Join-Path $env:GITHUB_WORKSPACE 'ApkShellext2\apkshellext2_hy.snk'
+            $keyPath = Join-Path $env:GITHUB_WORKSPACE 'ApkShell\apkshell_hy.snk'
             [System.IO.File]::WriteAllBytes($keyPath, [System.Convert]::FromBase64String($env:SNK_B64))
             "SIGNING=on" | Out-File -FilePath $env:GITHUB_ENV -Append
-            "signing enabled from secrets.APKSHELLEXT2_SNK_B64" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
-            Write-Host 'signing enabled: snk restored from secrets.APKSHELLEXT2_SNK_B64'
+            "signing enabled from secrets.APKSHELL_SNK_B64" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            Write-Host 'signing enabled: snk restored from secrets.APKSHELL_SNK_B64'
           }
 
       - name: Build Release (warnings as errors)
         shell: pwsh
         run: |
           $signAssembly = if ($env:SIGNING -eq 'on') { 'true' } else { 'false' }
-          dotnet build ApkShellext2\ApkShellext2.csproj -c Release --nologo -warnaserror "-p:SignAssembly=$signAssembly"
+          dotnet build ApkShell\ApkShell.csproj -c Release --nologo -warnaserror "-p:SignAssembly=$signAssembly"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check publish layout
@@ -130,14 +130,14 @@ jobs:
         shell: pwsh
         run: |
           $signAssembly = if ($env:SIGNING -eq 'on') { 'true' } else { 'false' }
-          dotnet test tests\ApkShellext2.Tests\ApkShellext2.Tests.csproj -c Release --nologo "-p:SignAssembly=$signAssembly"
+          dotnet test tests\ApkShell.Tests\ApkShell.Tests.csproj -c Release --nologo "-p:SignAssembly=$signAssembly"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload build output
         uses: actions/upload-artifact@v7
         with:
-          name: apkshellext2-dotnet
-          path: ApkShellext2\bin\Release
+          name: apkshell-dotnet
+          path: ApkShell\bin\Release
           if-no-files-found: error
 
   vs-build:
@@ -180,32 +180,32 @@ jobs:
       - name: Restore strong-name key (optional secret)
         shell: pwsh
         env:
-          SNK_B64: ${{ secrets.APKSHELLEXT2_SNK_B64 }}
+          SNK_B64: ${{ secrets.APKSHELL_SNK_B64 }}
         run: |
           if ([string]::IsNullOrWhiteSpace($env:SNK_B64)) {
             "SIGNING=off" | Out-File -FilePath $env:GITHUB_ENV -Append
             "signing skipped: no secret" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
             Write-Host 'signing skipped: no secret'
           } else {
-            $keyPath = Join-Path $env:GITHUB_WORKSPACE 'ApkShellext2\apkshellext2_hy.snk'
+            $keyPath = Join-Path $env:GITHUB_WORKSPACE 'ApkShell\apkshell_hy.snk'
             [System.IO.File]::WriteAllBytes($keyPath, [System.Convert]::FromBase64String($env:SNK_B64))
             "SIGNING=on" | Out-File -FilePath $env:GITHUB_ENV -Append
-            "signing enabled from secrets.APKSHELLEXT2_SNK_B64" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
-            Write-Host 'signing enabled: snk restored from secrets.APKSHELLEXT2_SNK_B64'
+            "signing enabled from secrets.APKSHELL_SNK_B64" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            Write-Host 'signing enabled: snk restored from secrets.APKSHELL_SNK_B64'
           }
 
       - name: Restore
         shell: pwsh
         run: |
           $signAssembly = if ($env:SIGNING -eq 'on') { 'true' } else { 'false' }
-          msbuild ApkShellext2\ApkShellext2.csproj -t:restore -p:Configuration=Release -nologo -v:m "-p:SignAssembly=$signAssembly"
+          msbuild ApkShell\ApkShell.csproj -t:restore -p:Configuration=Release -nologo -v:m "-p:SignAssembly=$signAssembly"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build Release (warnings as errors)
         shell: pwsh
         run: |
           $signAssembly = if ($env:SIGNING -eq 'on') { 'true' } else { 'false' }
-          msbuild ApkShellext2\ApkShellext2.csproj -p:Configuration=Release -nologo -v:m -warnaserror "-p:SignAssembly=$signAssembly"
+          msbuild ApkShell\ApkShell.csproj -p:Configuration=Release -nologo -v:m -warnaserror "-p:SignAssembly=$signAssembly"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check publish layout
@@ -232,13 +232,13 @@ jobs:
       - name: Upload build output
         uses: actions/upload-artifact@v7
         with:
-          name: apkshellext2-vs
-          path: ApkShellext2\bin\Release
+          name: apkshell-vs
+          path: ApkShell\bin\Release
           if-no-files-found: error
 
       - name: Upload 7z package
         uses: actions/upload-artifact@v7
         with:
-          name: apkshellext2-vs-7z
-          path: ApkShellext2\bin\Release\ApkShellext2-*.7z
+          name: apkshell-vs-7z
+          path: ApkShell\bin\Release\ApkShell-*.7z
           if-no-files-found: error

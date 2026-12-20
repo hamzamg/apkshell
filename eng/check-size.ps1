@@ -11,7 +11,7 @@
 # The budgets in the param block sit above that point and are only used to label a line
 # OVER, never to fail.
 param(
-    [string]$OutputDir = 'ApkShellext2\bin\Release',
+    [string]$OutputDir = 'ApkShell\bin\Release',
 
     # Reference budgets, overridable so a report can be rendered against a tighter number
     # without editing the script.
@@ -31,7 +31,7 @@ $packageName = Get-ApkShellextPackageName -VersionFile (Join-Path $PSScriptRoot 
 # the 19 satellite resource assemblies, so the number does not move when the
 # developer leaves extra files (pdb, logs, stale stdout) in bin\Release.
 $manifest = @(
-    'ApkShellext2.dll', 'install.bat', 'install_user.bat', 'uninstall.bat',
+    'ApkShell.dll', 'install.bat', 'install_user.bat', 'uninstall.bat',
     'uninstall_user.bat', 'restart_explorer.bat', 'update.bat', 'libwebp_x86.dll', 'libwebp_x64.dll'
 )
 $langs = @(
@@ -42,7 +42,7 @@ $langs = @(
 $treeFiles = @(
     $manifest | ForEach-Object { Join-Path $OutputDir $_ }
 ) + @(
-    $langs | ForEach-Object { Join-Path $OutputDir "$_\ApkShellext2.resources.dll" }
+    $langs | ForEach-Object { Join-Path $OutputDir "$_\ApkShell.resources.dll" }
 )
 
 # A missing file is still an error: that means the build or the layout check never ran,
@@ -58,12 +58,12 @@ if (-not (Test-Path $packagePath)) {
     throw "missing package: $packagePath"
 }
 
-$dllBytes = (Get-Item (Join-Path $OutputDir 'ApkShellext2.dll')).Length
+$dllBytes = (Get-Item (Join-Path $OutputDir 'ApkShell.dll')).Length
 $packageBytes = (Get-Item $packagePath).Length
 $treeBytes = ($treeFiles | ForEach-Object { (Get-Item $_).Length } | Measure-Object -Sum).Sum
 
 $rows = @(
-    @{ Name = 'ApkShellext2.dll'; Bytes = $dllBytes;     Max = $MaxDllBytes },
+    @{ Name = 'ApkShell.dll'; Bytes = $dllBytes;     Max = $MaxDllBytes },
     @{ Name = $packageName;    Bytes = $packageBytes; Max = $MaxPackageBytes },
     @{ Name = "deployment tree ($($treeFiles.Count) files)"; Bytes = $treeBytes; Max = $MaxTreeBytes }
 )

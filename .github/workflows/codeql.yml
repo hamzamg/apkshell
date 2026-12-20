@@ -72,7 +72,7 @@ jobs:
       - name: Build Release for extraction
         shell: pwsh
         run: |
-          dotnet build ApkShellext2\ApkShellext2.csproj -c Release --nologo -warnaserror "-p:SignAssembly=false"
+          dotnet build ApkShell\ApkShell.csproj -c Release --nologo -warnaserror "-p:SignAssembly=false"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Perform CodeQL analysis

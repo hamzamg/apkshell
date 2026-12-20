@@ -1,0 +1,99 @@
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Windows.Storage;
+using Windows.Storage.Pickers;
+
+namespace ApkShell.App.Views;
+
+// Edits the settings the shell DLL reads; the DLL picks them up on its next call.
+public sealed partial class SettingsPage : Page {
+    private static readonly string[] Masks = ["None", "Circle", "RoundedSquare", "Squircle"];
+    private static readonly (string Key, bool Default)[] Toggles = [
+        ("EnableThumbnail", true), ("ShowIpaIcon", true), ("ShowAppxIcon", true), ("ShowOverLayIcon", true),
+        ("SupportAdaptiveIcon", true), ("ShowMenuIcon", true), ("ShowGooglePlay", true), ("ShowAmazonStore", true),
+        ("ShowApkMirror", true), ("ShowAppleStore", true), ("ShowMSStore", true), ("DebugLog", false),
+    ];
+    private bool _loading = true;
+
+    public SettingsPage() {
+        InitializeComponent();
+        LanguageBox.Items.Add(Localization.Get("LanguageSystem"));
+        foreach (string tag in Localization.Supported) LanguageBox.Items.Add(System.Globalization.CultureInfo.GetCultureInfo(tag).NativeName);
+        string current = SharedSettings.Get("Language", "");
+        LanguageBox.SelectedIndex = Array.IndexOf(Localization.Supported, current) + 1;
+        foreach (string mask in Masks) MaskBox.Items.Add(Localization.Get("Mask" + mask));
+        MaskBox.SelectedIndex = Math.Max(0, Array.IndexOf(Masks, SharedSettings.Get(AdaptiveIconMask.SettingName, "None")));
+        InfoTipBox.Text = SharedSettings.InfoTipPattern;
+        RenameBox.Text = SharedSettings.RenamePattern;
+        foreach (var (key, fallback) in Toggles) {
+            var toggle = new ToggleSwitch { Header = Localization.Get("Setting" + key), IsOn = SharedSettings.Get(key, fallback), Tag = key };
+            toggle.Toggled += (s, _) => SharedSettings.Set((string)((ToggleSwitch)s).Tag, ((ToggleSwitch)s).IsOn);
+            Switches.Children.Add(toggle);
+        }
+        PerFileToggle.IsOn = new PerFileHandlers().IsRegistered;
+        PerFileToggle.IsEnabled = File.Exists(ShellDll);
+        if (!PerFileToggle.IsEnabled) PerFileHint.Text = Localization.Get("PerFileMissing");
+        _loading = false;
+    }
+
+    // The NativeAOT DLL ships next to the app inside the package.
+    internal static string ShellDll => Path.Combine(AppContext.BaseDirectory, "ApkShell.Native.dll");
+
+    private async void OnPerFile(object sender, RoutedEventArgs e) {
+        if (_loading) return;
+        var handlers = new PerFileHandlers();
+        if (PerFileToggle.IsOn == handlers.IsRegistered) return;
+        try {
+            if (PerFileToggle.IsOn) {
+                if (!await UiHelpers.Confirm(XamlRoot, Localization.Get("PerFileTitle"), Localization.Get("PerFileText"), Localization.Get("PerFileAction"))) {
+                    SetToggle(false);
+                    return;
+                }
+                handlers.Register(ShellDll);
+            } else {
+                handlers.Unregister();
+            }
+            ShellNotify.AssociationsChanged();
+        } catch (Exception ex) {
+            ToolStatus.Text = Localization.Format("PerFileFailed", ex.Message);
+        }
+        SetToggle(handlers.IsRegistered);
+    }
+
+    private void SetToggle(bool on) {
+        _loading = true;
+        PerFileToggle.IsOn = on;
+        _loading = false;
+    }
+
+    private void OnLanguage(object sender, SelectionChangedEventArgs e) {
+        if (_loading) return;
+        SharedSettings.Set("Language", LanguageBox.SelectedIndex <= 0 ? "" : Localization.Supported[LanguageBox.SelectedIndex - 1]);
+        RestartHint.Visibility = Visibility.Visible;
+    }
+
+    private void OnMask(object sender, SelectionChangedEventArgs e) {
+        if (!_loading && MaskBox.SelectedIndex >= 0) SharedSettings.Set(AdaptiveIconMask.SettingName, Masks[MaskBox.SelectedIndex]);
+    }
+
+    private void OnPatterns(object sender, RoutedEventArgs e) {
+        if (InfoTipBox.Text.Length > 0) SharedSettings.InfoTipPattern = InfoTipBox.Text;
+        if (RenameBox.Text.Length > 0) SharedSettings.RenamePattern = RenameBox.Text;
+    }
+
+    private async void OnExportCsv(object sender, RoutedEventArgs e) {
+        var folderPicker = new FolderPicker();
+        folderPicker.FileTypeFilter.Add("*");
+        WinRT.Interop.InitializeWithWindow.Initialize(folderPicker, WinRT.Interop.WindowNative.GetWindowHandle(App.Main!));
+        StorageFolder? folder = await folderPicker.PickSingleFolderAsync();
+        if (folder == null) return;
+        string? target = await UiHelpers.PickSaveFile(folder.Name, "CSV", ".csv");
+        if (target == null) return;
+        PackageCsvResult result = await Task.Run(() => {
+            var files = Directory.EnumerateFiles(folder.Path).Where(f => UiHelpers.PackageTypes.Contains(Path.GetExtension(f).ToLowerInvariant()));
+            using FileStream stream = File.Create(target);
+            return PackageCsvWriter.Write(stream, files);
+        });
+        ToolStatus.Text = Localization.Format("CsvDone", result.Rows, result.Errors);
+    }
+}

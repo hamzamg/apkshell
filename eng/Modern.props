@@ -15,8 +15,8 @@
     <!-- version.txt stays the single version source, as in the net48 build. -->
     <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\version.txt').Trim())</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <Company>ApkShellext2</Company>
-    <Product>ApkShellext2</Product>
+    <Company>ApkShell</Company>
+    <Product>ApkShell</Product>
     <DefineConstants>$(DefineConstants);NETCORE_MODERN</DefineConstants>
   </PropertyGroup>
 </Project>

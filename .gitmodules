@@ -1,3 +1,3 @@
-[submodule "ApkShellext2/PNGDecrush"]
-	path = ApkShellext2/PNGDecrush
+[submodule "ApkShell/PNGDecrush"]
+	path = ApkShell/PNGDecrush
 	url = https://github.com/nkh0472/PNGDecrush.git

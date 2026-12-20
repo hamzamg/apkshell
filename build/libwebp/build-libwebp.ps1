@@ -15,7 +15,7 @@ $ErrorActionPreference = 'Stop'
 $cmake = "$GccRoot\bin\cmake.exe"
 $ninja = "$GccRoot\bin\ninja.exe"
 $repo  = Split-Path (Split-Path $PSScriptRoot -Parent)   # repo root
-$deployTarget = Join-Path $repo 'ApkShellext2\LibWebP'
+$deployTarget = Join-Path $repo 'ApkShell\LibWebP'
 
 function Invoke-Vs([string]$arch, [string]$cmd) {
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"

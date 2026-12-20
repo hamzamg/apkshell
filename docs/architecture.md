@@ -7,11 +7,11 @@ This page describes the .NET 10 edition. The 4.x edition is described in
 
 | Project | Output | Role |
 |---------|--------|------|
-| `ApkShellext2/` | `ApkShellext2.dll` (net48) | The 4.x shell extension. Its parsers, imaging code and vendored libraries are also the shared sources of the modern edition. |
-| `ApkShellext2.Core` | class library (net10) | Links the shared sources and adds settings, the menu model, preview rendering and the per-user handler registration. |
-| `ApkShellext2.Native` | `ApkShellext2.Native.dll` (NativeAOT) | COM server loaded by Explorer: icon, thumbnail, info tip, preview, classic menu and Windows 11 menu. |
-| `ApkShellext2.Cli` | `apkshellext.exe` (NativeAOT) | Command line tool. See [cli.md](cli.md). |
-| `ApkShellext2.App` | MSIX package (WinUI 3) | Desktop app. It also carries the shell DLL and declares its handlers. |
+| `ApkShell/` | `ApkShell.dll` (net48) | The 4.x shell extension. Its parsers, imaging code and vendored libraries are also the shared sources of the modern edition. |
+| `ApkShell.Core` | class library (net10) | Links the shared sources and adds settings, the menu model, preview rendering and the per-user handler registration. |
+| `ApkShell.Native` | `ApkShell.Native.dll` (NativeAOT) | COM server loaded by Explorer: icon, thumbnail, info tip, preview, classic menu and Windows 11 menu. |
+| `ApkShell.Cli` | `apkshellext.exe` (NativeAOT) | Command line tool. See [cli.md](cli.md). |
+| `ApkShell.App` | MSIX package (WinUI 3) | Desktop app. It also carries the shell DLL and declares its handlers. |
 | `tests/*` | test projects and tools | See [testing.md](testing.md). |
 
 All net10 projects import `eng/Modern.props`: target `net10.0-windows`, platform x64, central package versions
@@ -22,16 +22,16 @@ source for both editions.
 
 ```mermaid
 flowchart TD
-    subgraph Shared["ApkShellext2/ (shared sources)"]
+    subgraph Shared["ApkShell/ (shared sources)"]
         Formats["Formats<br/>APK, AAB, IPA, APPX readers, ARSC and AXML parsers"]
         Imaging["Imaging<br/>safe archive, icon source chain, vector drawables"]
         Vendored["Vendored<br/>SVG, PlistCS, PNGDecrush, WebP-wrapper"]
         ShellShared["Shell<br/>command catalog, info tip, icon and thumbnail renderers"]
     end
-    Core["ApkShellext2.Core"]
-    Native["ApkShellext2.Native"]
-    Cli["ApkShellext2.Cli"]
-    App["ApkShellext2.App"]
+    Core["ApkShell.Core"]
+    Native["ApkShell.Native"]
+    Cli["ApkShell.Cli"]
+    App["ApkShell.App"]
     Formats -- "linked" --> Core
     Imaging -- "linked" --> Core
     Vendored -- "linked" --> Core
@@ -46,7 +46,7 @@ flowchart TD
 
 Rules:
 
-- `ApkShellext2.Core` compiles the files of `ApkShellext2/` by link. They are not moved, so the net48 build
+- `ApkShell.Core` compiles the files of `ApkShell/` by link. They are not moved, so the net48 build
   stays available for comparison (ADR-011).
 - Differences between net48 and net10 stay inside `#if NETFULL` blocks.
 - The parsing layer (`Formats`, `Imaging`) must not reach into the shell or COM layer.
@@ -68,7 +68,7 @@ The shell DLL is built with NativeAOT (`PublishAot`, `NativeLib=Shared`). This i
 
 ## COM handlers
 
-The CLSIDs come from `ApkShellext2.Native/Exports.cs`. The first four and the classic menu keep the 4.x
+The CLSIDs come from `ApkShell.Native/Exports.cs`. The first four and the classic menu keep the 4.x
 values, so an upgrade can find and remove the old registration (ADR-006).
 
 | Handler | CLSID | Interfaces | File types | Registered by |
@@ -96,7 +96,7 @@ The Explorer menu leaves out the commands that need a window: CSV export, XML ex
 flowchart TD
     Reg["Registration<br/>MSIX manifest, or HKCU keys written by the app option"]
     Lookup["Explorer finds the handler CLSID<br/>under SystemFileAssociations for the extension"]
-    Load["COM loads ApkShellext2.Native.dll<br/>and calls DllGetClassObject"]
+    Load["COM loads ApkShell.Native.dll<br/>and calls DllGetClassObject"]
     Factory["Class factory creates IconHandler"]
     Path["IPersistFile.Load gives the file path"]
     Extract["IExtractIconW.Extract asks IconRenderer for each size"]
@@ -119,7 +119,7 @@ The icon cache holds 64 entries.
 
 ### MSIX package
 
-`ApkShellext2.App/Package.appxmanifest` declares the DLL as a COM surrogate server with three classes:
+`ApkShell.App/Package.appxmanifest` declares the DLL as a COM surrogate server with three classes:
 thumbnail, preview and Windows 11 menu. File type associations attach the thumbnail (`.apk`) and the preview
 (all types). `windows.fileExplorerContextMenus` adds the Windows 11 verb. Windows adds all of this on install
 and removes it on uninstall. The package needs Windows 10.0.22000 or later (ADR-019).
@@ -128,7 +128,7 @@ and removes it on uninstall. The package needs Windows 10.0.22000 or later (ADR-
 
 An MSIX manifest cannot declare an icon handler or an info tip handler.
 The app's Settings page has the option **Icons and tooltips in every Explorer view**.
-It writes these keys for the current user only, through `PerFileHandlers` in `ApkShellext2.Core`:
+It writes these keys for the current user only, through `PerFileHandlers` in `ApkShell.Core`:
 
 - `HKCU\Software\Classes\CLSID\{clsid}\InprocServer32` pointing to the DLL inside the package folder.
 - `HKCU\Software\Classes\SystemFileAssociations\<ext>\ShellEx\IconHandler` and the info tip slot
@@ -143,7 +143,7 @@ Turn the option off before uninstalling the app; otherwise the keys point to a r
 
 ### Settings key
 
-Settings live in `HKCU\Software\ApkShellext2`. The app, the DLL and the CLI share them.
+Settings live in `HKCU\Software\ApkShell`. The app, the DLL and the CLI share them.
 The manifest excludes this key and the keys of the per-user option from registry virtualization, so
 Explorer reads the same values the app writes.
 

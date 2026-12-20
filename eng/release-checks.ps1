@@ -7,9 +7,9 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$Tag,
 
-    [string]$BuildDir = 'ApkShellext2\bin\Release',
+    [string]$BuildDir = 'ApkShell\bin\Release',
 
-    [string]$TestResultsDir = 'tests\ApkShellext2.Tests\TestResults'
+    [string]$TestResultsDir = 'tests\ApkShell.Tests\TestResults'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -64,7 +64,7 @@ if ($previousTag) {
 . (Join-Path $PSScriptRoot 'package-name.ps1')
 $versionFile = Join-Path $repoRoot 'version.txt'
 $packageName = Get-ApkShellextPackageName -VersionFile $versionFile
-$version = $packageName -replace '^ApkShellext2-', '' -replace '\.7z$', ''
+$version = $packageName -replace '^ApkShell-', '' -replace '\.7z$', ''
 $expectedTag = "v$version"
 if ("v$($tagVersion)" -ne $expectedTag) {
     Stop-Check "tag $Tag does not match version.txt $((Get-Content $versionFile -Raw).Trim()) (expected $expectedTag)"
@@ -95,17 +95,17 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # 6. The package and the publish tree must match what the gates approved.
-$dllPath = Join-Path $BuildDir 'ApkShellext2.dll'
+$dllPath = Join-Path $BuildDir 'ApkShell.dll'
 $packagePath = Join-Path $BuildDir $packageName
 if (-not (Test-Path $dllPath)) {
-    Stop-Check "ApkShellext2.dll not found in $BuildDir; build the Release configuration first"
+    Stop-Check "ApkShell.dll not found in $BuildDir; build the Release configuration first"
 }
 if (-not (Test-Path $packagePath)) {
     Stop-Check "package $packageName not found in $BuildDir; build the Release configuration first"
 }
 
 $languageDirs = @(Get-ChildItem -Path $BuildDir -Directory | Where-Object {
-    Test-Path (Join-Path $_.FullName 'ApkShellext2.resources.dll')
+    Test-Path (Join-Path $_.FullName 'ApkShell.resources.dll')
 })
 if ($languageDirs.Count -ne 19) {
     Stop-Check "expected 19 language directories, found $($languageDirs.Count)"

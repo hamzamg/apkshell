@@ -98,12 +98,12 @@ jobs:
       - name: Restore strong-name key (required for releases)
         shell: pwsh
         env:
-          SNK_B64: ${{ secrets.APKSHELLEXT2_SNK_B64 }}
+          SNK_B64: ${{ secrets.APKSHELL_SNK_B64 }}
         run: |
           if ([string]::IsNullOrWhiteSpace($env:SNK_B64)) {
-            throw "secrets.APKSHELLEXT2_SNK_B64 is not configured; releases must be signed"
+            throw "secrets.APKSHELL_SNK_B64 is not configured; releases must be signed"
           }
-          $keyPath = Join-Path $env:GITHUB_WORKSPACE 'ApkShellext2\apkshellext2_hy.snk'
+          $keyPath = Join-Path $env:GITHUB_WORKSPACE 'ApkShell\apkshell_hy.snk'
           [System.IO.File]::WriteAllBytes($keyPath, [System.Convert]::FromBase64String($env:SNK_B64))
           "restored strong-name key: $keyPath ($((Get-Item $keyPath).Length) bytes)"
 
@@ -114,13 +114,13 @@ jobs:
       - name: Run unit tests
         shell: pwsh
         run: |
-          dotnet test tests\ApkShellext2.Tests\ApkShellext2.Tests.csproj -c Release --nologo "-p:SignAssembly=true" --logger "trx;LogFileName=release.trx"
+          dotnet test tests\ApkShell.Tests\ApkShell.Tests.csproj -c Release --nologo "-p:SignAssembly=true" --logger "trx;LogFileName=release.trx"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Restore
         shell: pwsh
         run: |
-          msbuild ApkShellext2\ApkShellext2.csproj -t:restore -p:Configuration=Release -nologo -v:m "-p:SignAssembly=true"
+          msbuild ApkShell\ApkShell.csproj -t:restore -p:Configuration=Release -nologo -v:m "-p:SignAssembly=true"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       # Rebuild, not Build: the test step left dotnet-CLI outputs in bin\Release
@@ -128,7 +128,7 @@ jobs:
       - name: Rebuild Release (warnings as errors)
         shell: pwsh
         run: |
-          msbuild ApkShellext2\ApkShellext2.csproj -t:Rebuild -p:Configuration=Release -nologo -v:m -warnaserror "-p:SignAssembly=true"
+          msbuild ApkShell\ApkShell.csproj -t:Rebuild -p:Configuration=Release -nologo -v:m -warnaserror "-p:SignAssembly=true"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Check publish layout
@@ -164,7 +164,7 @@ jobs:
         run: |
           $tag = $env:RELEASE_TAG
           $package = $env:RELEASE_PACKAGE
-          $assetPath = Join-Path $env:GITHUB_WORKSPACE "ApkShellext2\bin\Release\$package"
+          $assetPath = Join-Path $env:GITHUB_WORKSPACE "ApkShell\bin\Release\$package"
 
           # Prefer a checked-in notes file so translator notes can ship with the
           # release; otherwise GitHub generates notes from the commits.
