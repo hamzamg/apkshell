@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApkShellext2: app package icons in Windows File Explorer</title>
+  <meta name="description" content="Windows shell extension that shows real app icons, info tips, previews and a context menu for APK, AAB, IPA and APPX packages in File Explorer.">
+  <meta property="og:title" content="ApkShellext2">
+  <meta property="og:description" content="Real app icons for APK, AAB, IPA and APPX packages in Windows File Explorer.">
+  <meta property="og:image" content="https://hamzamg.github.io/apkshellext/assets/icon-256.png">
+  <link rel="icon" type="image/png" href="assets/favicon-32.png">
+  <link rel="alternate" hreflang="ar" href="ar.html">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body dir="ltr">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#"><img src="assets/icon-256.png" alt="">ApkShellext2</a>
+      <nav class="links">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="#docs">Docs</a>
+        <a href="#history">History</a>
+        <a href="ar.html" lang="ar">العربية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero wrap">
+      <img class="logo" src="assets/icon-256.png" alt="ApkShellext2 icon">
+      <h1>ApkShellext2</h1>
+      <p class="lead">A Windows shell extension that shows the real app icon, an info tip, a preview and a
+        context menu for Android, iOS and Windows app packages in File Explorer.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/nkh0472/apkshellext/releases">Download 4.2.0</a>
+        <a class="btn" href="https://github.com/hamzamg/apkshellext">Source on GitHub</a>
+        <a class="btn" href="#install">Try 5.0 (preview)</a>
+      </div>
+      <div class="shot">
+        <img src="images/explorer-icons.png" alt="Package icons for APK, APPX and IPA files in File Explorer">
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Features</h2>
+        <p class="sub">The DLL that runs inside Explorer never uses the network.</p>
+        <div class="grid">
+          <div class="card"><h3>Real app icons</h3><p>The package's own icon at every Explorer size.
+            Android adaptive icons use Android's 1.5x center crop; 5.0 can also mask them.</p></div>
+          <div class="card"><h3>Thumbnails</h3><p>Preview of <code>.apk</code> files in the folder view.</p></div>
+          <div class="card"><h3>Info tip</h3><p>Version, package, size, min/target SDK and packer.
+            The pattern is configurable.</p></div>
+          <div class="card"><span class="tag">5.0</span><h3>Preview pane</h3><p>Icon, name and package
+            facts in Explorer's preview pane, mirrored for right-to-left languages.</p></div>
+          <div class="card"><h3>Context menu</h3><p>Rename from a pattern, copy information, open store
+            pages and look up the hash on VirusTotal. Also in the Windows 11 top-level menu.</p></div>
+          <div class="card"><span class="tag">5.0</span><h3>Desktop app</h3><p>Package inspector, ADB
+            devices, LAN sharing with a QR code, settings and diagnostics. English, Arabic and French.</p></div>
+          <div class="card"><span class="tag">5.0</span><h3>Command line</h3><p><code>apkshellext</code>
+            with <code>info</code>, <code>icon</code>, <code>csv</code>, <code>xml</code>,
+            <code>rename</code>, <code>adb</code>, <code>share</code> and <code>repair</code>.</p></div>
+          <div class="card"><h3>Hardened parsing</h3><p>Size and compression-ratio limits on every read,
+            fuzzed readers and libwebp 1.6.0 for WebP icons.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats">
+      <div class="wrap">
+        <h2>Supported file types</h2>
+        <p class="sub">In 5.0, the per-file icon and the info tip need an option in the app.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Extension</th><th class="c">Icon</th><th class="c">Info tip</th>
+              <th class="c">Thumbnail</th><th class="c">Preview pane (5.0)</th><th class="c">Context menu</th></tr></thead>
+            <tbody>
+              <tr><td><code>.apk</code></td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td></tr>
+              <tr><td><code>.apks</code> <code>.apkm</code> <code>.xapk</code></td><td class="c">✔</td><td class="c">✔</td><td class="c">—</td><td class="c">✔</td><td class="c">✔</td></tr>
+              <tr><td><code>.aab</code></td><td class="c">✔</td><td class="c">—</td><td class="c">—</td><td class="c">✔</td><td class="c">5.0 only</td></tr>
+              <tr><td><code>.ipa</code></td><td class="c">✔</td><td class="c">✔</td><td class="c">—</td><td class="c">✔</td><td class="c">✔</td></tr>
+              <tr><td><code>.appx</code> <code>.appxbundle</code></td><td class="c">✔</td><td class="c">✔</td><td class="c">—</td><td class="c">✔</td><td class="c">✔</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="wrap">
+        <h2>Screenshots</h2>
+        <p class="sub">The 5.0 desktop app.</p>
+        <div class="gallery">
+          <figure><img src="images/app-inspector-en.png" alt="Package inspector in English" loading="lazy"><figcaption>Inspector</figcaption></figure>
+          <figure><img src="images/app-inspector-ar.png" alt="Package inspector in Arabic" loading="lazy"><figcaption>Inspector in Arabic</figcaption></figure>
+          <figure><img src="images/app-devices.png" alt="ADB devices page" loading="lazy"><figcaption>ADB devices</figcaption></figure>
+          <figure><img src="images/app-share.png" alt="LAN sharing with a QR code" loading="lazy"><figcaption>LAN sharing</figcaption></figure>
+          <figure><img src="images/app-settings.png" alt="Settings page" loading="lazy"><figcaption>Settings</figcaption></figure>
+          <figure><img src="images/app-diagnostics.png" alt="Diagnostics page" loading="lazy"><figcaption>Diagnostics</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2>Install</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="tag">Current release</span>
+            <h3>4.x (Windows 10 and 11, .NET Framework 4.8)</h3>
+            <p>Download the archive from the <a href="https://github.com/nkh0472/apkshellext/releases">releases page</a>
+              and extract it to a permanent folder. Run <code>install.bat</code> as administrator, or
+              <code>install_user.bat</code> without admin rights. <code>update.bat</code> upgrades in place and
+              <code>uninstall.bat</code> removes it.</p>
+          </div>
+          <div class="card">
+            <span class="tag">In development</span>
+            <h3>5.0 (Windows 11 x64, .NET 10, MSIX)</h3>
+            <p>Not released yet. To test a local build, turn on Developer Mode, then run the commands below.
+              In the app, open Settings and turn on <b>Icons and tooltips in every Explorer view</b>.</p>
+          </div>
+        </div>
+        <pre><code>dotnet build ApkShellext2.sln -c Release -p:Platform=x64
+.\eng\build-package.ps1
+.\eng\dev-install.ps1 -WithShellHandlers</code></pre>
+      </div>
+    </section>
+
+    <section id="docs">
+      <div class="wrap">
+        <h2>Documentation</h2>
+        <div class="grid">
+          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/docs/installing.md"><h3>Installing</h3><p>Install, remove and repair both editions.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/docs/building.md"><h3>Building</h3><p>Build the modern edition.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/docs/cli.md"><h3>Command line</h3><p>Every <code>apkshellext</code> command and option.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/docs/architecture.md"><h3>Architecture</h3><p>Projects, hosting model, COM handlers, registration.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/docs/testing.md"><h3>Testing</h3><p>Test projects, fuzzing, harness and Windows Sandbox.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/CHANGELOG.md"><h3>Changelog</h3><p>Release history.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="history">
+      <div class="wrap">
+        <h2>Project history</h2>
+        <p class="sub">This page replaces the old apkshellext.com site.</p>
+        <div class="people">
+          <div class="card"><span class="tag">2009 –</span><h3><a href="https://github.com/kkguo">kkguo</a></h3><p>Original author of ApkShellext2.</p></div>
+          <div class="card"><span class="tag">– 2023</span><h3><a href="https://github.com/1595901624">1595901624</a></h3><p>Maintained v3.x and added <code>.aab</code> support.</p></div>
+          <div class="card"><span class="tag">2026 –</span><h3><a href="https://github.com/nkh0472">nkh0472</a></h3><p>Maintainer of 4.x: libwebp 1.6.0, Windows 11 icon fixes, split-APK bundles, archive hardening.</p></div>
+          <div class="card"><span class="tag">2026 –</span><h3><a href="https://github.com/hamzamg">hamzamg</a></h3><p>Maintainer of the 5.0 modern edition: .NET 10 NativeAOT shell DLL, WinUI 3 app, CLI and MSIX.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>ApkShellext2 is released under the <a href="https://github.com/hamzamg/apkshellext/blob/main/LICENSE">MIT license</a>.</span>
+      <span><a href="https://github.com/hamzamg/apkshellext">GitHub</a> ·
+        <a href="https://github.com/hamzamg/apkshellext/blob/main/SECURITY.md">Security</a> ·
+        <a href="ar.html" lang="ar">العربية</a></span>
+    </div>
+  </footer>
+</body>
+</html>

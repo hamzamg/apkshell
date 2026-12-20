@@ -6,12 +6,15 @@
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/modern-edition.md)
 [![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](compile_guidance.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshellext/)
 
 ApkShellext2 is a Windows shell extension for mobile and Windows app packages.
 File Explorer shows the real app icon, a tooltip with the package facts, a preview and a context menu.
 It reads Android (`.apk`, `.aab`, split bundles), iOS (`.ipa`) and Windows (`.appx`, `.appxbundle`) packages.
 The DLL that runs inside Explorer never uses the network.
 The modern edition adds a desktop app and a command line tool.
+
+Website: <https://hamzamg.github.io/apkshellext/> (replaces the old apkshellext.com site).
 
 ## Editions
 
@@ -152,6 +155,7 @@ Details: [docs/building.md](docs/building.md). The 4.x build guide is [compile_g
 | 2009 – | [kkguo](https://github.com/kkguo) | Original author of ApkShellext2 |
 | – 2023 | [1595901624](https://github.com/1595901624) | Maintained v3.x, created the `ApkShellext2_hy` branch (.aab support and more) |
 | 2026 – | [nkh0472](https://github.com/nkh0472) | Current maintainer: dependency modernization (libwebp 1.6.0), Windows 11 icon fixes, localized labels, split-APK bundles, archive hardening |
+| 2026 – | [hamzamg](https://github.com/hamzamg) | Maintainer of the 5.0 modern edition: .NET 10 NativeAOT shell DLL, WinUI 3 app, CLI, MSIX, docs and the [project website](https://hamzamg.github.io/apkshellext/) |
 
 ## License
 
