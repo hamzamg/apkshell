@@ -55,21 +55,6 @@ namespace ApkShellext2.Interop {
         }
 
         /// <summary>
-        /// <c>HRESULT_FROM_WIN32</c>: wraps a Win32 error into an HRESULT with FACILITY_WIN32.
-        /// A zero error maps to <see cref="S_OK"/>, a negative value is already an HRESULT and
-        /// is returned unchanged (same contract as the Windows macro).
-        /// </summary>
-        internal static int FromWin32(int error) {
-            if (error == 0) {
-                return S_OK;
-            }
-            if (error < 0) {
-                return error;
-            }
-            return unchecked((int)(((uint)error & 0x0000FFFFu) | 0x80070000u));
-        }
-
-        /// <summary>
         /// <c>MAKE_HRESULT(SEVERITY_SUCCESS, FACILITY_NULL, code)</c>. This is what
         /// <c>IContextMenu.QueryContextMenu</c> returns: the number of items added to the menu,
         /// not an error code. The shell only looks at the low 16 bits, so the count is masked.

@@ -6,7 +6,6 @@ using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Reflection;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -22,52 +21,12 @@ namespace ApkShellext2 {
     public static partial class Utility {
         private static Mutex checkUpdateMutex = new Mutex(false, @"Local\ApkShellextCheckUpdate");
 
-        #region Resolve resource dll by internal resource
-        // buffer for loaded resource dll;
-        private static int _bufCultureInfoLCID;
-        private static byte[] _binResourceDll;
-
-        /// <summary>
-        /// This hook up is trying to resolve the resource dll which is including inside 
-        /// the main assembly.
-        /// The purpose is for keeping a single dll release including language resource.
-        /// The language resource dll will be generated once resource file get updated,
-        /// and will copied into Resources folder after first time build.
-        /// So once any language resource get changed, need 2 times build to get the new 
-        /// resource dll included.
-        /// </summary>
-        public static void HookResolveResourceDll() {
-            AppDomain.CurrentDomain.AssemblyResolve += new ResolveEventHandler(ResourceDllResolveEventHandler);
-        }
-
-        public static Assembly ResourceDllResolveEventHandler(object sender, ResolveEventArgs args) {
-            Log(null, "Localize", "Resolve resource dll " + args.Name);
-            AssemblyName MissingAssembly = new AssemblyName(args.Name);
-            CultureInfo ci = Thread.CurrentThread.CurrentCulture;
-            if (_bufCultureInfoLCID != ci.LCID) {
-                string resourceName = "ApkShellext2.Resources." + ci.Name.Replace("-", "_") + "." + MissingAssembly.Name + ".dll";
-
-                Log(null, "Localize", "Extracting resource dll: " + resourceName);
-                using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName)) {
-                    if (stream == null)
-                        return null;
-                    _binResourceDll = new BinaryReader(stream).ReadBytes((int)stream.Length);
-                    _bufCultureInfoLCID = ci.LCID;
-                }
-            }
-            Log(null, "Localize", "Loading culture dll with " + new CultureInfo(_bufCultureInfoLCID).DisplayName);
-            return Assembly.Load(_binResourceDll);
-        }
-
-        #endregion
-
         /// <summary>
         /// Load Resource Dll and set the culture info
         /// Resource Dll is buffered in static byte array in this class
         /// This is needed before any thread loading localize string
         /// </summary>
         public static void Localize() {
-            //HookResolveResourceDll();
             string lang = Utility.GetSetting("Language", "en-US");
             if (lang != Thread.CurrentThread.CurrentUICulture.Name) {
                 try {
@@ -195,39 +154,6 @@ namespace ApkShellext2 {
                 }
             }
             return false;
-        }
-
-        // http://stackoverflow.com/questions/6803073/get-local-ip-address
-        //public static string LocalIPAddress() {
-        //    IPHostEntry host;
-        //    string localIP = "";
-        //    host = Dns.GetHostEntry(Dns.GetHostName());
-        //    foreach (IPAddress ip in host.AddressList) {
-        //        if (ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork) {
-        //            localIP = ip.ToString();
-        //            break;
-        //        }
-        //    }
-        //    return localIP;
-        //}
-
-        public static string GetMd5Hash(MD5 md5Hash, string input) {
-
-            // Convert the input string to a byte array and compute the hash. 
-            byte[] data = md5Hash.ComputeHash(Encoding.UTF8.GetBytes(input));
-
-            // Create a new Stringbuilder to collect the bytes 
-            // and create a string.
-            StringBuilder sBuilder = new StringBuilder();
-
-            // Loop through each byte of the hashed data  
-            // and format each one as a hexadecimal string. 
-            for (int i = 0; i < data.Length; i++) {
-                sBuilder.Append(data[i].ToString("x2"));
-            }
-
-            // Return the hexadecimal string, only left 6 chars 
-            return sBuilder.ToString().Substring(0,6);
         }
 
         public static void refreshShell() {

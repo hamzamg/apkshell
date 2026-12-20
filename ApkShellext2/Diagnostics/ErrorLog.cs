@@ -74,9 +74,6 @@ namespace ApkShellext2.Diagnostics {
         /// <summary>Full path of the live log file ("" when no writable directory was found).</summary>
         public static string LogPath { get { return _logPath; } }
 
-        /// <summary>Full path of the rotated file.</summary>
-        public static string RotatedLogPath { get { return _rotatedPath; } }
-
         public static void Error(string module, string message, Exception ex = null) {
             Write("ERROR", module, message, ex);
         }

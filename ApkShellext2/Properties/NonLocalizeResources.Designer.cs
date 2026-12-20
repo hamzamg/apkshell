@@ -190,16 +190,6 @@ namespace ApkShellext2.Properties {
         }
         
         /// <summary>
-        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
-        /// </summary>
-        internal static System.Drawing.Bitmap QR_Scan {
-            get {
-                object obj = ResourceManager.GetObject("QR_Scan", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 %AppName%
         ///%Package%
         ///Version: %Version% %Revision% 的本地化字符串。

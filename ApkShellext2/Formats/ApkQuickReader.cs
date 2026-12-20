@@ -1138,11 +1138,9 @@ namespace ApkQuickReader
         private const string AttrVersionCode = @"versionCode";
         private const string AttrIcon = @"icon";
         private const string AttrPackage = @"package";
-        //private const string AttrName = @"name";
         private const string ConstFalse = "false";
         private const string viewportWidth = "viewportWidth";
         private const string viewportHeight = "viewportHeight";
-        private const string adaptive_icon = @"adaptive-icon";
 
         static ApkReader() {
             // Icons parsed here are attacker-controlled data rendered inside
@@ -1715,7 +1713,6 @@ namespace ApkQuickReader
                             fill = new SolidBrush(System.Drawing.Color.Black);
                         }
                         g.FillPath(fill, gpath);
-                        //g.DrawPath(new Pen(fill, 2), path);
                     } catch (Exception exPath) {
                         // one unparseable path (clipped/animated art) must not kill the icon
                         Log("vector path skipped: " + exPath.Message.Split('\n')[0]);

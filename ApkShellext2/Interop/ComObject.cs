@@ -37,19 +37,6 @@ namespace ApkShellext2.Interop {
         }
 
         /// <summary>
-        /// Asks the object whether it implements <paramref name="iid"/> and releases the reference
-        /// the probe took. Useful to decide between the IContextMenu, 2 and 3 contract.
-        /// </summary>
-        internal static bool Supports(IntPtr instance, Guid iid) {
-            IntPtr probe;
-            if (HResult.Failed(QueryInterface(instance, iid, out probe))) {
-                return false;
-            }
-            SafeRelease(ref probe);
-            return true;
-        }
-
-        /// <summary>
         /// <c>IUnknown::AddRef</c>: the CLR wrapper the shell understands; only needed when a
         /// pointer is stored beyond the call that produced it.
         /// </summary>

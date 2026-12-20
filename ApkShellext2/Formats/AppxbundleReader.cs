@@ -19,12 +19,8 @@ namespace ApkShellext2 {
 
         private const string AppxBundleManifestXml = @"AppxMetadata/AppxBundleManifest.xml";
         private const string ElemIdentity = @"Identity";
-        //private const string ElemProperties = @"Properties";
-        //private const string ElemDisplayName = @"DisplayName";
         private const string ElemPackage = @"Package";
-        //private const string AttrVersion = @"Version";
         private const string AttrName = @"Name";
-        //private const string AttrPublisher = @"Publisher";
         private const string AttrType = @"Type";
         private const string ValApplication = @"application";
         private const string AttrFileName = @"FileName";

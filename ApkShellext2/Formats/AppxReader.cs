@@ -17,7 +17,6 @@ namespace ApkShellext2 {
     /// </summary>
     public class AppxReader : AppPackageReader {
         private const string AppxManifestXml = @"AppxManifest.xml";
-        //private const string elemPackage = @"Package";
         private const string elemIdentity = @"Identity";
         private const string elemProperties = @"Properties";
         private const string elemDisplayName = @"DisplayName";

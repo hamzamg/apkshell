@@ -53,7 +53,6 @@ namespace ApkShellext2
             openStream(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
         }
 
-
         private void openStream(Stream stream)
         {
             zip = SafeArchive.Open(stream);
@@ -581,7 +580,6 @@ namespace ApkShellext2
                         offsets.Add(float.Parse(p.GetAttribute("offset")));
                     }
                     return new SolidBrush(colors[colors.Count - 1]);
-                    //fill = new Media.RadialGradientBrush();
                 }
                 else if (type == gradientType.sweep)
                 {
@@ -700,7 +698,6 @@ namespace ApkShellext2
                 return Color.FromArgb((int)uint.Parse(color));
             }
         }
-
 
         public string getAttribute(string tag, string attr)
         {

@@ -20,20 +20,11 @@ namespace ApkShellext2.Shell {
 
         private static Thread thread;
         private static Control marshal;
-        private static ApartmentState apartment = ApartmentState.Unknown;
         private static Preferences settingFormInstance;
 
         /// <summary>True on the dedicated UI thread.</summary>
         public static bool IsPumpThread {
             get { return thread != null && Thread.CurrentThread == thread; }
-        }
-
-        /// <summary>The apartment of the UI thread (STA once it exists).</summary>
-        public static ApartmentState PumpApartment {
-            get {
-                EnsureStarted();
-                return apartment;
-            }
         }
 
         /// <summary>
@@ -242,7 +233,6 @@ namespace ApkShellext2.Shell {
             try {
                 var control = new Control();
                 control.CreateControl();
-                apartment = Thread.CurrentThread.GetApartmentState();
                 marshal = control;
             } catch (Exception ex) {
                 ErrorLog.Warn(typeof(StaUiHost).Name, "Could not start the menu UI thread", ex);

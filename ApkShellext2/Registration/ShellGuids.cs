@@ -185,10 +185,6 @@ namespace ApkShellext2.Registration {
         /// </summary>
         internal const string DefaultIconBackupValueName = "SharpShell_Backup_DefaultIcon";
 
-        /// <summary>Under <c>Software\Microsoft\Windows\CurrentVersion\Shell Extensions</c>.</summary>
-        internal const string ApprovedKeyName = "Approved";
-        internal const string BlockedKeyName = "Blocked";
-
         /// <summary>
         /// Class key of the first generation of the extension. Its class id has no server behind it
         /// any more, so the install removes the whole key; the shell would otherwise keep the dead

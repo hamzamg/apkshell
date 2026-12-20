@@ -45,9 +45,6 @@ namespace ApkShellext2.Interop {
         [DllImport("ole32.dll", ExactSpelling = true, SetLastError = false)]
         internal static extern IntPtr CoTaskMemAlloc(IntPtr byteCount);
 
-        [DllImport("ole32.dll", ExactSpelling = true, SetLastError = false)]
-        internal static extern void CoTaskMemFree(IntPtr pointer);
-
         /// <summary>
         /// Frees the payload of a <see cref="STGMEDIUM"/> through COM, honouring
         /// <c>pUnkForRelease</c>. Never call <c>GlobalFree</c> / <c>CloseHandle</c> on the medium
@@ -66,10 +63,6 @@ namespace ApkShellext2.Interop {
         /// </summary>
         [DllImport("shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHCreateItemFromParsingName", SetLastError = true)]
         internal static extern int SHCreateItemFromParsingName([MarshalAs(UnmanagedType.LPWStr)] string pszPath, IntPtr pbc, ref Guid riid, out IntPtr ppv);
-
-        /// <summary>Concatenates two PIDLs into a newly allocated one; free it with <see cref="ILFree"/>.</summary>
-        [DllImport("shell32.dll", ExactSpelling = true, SetLastError = true)]
-        internal static extern IntPtr ILCombine(IntPtr pidl1, IntPtr pidl2);
 
         [DllImport("shell32.dll", ExactSpelling = true, SetLastError = false)]
         internal static extern void ILFree(IntPtr pidl);
@@ -110,10 +103,6 @@ namespace ApkShellext2.Interop {
         [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetMenuItemCount", SetLastError = true)]
         internal static extern int GetMenuItemCount(IntPtr hMenu);
 
-        /// <summary>Shows a popup menu; returns the chosen command id when TPM_RETURNCMD is set.</summary>
-        [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "TrackPopupMenuEx", SetLastError = true)]
-        internal static extern int TrackPopupMenuEx(IntPtr hMenu, uint uFlags, int x, int y, IntPtr hwnd, IntPtr lptpm);
-
         [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetCursorPos", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         internal static extern bool GetCursorPos(out POINT lpPoint);
@@ -121,10 +110,6 @@ namespace ApkShellext2.Interop {
         #endregion
 
         #region kernel32.dll
-
-        internal const uint GET_MODULE_HANDLE_EX_FLAG_PIN = 0x00000001;
-        internal const uint GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT = 0x00000002;
-        internal const uint GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS = 0x00000004;
 
         /// <summary>
         /// Module handle by name (or of the current module when <paramref name="lpModuleName"/> is
@@ -134,11 +119,6 @@ namespace ApkShellext2.Interop {
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetModuleHandleExW", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         internal static extern bool GetModuleHandleExW(uint dwFlags, [MarshalAs(UnmanagedType.LPWStr)] string lpModuleName, out IntPtr phModule);
-
-        /// <summary>Same API in its FROM_ADDRESS form, where the second argument is a code address.</summary>
-        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetModuleHandleExW", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        internal static extern bool GetModuleHandleExFromAddress(uint dwFlags, IntPtr lpModuleName, out IntPtr phModule);
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetModuleFileNameW", SetLastError = true)]
         internal static extern uint GetModuleFileNameW(IntPtr hModule, [Out] StringBuilder lpFilename, uint nSize);

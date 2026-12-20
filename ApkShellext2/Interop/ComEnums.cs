@@ -153,21 +153,6 @@ namespace ApkShellext2.Interop {
         Enabled = 0x00000000
     }
 
-    /// <summary>TrackPopupMenuEx flags (<c>TPM_*</c>).</summary>
-    [Flags]
-    internal enum TPM : uint {
-        LeftButton = 0x00000000,
-        RightButton = 0x00000002,
-        CenterAlign = 0x00000004,
-        RightAlign = 0x00000008,
-        TopAlign = 0x00000000,
-        BottomAlign = 0x00000020,
-        Horizontal = 0x00000000,
-        Vertical = 0x00000040,
-        NoNotify = 0x00000080,
-        ReturnCmd = 0x0100
-    }
-
     /// <summary>SHChangeNotify event ids (<c>SHCNE_*</c>); only the one the registrar needs.</summary>
     internal enum SHCNE : uint {
         AssocChanged = 0x08000000

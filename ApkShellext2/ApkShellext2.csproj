@@ -252,7 +252,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="apkshellext2_hy.pfx" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -261,11 +260,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Resources\Amazon.png" />
-    <Content Include="Resources\output.png" />
-    <Content Include="Resources\logo.png" />
-    <Content Include="Resources\update.png" />
-    <Content Include="Resources\Windows.png" />
     <Content Include="LibWebP\libwebp_x64.dll">
       <TargetPath>libwebp_x64.dll</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

@@ -53,7 +53,6 @@ namespace ApkShellext2 {
             twLeft.Nodes.Add(new TreeNode(Resources.twContextMenu));
             twLeft.Nodes.Add(new TreeNode(Resources.twRename));
             twLeft.Nodes.Add(new TreeNode(Resources.twInfotip));
-            //twLeft.SelectedNode = twLeft.Nodes[Int16.Parse(Utility.GetSetting("LastPanel","0"))];
             twLeft.ExpandAll();
             twLeft.EndUpdate();
 
@@ -84,7 +83,6 @@ namespace ApkShellext2 {
                 btnUpdate.Image = Utility.ResizeBitmap(Properties.NonLocalizeResources.iconGitHub, 16);
             }
 
-            //btnUpdate.Visible = false;
             toolTip1.SetToolTip(btnUpdate, Resources.strGotoProjectSite);
 
             chkDebugLog.Text = Resources.strDebugLog;
@@ -228,10 +226,6 @@ namespace ApkShellext2 {
                 if (Utility.GetSettingBool("EnableThumbnail"))
                     needClearThumbnailCache = true;
             }
-        }
-
-        private void btnUpdate_Click(object sender, EventArgs e) {
-            System.Diagnostics.Process.Start(string.Format(NonLocalizeResources.urlGithubHomeWithVersion, Assembly.GetExecutingAssembly().GetName().Version.ToString()));
         }
 
         private void ckShowMenuIcon_CheckedChanged(object sender, EventArgs e) {
@@ -385,10 +379,6 @@ namespace ApkShellext2 {
             CultureInfo cul = appLangCultures[i];
             // index 0 == 'follow UI language': empty setting makes requestedNameCulture() use CurrentUICulture
             Utility.SaveSetting("AppNameLanguage", cul == null ? "" : cul.Name);
-        }
-
-        private void Label1_Click(object sender, EventArgs e) {
-
         }
 
         private bool txtReplaceWhiteSpaceDirty = false;
