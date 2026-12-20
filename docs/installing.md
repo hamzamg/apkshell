@@ -2,8 +2,9 @@
 
 ## Modern edition (5.0)
 
-The modern edition is not released yet. There is no signed package.
-These steps install a local build for testing. Build it first: see [building.md](building.md).
+5.0.0 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
+extract `ApkShell-5.0.0-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
+The steps below install a local build instead. Build it first: see [building.md](building.md).
 
 ### Install for testing
 

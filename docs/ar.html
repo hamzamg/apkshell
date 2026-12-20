@@ -6,7 +6,7 @@
   <title>ApkShell: أيقونات حزم التطبيقات في مستكشف ملفات Windows</title>
   <meta name="description" content="امتداد لواجهة Windows يعرض أيقونة التطبيق الحقيقية وتلميح المعلومات والمعاينة وقائمة السياق لحزم APK وAAB وIPA وAPPX في مستكشف الملفات.">
   <meta property="og:title" content="ApkShell">
-  <meta property="og:image" content="https://hamzamg.github.io/apkshellext/assets/icon-256.png">
+  <meta property="og:image" content="https://hamzamg.github.io/apkshell/assets/icon-256.png">
   <link rel="icon" type="image/png" href="assets/favicon-32.png">
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="stylesheet" href="assets/site.css">
@@ -33,9 +33,9 @@
       <p class="lead">امتداد لواجهة Windows يعرض أيقونة التطبيق الحقيقية وتلميح المعلومات والمعاينة
         وقائمة السياق لحزم تطبيقات Android وiOS وWindows في مستكشف الملفات.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/hamzamg/apkshellext/releases/latest">تنزيل الإصدار 4.2.0</a>
-        <a class="btn" href="https://github.com/hamzamg/apkshellext">الشيفرة المصدرية على GitHub</a>
-        <a class="btn" href="#install">تجربة الإصدار 5.0 (معاينة)</a>
+        <a class="btn primary" href="https://github.com/hamzamg/apkshell/releases/latest">تنزيل الإصدار 5.0.0</a>
+        <a class="btn" href="https://github.com/hamzamg/apkshell">الشيفرة المصدرية على GitHub</a>
+        <a class="btn" href="#install">طريقة التثبيت</a>
       </div>
       <div class="shot">
         <img src="images/explorer-icons.png" alt="أيقونات ملفات APK وAPPX وIPA في مستكشف الملفات">
@@ -108,35 +108,35 @@
         <div class="grid">
           <div class="card">
             <span class="tag">الإصدار الحالي</span>
-            <h3>4.x (Windows 10 و11، ‏.NET Framework 4.8)</h3>
-            <p>نزّل الأرشيف من <a href="https://github.com/hamzamg/apkshellext/releases">صفحة الإصدارات</a>
-              واستخرجه إلى مجلد دائم. شغّل <code>install.bat</code> كمسؤول، أو <code>install_user.bat</code>
-              بدون صلاحيات المسؤول. يحدّث <code>update.bat</code> التثبيت في مكانه ويزيله <code>uninstall.bat</code>.</p>
+            <h3>5.0.0 (Windows 11 x64، ‏.NET 10، MSIX)</h3>
+            <p>نزّل <code>ApkShell-5.0.0-x64.zip</code> من <a href="https://github.com/hamzamg/apkshell/releases/latest">آخر إصدار</a> وفك ضغطه.
+              الحزمة غير موقّعة بعد: فعّل وضع المطوّر ثم شغّل الأمر أدناه في ذلك المجلد. في التطبيق، افتح الإعدادات
+              وفعّل <b>Icons and tooltips in every Explorer view</b>. أداة سطر الأوامر في
+              <code>apkshellext-cli-5.0.0-x64.zip</code> ولا تحتاج إلى تثبيت.</p>
           </div>
           <div class="card">
-            <span class="tag">قيد التطوير</span>
-            <h3>5.0 (Windows 11 x64، ‏.NET 10، MSIX)</h3>
-            <p>لم يصدر بعد. لتجربة بناء محلي، فعّل وضع المطوّر ثم شغّل الأوامر أدناه.
-              في التطبيق، افتح الإعدادات وفعّل <b>Icons and tooltips in every Explorer view</b>.</p>
+            <span class="tag">قديم</span>
+            <h3>4.x (Windows 10 و11، ‏.NET Framework 4.8)</h3>
+            <p>أرشيفات 4.x موجودة في <a href="https://github.com/nkh0472/apkshellext/releases">nkh0472/apkshellext</a>. استخرج الأرشيف إلى مجلد دائم وشغّل
+              <code>install.bat</code> كمسؤول، أو <code>install_user.bat</code> بدون صلاحيات المسؤول.</p>
           </div>
         </div>
-        <pre><code>dotnet build ApkShell.sln -c Release -p:Platform=x64
-.\eng\build-package.ps1
-.\eng\dev-install.ps1 -WithShellHandlers</code></pre>
+        <pre><code>.\install.ps1 -WithShellHandlers
+.\install.ps1 -Uninstall</code></pre>
       </div>
     </section>
 
     <section id="docs">
       <div class="wrap">
         <h2>التوثيق</h2>
-        <p class="sub">التوثيق التفصيلي بالإنجليزية. <a href="https://github.com/hamzamg/apkshellext/blob/main/README.ar.md">اقرأ README بالعربية</a>.</p>
+        <p class="sub">التوثيق التفصيلي بالإنجليزية. <a href="https://github.com/hamzamg/apkshell/blob/main/README.ar.md">اقرأ README بالعربية</a>.</p>
         <div class="grid">
-          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/docs/installing.md"><h3>التثبيت</h3><p>تثبيت الإصدارين وإزالتهما وإصلاحهما.</p></a>
-          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/docs/building.md"><h3>البناء</h3><p>بناء الإصدار الحديث.</p></a>
-          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/docs/cli.md"><h3>سطر الأوامر</h3><p>كل أوامر <code>apkshellext</code> وخياراتها.</p></a>
-          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/docs/architecture.md"><h3>البنية</h3><p>المشاريع ونموذج الاستضافة ومعالجات COM والتسجيل.</p></a>
-          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/docs/testing.md"><h3>الاختبار</h3><p>مشاريع الاختبار والتشويش وWindows Sandbox.</p></a>
-          <a class="card" href="https://github.com/hamzamg/apkshellext/blob/main/CHANGELOG.md"><h3>سجل التغييرات</h3><p>تاريخ الإصدارات.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshell/blob/main/docs/installing.md"><h3>التثبيت</h3><p>تثبيت الإصدارين وإزالتهما وإصلاحهما.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshell/blob/main/docs/building.md"><h3>البناء</h3><p>بناء الإصدار الحديث.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshell/blob/main/docs/cli.md"><h3>سطر الأوامر</h3><p>كل أوامر <code>apkshellext</code> وخياراتها.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshell/blob/main/docs/architecture.md"><h3>البنية</h3><p>المشاريع ونموذج الاستضافة ومعالجات COM والتسجيل.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshell/blob/main/docs/testing.md"><h3>الاختبار</h3><p>مشاريع الاختبار والتشويش وWindows Sandbox.</p></a>
+          <a class="card" href="https://github.com/hamzamg/apkshell/blob/main/CHANGELOG.md"><h3>سجل التغييرات</h3><p>تاريخ الإصدارات.</p></a>
         </div>
       </div>
     </section>
@@ -157,9 +157,9 @@
 
   <footer>
     <div class="wrap">
-      <span>يُنشر ApkShell بموجب <a href="https://github.com/hamzamg/apkshellext/blob/main/LICENSE">رخصة MIT</a>.</span>
-      <span><a href="https://github.com/hamzamg/apkshellext">GitHub</a> ·
-        <a href="https://github.com/hamzamg/apkshellext/blob/main/SECURITY.md">الأمان</a> ·
+      <span>يُنشر ApkShell بموجب <a href="https://github.com/hamzamg/apkshell/blob/main/LICENSE">رخصة MIT</a>.</span>
+      <span><a href="https://github.com/hamzamg/apkshell">GitHub</a> ·
+        <a href="https://github.com/hamzamg/apkshell/blob/main/SECURITY.md">الأمان</a> ·
         <a href="index.html" lang="en">English</a></span>
     </div>
   </footer>
