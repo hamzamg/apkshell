@@ -15,6 +15,9 @@
 x64/
 x86/
 build/
+# Source folders, not build output
+!/build/
+!/eng/build/
 bld/
 [Bb]in/
 [Oo]bj/
