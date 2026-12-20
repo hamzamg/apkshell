@@ -70,7 +70,7 @@ namespace ApkShellext2
                     }
                 }
                 Bitmap bmp = new Bitmap(size.Width, size.Height);
-                Graphics g = Graphics.FromImage(bmp);
+                using Graphics g = Graphics.FromImage(bmp);
                 foreach (Bitmap b in bitmapList)
                 {
                     g.DrawImage(Utility.ResizeBitmap(b, new Size(bmp.Width, bmp.Height)), 0, 0);
@@ -96,12 +96,16 @@ namespace ApkShellext2
                 if (vec != null)
                 {
                     string svg = VectorDrawableToSvg.Translate(vec, new Func<string, XmlDocument>(ExtractCompressedXml));
-                    Svg.SvgDocument svgDoc = Svg.SvgDocument.FromSvg<Svg.SvgDocument>(svg);
-                    if (svgDoc != null)
+                    SvgSafety.Ensure();
+                    lock (SvgSafety.RenderLock)
                     {
-                        using (Bitmap rendered = svgDoc.Draw(size.Width, size.Height))
+                        Svg.SvgDocument svgDoc = Svg.SvgDocument.FromSvg<Svg.SvgDocument>(svg);
+                        if (svgDoc != null)
                         {
-                            if (rendered != null) return new Bitmap(rendered);
+                            using (Bitmap rendered = svgDoc.Draw(size.Width, size.Height))
+                            {
+                                if (rendered != null) return new Bitmap(rendered);
+                            }
                         }
                     }
                 }
@@ -371,12 +375,12 @@ namespace ApkShellext2
                 shapeType type = (shapeType)int.Parse(eShape.GetAttribute("shape"));
                 XmlElement eSize = (XmlElement)shapeNode.SelectSingleNode("size");
                 if (eSize != null)
-                    b = new Bitmap(int.Parse(eSize.GetAttribute("width")), int.Parse(eSize.GetAttribute("height")));
+                    b = new Bitmap(ClampCanvas(int.Parse(eSize.GetAttribute("width"))), ClampCanvas(int.Parse(eSize.GetAttribute("height"))));
                 else
                 {
                     b = new Bitmap(size.Width, size.Height);
                 }
-                Graphics g = Graphics.FromImage(b);
+                using Graphics g = Graphics.FromImage(b);
                 GraphicsPath p = new GraphicsPath();
                 Brush brush;
                 XmlElement ebrush = (XmlElement)eShape.SelectSingleNode("solid");

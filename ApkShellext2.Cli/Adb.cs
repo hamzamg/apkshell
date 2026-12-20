@@ -118,13 +118,20 @@ internal static partial class AdbPlan {
 
 // Runs adb with an argument list, so paths and names never pass through a shell.
 internal sealed class AdbRunner(string adbPath) {
+    // Long enough for a large install, short enough that a missing device does not hang forever.
+    private static readonly TimeSpan Timeout = TimeSpan.FromMinutes(10);
+
     public (int Exit, string Output, string Error) Run(IEnumerable<string> args, bool echo) {
         var info = new ProcessStartInfo(adbPath) { RedirectStandardOutput = !echo, RedirectStandardError = !echo, UseShellExecute = false };
         foreach (string arg in args) info.ArgumentList.Add(arg);
         using Process process = Process.Start(info) ?? throw new InvalidOperationException("adb did not start");
-        string output = echo ? "" : process.StandardOutput.ReadToEnd();
-        string error = echo ? "" : process.StandardError.ReadToEnd();
-        process.WaitForExit();
-        return (process.ExitCode, output, error);
+        // Both pipes drain at once, so a full stderr cannot block adb.
+        Task<string> output = echo ? Task.FromResult("") : process.StandardOutput.ReadToEndAsync();
+        Task<string> error = echo ? Task.FromResult("") : process.StandardError.ReadToEndAsync();
+        if (!process.WaitForExit(Timeout)) {
+            process.Kill(entireProcessTree: true);
+            throw new TimeoutException("adb did not finish within " + Timeout.TotalMinutes + " minutes");
+        }
+        return (process.ExitCode, output.Result, error.Result);
     }
 }

@@ -39,13 +39,7 @@ namespace ApkQuickReader
         private const string viewportHeight = "viewportHeight";
 
         static ApkReader() {
-            // Icons parsed here are attacker-controlled data rendered inside
-            // explorer: never let Svg.NET fetch external images/elements
-            // (a crafted drawable could read local files or dial out - SSRF),
-            // and never parse DTDs from package content.
-            Svg.SvgDocument.DisableDtdProcessing = true;
-            Svg.SvgDocument.ResolveExternalImages = Svg.ExternalType.None;
-            Svg.SvgDocument.ResolveExternalElements = Svg.ExternalType.None;
+            SvgSafety.Ensure();
         }
 
         /// <summary>

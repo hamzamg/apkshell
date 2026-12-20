@@ -123,6 +123,8 @@ namespace ApkQuickReader
                 XmlElement vec = node as XmlElement;
                 if (vec == null) vec = node.SelectSingleNode("/vector") as XmlElement;
                 if (vec != null) {
+                    SvgSafety.Ensure();
+                    lock (SvgSafety.RenderLock) {
                     int ppiBefore = Svg.SvgDocument.PointsPerInch;
                     // Icon rasterization must be host-DPI independent: Svg.NET converts
                     // pt->px with PointsPerInch (=GetSystemDpi() cached static), which is
@@ -149,6 +151,7 @@ namespace ApkQuickReader
                         }
                     }
                     Svg.SvgDocument.PointsPerInch = ppiBefore;
+                    }
                 }
             } catch (Exception exSvg) {
                 Log("svg vector render fallback for " + size.Width + "px: " + exSvg.Message);
@@ -522,7 +525,7 @@ namespace ApkQuickReader
                 shapeType type = (shapeType)int.Parse(eShape.GetAttribute("shape"));
                 XmlElement eSize = (XmlElement)shapeNode.SelectSingleNode("size");
                 if (eSize != null)
-                    b = new Bitmap(int.Parse(eSize.GetAttribute("width")), int.Parse(eSize.GetAttribute("height")));
+                    b = new Bitmap(ClampCanvas(int.Parse(eSize.GetAttribute("width"))), ClampCanvas(int.Parse(eSize.GetAttribute("height"))));
                 else {
                     b = new Bitmap(size.Width, size.Height);
                 }
