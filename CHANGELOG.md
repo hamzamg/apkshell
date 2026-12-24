@@ -20,6 +20,8 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 - Drop a package on a device card on the Devices page to install it on that device.
 - Update check against the latest GitHub release, once a day, with a setting to turn it off.
 - Issue forms for bug reports and feature requests.
+- ARM64 builds: `eng/build-package.ps1 -Platform ARM64` makes an ARM64 MSIX, with libwebp 1.6.0
+  cross-built for ARM64 (`build/libwebp/build-libwebp.ps1 -MsvcArm64`).
 
 ### Changed
 
