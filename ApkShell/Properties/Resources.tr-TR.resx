@@ -161,12 +161,6 @@
 Lütfen dikkat, bir çok tarayıcı penceresi açılabilir ve bu performansı önemli ölçüde etkileyebilir.
 Varsayılan olarak menü yalnızca tek dosya seçildiğinde gösterilir</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>Yeni sürüm kontrol ediliyor...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>Güncelleme için proje sayfasına göz atın.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>Geçerli Sürüm: {0}</value>
   </data>
@@ -179,9 +173,6 @@ Varsayılan olarak menü yalnızca tek dosya seçildiğinde gösterilir</value>
   <data name="strLanguages" xml:space="preserve">
     <value>Kullanım Dili:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>Bu özellik ApkShellextService gerektirir, lütfen hizmetin başlatıldığından emin olun.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Yeni sürüm {0} bulundu</value>
   </data>
@@ -193,13 +184,6 @@ Varsayılan olarak menü yalnızca tek dosya seçildiğinde gösterilir</value>
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>Değişken kullanımı için lütfen Wiki Projesi'ne başvurun</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>Aynı sürüm fakat farklı düzeltme numarası olması durumundan kaçınmaya yarar, bu çoğu Android uygulama dosyasında olur.
-Bu seçenek işaretlendiğinde uygulama dosyası %AppName%_%Version%_%Revision% biçiminde, işaretlenmediğinde %AppName%_%Version% biçiminde yeniden adlandırılır.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>İndirmek için QR kodunu taratın</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Windows Phone uygulaması (appx, appxbundle) simgesini göster</value>
@@ -218,15 +202,6 @@ Bu seçenek işaretlendiğinde uygulama dosyası %AppName%_%Version%_%Revision% 
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>İptal</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>Hayır</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>Evet</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>Bu dosyayı {0} olarak yeniden adlandırmayı onaylıyor musunuz?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>Yeniden Adlandırma Kalıbı: (uzantı olmadan)</value>
@@ -270,27 +245,12 @@ Bu seçenek işaretlendiğinde uygulama dosyası %AppName%_%Version%_%Revision% 
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>Bilgi İpucu Kalıbı:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>Gözat</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>Ara</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>Lütfen adb.exe yolunu belirtin</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>Yeni sürüm bulunursa bağlam menüsünde belirt</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>Küçük resim</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Windows daha büyük boyutlu küçük resim isterse genişlet</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>Bu projeyi çevirmek için yardım edin.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>Simge ve küçük resim önbelleğini temizle</value>
@@ -326,17 +286,11 @@ Bu seçenek işaretlendiğinde uygulama dosyası %AppName%_%Version%_%Revision% 
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Uyarlanabilir simge desteği</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>Hata ayıklama günlüğünü etkinleştir</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>androidmanifest.xml dök</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>XML dök ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>XML dök</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>XML yolu, örn.: res\drawable\icon.xml</value>

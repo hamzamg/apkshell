@@ -18,7 +18,25 @@ namespace ApkShell
 {
     public partial class AabReader
     {
+        // recursion guard for xml drawables that reference each other, as in ApkReader
+        private int xmlDepth;
+        private readonly DrawableLayerBudget layerBudget = new DrawableLayerBudget();
+
         Bitmap IVectorIconRenderer.RenderXmlDrawable(IconRequest request, string path)
+        {
+            if (xmlDepth >= 8) throw new Exception("drawable xml reference nesting too deep at " + path);
+            xmlDepth++;
+            try
+            {
+                return renderXmlDrawable(request, path);
+            }
+            finally
+            {
+                xmlDepth--;
+            }
+        }
+
+        private Bitmap renderXmlDrawable(IconRequest request, string path)
         {
             XmlDocument doc = ExtractCompressedXml(path);
             if (doc.FirstChild.Name == "adaptive-icon")
@@ -48,32 +66,23 @@ namespace ApkShell
             try
             {
                 XmlNodeList nl = node.SelectNodes("/layer-list/item");
-                List<Bitmap> bitmapList = new List<Bitmap>(nl.Count);
-                foreach (XmlElement e in nl)
+                Bitmap bmp = new Bitmap(size.Width, size.Height);
+                try
                 {
-                    if (e.HasAttribute("drawable"))
+                    using (Graphics g = Graphics.FromImage(bmp))
                     {
-                        Bitmap b = getImage(e.GetAttribute("drawable"), size);
-                        bitmapList.Add(b);
-                    }
-                    else
-                    {
-                        XmlElement shape = (XmlElement)e.SelectSingleNode("shape");
-                        if (shape != null)
+                        foreach (XmlElement e in nl)
                         {
-                            bitmapList.Add(parseShape(shape, size));
-                        }
-                        else
-                        {
-                            throw new Exception("unrecorgnized element in layer-list.");
+                            using (Bitmap b = parseLayer(e, size))
+                            using (Bitmap scaled = Utility.ResizeBitmap(b, size))
+                                g.DrawImage(scaled, 0, 0);
                         }
                     }
                 }
-                Bitmap bmp = new Bitmap(size.Width, size.Height);
-                using Graphics g = Graphics.FromImage(bmp);
-                foreach (Bitmap b in bitmapList)
+                catch
                 {
-                    g.DrawImage(Utility.ResizeBitmap(b, new Size(bmp.Width, bmp.Height)), 0, 0);
+                    bmp.Dispose();
+                    throw;
                 }
                 return bmp;
             }
@@ -81,6 +90,15 @@ namespace ApkShell
             {
                 throw new Exception(ex.Message + "\nError happens during parsing layer-list: " + node.InnerXml);
             }
+        }
+
+        private Bitmap parseLayer(XmlElement item, Size size)
+        {
+            if (item.HasAttribute("drawable")) return getImage(item.GetAttribute("drawable"), size);
+            XmlElement shape = (XmlElement)item.SelectSingleNode("shape");
+            if (shape == null) throw new Exception("unrecorgnized element in layer-list.");
+            layerBudget.Take("shape");
+            return parseShape(shape, size);
         }
 
         private Bitmap parseVectorDrawable(XmlNode node, Size size)

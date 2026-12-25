@@ -28,7 +28,7 @@
     <Compile Include="$(Src)PNGDecrush\PNGDecrush\*.cs" Link="Vendored\PNGDecrush\%(Filename)%(Extension)" />
     <Compile Include="$(Src)WebP-wrapper\WebPWrapper.cs" Link="Vendored\WebPWrapper.cs" />
     <Compile Include="$(Src)SVG\Source\**\*.cs" Link="Vendored\Svg\%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Remove="$(Src)SVG\Source\Properties\**\*.cs;$(Src)SVG\Source\Generated\**\*.cs;$(Src)SVG\Source\Web\**\*.cs" />
+    <Compile Remove="$(Src)SVG\Source\Generated\**\*.cs" />
   </ItemGroup>
 
   <ItemGroup>

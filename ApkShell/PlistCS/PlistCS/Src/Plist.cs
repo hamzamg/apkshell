@@ -62,6 +62,9 @@ namespace PlistCS
         // well below ten levels.
         private const int MaxBinaryPlistDepth = 32;
 
+        // objects may share references, so a small file can expand to a huge tree
+        private const int MaxBinaryPlistObjects = 200000;
+
         // the XML reader walks nested <dict>/<array> elements recursively as well;
         // XmlDocument itself loads arbitrarily deep documents without recursing,
         // so the stack is only at risk once parse() descends into them
@@ -336,9 +339,7 @@ namespace PlistCS
                 case "string":
                     return node.InnerText;
                 case "integer":
-                  //  int result;
-                    //int.TryParse(node.InnerText, System.Globalization.NumberFormatInfo.InvariantInfo, out result);
-                    return Convert.ToInt32(node.InnerText, System.Globalization.NumberFormatInfo.InvariantInfo);
+                    return Integer(long.Parse(node.InnerText, System.Globalization.NumberFormatInfo.InvariantInfo));
                 case "real":
                     return Convert.ToDouble(node.InnerText,System.Globalization.NumberFormatInfo.InvariantInfo);
                 case "false":
@@ -356,6 +357,13 @@ namespace PlistCS
             throw new ApplicationException(String.Format("Plist Node `{0}' is not supported", node.Name));
         }
 
+        // Values stay int where they fit; App Store ids passed that range, so larger ones are long.
+        private static object Integer(long value)
+        {
+            if (value >= int.MinValue && value <= int.MaxValue) return (int)value;
+            return value;
+        }
+
         private static void compose(object value, XmlWriter writer)
         {
 
@@ -365,7 +373,7 @@ namespace PlistCS
             }
             else if (value is int || value is long)
             {
-                writer.WriteElementString("integer", ((int)value).ToString(System.Globalization.NumberFormatInfo.InvariantInfo));
+                writer.WriteElementString("integer", Convert.ToInt64(value).ToString(System.Globalization.NumberFormatInfo.InvariantInfo));
             }
             else if (value is System.Collections.Generic.Dictionary<string, object> ||
               value.GetType().ToString().StartsWith("System.Collections.Generic.Dictionary`2[System.String"))
@@ -726,6 +734,8 @@ namespace PlistCS
             private int objRefSize;
             private int offsetByteSize;
             private long offsetTableOffset;
+            private int objectsRead;
+            private readonly Dictionary<int, object> scalars = new Dictionary<int, object>();
 
             internal BinaryPlistReader(byte[] data)
             {
@@ -901,7 +911,12 @@ namespace PlistCS
                     newBytePosition = bytePosition + 1;
                 }
                 else
-                    count = (int)parseBinaryInt(bytePosition + 1, out newBytePosition);
+                {
+                    object declared = parseBinaryInt(bytePosition + 1, out newBytePosition);
+                    if (!(declared is int) || (int)declared < 0)
+                        throw new PlistFormatException("object count " + declared + " is out of range");
+                    count = (int)declared;
+                }
                 return count;
             }
 
@@ -912,7 +927,30 @@ namespace PlistCS
                 if (depth > MaxBinaryPlistDepth)
                     throw new PlistFormatException("binary plist nesting exceeds " + MaxBinaryPlistDepth + " levels");
 
+                if (++objectsRead > MaxBinaryPlistObjects)
+                    throw new PlistFormatException("binary plist expands to more than " + MaxBinaryPlistObjects + " objects");
+
                 int objPosition = getObjectPosition(objRef);
+                switch (objectTable[objPosition] & 0xF0)
+                {
+                    case 0xD0:
+                        return parseBinaryDictionary(objRef, depth + 1);
+                    case 0xA0:
+                        return parseBinaryArray(objRef, depth + 1);
+                }
+
+                // a scalar that many containers share is decoded once
+                object scalar;
+                if (!scalars.TryGetValue(objRef, out scalar))
+                {
+                    scalar = parseBinaryScalar(objPosition);
+                    scalars[objRef] = scalar;
+                }
+                return scalar;
+            }
+
+            private object parseBinaryScalar(int objPosition)
+            {
                 byte header = objectTable[objPosition];
                 switch (header & 0xF0)
                 {
@@ -948,14 +986,6 @@ namespace PlistCS
                         {
                             return parseBinaryUnicodeString(objPosition);
                         }
-                    case 0xD0:
-                        {
-                            return parseBinaryDictionary(objRef, depth + 1);
-                        }
-                    case 0xA0:
-                        {
-                            return parseBinaryArray(objRef, depth + 1);
-                        }
                 }
                 throw new Exception("This type is not supported");
             }
@@ -987,7 +1017,10 @@ namespace PlistCS
                 Array.Reverse(buffer);
                 //Add one to account for the header byte
                 newHeaderPosition = headerPosition + byteCount + 1;
-                return BitConverter.ToInt32(RegulateNullBytes(buffer, 4), 0);
+                // One, two and four byte integers are unsigned; wider ones keep their low eight bytes.
+                byte[] wide = new byte[8];
+                Array.Copy(buffer, wide, Math.Min(buffer.Length, wide.Length));
+                return Integer(BitConverter.ToInt64(wide, 0));
             }
 
             private object parseBinaryReal(int headerPosition)

@@ -16,11 +16,11 @@ namespace ApkShell {
             {
                 return AppPackageReader.AppType.iOSApp;
             }
-            else if (suffix == AppPackageReader.extAPPXBUNDLE)
+            else if (suffix == AppPackageReader.extAPPXBUNDLE || suffix == AppPackageReader.extMSIXBUNDLE)
             {
                 return AppPackageReader.AppType.WindowsPhoneAppBundle;
             }
-            else if (suffix == AppPackageReader.extAPPX)
+            else if (suffix == AppPackageReader.extAPPX || suffix == AppPackageReader.extMSIX)
             {
                 return AppPackageReader.AppType.WindowsPhoneApp;
             }

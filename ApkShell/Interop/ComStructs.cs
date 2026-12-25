@@ -123,15 +123,4 @@ namespace ApkShell.Interop {
     internal static class ClipboardFormat {
         internal const ushort CF_HDROP = 15;
     }
-
-    /// <summary>CMINVOKECOMMANDINFO.fMask bits used by the context menu handler.</summary>
-    internal static class CMIC {
-        internal const uint NONE = 0x00000000;
-        internal const uint ICON = 0x00000010;
-        internal const uint FLAG_NO_UI = 0x00000400;
-        internal const uint UNICODE = 0x00004000;
-        internal const uint ASYNCOK = 0x00010000;
-        internal const uint NOASYNC = 0x00020000;
-        internal const uint EXECUTECOMMAND = 0x00040000;
-    }
 }

@@ -161,12 +161,6 @@
 请注意, 当多个文件被选中时, 多个浏览器页面会占用很多资源,
 可能会使你的电脑响应变很慢</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>正在检测更新...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>访问ApkShelExt2项目首页</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>当前版本:{0}</value>
   </data>
@@ -179,9 +173,6 @@
   <data name="strLanguages" xml:space="preserve">
     <value>更改显示语言:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>此项功能需要ApkShellextService服务, 请确保该服务已经启动</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>已有更新版本可用: {0}</value>
   </data>
@@ -193,14 +184,6 @@
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>变量的使用请参考Wiki页面</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>有一些android程序版本的子版本号不同, 但是主版本号相同, 为了避免这种情况, 可以在重命名时加上子版本号
-选中这个选项将使用 程序名称_主版本号_子版本号 重命名
-默认使用 程序名称_主版本号</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>扫描QR码下载</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>显示Windows Phone程序(appx, appxbundle)图标</value>
@@ -219,15 +202,6 @@
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>取消</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>否</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>是</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>确认重命名此文件为 {0} 吗?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>以此模式重命名: (不包括扩展名)</value>
@@ -271,29 +245,14 @@
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>以此模式显示提示:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>浏览</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>搜索</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>请指定 adb.exe 的路径</value>
-  </data>
   <data name="strReplaceSpaceWith_" xml:space="preserve">
     <value>把空格替代为:</value>
   </data>
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>有新版本时,在右键菜单显示提醒</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>缩略图</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>当图标较小时,拉伸缩略图到需要的大小</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>我要帮忙翻译..</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>清除图标和缩略图缓存</value>
@@ -319,17 +278,11 @@
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>支持自适应图标</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>启用调试日志</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>提取 AndroidManifest.xml…</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>提取指定 XML…</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>提取XML文件</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>XML 条目，例如：res/drawable/icon.xml</value>

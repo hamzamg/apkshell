@@ -73,17 +73,15 @@ values, so an upgrade can find and remove the old registration (ADR-006).
 
 | Handler | CLSID | Interfaces | File types | Registered by |
 |---------|-------|------------|------------|---------------|
-| Icon | `{1F869CEE-4FDA-35D9-896F-43975A87D1F6}` | `IPersistFile`, `IExtractIconW` | all 9 | app option (HKCU) |
+| Icon | `{1F869CEE-4FDA-35D9-896F-43975A87D1F6}` | `IPersistFile`, `IExtractIconW` | all 11 | app option (HKCU) |
 | Info tip | `{946435A5-FE96-416D-99DB-E94EE9FB46C8}` | `IPersistFile`, `IQueryInfo` | all but `.aab` | app option (HKCU) |
-| Thumbnail | `{D747C5A7-2F66-4B7D-8301-8531838E4ED3}` | `IInitializeWithStream`, `IThumbnailProvider` | `.apk`, `.ipa`, `.appx`, `.appxbundle`, `.hap` | MSIX manifest |
-| Preview | `{3E468362-BB85-4A2C-8045-B7FE66954FDB}` | `IInitializeWithFile`, `IObjectWithSite`, `IOleWindow`, `IPreviewHandler`, `IPreviewHandlerVisuals` | all 9 | MSIX manifest |
+| Thumbnail | `{D747C5A7-2F66-4B7D-8301-8531838E4ED3}` | `IInitializeWithStream`, `IThumbnailProvider` | `.apk`, `.ipa`, `.appx`, `.msix`, `.appxbundle`, `.msixbundle`, `.hap` | MSIX manifest and app option (HKCU) |
+| Preview | `{3E468362-BB85-4A2C-8045-B7FE66954FDB}` | `IInitializeWithFile`, `IObjectWithSite`, `IOleWindow`, `IPreviewHandler`, `IPreviewHandlerVisuals` | all 11 | MSIX manifest |
 | Classic menu | `{DCB629FC-F86F-456F-8E24-98B9B2643A9B}` | `IShellExtInit`, `IContextMenu` | all but `.hap` | Sandbox test scripts only |
-| Windows 11 menu | `{0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071}` | `IExplorerCommand` | all 9 | MSIX manifest |
-| Property | `{CED1AC15-700D-4B8A-8489-A241284D6D9B}` | `IInitializeWithStream`, `IPropertyStore`, `IPropertyStoreCapabilities` | same as thumbnail | MSIX manifest, plus one machine-wide entry per file type |
+| Windows 11 menu | `{0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071}` | `IExplorerCommand` | all 11 | MSIX manifest |
+| Property | `{CED1AC15-700D-4B8A-8489-A241284D6D9B}` | `IInitializeWithStream`, `IPropertyStore`, `IPropertyStoreCapabilities` | same as thumbnail | MSIX manifest and app option (HKLM list, HKCU class) |
 
-"All 9" means `.apk`, `.apks`, `.apkm`, `.xapk`, `.aab`, `.ipa`, `.appx`, `.appxbundle` and `.hap`.
-The manifest also lists `.msix` and `.msixbundle` for the thumbnail, preview, property and Windows 11 menu handlers.
-The reader factory does not map these two extensions by name.
+"All 11" means `.apk`, `.apks`, `.apkm`, `.xapk`, `.aab`, `.ipa`, `.appx`, `.msix`, `.appxbundle`, `.msixbundle` and `.hap`.
 
 The property handler fills the Explorer columns: Title, Subject, File version, Product version and Company.
 Windows ignores the packaged declaration unless
@@ -157,12 +155,14 @@ Some values: `EnableThumbnail`, `SupportAdaptiveIcon`, `AdaptiveIconMask`, `Show
 `ShowAppxIcon`, `ShowMenuIcon`, `ShowGooglePlay`, `ShowAmazonStore`, `ShowApkMirror`, `ShowAppleStore`,
 `ShowMSStore`, `DebugLog`, `RenamePattern`, `ToolTipPattern` and `Language`.
 Feature switches accept `True`/`False`, `1`/`0` and `yes`/`on`.
+`WindowWidth`, `WindowHeight` and `WindowMaximized` hold the app's last window size, in units of 1/96 inch.
 
 ## Out-of-process features
 
 | Feature | Where | Notes |
 |---------|-------|-------|
 | ADB install, uninstall, pull | CLI and app | Runs the local `adb.exe` with an argument list; never downloads it (ADR-017). |
+| Installed apps on a device | App | Reads each app's name from its manifest and string table over `adb`. The names are kept in `%LOCALAPPDATA%\ApkShell\app-names.json`. |
 | LAN sharing with QR | CLI and app | One file on a random 128-bit path, private LAN address, stops after the first download or a timeout. |
 | CSV export, XML extraction | CLI and app | Not in the Explorer menu. |
 | Cache repair | CLI | `apkshellext repair`. |

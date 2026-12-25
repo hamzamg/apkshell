@@ -184,6 +184,40 @@ namespace ApkShell.Core.Tests {
         }
 
         [Test]
+        public void HapNamesAreComparedWhole() {
+            byte[] index = ResourceIndex(("app", "short"), ("app_name2", "long"), ("app_name", "right"));
+            Assert.That(HapResourceIndex.Parse(index).Find("app_name", null), Is.EqualTo("right"));
+            Assert.That(HapResourceIndex.Parse(index).Find("missing", null), Is.Null);
+        }
+
+        [Test]
+        public void HapConfigsThatShareOneIdSetAreReadInLinearTime() {
+            const int configs = 4096, ids = 100000;
+            byte[] one = ResourceIndex(("other", new string('v', 60000)));
+            using var ms = new MemoryStream();
+            using var w = new BinaryWriter(ms);
+            uint idSet = 136 + 12 * configs, record = idSet + 8 + 8 * ids;
+            w.Write(new byte[132]);
+            w.Write((uint)configs);
+            for (int i = 0; i < configs; i++) {
+                w.Write(Encoding.ASCII.GetBytes("KEYS"));
+                w.Write(idSet);
+                w.Write(0u);
+            }
+            w.Write(Encoding.ASCII.GetBytes("IDSS"));
+            w.Write((uint)ids);
+            for (int i = 0; i < ids; i++) {
+                w.Write(i);
+                w.Write(record);
+            }
+            // The single record of the small index starts after its header, key config and id set.
+            w.Write(one, 136 + 12 + 8 + 8, one.Length - 164);
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            Assert.That(HapResourceIndex.Parse(ms.ToArray()).Find("app_name", null), Is.Null);
+            Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(1)));
+        }
+
+        [Test]
         public void StreamReadersAreChosenFromTheZipLayout() {
             string json = "{\"app\":{\"bundleName\":\"com.example.s\"}}";
             AssertStreamReader<HapReader>(Hap("module.json", json, ResourceIndex()));

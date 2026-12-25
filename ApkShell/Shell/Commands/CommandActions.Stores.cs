@@ -44,54 +44,49 @@ namespace ApkShell.Shell.Commands {
             });
         }
 
-
         private static void gotoGooglePlay(IReadOnlyList<string> selectedPaths) {
-            foreach (var p in selectedPaths) {
-                using (ApkReader reader = new ApkReader(p)) {
-                    string package = reader.PackageName;
-                    OpenUrlHandler(string.Format(Properties.NonLocalizeResources.urlGooglePlay, package));
-                }
-            }
+            openStore(selectedPaths, r => Url(NonLocalizeResources.urlGooglePlay, r.PackageName), AppPackageReader.extAPK);
         }
 
         private static void gotoAmazonAppStore(IReadOnlyList<string> selectedPaths) {
-            foreach (var p in selectedPaths) {
-                using (ApkReader reader = new ApkReader(p)) {
-                    string package = reader.PackageName;
-                    OpenUrlHandler(string.Format(Properties.NonLocalizeResources.urlAmazonAppStore, package));
-                }
-            }
+            openStore(selectedPaths, r => Url(NonLocalizeResources.urlAmazonAppStore, r.PackageName), AppPackageReader.extAPK);
         }
 
         private static void gotoApkMirror(IReadOnlyList<string> selectedPaths) {
-            foreach (var p in selectedPaths) {
-                using (ApkReader reader = new ApkReader(p)) {
-                    string package = reader.PackageName;
-                    OpenUrlHandler(string.Format(Properties.NonLocalizeResources.urlApkMirror, reader.Publisher, package));
-                }
-            }
+            openStore(selectedPaths, r => Url(NonLocalizeResources.urlApkMirror, r.Publisher), AppPackageReader.extAPK);
         }
 
         private static void gotoAppleStore(IReadOnlyList<string> selectedPaths) {
-            foreach (var p in selectedPaths) {
-                if (p.EndsWith(AppPackageReader.extIPA)) {
-                    using (IpaReader reader = PackageReaderFactory.Create(p) as IpaReader) {
-                        try {
-                            OpenUrlHandler(string.Format(Properties.NonLocalizeResources.urlAppleStore, reader.AppID));
-                        } catch (Exception ex) {
-                            Log(selectedPaths, Path.GetFileName(p) + ex.Message + Environment.NewLine + "Cannot get appid.");
-                        }
-                    }
-                }
-            }
+            openStore(selectedPaths, r => Url(NonLocalizeResources.urlAppleStore, r.AppID), AppPackageReader.extIPA);
         }
 
         private static void gotoMicrosoftStore(IReadOnlyList<string> selectedPaths) {
-            foreach (var p in selectedPaths) {
-                if (p.EndsWith(AppPackageReader.extAPPX) || p.EndsWith(AppPackageReader.extAPPXBUNDLE)) {
-                    using (IPackageReader reader = PackageReaderFactory.Create(p)) {
-                        OpenUrlHandler(string.Format(Properties.NonLocalizeResources.urlMicrosoftStore, reader.AppID));
-                    }
+            openStore(selectedPaths, r => Url(NonLocalizeResources.urlMicrosoftStore, StoreName(r)),
+                AppPackageReader.extAPPX, AppPackageReader.extMSIX,
+                AppPackageReader.extAPPXBUNDLE, AppPackageReader.extMSIXBUNDLE);
+        }
+
+        // A display name may be a reference into resources.pri, which only Windows can resolve.
+        private static string StoreName(IPackageReader reader) {
+            string name = reader.AppName ?? "";
+            return name.Length == 0 || name.StartsWith("ms-resource:", StringComparison.OrdinalIgnoreCase) ? reader.PackageName : name;
+        }
+
+        private static string Url(string format, string value) {
+            return string.IsNullOrEmpty(value) ? "" : string.Format(format, Uri.EscapeDataString(value));
+        }
+
+        // Other types in the selection are skipped, and one unreadable file does not stop the rest.
+        private static void openStore(IReadOnlyList<string> paths, Func<IPackageReader, string> address, params string[] types) {
+            foreach (string path in paths) {
+                if (!CommandCatalog.HasExtension(path, types)) continue;
+                try {
+                    string url;
+                    using (IPackageReader reader = PackageReaderFactory.Create(path)) url = address(reader);
+                    if (url.Length > 0) OpenUrlHandler(url);
+                    else ErrorLog.Warn(LogCaller.GetType().Name, "No store address for " + Path.GetFileName(path));
+                } catch (Exception ex) {
+                    ErrorLog.Warn(LogCaller.GetType().Name, "Opening the store failed for " + Path.GetFileName(path), ex);
                 }
             }
         }

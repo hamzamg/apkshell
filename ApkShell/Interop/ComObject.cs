@@ -35,15 +35,6 @@ namespace ApkShell.Interop {
             return Marshal.Release(instance);
         }
 
-        /// <summary>Releases and clears the pointer so a double release cannot happen.</summary>
-        internal static void SafeRelease(ref IntPtr instance) {
-            IntPtr value = instance;
-            instance = IntPtr.Zero;
-            if (value != IntPtr.Zero) {
-                Marshal.Release(value);
-            }
-        }
-
         /// <summary>Function pointer at a vtable slot; 0..2 are IUnknown, 3 is the first method.</summary>
         internal static IntPtr GetSlotPointer(IntPtr instance, int slot) {
             if (instance == IntPtr.Zero) {

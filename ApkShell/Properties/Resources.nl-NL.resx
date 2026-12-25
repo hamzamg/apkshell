@@ -161,12 +161,6 @@
 Let op, dit kan veel browservensters openen en de prestaties aanzienlijk beïnvloeden.
 Standaard, toon het menu alleen met één geselecteerd bestand</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>Controleren op nieuwe versies ...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>Controleer de projectsite voor update.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>Huidige versie: {0}</value>
   </data>
@@ -179,9 +173,6 @@ Standaard, toon het menu alleen met één geselecteerd bestand</value>
   <data name="strLanguages" xml:space="preserve">
     <value>Gebruik taal:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>Deze functie vereist ApkShellextService, zorg ervoor dat de service is gestart.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Nieuwe versie {0} is beschikbaar</value>
   </data>
@@ -193,12 +184,6 @@ Standaard, toon het menu alleen met één geselecteerd bestand</value>
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>Bekijk voor het gebruik van variabelen de projectwiki</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>Om situaties met hetzelfde versienummer maar verschillende revisienummers te vermijden, wat het vaakst gebeurd met applicatiebestanden voor Android. Door dit aan te vinken worden applicatiebestanden hernoemd als %AppName%_%Version%_%Revision%, anders als %AppName%_%Version%.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>Scan QR-code om te downloaden</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Toon pictogram voor WindowsPhone apps (appx, appxbundle).</value>
@@ -217,15 +202,6 @@ Standaard, toon het menu alleen met één geselecteerd bestand</value>
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>Annuleren</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>Nee</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>Ja</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>Dit bestand hernoemen naar {0}?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>Hernoem patroon: (zonder extensie)</value>
@@ -269,27 +245,12 @@ Standaard, toon het menu alleen met één geselecteerd bestand</value>
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>Tooltip patroon:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>Blader</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>Zoeken</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>Specificeer de locatie van adb.exe</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>Herinnering voor nieuwe versies</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>Thumbnail</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Thumbnail oprekken als Windows een grotere maat vraagt</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>Help dit project te vertalen.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>Icoon en thumbnail cache leegmaken</value>
@@ -325,17 +286,11 @@ Standaard, toon het menu alleen met één geselecteerd bestand</value>
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Ondersteuning voor Adaptive Icon</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>Foutlogboek inschakelen</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>androidmanifest.xml exporteren</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>XML exporteren ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>XML exporteren</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>Pad naar XML, bv.: res\drawable\icon.xml</value>

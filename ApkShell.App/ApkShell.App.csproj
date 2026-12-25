@@ -12,6 +12,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWinUI>true</UseWinUI>
+    <!-- Program.cs starts the app, so that a second start can hand over to the first. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <ApplicationIcon>AppIcon.ico</ApplicationIcon>
     <SelfContained>true</SelfContained>
@@ -25,6 +27,7 @@
 
   <ItemGroup>
     <Content Include="Assets\*.png" />
+    <Content Include="Assets\Fonts\*" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />
     <Manifest Include="$(ApplicationManifest)" />
   </ItemGroup>
@@ -45,6 +48,7 @@
     <PackageReference Include="QRCoder" />
     <ProjectReference Include="..\ApkShell.Core\ApkShell.Core.csproj" />
     <Compile Include="..\ApkShell.Cli\Adb.cs" Link="Shared\Adb.cs" />
+    <Compile Include="..\ApkShell.Cli\AdbApps.cs" Link="Shared\AdbApps.cs" />
     <Compile Include="..\ApkShell.Cli\ShareServer.cs" Link="Shared\ShareServer.cs" />
   </ItemGroup>
 </Project>

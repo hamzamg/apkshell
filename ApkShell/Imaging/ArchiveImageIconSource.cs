@@ -50,14 +50,12 @@ namespace ApkShell
                 return icon != null;
             }
 
-            if (ext == ".png")
-            {
-                // A small file may declare an enormous bitmap; refuse it before GDI+ allocates the surface
-                IconDecodeLimits.ValidatePng(raw, "image " + request.Path);
-            }
+            // A small file may declare an enormous bitmap; refuse it before GDI+ allocates the surface
+            IconDecodeLimits.ValidateImage(raw, "image " + request.Path);
             using (MemoryStream ms = new MemoryStream(raw, 0, raw.Length, false, false))
+            using (Bitmap decoded = (Bitmap)Image.FromStream(ms))
             {
-                icon = Utility.ResizeBitmap((Bitmap)Image.FromStream(ms), request.Size);
+                icon = Utility.ResizeBitmap(decoded, request.Size);
             }
             return icon != null;
         }

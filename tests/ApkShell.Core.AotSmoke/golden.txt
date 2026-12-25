@@ -21,7 +21,7 @@ publisher=
 sdk=24/35 debuggable=
 iconPath=
 verdict=Info 
-icon=256x256 DB1C6D43CCC5B113
+icon=256x256 FE76B57C738ACA94
 == sample.appx
 type=WindowsPhoneApp
 name=Sample Appx

@@ -31,6 +31,9 @@ namespace ApkShell {
         /// <summary>Evidence text is capped at three items; the user reads one line.</summary>
         public const int MaxEvidenceItems = 3;
 
+        // Google Play adds this block to the apps it delivers, so it is no sign of repacking.
+        private const string GooglePlayBlock = "Frosting";
+
         /// <summary>Grades evidence, tampered facts first; text is empty exactly for Info.</summary>
         public static PackageVerdict Grade(PackageVerdictEvidence evidence, out string text) {
             text = "";
@@ -46,7 +49,7 @@ namespace ApkShell {
                 tampered = true;
                 items.Add("the icon the manifest names is not in the package");
             }
-            if (!string.IsNullOrEmpty(evidence.Packer))
+            if (!string.IsNullOrEmpty(evidence.Packer) && evidence.Packer != GooglePlayBlock)
                 items.Add("signed by " + evidence.Packer);
             if (evidence.Debuggable)
                 items.Add("the manifest marks the package debuggable");

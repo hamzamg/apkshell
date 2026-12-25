@@ -1,6 +1,5 @@
 # Checks a release tag against the checkout, versions and the built package.
-# The release workflow calls this script, and a developer can call it by hand
-# with the same arguments, so the publish rules can be exercised without a push.
+# Run it by hand before publishing a 4.x package.
 # The tag name is the only input: everything else is derived from version.txt,
 # the git tags and the Release output, which keeps the workflow free of logic.
 param(

@@ -16,6 +16,8 @@ namespace ApkShell {
         public const string extIPA = ".ipa";
         public const string extAPPX = ".appx";
         public const string extAPPXBUNDLE = ".appxbundle";
+        public const string extMSIX = ".msix";
+        public const string extMSIXBUNDLE = ".msixbundle";
         // multi-split android containers (bundletool / APKMirror / APKPure)
         public const string extAPKS = ".apks";
         public const string extAPKM = ".apkm";

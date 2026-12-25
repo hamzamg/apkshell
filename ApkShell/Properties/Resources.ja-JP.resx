@@ -155,12 +155,6 @@
 注意: ブラウザのウインドウが大量に開かれてパフォーマンスに影響する可能性があります。
 デフォルトでは、一つのファイルを選択したときだけ表示します。</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>新しいバージョンを確認しています ...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>プロジェクトサイトで更新を確認します。</value>
-  </data>
   
   <data name="strGotLatest" xml:space="preserve">
     <value>素晴らしい! 最新バージョンを使用中です。</value>
@@ -171,9 +165,6 @@
   <data name="strLanguages" xml:space="preserve">
     <value>使用する言語:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>この機能は ApkShellextService を必要としています。サービスが開始されているか確認してください。</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>新しいバージョン {0} があります</value>
   </data>
@@ -183,13 +174,6 @@
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>変数の使用方法は、プロジェクトのWikiを参照してください。</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>Android アプリでよく起きる、同じバージョンで異なるリビジョン番号、といった状況を回避します。
-チェックすると、アプリファイルを %AppName%_%Version%_%Revision% 、または %AppName%_%Version% に変更します。</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>QR コードをスキャンするとダウンロード出来ます</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Windows Phone アプリ (appx, appxbundle) のアイコンを表示する</value>
@@ -208,12 +192,6 @@
   </data>
   
   
-  <data name="btnYes" xml:space="preserve">
-    <value>はい</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>このファイルの名前を {0} に変更しますか?</value>
-  </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>名前の変更パターン: (拡張子除く)</value>
   </data>
@@ -250,13 +228,7 @@
     <value>Microsoft Storeリンク (appx/appxbundle) をコンテキストメニューに表示する</value>
   </data>
   
-  <data name="btnBrowse" xml:space="preserve">
-    <value>参照</value>
-  </data>
   
-  <data name="strAdbPath" xml:space="preserve">
-    <value>adb.exeのパスを指定してください。</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>新しいバージョンがあれば知らせる</value>
@@ -264,9 +236,6 @@
   
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Windowsが大きいサイズのサムネイルを要求したとき、拡大する</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>このプロジェクトの翻訳を助けてください。</value>
   </data>
   
   
@@ -300,9 +269,6 @@
   <data name="btnCancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>いいえ</value>
-  </data>
   <data name="twIcon" xml:space="preserve">
     <value>アイコン</value>
   </data>
@@ -312,14 +278,8 @@
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>インフォツールチップ パターン:</value>
   </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>検索</value>
-  </data>
   <data name="strReplaceSpaceWith_" xml:space="preserve">
     <value>空白を置き換える文字:</value>
-  </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>サムネイル</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>アイコンとサムネイルのキャッシュを削除</value>
@@ -342,17 +302,11 @@
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>アダプティブ アイコンに対応</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>デバッグログを有効にする</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>androidmanifest.xml をダンプ</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>XML をダンプ ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>XML をダンプ</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>XML のパス (例: res\drawable\icon.xml)</value>

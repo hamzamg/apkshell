@@ -259,8 +259,12 @@ namespace ApkShell {
             writer.WriteLine();
         }
 
+        private const string FormulaStarts = "=+-@\t\r";
+
         private static string Escape(string value) {
             if (string.IsNullOrEmpty(value)) return "";
+            // A package controls its own name: keep spreadsheets from running it as a formula.
+            if (FormulaStarts.IndexOf(value[0]) >= 0) value = "'" + value;
             bool quotes = value.IndexOfAny(new[] { ',', '"', '\r', '\n' }) >= 0
                 || char.IsWhiteSpace(value[0])
                 || char.IsWhiteSpace(value[value.Length - 1]);

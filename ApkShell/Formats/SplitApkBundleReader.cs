@@ -12,7 +12,7 @@ using ApkShell;
 namespace ApkQuickReader {
     /// <summary>Reader for .apks/.apkm/.xapk split containers; identity is the base apk.</summary>
     public class SplitApkBundleReader : AppPackageReader {
-        private FileStream outerStream;
+        private Stream outerStream;
         private IArchive outer;
         private AppPackageReader inner;
         private string baseEntryName;
@@ -33,13 +33,16 @@ namespace ApkQuickReader {
 
         public SplitApkBundleReader(string filename) {
             FileName = filename;
-            outerStream = new FileStream(filename, FileMode.Open, FileAccess.Read,
-                FileShare.Read | FileShare.Delete);
-            outer = SafeArchive.Open(outerStream);
+            SafeArchive.ReadFile(filename, openStream);
+        }
+
+        private void openStream(Stream stream) {
+            outerStream = stream;
+            outer = SafeArchive.Open(stream);
 
             baseEntryName = selectBaseEntry();
             if (baseEntryName == null)
-                throw new NotSupportedException(filename + " contains no base apk (encrypted apkm or unsupported layout?)");
+                throw new NotSupportedException(FileName + " contains no base apk (encrypted apkm or unsupported layout?)");
             // The base apk is inflated on demand: icon and infotip usually come from the root icon.png.
         }
 
@@ -82,11 +85,14 @@ namespace ApkQuickReader {
                     }
                 }
                 // alternate xapk schema: {"name":"pkg","split_apks":[{"apkFile":"..."}]}
-                Match alt = Regex.Match(json, @"""apkFile""\s*:\s*""([^""]*base[^""]*\.apk)""", RegexOptions.IgnoreCase);
-                if (alt.Success) {
+                foreach (Match alt in Regex.Matches(json, @"""apkFile""\s*:\s*""([^""]*)""", RegexOptions.IgnoreCase)) {
                     string cand = alt.Groups[1].Value.Replace('\\', '/');
+                    // Checked outside the pattern: "base" inside it backtracks quadratically on hostile text.
+                    if (!cand.EndsWith(".apk", StringComparison.OrdinalIgnoreCase) ||
+                        cand.IndexOf("base", StringComparison.OrdinalIgnoreCase) < 0) continue;
                     if (IsValidEntryName(cand)) return cand;
                     Log("manifest.json base name rejected: " + cand);
+                    break;
                 }
             }
 

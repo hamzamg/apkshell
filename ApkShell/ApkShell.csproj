@@ -135,13 +135,7 @@
     <!-- Svg 3.5.0 (v3.5.0 tag, source-embedded). Generated\ is the pregen output folder,
          always excluded because Svg.Generators runs as an analyzer below. -->
     <Compile Include="SVG\Source\**\*.cs" />
-    <Compile Remove="SVG\Source\Properties\**\*.cs" />
     <Compile Remove="SVG\Source\Generated\**\*.cs" />
-    <!-- the ASP.NET request handler has no place in a shell extension and is the tree's only
-         System.Web consumer; it also calls an obsolete SvgDocument.Open overload with no
-         successor API (its csproj Reference to System.Web goes with it) -->
-    <Compile Remove="SVG\Source\Web\**\*.cs" />
-
     <!-- zip containers are read with ZipArchive (see SafeArchive.cs) and the three
          SharpZipLib types the pinned PNGDecrush source still names come from the
          System.IO.Compression-based shim (SharpZipLibShim.cs). -->

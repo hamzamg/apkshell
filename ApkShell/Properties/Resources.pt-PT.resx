@@ -161,12 +161,6 @@
 Observe que você pode abrir um monte de janelas do navegador e afetar o desempenho significativamente.
 Por padrão, apenas mostrar o menu quando um arquivo é selecionado</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>Verificando nova versão...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>Verifique o site do projeto para procurar atualizações.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>Versão atual: {0}</value>
   </data>
@@ -179,9 +173,6 @@ Por padrão, apenas mostrar o menu quando um arquivo é selecionado</value>
   <data name="strLanguages" xml:space="preserve">
     <value>Usar o idioma:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>Este recurso requer o ApkShellextService, por favor certifique-se que o serviço foi iniciado.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Nova versão {0} está disponível</value>
   </data>
@@ -193,13 +184,6 @@ Por padrão, apenas mostrar o menu quando um arquivo é selecionado</value>
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>Uso de variável, por favor consulte Wiki do projeto</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>Para evitar a situação de mesma versão mas número diferente de revisão, isto acontece mais frequentemente em arquivos app android. 
-Verificando isso, renomeie o arquivo app como %AppName%_%Version%_%Revision%, caso contrário, use %AppName%_%Version%.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>Escaneie o código QR para transferir</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Exiba o ícone de WindowsPhone app (appx, appxbundle).</value>
@@ -218,15 +202,6 @@ Verificando isso, renomeie o arquivo app como %AppName%_%Version%_%Revision%, ca
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>Cancelar</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>Não</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>Sim</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>Confirme para renomear o arquivo como {0}?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>Renomear padrão: (sem extensão)</value>
@@ -270,27 +245,12 @@ Verificando isso, renomeie o arquivo app como %AppName%_%Version%_%Revision%, ca
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>Padrão de dica de informações:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>Navegar</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>Pesquisar</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>Por favor, especifique o caminho do adb.exe</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>Relembrar nova versão</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>Miniatura</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Estique a miniatura se o Windows solicitar um tamanho maior</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>Ajude a traduzir este projeto.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>Limpar o cache dos ícones e miniaturas</value>
@@ -326,17 +286,11 @@ Verificando isso, renomeie o arquivo app como %AppName%_%Version%_%Revision%, ca
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Suportar ícones adaptativos</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>Ativar registo de depuração</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>Extrair androidmanifest.xml</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>Extrair XML ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>Extrair XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>Caminho para o XML, ex.: res\drawable\icon.xml</value>

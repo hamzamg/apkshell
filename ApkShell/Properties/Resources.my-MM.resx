@@ -234,12 +234,6 @@
 ဘရောက်ဇာဝင်းဒိုး အများကြီးပွင့်ပြီး စွမ်းဆောင်ရည် ထိခိုက်နိုင်သဖြင့် သတိပြုပါ။
 မူရင်းအရ ဖိုင်တစ်ခုသာ ရွေးချယ်ထားချိန်တွင် မီနူး ပေါ်ပါမည်</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>ဗားရှင်းအသစ် စစ်ဆေးနေသည် ...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>အပ်ဒိတ်အတွက် ပရောဂျက်စာမျက်နှာကို စစ်ဆေးပါ။</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>လက်ရှိဗားရှင်း: {0}</value>
   </data>
@@ -252,9 +246,6 @@
   <data name="strLanguages" xml:space="preserve">
     <value>အသုံးပြုမည့် ဘာသာစကား:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>ဤအင်္ဂါရပ်အတွက် ApkShellextService လိုအပ်ပြီး ဝန်ဆောင်မှုစတင်ထားကြောင်း သေချာပါစေ။</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>ဗားရှင်းအသစ် {0} ရရှိနိုင်ပါသည်</value>
   </data>
@@ -266,13 +257,6 @@
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>ကိန်းရှင်အသုံးပြုမှုကို ပရောဂျက် Wiki တွင် ကြည့်ပါ</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>ဗားရှင်းတူသော်လည်း ပြင်ဆင်မှုနံပါတ် ကွာခြားသည့် အခြေအနေ ရှောင်ရှားရန် (android app ဖိုင်များတွင် အဖြစ်များ)။ 
-ရွေးချယ်ထားလျှင် ဖိုင်အမည်ကို %AppName%_%Version%_%Revision% ဟု ပြောင်းပြီး၊ မရွေးလျှင် %AppName%_%Version% ကို သုံးပါ။</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>QR ကုဒ်ကို စကင်ဖတ်၍ ဒေါင်းလုဒ်ဆွဲပါ</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>WindowsPhone app (appx, appxbundle) သင်္ကေတ ပြရန်။</value>
@@ -291,15 +275,6 @@
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>ပယ်ဖျက်</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>မဟုတ်ပါ</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>ဟုတ်ပါ</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>ဤဖိုင်ကို {0} ဟု အမည်ပြောင်းမလား?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>အမည်ပြောင်းပုံစံ: (ဖိုင်အမျိုးအစား မပါ)</value>
@@ -340,29 +315,14 @@
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>အချက်အလက်ပြ ပုံစံ:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>ရွေးရန်</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>ရှာဖွေရန်</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>adb.exe လိပ်စာကို သတ်မှတ်ပါ</value>
-  </data>
   <data name="strReplaceSpaceWith_" xml:space="preserve">
     <value>ဟာစေ့အစား ဤအရာဖြင့် အစားထိုး:</value>
   </data>
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>ဗားရှင်းအသစ် ရလျှင် အသိပေးပါ</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>ပုံသေး</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Windows က ပိုကြီးသော အရွယ်အစား တောင်းဆိုလျှင် ပုံသေးကို ဆန့်ပြပါမည်</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>ဤပရောဂျက် ဘာသာပြန်ဆိုရာတွင် ကူညီပေးပါ။</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>သင်္ကေတနှင့် ပုံသေး ကာ့ခ်ကို ရှင်းလင်းရန်</value>
@@ -385,17 +345,11 @@
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Adaptive Icon ကို ပံ့ပိုးပါ</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>debug မှတ်တမ်း ဖွင့်ရန်</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>androidmanifest.xml ကို ထုတ်ယူရန်</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>XML ထုတ်ယူရန် ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>XML ထုတ်ယူရန်</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>XML လိပ်စာ၊ ဥပမာ: res\drawable\icon.xml</value>

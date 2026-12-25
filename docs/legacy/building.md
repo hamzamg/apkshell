@@ -297,7 +297,6 @@ produce, with the reason the current code cannot:
 | Warning | Where | Why it cannot fire |
 |---|---|---|
 | CS0219 ×4 (`height`, `units`) | `AabReader` / `ApkQuickReader` vector fallback | the canvas comes from the clamped viewport, so `android:width`/`android:height` are never parsed |
-| CS0618 `SvgDocument.Open` overload | vendored `SVG\Source\Web\SvgHandler.cs` | that ASP.NET handler is excluded from compilation (`Compile Remove`): it is the tree's only `System.Web` consumer and the main dll must not reference `System.Web`. The rest of the SVG tree compiles unchanged |
 | CS0618 `SvgPathSegment.Start` | `VectorDrawableRender.Convert2Path` | obsolete in Svg 3.5.0 with no successor API; the single call site disables CS0618 locally, with a comment |
 
 ## 6. Build the main project
@@ -646,28 +645,16 @@ the tests (and the packaged handler) break.
 
 ## 11. Releasing
 
-`.github/workflows/release.yml` releases the 4.x archive. It fails in this repository at the signing step, because
-the `APKSHELL_SNK_B64` secret is not set. Releases of the modern edition are published by
-hand with `gh release create`. The rest of this section describes the 4.x workflow.
+Releases are published by hand with `gh release create`. There is no release workflow: the old one built only the
+4.x package and needed a strong-name key secret that this repository does not have.
 
-The workflow builds the FullFramework route (§6 Route B), runs both gates and the unit
-tests, and publishes an existing annotated tag.
+1. Set the version in `version.txt` and `ApkShell.App/Package.appxmanifest`, and add a section to `CHANGELOG.md`.
+2. Merge to `main` after the local checks pass ([../testing.md](../testing.md#local-checks-lefthook)).
+3. Build the packages: see [../building.md](../building.md).
+4. Zip each `.msix` with `eng/install-release.ps1` saved as `install.ps1`, and zip the CLI with its `libwebp_x64.dll`.
+5. Publish: `gh release create v<version> <zip files> --target <commit on main> --notes-file <notes>`.
 
-```bash
-git tag -a v5.2.0 -m "ApkShell 5.2.0"   # annotated, never lightweight
-git push origin v5.2.0                      # the lead pushes; contributors do not
-```
-
-The tag must be `v` + `version.txt` without its trailing `.0`, the same rule
-`eng/package-name.ps1` uses for the package name. Every release is signed: the
-workflow restores `ApkShell\apkshell_hy.snk` from the
-`APKSHELL_SNK_B64` secret and fails when the secret is missing.
-
-To rehearse a release without publishing anything, dispatch the workflow with the
-tag and `dry_run: true` (the default for dispatches). The job prints version, dll and
-7z sizes with their SHA-256, the previous tag and the test count to the job summary,
-but creates no GitHub release. The checks live in `eng/release-checks.ps1`, so the
-same verdict can be reproduced locally:
+For a 4.x package, `eng/release-checks.ps1` still checks a tag against the checkout and the built 7z:
 
 ```powershell
 pwsh -File eng\release-checks.ps1 -Tag v5.2.0
@@ -676,65 +663,3 @@ pwsh -File eng\release-checks.ps1 -Tag v5.2.0
 The script rejects a tag whose numeric part disagrees with `version.txt`, a tag that
 is not newer than the latest published tag, a lightweight tag, a tag commit that is
 not an ancestor of `origin/main`, and a missing package or language directory.
-
-A dry run builds the tag's tree, because that tree is the release content. To
-rehearse a tag that is still being prepared against the current `main`, add
-`source_ref=main` (only allowed together with `dry_run: true`): the tag stays the
-release target and every check still runs against it, only the build input changes.
-
-A real run creates the release with `gh release create <tag>`: the title is the
-version without `v`, notes come from `release-notes/<tag>.md` when that file exists
-and are generated from the commits otherwise, and a tag containing `-` is marked as
-a prerelease. The asset name and size are asserted afterwards, so a failed upload
-fails the job instead of leaving a broken release behind; re-run the dispatch after
-fixing the cause (the version and ordering checks refuse to republish an already
-published version from a tag push).
-
-## Appendix A — one-shot reference script (Route A)
-
-```powershell
-$R = 'E:\src\apkshell'
-$DOTNET = 'E:\src\apkshell-dep\dotnet-sdk-10\dotnet.exe'
-
-# --- 0. prerequisites (once): submodules §3, nuget source §4.1, snk §4.2 ---
-& $DOTNET nuget list source | Select-String nuget.org -Quiet | % { if (-not $_) { throw 'no nuget.org source - see §4.1' } }
-if (-not (Test-Path "$R\ApkShell\apkshell_hy.snk")) { throw 'generate the snk first - see §4.2' }
-
-# --- 1. main + unit tests (restore implicit; analyzer generator runs inside compile) ---
-Set-Location $R
-& $DOTNET build ApkShell\ApkShell.csproj     -c Release --nologo; if ($LASTEXITCODE) { throw 'main build failed' }
-& $DOTNET test tests\ApkShell.Tests\ApkShell.Tests.csproj -c Release --nologo; if ($LASTEXITCODE) { throw 'tests failed' }
-
-# --- 2. verify (must run under Windows PowerShell 5.1, see §9) ---
-$sats = Get-ChildItem "$R\ApkShell\bin\Release" -Directory | Where-Object Name -cmatch '^[a-z]{2}-'
-"satellites: $($sats.Count) (expect 19)"
-$check = @'
-$ma = [Reflection.Assembly]::LoadFrom('E:\src\apkshell\ApkShell\bin\Release\ApkShell.dll')
-$n = $ma.GetName()
-"MAIN: $($n.Name) $($n.Version) pkt=$((($n.GetPublicKeyToken() | % { '{0:x2}' -f $_ }) -join ''))"
-$rm = New-Object System.Resources.ResourceManager('ApkShell.Properties.Resources', $ma)
-"btnOK zh-CN = " + $rm.GetString('btnOK', [cultureinfo]'zh-CN')      # translated OK text
-"btnOK inv   = " + $rm.GetString('btnOK', [cultureinfo]::InvariantCulture)  # OK
-'@
-$tmp = "$env:TEMP\apkcheck.ps1"; Set-Content $tmp $check -Encoding UTF8
-& C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File $tmp
-```
-
-## Appendix B — one-shot reference script (Route B)
-
-```powershell
-$R = 'E:\src\apkshell'
-$vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-$msb = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
-if (-not $msb) { throw 'MSBuild not found - repair VS / install the .NET desktop workload (§10 gotcha 2)' }
-
-Set-Location $R
-& $msb ApkShell.sln -t:restore            -p:Configuration=Release -nologo -v:m; if ($LASTEXITCODE) { throw 'restore failed' }
-& $msb ApkShell.sln -p:Configuration=Release              -nologo -v:m; if ($LASTEXITCODE) { throw 'build failed' }
-
-# verify the VS-route specifics: no facade dll, NO System.Resources.Extensions.dll in
-# the output, archive = 28 files (9 manifest items + 19 satellites)
-Test-Path "$R\ApkShell\bin\Release\System.Resources.Extensions.dll"   # expect False
-Test-Path "$R\ApkShell\bin\Release\System.Memory.dll"                 # expect False
-& 'D:\Software\7-Zip\7z.exe' l "$R\ApkShell\bin\Release\ApkShell-5.1.1.7z"   # expect 28 files (adjust 7z path)
-```

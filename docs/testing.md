@@ -116,7 +116,7 @@ Results are written to the mapped results folder and to `ApkShell-result.txt` on
 
 ## Local checks (lefthook)
 
-Checks run on your machine before each commit and push through [lefthook](https://lefthook.dev),
+The main checks run on your machine through [lefthook](https://lefthook.dev),
 configured in `lefthook.yml`.
 
 ```powershell
@@ -133,8 +133,6 @@ Run a hook by hand with `lefthook run pre-push`. Skip one in an emergency with `
 
 ## Continuous integration
 
-| Workflow | Runs on | What it does |
-|----------|---------|--------------|
-| `ci.yml` | pull requests and pushes to `main` | Builds and tests both editions |
-| `codeql.yml` | pull requests and pushes to `main`, and weekly | CodeQL security scan |
-| `release.yml` | tags `v*` | Builds the 4.x archive. It fails until the signing secret is set, see [legacy/building.md](legacy/building.md#11-releasing) |
+`.github/workflows/` has two workflows: `ci.yml` (a job for each edition) and `codeql.yml` (code scanning).
+Both use standard GitHub-hosted runners, which are free for public repositories. Do not switch them to larger
+runners, and review the cost first if the repository becomes private.

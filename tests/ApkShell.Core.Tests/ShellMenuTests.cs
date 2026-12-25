@@ -36,5 +36,26 @@ namespace ApkShell.Core.Tests {
             }
             Assert.That(shell.Items.Select(i => i.Index), Is.EqualTo(Enumerable.Range(0, shell.Count)));
         }
+
+        [Test]
+        public void FlatMenuHasOneLevelAndEveryCommand() {
+            foreach (string[] paths in new[] {
+                new[] { MenuFixtures.PlainApkPath() },
+                new[] { MenuFixtures.IpaPath() },
+                new[] { MenuFixtures.PlainApkPath(), MenuFixtures.IpaPath() },
+            }) {
+                CommandModel nested = ShellMenu.Build(paths);
+                CommandModel flat = ShellMenu.BuildFlat(paths);
+                Assert.That(nested.Root.Children.Any(i => i.HasChildren), Is.True);
+                Assert.That(flat.Root.Children.Any(i => i.HasChildren), Is.False);
+                Assert.That(flat.Items.Where(i => i.IsCommand).Select(i => i.Text),
+                    Is.EqualTo(nested.Items.Where(i => i.IsCommand).Select(i => i.Text)));
+                IReadOnlyList<CommandItem> items = flat.Root.Children;
+                Assert.That(items[0].IsSeparator || items[^1].IsSeparator, Is.False);
+                for (int i = 1; i < items.Count; i++)
+                    Assert.That(items[i].IsSeparator && items[i - 1].IsSeparator, Is.False);
+                Assert.That(flat.Items.Select(i => i.Index), Is.EqualTo(Enumerable.Range(0, flat.Count)));
+            }
+        }
     }
 }

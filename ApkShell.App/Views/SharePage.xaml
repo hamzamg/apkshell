@@ -3,18 +3,22 @@
     x:Class="ApkShell.App.Views.SharePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:ApkShell.App.Controls"
     AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
-    <ScrollViewer Padding="24">
-        <StackPanel Spacing="16" MaxWidth="1000">
-            <TextBlock x:Uid="ShareHeader" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock x:Uid="ShareHint" TextWrapping="Wrap" />
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button x:Uid="BrowseButton" Click="OnBrowse" />
-                <Button x:Name="StopButton" x:Uid="StopButton" Click="OnStop" IsEnabled="False" />
-            </StackPanel>
-            <Image x:Name="QrImage" Width="280" Height="280" HorizontalAlignment="Left" />
-            <TextBox x:Name="UrlBox" IsReadOnly="True" FlowDirection="LeftToRight" Visibility="Collapsed" />
-            <TextBlock x:Name="StatusText" TextWrapping="Wrap" />
+    <ScrollViewer>
+        <StackPanel Spacing="12" MaxWidth="1000" Margin="24,20,24,24">
+            <c:PageHeader x:Uid="ShareHeader" Glyph="&#xE72D;" />
+            <c:Card x:Uid="ShareCard" Glyph="&#xED14;" Tint="{ThemeResource TintBlueBrush}">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Uid="BrowseButton" Style="{StaticResource AccentButtonStyle}" Click="OnBrowse" />
+                        <Button x:Name="StopButton" x:Uid="StopButton" Click="OnStop" IsEnabled="False" />
+                    </StackPanel>
+                    <TextBlock x:Name="StatusText" TextWrapping="Wrap" />
+                    <Image x:Name="QrImage" MaxWidth="280" MaxHeight="280" HorizontalAlignment="Left" />
+                    <TextBox x:Name="UrlBox" IsReadOnly="True" FlowDirection="LeftToRight" Visibility="Collapsed" />
+                </StackPanel>
+            </c:Card>
         </StackPanel>
     </ScrollViewer>
 </Page>

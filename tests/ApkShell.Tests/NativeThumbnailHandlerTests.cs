@@ -294,7 +294,7 @@ namespace ApkShell.Tests
                 IntPtr hbitmap;
                 uint alpha;
                 Assert.That(handler.GetThumbnail(96, out hbitmap, out alpha), Is.EqualTo(S_FALSE),
-                    "thumbnails are opt-in; disabled must not render anything");
+                    "disabled must not render anything");
                 Assert.That(hbitmap, Is.EqualTo(IntPtr.Zero));
             }
         }

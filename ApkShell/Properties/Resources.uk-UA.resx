@@ -161,12 +161,6 @@
 Зауважте, так ви можете відкрити забагато вкладок і навантажити ваш комп'ютер.
 За замовчуванням меню показується тільки при виділенні одного файлу</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>Перевірка на наявність нової версії...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>Перевірити сайт проекту для оновлення.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>Поточна версія: {0}</value>
   </data>
@@ -179,9 +173,6 @@
   <data name="strLanguages" xml:space="preserve">
     <value>Мова:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>Ця функція вимагає ApkShellextService, переконайтеся, що служба запущена.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Доступна нова версія {0}</value>
   </data>
@@ -193,15 +184,6 @@
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>Використання змінних описано у Wiki проекту</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>Для уникнення ситуації коли версії однакові, а ревізії різні, це часто зустрічається в Android додатках.
-Вибравши це, перейменування буде відбуватися по шаблону
-%AppName%_%Version%_%Revision%, інакше, буде використовуватися
-%AppName%_%Version%.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>Сканувати QR-код для завантаження</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Показувати значки додатків WindowsPhone (appx, appxbundle).</value>
@@ -220,15 +202,6 @@
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>Скасувати</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>Ні</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>Так</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>Перейменувати файл в {0}?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>Шаблон перейменування (без розширення)</value>
@@ -272,27 +245,12 @@
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>Шаблон підказки:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>Огляд</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>Пошук</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>Вкажіть шлях до adb.exe</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>Повідомляти про нові версії</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>Мініатюра</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Розтягувати мініатюру якщо Windows вимагає більшого розміру</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>Допоможіть перекласти цей проект.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>Очистити кеш значків і мініатюр</value>
@@ -328,17 +286,11 @@
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Підтримка адаптивних значків</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>Увімкнути журнал налагодження</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>Дамп androidmanifest.xml</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>Дамп XML ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>Дамп XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>Шлях до XML, напр.: res\drawable\icon.xml</value>

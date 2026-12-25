@@ -60,7 +60,7 @@ namespace ApkShell.Native {
         public int EnumSubCommands(out IEnumExplorerCommand? commands) {
             commands = null;
             try {
-                CommandModel model = _model ??= ShellMenu.Build(_paths);
+                CommandModel model = _model ??= ShellMenu.BuildFlat(_paths);
                 commands = new ExplorerCommandEnumerator(model, model.Root.Children);
                 return HResults.S_OK;
             } catch (Exception ex) {

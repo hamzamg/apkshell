@@ -161,12 +161,6 @@
 Hinweis: Dabei werden viele Browser-Fenster bzw. Tabs geöffnet, was die Leistung erheblich beeinträchtigen kann.
 Standardmäßig wird das Menü nur angezeigt, wenn eine Datei ausgewählt ist</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>Neue Version wird gesucht...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>Projekt-Website nach Updates durchsuchen.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>Aktuelle Version: {0}</value>
   </data>
@@ -179,9 +173,6 @@ Standardmäßig wird das Menü nur angezeigt, wenn eine Datei ausgewählt ist</v
   <data name="strLanguages" xml:space="preserve">
     <value>Sprache:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>Dieses Feature erfordert ApkShellextService, stelle bitte sicher, dass der Dienst gestartet ist.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Neue Version {0} ist verfügbar</value>
   </data>
@@ -193,12 +184,6 @@ Standardmäßig wird das Menü nur angezeigt, wenn eine Datei ausgewählt ist</v
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>Die Variablen-Nutzung wird im Projekt-Wiki näher erläutert</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>Um zu vermeiden, dass eine App die gleiche Version, aber eine andere Revisionsnummer im Dateinamen hat, benenne die App-Datei als %AppName%_%Version%_%Revision%, ansonsten verwende %AppName%_%Version%. Dies trifft hauptsächlich auf Android-Apps zu.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>QR-Code scannen zum Herunterladen</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Zeige Symbole für Windows-Phone-Apps (appx, appxbundle) an.</value>
@@ -217,15 +202,6 @@ Standardmäßig wird das Menü nur angezeigt, wenn eine Datei ausgewählt ist</v
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>Abbrechen</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>Nein</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>Ja</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>Diese Datei in {0} umbenennen?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>Umbenennungsmuster: (ohne Dateiendung)</value>
@@ -269,27 +245,12 @@ Standardmäßig wird das Menü nur angezeigt, wenn eine Datei ausgewählt ist</v
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>Tool-Tip-Muster:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>Durchsuchen</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>Suchen</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>Bitte Pfad zu adb.exe angeben</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>Benachrichtigen, wenn eine neue Version verfügbar ist</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>Vorschaubild</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Vorschaubild vergrößern, wenn erforderlich</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>Hilfe bei der Übersetzung dieses Projektes.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>Symbol- und Vorschaubildcache löschen</value>
@@ -312,17 +273,11 @@ Standardmäßig wird das Menü nur angezeigt, wenn eine Datei ausgewählt ist</v
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Unterstütze Adaptive Icon</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>Debug-Protokoll aktivieren</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>androidmanifest.xml exportieren</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>XML exportieren ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>XML exportieren</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>Pfad zur XML-Datei, z. B. res\drawable\icon.xml</value>

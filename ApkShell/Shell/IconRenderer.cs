@@ -13,20 +13,24 @@ namespace ApkShell {
         private static readonly Dictionary<string, Bitmap> iconCache = new Dictionary<string, Bitmap>();
         private static readonly Queue<string> iconCacheOrder = new Queue<string>();
 
-        /// <summary>Icon at the requested size, or null when none exists (e.g. .aab).</summary>
+        /// <summary>Icon at the requested size, or null when none exists.</summary>
         internal static Icon Render(string path, uint iconSize, string module) {
             Bitmap baseIcon = ResolveBaseIcon(path, iconSize, module);
             if (baseIcon == null) return null;
-            DbgLog.W("ICON result " + Path.GetFileName(path) + " -> " + DbgLog.Sample(baseIcon));
-            // ResizeBitmap returns a fresh bitmap; Icon.FromHandle does not own the HICON.
-            using (Bitmap resized = Utility.ResizeBitmap(baseIcon, new Size((int)iconSize, (int)iconSize)))
-                return resized == null ? null : Icon.FromHandle(resized.GetHicon());
+            // The cache shares this bitmap between threads, and GDI+ allows one user at a time.
+            lock (baseIcon) {
+                Bitmap finished = ApplyOverlay(baseIcon, path, module);
+                DbgLog.W("ICON result " + Path.GetFileName(path) + " -> " + DbgLog.Sample(finished));
+                // ResizeBitmap returns a fresh bitmap; Icon.FromHandle does not own the HICON.
+                using (Bitmap resized = Utility.ResizeBitmap(finished, new Size((int)iconSize, (int)iconSize)))
+                    return resized == null ? null : Icon.FromHandle(resized.GetHicon());
+            }
         }
 
         private static Bitmap ResolveBaseIcon(string path, uint iconSize, string module) {
             string key = IconCacheKey(path, iconSize);
             Bitmap icon = LookupIcon(key);
-            if (icon != null) return ApplyOverlay(icon, path, module);
+            if (icon != null) return icon;
 
             try {
                 using (IPackageReader reader = PackageReaderFactory.Create(path)) {
@@ -48,12 +52,14 @@ namespace ApkShell {
                 DbgLog.W("ICON default for " + Path.GetFileName(path) + " : " + ex.Message.Split('\n')[0]);
                 // read error, draw the default icon for the platform the package belongs to
                 icon = Utility.AppTypeIcon(PackageReaderFactory.GetAppType(path));
+                // The key changes with the file, so a damaged one is not parsed again on every refresh.
+                if (IsLastingFailure(ex)) StoreIcon(key, icon);
             }
-            return ApplyOverlay(icon, path, module);
+            return icon;
         }
 
         private static Bitmap ApplyOverlay(Bitmap icon, string path, string module) {
-            if (icon == null || !Utility.GetSettingBool("ShowOverLayIcon", false)) return icon;
+            if (!Utility.GetSettingBool("ShowOverLayIcon", false)) return icon;
             try {
                 Bitmap composed = Utility.CombineBitmap(icon,
                     Utility.AppTypeIcon(PackageReaderFactory.GetAppType(path)),
@@ -65,6 +71,11 @@ namespace ApkShell {
                 ErrorLog.Warn(module, "Overlay failed for " + Path.GetFileName(path) + ", keeping base icon", ex);
                 return icon;
             }
+        }
+
+        // A file in use or a short memory shortage may pass; a malformed package stays malformed.
+        internal static bool IsLastingFailure(Exception ex) {
+            return !(ex is IOException) && !(ex is UnauthorizedAccessException) && !(ex is OutOfMemoryException);
         }
 
         // Key: write time, length, size and drawing settings, so stale icons are never served.
@@ -79,7 +90,7 @@ namespace ApkShell {
 
         private static string SettingsStamp() {
             return Utility.GetSetting(AdaptiveIconMask.SettingName, "None") + "|" +
-                Utility.GetSettingBool("SupportAdaptiveIcon", true) + "|" +
+                Utility.GetSettingBool("SupportAdaptiveIcon", false) + "|" +
                 Utility.GetSettingBool("ShowIpaIcon", true) + "|" +
                 Utility.GetSettingBool("ShowAppxIcon", false);
         }

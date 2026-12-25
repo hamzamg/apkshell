@@ -101,6 +101,17 @@ namespace ApkShell
             return false;
         }
 
+        /// <summary>Checks the declared size of any image GDI+ reads, before pixels are decoded.</summary>
+        public static void ValidateImage(byte[] data, string what)
+        {
+            ValidatePng(data, what);
+            using (MemoryStream ms = new MemoryStream(data, 0, data.Length, false, false))
+            using (Image image = Image.FromStream(ms, false, false))
+            {
+                ValidateDeclaredSize(image.Width, image.Height, what);
+            }
+        }
+
         /// <summary>Rejects a PNG whose IHDR exceeds icon limits before any pixel buffer exists.</summary>
         public static void ValidatePng(byte[] data, string what)
         {

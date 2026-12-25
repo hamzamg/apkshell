@@ -12,46 +12,20 @@
   <data name="NavDiagnostics.Content" xml:space="preserve"><value>Diagnostic</value></data>
   <data name="NavSettings.Content" xml:space="preserve"><value>Paramètres</value></data>
   <data name="NavAbout.Content" xml:space="preserve"><value>À propos</value></data>
-  <data name="InspectorHeader.Text" xml:space="preserve"><value>Inspecteur</value></data>
-  <data name="DropHint.Text" xml:space="preserve"><value>Déposez un paquet ici ou parcourez vos fichiers.</value></data>
   <data name="BrowseButton.Content" xml:space="preserve"><value>Parcourir…</value></data>
   <data name="PermissionsHeader.Header" xml:space="preserve"><value>Autorisations</value></data>
   <data name="ManifestHeader.Header" xml:space="preserve"><value>Manifeste</value></data>
-  <data name="SaveIconButton.Content" xml:space="preserve"><value>Enregistrer l'icône</value></data>
-  <data name="SaveManifestButton.Content" xml:space="preserve"><value>Enregistrer le manifeste</value></data>
-  <data name="InstallButton.Content" xml:space="preserve"><value>Installer sur l'appareil</value></data>
-  <data name="ShareButton.Content" xml:space="preserve"><value>Partager par QR</value></data>
-  <data name="DevicesHeader.Text" xml:space="preserve"><value>Appareils</value></data>
   <data name="AdbMissingBar.Title" xml:space="preserve"><value>adb est introuvable</value></data>
   <data name="AdbMissingBar.Message" xml:space="preserve"><value>Installez les platform-tools du SDK Android ou définissez ANDROID_HOME.</value></data>
-  <data name="RefreshButton.Content" xml:space="preserve"><value>Actualiser</value></data>
-  <data name="InstallDrop.Text" xml:space="preserve"><value>Déposez des fichiers APK, XAPK, APKS ou APKM pour les installer.</value></data>
   <data name="ReplaceCheck.Content" xml:space="preserve"><value>Conserver les données et remplacer l'application installée</value></data>
-  <data name="UninstallDrop.Text" xml:space="preserve"><value>Déposez un paquet ou saisissez son nom pour le désinstaller.</value></data>
   <data name="PackageBox.Header" xml:space="preserve"><value>Nom du paquet</value></data>
   <data name="PackageBox.PlaceholderText" xml:space="preserve"><value>com.example.app</value></data>
   <data name="UninstallButton.Content" xml:space="preserve"><value>Désinstaller…</value></data>
-  <data name="LogBox.Header" xml:space="preserve"><value>Sortie</value></data>
-  <data name="ShareHeader.Text" xml:space="preserve"><value>Partage</value></data>
-  <data name="ShareHint.Text" xml:space="preserve"><value>Le téléphone doit être sur le même réseau. Le lien expire après le premier téléchargement ou après 10 minutes.</value></data>
   <data name="StopButton.Content" xml:space="preserve"><value>Arrêter</value></data>
-  <data name="SettingsHeader.Text" xml:space="preserve"><value>Paramètres</value></data>
-  <data name="LanguageBox.Header" xml:space="preserve"><value>Langue</value></data>
-  <data name="RestartHint.Text" xml:space="preserve"><value>Redémarrez l'application et l'Explorateur pour appliquer la langue.</value></data>
-  <data name="MaskBox.Header" xml:space="preserve"><value>Forme des icônes adaptatives</value></data>
   <data name="InfoTipBox.Header" xml:space="preserve"><value>Modèle d'info-bulle</value></data>
   <data name="RenameBox.Header" xml:space="preserve"><value>Modèle de renommage</value></data>
-  <data name="ProvidersHeader.Text" xml:space="preserve"><value>Fonctions de l'Explorateur</value></data>
-  <data name="ToolsHeader.Text" xml:space="preserve"><value>Outils</value></data>
   <data name="ExportCsvButton.Content" xml:space="preserve"><value>Exporter un dossier en CSV…</value></data>
-  <data name="DiagnosticsHeader.Text" xml:space="preserve"><value>Diagnostic</value></data>
-  <data name="RegistrationHeader.Text" xml:space="preserve"><value>Inscription dans l'Explorateur</value></data>
-  <data name="OpenLogButton.Content" xml:space="preserve"><value>Ouvrir le dossier du journal</value></data>
-  <data name="LogHeader.Text" xml:space="preserve"><value>Journal</value></data>
-  <data name="AboutHeader.Text" xml:space="preserve"><value>À propos</value></data>
   <data name="AboutText.Text" xml:space="preserve"><value>Affiche icônes, miniatures, aperçus et détails des paquets d'applications dans l'Explorateur. Aucun accès réseau dans l'Explorateur.</value></data>
-  <data name="CreditsHeader.Text" xml:space="preserve"><value>Remerciements</value></data>
-  <data name="LibrariesHeader.Text" xml:space="preserve"><value>Bibliothèques</value></data>
   <data name="SourceLink.Content" xml:space="preserve"><value>Projet sur GitHub</value></data>
   <data name="FactName" xml:space="preserve"><value>Nom</value></data>
   <data name="FactPackage" xml:space="preserve"><value>Paquet</value></data>
@@ -68,8 +42,8 @@
   <data name="ReadFailed" xml:space="preserve"><value>Impossible de lire {0} : {1}</value></data>
   <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
   <data name="NoDevices" xml:space="preserve"><value>Aucun appareil connecté.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Une erreur inattendue s'est produite. Les détails sont dans le journal.</value></data>
   <data name="Installing" xml:space="preserve"><value>Installation de {0}…</value></data>
-  <data name="Done" xml:space="preserve"><value>Terminé.</value></data>
   <data name="Failed" xml:space="preserve"><value>Échec.</value></data>
   <data name="NotAPackage" xml:space="preserve"><value>Nom de paquet invalide : {0}</value></data>
   <data name="UninstallTitle" xml:space="preserve"><value>Désinstaller l'application ?</value></data>
@@ -84,43 +58,24 @@
   <data name="MaskCircle" xml:space="preserve"><value>Cercle</value></data>
   <data name="MaskRoundedSquare" xml:space="preserve"><value>Carré arrondi</value></data>
   <data name="MaskSquircle" xml:space="preserve"><value>Squircle</value></data>
-  <data name="SettingEnableThumbnail" xml:space="preserve"><value>Miniatures</value></data>
-  <data name="SettingShowIpaIcon" xml:space="preserve"><value>Icônes des .ipa</value></data>
-  <data name="SettingShowAppxIcon" xml:space="preserve"><value>Icônes des .appx et .msix</value></data>
-  <data name="SettingShowOverLayIcon" xml:space="preserve"><value>Badge du type de fichier</value></data>
-  <data name="SettingSupportAdaptiveIcon" xml:space="preserve"><value>Icônes adaptatives</value></data>
-  <data name="SettingShowMenuIcon" xml:space="preserve"><value>Icônes dans le menu contextuel</value></data>
-  <data name="SettingShowGooglePlay" xml:space="preserve"><value>Lien Google Play</value></data>
-  <data name="SettingShowAmazonStore" xml:space="preserve"><value>Lien Amazon Appstore</value></data>
-  <data name="SettingShowApkMirror" xml:space="preserve"><value>Lien APKMirror</value></data>
-  <data name="SettingShowAppleStore" xml:space="preserve"><value>Lien App Store</value></data>
-  <data name="SettingShowMSStore" xml:space="preserve"><value>Lien Microsoft Store</value></data>
-  <data name="SettingDebugLog" xml:space="preserve"><value>Journal détaillé</value></data>
   <data name="CsvDone" xml:space="preserve"><value>{0} lignes écrites, {1} erreurs.</value></data>
   <data name="HandlerIcon" xml:space="preserve"><value>Icônes</value></data>
   <data name="HandlerThumbnail" xml:space="preserve"><value>Miniatures</value></data>
   <data name="HandlerInfoTip" xml:space="preserve"><value>Info-bulles</value></data>
   <data name="HandlerPreview" xml:space="preserve"><value>Volet de visualisation</value></data>
   <data name="HandlerMenu" xml:space="preserve"><value>Menu contextuel</value></data>
-  <data name="Registered" xml:space="preserve"><value>inscrit</value></data>
-  <data name="NotRegistered" xml:space="preserve"><value>non inscrit</value></data>
   <data name="NoLog" xml:space="preserve"><value>Pas encore de journal.</value></data>
   <data name="VerdictInfo" xml:space="preserve"><value>Aucun signe de reconditionnement ou de modification.</value></data>
   <data name="VerdictSuspicious" xml:space="preserve"><value>Suspect :</value></data>
   <data name="VerdictTampered" xml:space="preserve"><value>Modifié :</value></data>
   <data name="VersionLine" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="PerFileToggle.Header" xml:space="preserve"><value>Icônes et info-bulles dans toutes les vues de l'Explorateur</value></data>
-  <data name="PerFileHint.Text" xml:space="preserve"><value>Les paquets Windows ne peuvent pas afficher d'icône par fichier dans les vues Détails et Liste, ni d'info-bulle. Cette option ajoute les deux pour votre compte uniquement. Désactivez-la avant de désinstaller l'application.</value></data>
   <data name="PerFileTitle" xml:space="preserve"><value>Ajouter les icônes et info-bulles à l'Explorateur ?</value></data>
-  <data name="PerFileText" xml:space="preserve"><value>Deux gestionnaires seront enregistrés pour votre compte uniquement (HKCU). Vous pouvez désactiver l'option ici à tout moment.</value></data>
+  <data name="PerFileText" xml:space="preserve"><value>Trois gestionnaires seront enregistrés pour votre compte uniquement (HKCU). Vous pouvez désactiver l'option ici à tout moment.</value></data>
   <data name="PerFileAction" xml:space="preserve"><value>Ajouter</value></data>
   <data name="PerFileMissing" xml:space="preserve"><value>La DLL n'est pas dans cette version ; l'option n'est pas disponible.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>La modification a échoué : {0}</value></data>
-  <data name="ColumnsToggle.Header" xml:space="preserve"><value>Colonnes nom, version et éditeur dans l'Explorateur</value></data>
-  <data name="ColumnsHint.Text" xml:space="preserve"><value>Remplit les colonnes Titre, Objet, Société et Version du fichier ainsi que le volet des détails. Windows garde cette liste pour tout le PC et demande donc l'accord d'un administrateur. Désactivez-la avant de désinstaller l'application.</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>La version {0} est disponible.</value></data>
   <data name="UpdateLink.Content" xml:space="preserve"><value>Télécharger</value></data>
-  <data name="SettingCheckForUpdates" xml:space="preserve"><value>Rechercher les mises à jour une fois par jour</value></data>
   <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Rechercher les mises à jour</value></data>
   <data name="UpToDate" xml:space="preserve"><value>Vous avez la dernière version.</value></data>
   <data name="UpdateFound" xml:space="preserve"><value>Une nouvelle version est disponible.</value></data>
@@ -130,12 +85,6 @@
   <data name="RiskDangerous" xml:space="preserve"><value>Dangereuse</value></data>
   <data name="RiskSpecial" xml:space="preserve"><value>Spéciale</value></data>
   <data name="NavCompare.Content" xml:space="preserve"><value>Comparer</value></data>
-  <data name="CompareButton.Content" xml:space="preserve"><value>Comparer avec…</value></data>
-  <data name="CompareHeader.Text" xml:space="preserve"><value>Comparer deux paquets</value></data>
-  <data name="CompareOld.Text" xml:space="preserve"><value>Ancien paquet</value></data>
-  <data name="CompareNew.Text" xml:space="preserve"><value>Nouveau paquet</value></data>
-  <data name="CompareAdded.Text" xml:space="preserve"><value>Autorisations ajoutées</value></data>
-  <data name="CompareRemoved.Text" xml:space="preserve"><value>Autorisations retirées</value></data>
   <data name="CompareNone" xml:space="preserve"><value>Aucune</value></data>
   <data name="CompareDifferentPackages" xml:space="preserve"><value>Ce sont deux applications différentes : les noms de paquet diffèrent.</value></data>
   <data name="Comparetype" xml:space="preserve"><value>Type</value></data>
@@ -151,4 +100,223 @@
   <data name="Compareverdict" xml:space="preserve"><value>Verdict</value></data>
   <data name="Comparesize" xml:space="preserve"><value>Taille (octets)</value></data>
   <data name="DropOnDevice.Text" xml:space="preserve"><value>Ou déposez un paquet sur un appareil ci-dessous pour l’y installer.</value></data>
+  <data name="InspectorHeader.Title" xml:space="preserve"><value>Inspecteur</value></data>
+  <data name="InspectorHeader.Subtitle" xml:space="preserve"><value>Voyez ce que contient un paquet avant de l'installer.</value></data>
+  <data name="OpenCard.Title" xml:space="preserve"><value>Ouvrir un paquet</value></data>
+  <data name="OpenCard.Description" xml:space="preserve"><value>Déposez un paquet ici ou parcourez vos fichiers.</value></data>
+  <data name="DevicesHeader.Title" xml:space="preserve"><value>Appareils</value></data>
+  <data name="DevicesHeader.Subtitle" xml:space="preserve"><value>Installez des applications sur votre téléphone et gérez celles qui y sont.</value></data>
+  <data name="DeviceBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Appareil</value></data>
+  <data name="RefreshIconButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="RefreshIconButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="InstallCard.Title" xml:space="preserve"><value>Installer une application</value></data>
+  <data name="InstallCard.Description" xml:space="preserve"><value>Déposez des fichiers APK, XAPK, APKS ou APKM pour les installer.</value></data>
+  <data name="AppsCard.Title" xml:space="preserve"><value>Applications installées</value></data>
+  <data name="AppsCard.Description" xml:space="preserve"><value>Ouvrez le menu à trois points d'une application pour voir ses détails, la copier sur ce PC ou la désinstaller.</value></data>
+  <data name="AppSearch.PlaceholderText" xml:space="preserve"><value>Rechercher par nom ou paquet</value></data>
+  <data name="AppKind.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Type d'applications</value></data>
+  <data name="KindUser.Content" xml:space="preserve"><value>Vos applications</value></data>
+  <data name="KindSystem.Content" xml:space="preserve"><value>Applications système</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Actions</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Actions</value></data>
+  <data name="AppOpen" xml:space="preserve"><value>Ouvrir sur l'appareil</value></data>
+  <data name="AppInfo" xml:space="preserve"><value>Détails de l'application</value></data>
+  <data name="AppSave" xml:space="preserve"><value>Enregistrer sur ce PC…</value></data>
+  <data name="AppCopyName" xml:space="preserve"><value>Copier le nom du paquet</value></data>
+  <data name="AppPlayPage" xml:space="preserve"><value>Page Google Play</value></data>
+  <data name="AppSettings" xml:space="preserve"><value>Ses paramètres sur l'appareil</value></data>
+  <data name="AppForceStop" xml:space="preserve"><value>Forcer l'arrêt</value></data>
+  <data name="AppClearData" xml:space="preserve"><value>Effacer les données…</value></data>
+  <data name="AppUninstall" xml:space="preserve"><value>Désinstaller…</value></data>
+  <data name="AppsCount" xml:space="preserve"><value>{0} sur {1}</value></data>
+  <data name="AppsLoading" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="DeviceNotReady" xml:space="preserve"><value>Pas prêt : {0}. Déverrouillez le téléphone et autorisez le débogage USB.</value></data>
+  <data name="InstallDone" xml:space="preserve"><value>{0} installé.</value></data>
+  <data name="UninstallDone" xml:space="preserve"><value>{0} désinstallé.</value></data>
+  <data name="LaunchDone" xml:space="preserve"><value>{0} ouvert sur l'appareil.</value></data>
+  <data name="ForceStopDone" xml:space="preserve"><value>{0} arrêté.</value></data>
+  <data name="ClearDataDone" xml:space="preserve"><value>Données de {0} effacées.</value></data>
+  <data name="Saving" xml:space="preserve"><value>Copie de {0} depuis l'appareil…</value></data>
+  <data name="SaveDone" xml:space="preserve"><value>Enregistré dans {0}</value></data>
+  <data name="ClearDataTitle" xml:space="preserve"><value>Effacer les données de l'application ?</value></data>
+  <data name="ClearDataText" xml:space="preserve"><value>Les comptes, réglages et fichiers de {0} seront supprimés de l'appareil. Cette action est irréversible.</value></data>
+  <data name="ClearDataAction" xml:space="preserve"><value>Effacer les données</value></data>
+  <data name="Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="FactFiles" xml:space="preserve"><value>Fichiers APK</value></data>
+  <data name="FactInstalled" xml:space="preserve"><value>Installée le</value></data>
+  <data name="FactUpdated" xml:space="preserve"><value>Mise à jour le</value></data>
+  <data name="FactInstaller" xml:space="preserve"><value>Installée par</value></data>
+  <data name="SaveIconButton.Label" xml:space="preserve"><value>Enregistrer l'icône</value></data>
+  <data name="SaveManifestButton.Label" xml:space="preserve"><value>Enregistrer le manifeste</value></data>
+  <data name="InstallButton.Label" xml:space="preserve"><value>Installer sur l'appareil</value></data>
+  <data name="ShareButton.Label" xml:space="preserve"><value>Partager par QR</value></data>
+  <data name="CompareButton.Label" xml:space="preserve"><value>Comparer avec…</value></data>
+  <data name="CompareHeader.Title" xml:space="preserve"><value>Comparer deux paquets</value></data>
+  <data name="CompareHeader.Subtitle" xml:space="preserve"><value>Voyez ce qui a changé entre deux versions d'une application.</value></data>
+  <data name="CompareOld.Title" xml:space="preserve"><value>Ancien paquet</value></data>
+  <data name="CompareNew.Title" xml:space="preserve"><value>Nouveau paquet</value></data>
+  <data name="CompareFacts.Title" xml:space="preserve"><value>Détails</value></data>
+  <data name="CompareAdded.Title" xml:space="preserve"><value>Autorisations ajoutées</value></data>
+  <data name="CompareRemoved.Title" xml:space="preserve"><value>Autorisations retirées</value></data>
+  <data name="ShareHeader.Title" xml:space="preserve"><value>Partage</value></data>
+  <data name="ShareHeader.Subtitle" xml:space="preserve"><value>Envoyez un fichier à un téléphone avec un code QR.</value></data>
+  <data name="ShareCard.Title" xml:space="preserve"><value>Choisir un fichier</value></data>
+  <data name="ShareCard.Description" xml:space="preserve"><value>Le téléphone doit être sur le même réseau. Le lien expire après le premier téléchargement ou après 10 minutes.</value></data>
+  <data name="SettingsHeader.Title" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="SettingsHeader.Subtitle" xml:space="preserve"><value>Les modifications sont enregistrées aussitôt.</value></data>
+  <data name="GeneralCard.Title" xml:space="preserve"><value>Général</value></data>
+  <data name="LanguageRow.Title" xml:space="preserve"><value>Langue</value></data>
+  <data name="RestartHint.Message" xml:space="preserve"><value>Redémarrez l'application et l'Explorateur pour appliquer la langue.</value></data>
+  <data name="UpdatesRow.Title" xml:space="preserve"><value>Rechercher les mises à jour une fois par jour</value></data>
+  <data name="ExplorerCard.Title" xml:space="preserve"><value>Explorateur de fichiers</value></data>
+  <data name="PerFileRow.Title" xml:space="preserve"><value>Icônes et info-bulles dans toutes les vues de l'Explorateur</value></data>
+  <data name="PerFileRow.Description" xml:space="preserve"><value>Les paquets Windows ne peuvent pas afficher d'icône par fichier dans les vues Détails et Liste, ni d'info-bulle. Cette option ajoute les deux pour votre compte uniquement, ainsi que les miniatures des types ouverts par une autre application. Désactivez-la avant de désinstaller l'application.</value></data>
+  <data name="ColumnsRow.Title" xml:space="preserve"><value>Colonnes nom, version et éditeur dans l'Explorateur</value></data>
+  <data name="ColumnsRow.Description" xml:space="preserve"><value>Remplit les colonnes Titre, Objet, Société et Version du fichier ainsi que le volet des détails. Windows garde cette liste pour tout le PC et demande donc l'accord d'un administrateur. Désactivez-la avant de désinstaller l'application.</value></data>
+  <data name="ThumbnailRow.Title" xml:space="preserve"><value>Miniatures</value></data>
+  <data name="MenuIconRow.Title" xml:space="preserve"><value>Icônes dans le menu contextuel</value></data>
+  <data name="IconsCard.Title" xml:space="preserve"><value>Icônes</value></data>
+  <data name="AdaptiveRow.Title" xml:space="preserve"><value>Icônes adaptatives</value></data>
+  <data name="AdaptiveRow.Description" xml:space="preserve"><value>Dessine l'icône à calques des versions récentes d'Android.</value></data>
+  <data name="MaskRow.Title" xml:space="preserve"><value>Forme des icônes adaptatives</value></data>
+  <data name="BadgeRow.Title" xml:space="preserve"><value>Badge du type de fichier</value></data>
+  <data name="BadgeRow.Description" xml:space="preserve"><value>Une petite marque sur l'icône qui indique le type du fichier.</value></data>
+  <data name="IpaIconRow.Title" xml:space="preserve"><value>Icônes des .ipa</value></data>
+  <data name="AppxIconRow.Title" xml:space="preserve"><value>Icônes des .appx et .msix</value></data>
+  <data name="PatternsCard.Title" xml:space="preserve"><value>Modèles de texte</value></data>
+  <data name="PatternsCard.Description" xml:space="preserve"><value>Le contenu de l'info-bulle et le nouveau nom d'un paquet renommé.</value></data>
+  <data name="StoresCard.Title" xml:space="preserve"><value>Liens des magasins dans le menu contextuel</value></data>
+  <data name="ToolsCard.Title" xml:space="preserve"><value>Outils</value></data>
+  <data name="CsvRow.Title" xml:space="preserve"><value>Liste des paquets en tableau</value></data>
+  <data name="CsvRow.Description" xml:space="preserve"><value>Écrit les détails de tous les paquets d'un dossier dans un fichier CSV.</value></data>
+  <data name="DebugLogRow.Title" xml:space="preserve"><value>Journal détaillé</value></data>
+  <data name="DebugLogRow.Description" xml:space="preserve"><value>À activer seulement pour signaler un problème : il ralentit l'Explorateur.</value></data>
+  <data name="DiagnosticsHeader.Title" xml:space="preserve"><value>Diagnostic</value></data>
+  <data name="DiagnosticsHeader.Subtitle" xml:space="preserve"><value>Vérifiez que l'Explorateur voit ApkShell et lisez les erreurs.</value></data>
+  <data name="RegistrationCard.Title" xml:space="preserve"><value>Inscription dans l'Explorateur</value></data>
+  <data name="RegistrationCard.Description" xml:space="preserve"><value>Activez ceux qui manquent dans les paramètres.</value></data>
+  <data name="HandlerFromPackage" xml:space="preserve"><value>Actif, avec l'application</value></data>
+  <data name="HandlerForUser" xml:space="preserve"><value>Actif, pour votre compte</value></data>
+  <data name="HandlerForPc" xml:space="preserve"><value>Actif, pour ce PC</value></data>
+  <data name="HandlerOff" xml:space="preserve"><value>Inactif</value></data>
+  <data name="HandlerColumns" xml:space="preserve"><value>Colonnes</value></data>
+  <data name="LogCard.Title" xml:space="preserve"><value>Journal</value></data>
+  <data name="LogCard.Description" xml:space="preserve"><value>La plus récente en premier. Cliquez sur une entrée pour voir où elle s'est produite.</value></data>
+  <data name="LogAll" xml:space="preserve"><value>Tout ({0})</value></data>
+  <data name="LogErrors" xml:space="preserve"><value>Erreurs ({0})</value></data>
+  <data name="LogWarnings" xml:space="preserve"><value>Avertissements ({0})</value></data>
+  <data name="LevelError" xml:space="preserve"><value>Erreur</value></data>
+  <data name="LevelWarning" xml:space="preserve"><value>Avertissement</value></data>
+  <data name="LevelInfo" xml:space="preserve"><value>Info</value></data>
+  <data name="LogSearch.PlaceholderText" xml:space="preserve"><value>Rechercher dans le journal</value></data>
+  <data name="CopyLogButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copier les entrées affichées</value></data>
+  <data name="CopyLogButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Copier les entrées affichées</value></data>
+  <data name="OpenLogButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir le dossier du journal</value></data>
+  <data name="OpenLogButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ouvrir le dossier du journal</value></data>
+  <data name="ClearLogButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Effacer le journal</value></data>
+  <data name="ClearLogButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Effacer le journal</value></data>
+  <data name="ClearLogTitle" xml:space="preserve"><value>Effacer le journal ?</value></data>
+  <data name="ClearLogText" xml:space="preserve"><value>Toutes les entrées seront supprimées. Copiez-les avant si vous voulez signaler un problème.</value></data>
+  <data name="ClearLogAction" xml:space="preserve"><value>Effacer</value></data>
+  <data name="NoLogMatch" xml:space="preserve"><value>Aucune entrée ne correspond.</value></data>
+  <data name="UpdatesCard.Title" xml:space="preserve"><value>Mises à jour</value></data>
+  <data name="LinksCard.Title" xml:space="preserve"><value>Liens</value></data>
+  <data name="NotesLink.Content" xml:space="preserve"><value>Nouveautés</value></data>
+  <data name="CreditsCard.Title" xml:space="preserve"><value>Remerciements</value></data>
+  <data name="CreditsCard.Description" xml:space="preserve"><value>ApkShell est un logiciel libre sous licence MIT.</value></data>
+  <data name="LibrariesCard.Title" xml:space="preserve"><value>Bibliothèques</value></data>
+  <data name="TabApps.Text" xml:space="preserve"><value>Applications installées</value></data>
+  <data name="TabInstall.Text" xml:space="preserve"><value>Installer ou supprimer</value></data>
+  <data name="TabOutput.Text" xml:space="preserve"><value>Sortie</value></data>
+  <data name="OutputCard.Title" xml:space="preserve"><value>Réponses de adb</value></data>
+  <data name="UninstallCard.Title" xml:space="preserve"><value>Désinstaller avec un fichier ou un nom de paquet</value></data>
+  <data name="UninstallCard.Description" xml:space="preserve"><value>Déposez un paquet ou saisissez son nom pour le désinstaller.</value></data>
+  <data name="PrivacyTitle" xml:space="preserve"><value>Politique de confidentialité</value></data>
+  <data name="PrivacySubtitle" xml:space="preserve"><value>Ce qu'ApkShell fait de vos données, et ce qu'il ne fait jamais.</value></data>
+  <data name="TermsTitle" xml:space="preserve"><value>Conditions d'utilisation</value></data>
+  <data name="TermsSubtitle" xml:space="preserve"><value>Ce que vous pouvez faire avec ApkShell, et ce que vous pouvez en attendre.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>Dernière mise à jour : 25 décembre 2026. Concerne l'application, sa partie dans l'Explorateur de fichiers et l'outil en ligne de commande, à partir de la version 5.3.</value></data>
+  <data name="LegalWeb" xml:space="preserve"><value>Lire sur le web</value></data>
+  <data name="LegalAsk" xml:space="preserve"><value>Poser une question</value></data>
+  <data name="LegalBack.Text" xml:space="preserve"><value>Retour à À propos</value></data>
+  <data name="LegalCard.Title" xml:space="preserve"><value>Confidentialité et conditions</value></data>
+  <data name="LegalCard.Description" xml:space="preserve"><value>Ni compte, ni publicité, ni suivi. Les détails, en mots simples.</value></data>
+  <data name="PrivacyShortTitle" xml:space="preserve"><value>En bref</value></data>
+  <data name="PrivacyShortText" xml:space="preserve"><value>- ApkShell n'a ni compte, ni publicité, ni suivi.
+- Vos fichiers restent sur votre PC. ApkShell n'en envoie un que si vous le partagez vous-même.
+- Le projet n'a aucun serveur : ses responsables ne reçoivent rien sur vous ni sur votre usage de l'application.
+- L'application se connecte d'elle-même pour une seule raison : chercher une nouvelle version. Vous pouvez désactiver cela.</value></data>
+  <data name="PrivacyLocalTitle" xml:space="preserve"><value>Ce qui est conservé sur votre PC</value></data>
+  <data name="PrivacyLocalText" xml:space="preserve"><value>Ces données restent dans votre compte Windows et ne sont envoyées nulle part.
+- **Paramètres**, comme la langue, la taille de la fenêtre et la date de la dernière recherche de mise à jour : `HKCU\Software\ApkShell`.
+- **Journal des erreurs**, environ 1 Mo plus un fichier plus ancien : `%LOCALAPPDATA%\ApkShell\Logs`. Il peut contenir les noms et les chemins de vos fichiers.
+- **Journal détaillé**, désactivé sauf si vous l'activez. Il est dans le même dossier, enregistre aussi des images d'icônes et n'a pas de limite de taille.
+- **Noms des applications** lus sur un téléphone connecté, avec le nom du paquet et la version, pour ouvrir la liste plus vite : `%LOCALAPPDATA%\ApkShell\app-names.json`.
+- **Copies temporaires** créées pendant une installation, un enregistrement ou le dessin d'une miniature. Elles sont supprimées à la fin ; un arrêt brutal peut en laisser une dans le dossier temporaire de Windows.</value></data>
+  <data name="PrivacyOnlineTitle" xml:space="preserve"><value>Quand l'application se connecte</value></data>
+  <data name="PrivacyOnlineText" xml:space="preserve"><value>- **Recherche de mise à jour.** Au démarrage, l'application demande à `api.github.com` le numéro de la dernière version. Après une recherche réussie, elle ne redemande pas ce jour-là.
+- **Ce que voit GitHub :** votre adresse IP et le nom du programme `ApkShell-App`, comme tout site que vous visitez. ApkShell n'ajoute aucun identifiant ni rien sur vos fichiers.
+- **Pour la désactiver :** ouvrez Paramètres, puis Général. Ensuite, seul le bouton de la page À propos lance une recherche.
+- La partie qui fonctionne dans l'Explorateur de fichiers n'ouvre aucune connexion, et l'outil en ligne de commande ne cherche jamais de mise à jour.</value></data>
+  <data name="PrivacyLinksTitle" xml:space="preserve"><value>Les liens que vous ouvrez</value></data>
+  <data name="PrivacyLinksText" xml:space="preserve"><value>- Les pages des boutiques, VirusTotal et GitHub s'ouvrent dans votre navigateur, et seulement quand vous les choisissez.
+- L'adresse d'une page de boutique contient le nom de l'application, son nom de paquet, son éditeur ou son numéro App Store, pour que le site la trouve.
+- VirusTotal reçoit l'empreinte SHA-256 du fichier, pas le fichier.
+- Ensuite, la politique de confidentialité de ce site s'applique.</value></data>
+  <data name="PrivacyShareTitle" xml:space="preserve"><value>Le partage par code QR</value></data>
+  <data name="PrivacyShareText" xml:space="preserve"><value>- La page Partage propose le seul fichier choisi aux appareils de votre réseau local. Il ne passe ni par Internet ni par un serveur à nous.
+- Le lien est aléatoire. Il s'arrête après le premier téléchargement complet, après 10 minutes, ou quand vous appuyez sur Arrêter ou quittez la page. L'outil en ligne de commande permet de choisir d'autres limites.
+- Le transfert n'est pas chiffré, et toute personne du même réseau qui a le lien peut télécharger le fichier. Partagez seulement sur un réseau de confiance.</value></data>
+  <data name="PrivacyDevicesTitle" xml:space="preserve"><value>Votre téléphone</value></data>
+  <data name="PrivacyDevicesText" xml:space="preserve"><value>- La page Appareils communique avec votre téléphone par `adb`, un outil séparé de Google que vous installez vous-même.
+- Elle lit le modèle et le numéro de série du téléphone, ainsi que les noms, versions et détails de ses applications, pour vous les montrer. Seuls les noms décrits plus haut sont conservés.
+- Elle n'installe, n'enregistre, n'arrête, n'efface ou ne supprime une application que si vous le demandez.</value></data>
+  <data name="PrivacyControlTitle" xml:space="preserve"><value>Vos choix</value></data>
+  <data name="PrivacyControlText" xml:space="preserve"><value>- **Effacez le journal** dans la page Diagnostic. Pour supprimer aussi le fichier plus ancien et le journal détaillé, supprimez le dossier `Logs`.
+- **Avant de désinstaller**, désactivez les deux options de l'Explorateur de fichiers dans Paramètres, pour retirer leurs entrées du registre.
+- **Après la désinstallation**, les paramètres et les journaux restent. Pour tout effacer, supprimez `HKCU\Software\ApkShell` et le dossier `%LOCALAPPDATA%\ApkShell`.
+- Nous n'avons aucune copie de vos données : il n'y a rien à nous demander ni rien que nous puissions supprimer.</value></data>
+  <data name="PrivacyOthersTitle" xml:space="preserve"><value>GitHub et Microsoft</value></data>
+  <data name="PrivacyOthersText" xml:space="preserve"><value>- GitHub héberge les téléchargements, le code source, le site et les signalements. Sa propre déclaration de confidentialité s'y applique.
+- Les signalements sont publics. Lisez le texte du journal avant de le coller et retirez les noms que vous ne voulez pas montrer.
+- Windows peut envoyer des données de diagnostic à Microsoft, selon vos paramètres de confidentialité Windows. ApkShell ne les reçoit pas.</value></data>
+  <data name="PrivacyChangesTitle" xml:space="preserve"><value>Modifications et questions</value></data>
+  <data name="PrivacyChangesText" xml:space="preserve"><value>- Si une nouvelle version traite vos données autrement, cette page change avec elle. Les textes précédents restent visibles dans l'historique du projet sur GitHub.
+- Pour une question, ouvrez un signalement sur GitHub. Les signalements sont publics : n'y mettez pas de détails privés.</value></data>
+  <data name="TermsShortTitle" xml:space="preserve"><value>En bref</value></data>
+  <data name="TermsShortText" xml:space="preserve"><value>- ApkShell est gratuit et open source, sous licence MIT.
+- Utilisez-le avec des fichiers et des appareils qui sont à vous, ou que vous avez le droit d'utiliser.
+- Il est fourni tel quel, sans garantie.
+- Cette page explique les conditions en mots simples. Si elle diffère de la licence MIT, c'est la licence qui s'applique.</value></data>
+  <data name="TermsLicenseTitle" xml:space="preserve"><value>Ce que vous pouvez faire</value></data>
+  <data name="TermsLicenseText" xml:space="preserve"><value>- Vous pouvez utiliser, copier, modifier, partager et vendre ApkShell, chez vous ou au travail.
+- Gardez l'avis de droit d'auteur et le texte de la licence avec chaque copie.
+- Il n'y a rien à payer ni aucun compte à créer.
+- Les bibliothèques contenues dans ApkShell ont leurs propres licences. La page À propos en donne la liste.</value></data>
+  <data name="TermsUseTitle" xml:space="preserve"><value>Votre responsabilité</value></data>
+  <data name="TermsUseText" xml:space="preserve"><value>- Respectez la loi de votre pays et les droits des auteurs des applications que vous ouvrez.
+- Enregistrer une application depuis un téléphone ne donne pas le droit de la publier ni de la distribuer.
+- Partagez seulement les fichiers que vous avez le droit de partager. Toute personne du même réseau qui a le lien peut télécharger le fichier.</value></data>
+  <data name="TermsDevicesTitle" xml:space="preserve"><value>Les actions sur votre téléphone</value></data>
+  <data name="TermsDevicesText" xml:space="preserve"><value>- La page Appareils modifie un vrai téléphone. Désinstaller une application ou effacer ses données est définitif : ApkShell demande donc d'abord.
+- Sauvegardez ce qui compte avant de remplacer, d'effacer ou de supprimer une application.
+- Installez seulement des applications de confiance. ApkShell ne vérifie pas qu'une application est sûre avant de l'installer.</value></data>
+  <data name="TermsResultsTitle" xml:space="preserve"><value>Les résultats sont des indices</value></data>
+  <data name="TermsResultsText" xml:space="preserve"><value>- ApkShell lit automatiquement les détails, les autorisations et les signes de modification, et il peut se tromper.
+- Ce n'est pas un antivirus. Un bon résultat ne prouve pas qu'une application est sûre, et un avertissement ne prouve pas qu'elle est nuisible.</value></data>
+  <data name="TermsOthersTitle" xml:space="preserve"><value>Autres services et noms</value></data>
+  <data name="TermsOthersText" xml:space="preserve"><value>- Les boutiques d'applications, VirusTotal, GitHub et `adb` ont leurs propres conditions, qui s'appliquent quand vous les utilisez.
+- ApkShell est un projet indépendant. Google, Apple, Microsoft, Amazon et les autres sociétés citées ne le créent pas, ne le parrainent pas et ne l'approuvent pas.
+- Les noms de produits, les logos et les icônes d'applications appartiennent à leurs propriétaires.</value></data>
+  <data name="TermsUpdatesTitle" xml:space="preserve"><value>Mises à jour et aide</value></data>
+  <data name="TermsUpdatesText" xml:space="preserve"><value>- L'application vous signale une nouvelle version mais ne l'installe jamais d'elle-même.
+- Des fonctions peuvent changer ou disparaître, et l'aide est donnée selon le temps disponible, sans promesse.
+- Vous pouvez continuer à utiliser toute version que vous avez, selon sa licence.</value></data>
+  <data name="TermsWarrantyTitle" xml:space="preserve"><value>Aucune garantie</value></data>
+  <data name="TermsWarrantyText" xml:space="preserve"><value>- ApkShell est fourni « tel quel », sans garantie d'aucune sorte, comme le dit la licence MIT.
+- Dans les limites permises par la loi, ses auteurs ne sont pas responsables des dommages ou des pertes de données dus à son utilisation.
+- Rien ici ne supprime les droits que la loi vous donne et auxquels on ne peut pas renoncer.</value></data>
+  <data name="TermsChangesTitle" xml:space="preserve"><value>Modifications et questions</value></data>
+  <data name="TermsChangesText" xml:space="preserve"><value>- Ces conditions peuvent changer avec une nouvelle version. La date en haut indique la dernière modification, et les textes précédents restent visibles dans l'historique du projet sur GitHub.
+- Pour une question, ouvrez un signalement sur GitHub. Les signalements sont publics : n'y mettez pas de détails privés.</value></data>
 </root>

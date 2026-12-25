@@ -161,12 +161,6 @@
 يرجى الملاحظة ان فتح الكثير من النوافذ قد تؤثر على الأداء بشكل ملحوظ.
 افتراضياً، ستظهر القائمة عند تحديد ملف واحد فقط</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>التحقق من اصدار جديد ...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>تحقق من موقع المشروع للتحديث.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>الاصدار الحالي: {0}</value>
   </data>
@@ -179,9 +173,6 @@
   <data name="strLanguages" xml:space="preserve">
     <value>لغة المستخدم:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>هذه الميزة تتطلب خدمات ApkShellext, يرجى التأكد من تشغيل الخدمة.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>اصدار جديد {0} متاح الآن</value>
   </data>
@@ -193,13 +184,6 @@
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>لاستخدام المتغيرات، يرجى الرجوع إلى "مشروع Wiki"</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>لتجنب وضع نفس النسخة لكن برقم مراجعة مختلف، ذلك يحدث في معظم ملفات تطبيقات الاندرويد.
-عند الإختيار، تتم تسمية التطبيق متل %AppName%_%Version%_%Revision%، وخلاف ذلك يتم استبداله مستخدماً %AppName%_%Version%.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>امسح الرمز الشريطي للتحميل</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>اظهار ايقونة تطبيقات ويندوز فون (appx, appxbundle).</value>
@@ -218,15 +202,6 @@
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>إلغاء الامر</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>لا</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>نعم</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>تأكيد اعادة تسمية هذا الملف كـ {0}؟</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>اعادة تسمية النموذج: (بدون إمتداد الملف)</value>
@@ -270,27 +245,12 @@
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>اسلوب تلميح المعلومات:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>استعراض</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>البحث</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>الرجاء تحديد مسار adb.exe</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>تذكير بالإصدار الجديد</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>صورة مصغرة</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>تمديد الصورة المصغرة إذا طلب Windows حجمًا أكبر</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>المساعدة في ترجمة هذا المشروع.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>تنظيف الايقونات و مسح الملفات المؤقتة</value>
@@ -326,17 +286,11 @@
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>دعم الأيقونات التكيفية</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>تفعيل سجل التصحيح</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>استخراج androidmanifest.xml</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>استخراج XML ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>استخراج XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>مسار ملف XML، مثال: res\drawable\icon.xml</value>

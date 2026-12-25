@@ -15,6 +15,26 @@ namespace ApkShell {
             return new CommandModel(root, full.SelectedPaths);
         }
 
+        // One level only: Explorer shows a packaged command's nested submenu blank or with a white frame.
+        public static CommandModel BuildFlat(IReadOnlyList<string> selectedPaths) {
+            CommandModel nested = Build(selectedPaths);
+            CommandItem root = Copy(nested.Root);
+            var flat = new List<CommandItem>();
+            bool afterGroup = false;
+            foreach (CommandItem child in root.Children) {
+                if (child.IsSeparator || child.HasChildren || afterGroup) AddSeparator(flat);
+                afterGroup = child.HasChildren;
+                if (child.HasChildren) flat.AddRange(child.Children);
+                else if (!child.IsSeparator) flat.Add(child);
+            }
+            root.Children = flat;
+            return new CommandModel(root, nested.SelectedPaths);
+        }
+
+        private static void AddSeparator(List<CommandItem> items) {
+            if (items.Count > 0 && !items[^1].IsSeparator) items.Add(new CommandItem("") { IsSeparator = true });
+        }
+
         private static CommandItem Copy(CommandItem source) {
             var copy = new CommandItem(source.Text) {
                 Verb = source.Verb,

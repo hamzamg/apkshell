@@ -2,8 +2,8 @@
 
 ## Modern edition (5.x)
 
-5.1.1 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
-extract `ApkShell-5.1.1-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
+5.3.1 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
+extract `ApkShell-5.3.1-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
 The steps below install a local build instead. Build it first: see [building.md](building.md).
 
 ### Install for testing
@@ -37,14 +37,15 @@ The package registers the thumbnail, the preview pane and the Windows 11 menu.
 It cannot register the per-file icon handler or the info tip handler.
 
 In the app, open **Settings** and turn on **Icons and tooltips in every Explorer view**.
-The app asks first, then writes the two handlers to `HKCU\Software\Classes` for your account only.
+The app asks first, then writes the icon, info tip and thumbnail handlers to `HKCU\Software\Classes` for your account only.
 Turning the option off removes only the keys the app wrote.
 
 | Without the option | With the option |
 |--------------------|-----------------|
-| Real icon for `.apk`, `.ipa`, `.appx`, `.appxbundle` and `.hap`, from the Medium icons view up (thumbnail) | Real icon for all types in every view |
+| Real icon for `.apk`, `.ipa`, `.appx`, `.msix`, their bundles and `.hap`, from the Medium icons view up (thumbnail) | Real icon for all types in every view |
 | Generic icon in Details and List views | Real icon in Details and List views |
 | No info tip | Info tip on hover |
+| Thumbnails only for types whose default app is ApkShell | Thumbnails whatever the default app is |
 
 See [architecture.md](architecture.md#per-user-option-adr-020) for the keys.
 
@@ -54,7 +55,8 @@ The app name, version and publisher columns need one entry per file type under
 `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\PropertySystem\PropertyHandlers`. A package cannot write there.
 
 In the app, open **Settings** and turn on **App name, version and publisher columns in Explorer**, then approve the
-administrator prompt. The app never replaces a handler that another program registered.
+administrator prompt. The app never replaces a handler that another program registered. It also registers the column
+class under `HKCU\Software\Classes\CLSID`, so the columns work when another app opens the file type.
 In File Explorer, use the Details view, right-click a column header, choose **More** and add Title, Subject,
 Company or File version. Turn the option off before you uninstall the app.
 
@@ -67,15 +69,14 @@ apkshellext repair --clear-caches  # restarts Explorer and deletes its icon and 
 
 `repair` reads `HKCU\Software\Classes\CLSID\{clsid}\InprocServer32` for each handler and prints
 `registered`, `not registered` or `broken: missing <path>`. Handlers declared by the package do not appear
-there. The app's **Diagnostics** page shows the registration state and the end of the log.
+there. The app's **Diagnostics** page shows the registration state, including the package's handlers, and the log,
+which is kept in `%LOCALAPPDATA%\ApkShell\Logs`.
 See [cli.md](cli.md#repair).
 
 ### Known limitations
 
-- `.appx` thumbnails may not show, because Windows App Installer owns that file type.
 - The ARM64 package is cross-built and has not been run on an ARM64 device yet.
-- Not tested yet: the per-user option on a normal (non-Sandbox) Windows, release signing, ADB with a real
-  device, and drag and drop into the app.
+- Not tested yet: release signing, and drag and drop into the app.
 - Windows Sandbox runs elevated with UAC off, so COM ignores HKCU classes there. The per-user option cannot be
   checked in Sandbox.
 

@@ -101,6 +101,7 @@ namespace ApkShell {
         public static Bitmap AppTypeIcon(AppPackageReader.AppType type) {
             switch (type) {
                 case AppPackageReader.AppType.AndroidApp:
+                case AppPackageReader.AppType.AndroidAab:
                     return LoadTypeIcon("Android.png");
                 case AppPackageReader.AppType.iOSApp:
                     return LoadTypeIcon("Apple.png");

@@ -33,7 +33,11 @@ namespace ApkQuickReader {
 
         private readonly ZipArchive zip;
         private readonly long maxTotalReadBytes;
+        private readonly long containerLength;
         private long totalReadBytes;
+        // Built on the first lookup; the first entry with a name wins, as in a linear scan.
+        private Dictionary<string, ZipArchiveEntry> byName;
+        private Dictionary<string, ZipArchiveEntry> byExactName;
 
         private static Encoding ResolveEntryNameEncoding() {
             Encoding encoding = null;
@@ -52,6 +56,18 @@ namespace ApkQuickReader {
         /// <summary>Opens a zip read-only; rejects more than MAX_ENTRIES entries.</summary>
         public static IArchive Open(Stream stream) {
             return new SafeArchive(stream, MaxTotalReadBytes);
+        }
+
+        /// <summary>Opens a package file for a reader; a failed read closes it at once.</summary>
+        internal static void ReadFile(string path, Action<Stream> read) {
+            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
+            FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+            try {
+                read(stream);
+            } catch {
+                stream.Dispose();
+                throw;
+            }
         }
 
         /// <summary>Opens with an explicit total budget so tests can drive the limit cheaply.</summary>
@@ -73,26 +89,32 @@ namespace ApkQuickReader {
                 throw error;
             }
             zip = opened;
+            containerLength = stream.Length;
             this.maxTotalReadBytes = maxTotalReadBytes;
         }
 
         /// <summary>Case-insensitive first-hit lookup, for names from other toolchains' metadata.</summary>
         public IArchiveEntry GetEntry(string name) {
             if (name == null) return null;
+            if (byName == null) byName = Index(StringComparer.OrdinalIgnoreCase);
+            ZipArchiveEntry entry;
+            return byName.TryGetValue(name, out entry) ? new SafeArchiveEntry(entry) : null;
+        }
+
+        private Dictionary<string, ZipArchiveEntry> Index(StringComparer comparer) {
+            var index = new Dictionary<string, ZipArchiveEntry>(comparer);
             foreach (ZipArchiveEntry entry in zip.Entries) {
-                if (string.Equals(entry.FullName, name, StringComparison.OrdinalIgnoreCase))
-                    return new SafeArchiveEntry(entry);
+                if (!index.ContainsKey(entry.FullName)) index.Add(entry.FullName, entry);
             }
-            return null;
+            return index;
         }
 
         /// <summary>Exact-case lookup first (AndResGuard), then case-insensitive.</summary>
         public IArchiveEntry GetEntryExact(string name) {
             if (name == null) return null;
-            foreach (ZipArchiveEntry entry in zip.Entries) {
-                if (string.Equals(entry.FullName, name, StringComparison.Ordinal))
-                    return new SafeArchiveEntry(entry);
-            }
+            if (byExactName == null) byExactName = Index(StringComparer.Ordinal);
+            ZipArchiveEntry entry;
+            if (byExactName.TryGetValue(name, out entry)) return new SafeArchiveEntry(entry);
             return GetEntry(name); // case-insensitive fallback: a fuzzy hit beats giving up
         }
 
@@ -138,10 +160,11 @@ namespace ApkQuickReader {
             if (entry == null)
                 throw new InvalidDataException(what + ": entry missing");
             long limit = EntryByteLimit(entry.CompressedLength, hardCap);
-            // start small, grow with real data, never preallocate declared size
+            // Start small unless the file on disk is large enough to make the declared size plausible.
             int pre = 64 * 1024;
             long declared = DeclaredLength(entry);
-            if (declared > 0 && declared < pre) pre = (int)declared;
+            long plausible = Math.Min(limit, Math.Min(containerLength, int.MaxValue / 8) * 4);
+            if (declared > 0 && (declared < pre || declared <= plausible)) pre = (int)declared;
             MemoryStream ms = new MemoryStream(pre);
             byte[] buf = new byte[64 * 1024];
             using (Stream s = entry.Open()) {
@@ -157,7 +180,8 @@ namespace ApkQuickReader {
                     ms.Write(buf, 0, n);
                 }
             }
-            return ms.ToArray();
+            // An exact fit is handed over as is; a copy would double the memory of a large entry.
+            return ms.Length == ms.Capacity ? ms.GetBuffer() : ms.ToArray();
         }
 
         public void Dispose() {
