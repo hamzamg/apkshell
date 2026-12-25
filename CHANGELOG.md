@@ -7,6 +7,21 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.4.1] - 2026-12-26 (modern edition)
+
+### Fixed
+
+- The small icons in the context menu (Rename, Copy information, the stores) are shown again. They were missing from
+  every 5.x release.
+
+### Changed
+
+- The 4.x edition has its own branch, `maintenance/4.x`, and gets fixes only. This branch holds 5.x.
+
+### Removed
+
+- The 4.x DLL project, its window, scripts, tests and CI jobs, and 64 texts that only its window showed (in 20 languages).
+
 ## [5.4.0] - 2026-12-26 (modern edition)
 
 ### Added
@@ -388,6 +403,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.4.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.1
 [5.4.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.0
 [5.3.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.3
 [5.3.2]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.2
