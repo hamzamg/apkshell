@@ -7,6 +7,9 @@ namespace ApkQuickReader
 {
     internal sealed partial class AxmlParser
     {
+        // Callers walk the DOM recursively, and .NET cannot catch a stack overflow.
+        internal const int MaxElementDepth = 128;
+
         /// <summary>Dumps binary XML into a DOM; throws with the failing byte offset.</summary>
         internal XmlDocument ExtractCompressedXml(byte[] bytes)
         {
@@ -21,6 +24,7 @@ namespace ApkQuickReader
 
                 XmlDocument doc = new XmlDocument();
                 XmlNode currentNode = doc;
+                int depth = 0;
                 XmlNamespaceManager nm = new XmlNamespaceManager(doc.NameTable);
 
                 try
@@ -47,6 +51,8 @@ namespace ApkQuickReader
                         }
                         else if (chunkType == RES_TYPE.RES_XML_START_ELEMENT_TYPE)
                         {
+                            if (++depth > MaxElementDepth)
+                                throw new InvalidDataException("xml elements nested deeper than " + MaxElementDepth);
                             string ns = QuickSearchCompressedXmlStringPoolAndResMap(bytes, br.ReadUInt32());
                             string tag_s = QuickSearchCompressedXmlStringPoolAndResMap(bytes, br.ReadUInt32());
                             XmlElement currentElem = doc.CreateElement(tag_s, ns);
@@ -71,6 +77,7 @@ namespace ApkQuickReader
                         }
                         else if (chunkType == RES_TYPE.RES_XML_END_ELEMENT_TYPE)
                         {
+                            depth--;
                             currentNode = currentNode.ParentNode;
                         }
                         SeekNextChunk(ms, chunkPos, chunkSize);

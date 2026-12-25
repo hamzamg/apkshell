@@ -81,7 +81,7 @@ namespace ApkShell.Core.Tests {
             }
         }
 
-        private static byte[] Resources(bool adaptive) {
+        private static byte[] Resources(bool adaptive, string foreground) {
             List<ProtoWriter> icons = new List<ProtoWriter> {
                 Value(Config(160), File("res/mipmap-mdpi/ic_launcher.png")),
                 Value(Config(640), File("res/mipmap-xxxhdpi/ic_launcher.png"))
@@ -92,7 +92,7 @@ namespace ApkShell.Core.Tests {
                 .String(2, "com.example.bundle")
                 .Message(3, Type(LabelId, "string", Entry(LabelId, Value(Config(), Str("Bundle App")), Value(Config(0, "ar"), Str("تطبيق")))))
                 .Message(3, Type(IconId, "mipmap", Entry(IconId, icons.ToArray())))
-                .Message(3, Type(ForegroundId, "drawable", Entry(ForegroundId, Value(Config(), File("res/drawable/fg.png")))))
+                .Message(3, Type(ForegroundId, "drawable", Entry(ForegroundId, Value(Config(), File(foreground)))))
                 .Message(3, Type(BackgroundId, "color", Entry(BackgroundId, Value(Config(), Color(0xFF00FF00)))));
             return new ProtoWriter().Message(2, package).ToArray();
         }
@@ -117,15 +117,22 @@ namespace ApkShell.Core.Tests {
                 Element("foreground", new[] { Attr("drawable", "@drawable/fg", Ref(ForegroundId)) })));
         }
 
-        private static string WriteAab(bool adaptive, bool withResources = true) {
+        // A layer-list whose only item is the drawable that names this same file.
+        private static byte[] LoopXml() {
+            return Node(Element("layer-list", new ProtoWriter[0],
+                Element("item", new[] { Attr("drawable", "@drawable/fg", Ref(ForegroundId)) })));
+        }
+
+        private static string WriteAab(bool adaptive, bool withResources = true, string foreground = "res/drawable/fg.png") {
             List<ZipBuilder.EntrySpec> entries = new List<ZipBuilder.EntrySpec> {
                 new ZipBuilder.EntrySpec { Name = "base/manifest/AndroidManifest.xml", Data = Manifest() },
                 new ZipBuilder.EntrySpec { Name = "base/res/mipmap-mdpi/ic_launcher.png", Data = Png(48, System.Drawing.Color.Red) },
                 new ZipBuilder.EntrySpec { Name = "base/res/mipmap-xxxhdpi/ic_launcher.png", Data = Png(192, System.Drawing.Color.Blue) },
                 new ZipBuilder.EntrySpec { Name = "base/res/mipmap-anydpi-v26/ic_launcher.xml", Data = AdaptiveXml() },
-                new ZipBuilder.EntrySpec { Name = "base/res/drawable/fg.png", Data = Png(108, System.Drawing.Color.Transparent) }
+                new ZipBuilder.EntrySpec { Name = "base/res/drawable/fg.png", Data = Png(108, System.Drawing.Color.Transparent) },
+                new ZipBuilder.EntrySpec { Name = "base/res/drawable/loop.xml", Data = LoopXml() }
             };
-            if (withResources) entries.Add(new ZipBuilder.EntrySpec { Name = "base/resources.pb", Data = Resources(adaptive) });
+            if (withResources) entries.Add(new ZipBuilder.EntrySpec { Name = "base/resources.pb", Data = Resources(adaptive, foreground) });
             string path = Path.Combine(Path.GetTempPath(), "aabproto-" + System.Guid.NewGuid().ToString("N") + ".aab");
             System.IO.File.WriteAllBytes(path, ZipBuilder.Build(entries.ToArray()));
             return path;
@@ -186,6 +193,17 @@ namespace ApkShell.Core.Tests {
                     Assert.That(icon, Is.Not.Null);
                     Assert.That(icon.GetPixel(icon.Width / 2, icon.Height / 2).ToArgb(), Is.EqualTo(System.Drawing.Color.Lime.ToArgb()));
                 }
+            } finally {
+                System.IO.File.Delete(path);
+            }
+        }
+
+        [Test]
+        public void ADrawableThatReferencesItselfFallsBackToABitmap() {
+            string path = WriteAab(true, foreground: "res/drawable/loop.xml");
+            try {
+                using (AabReader reader = new AabReader(path))
+                using (Bitmap icon = reader.Icon) Assert.That(icon, Is.Not.Null);
             } finally {
                 System.IO.File.Delete(path);
             }

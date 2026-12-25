@@ -7,6 +7,13 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.1.3] - 2026-12-25 (modern edition)
+
+### Security
+
+- Malformed Android packages could make File Explorer stop responding or restart. The readers now limit how much
+  work one file can cause, for `.apk`, `.aab`, `.xapk`, `.apks` and `.apkm`.
+
 ## [5.1.2] - 2026-12-25 (modern edition)
 
 ### Fixed
@@ -242,6 +249,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.1.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.3
 [5.1.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.1
 [5.1.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.0
 [5.0.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.0.0

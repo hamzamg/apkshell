@@ -82,11 +82,14 @@ namespace ApkQuickReader {
                     }
                 }
                 // alternate xapk schema: {"name":"pkg","split_apks":[{"apkFile":"..."}]}
-                Match alt = Regex.Match(json, @"""apkFile""\s*:\s*""([^""]*base[^""]*\.apk)""", RegexOptions.IgnoreCase);
-                if (alt.Success) {
+                foreach (Match alt in Regex.Matches(json, @"""apkFile""\s*:\s*""([^""]*)""", RegexOptions.IgnoreCase)) {
                     string cand = alt.Groups[1].Value.Replace('\\', '/');
+                    // Checked outside the pattern: "base" inside it backtracks quadratically on hostile text.
+                    if (!cand.EndsWith(".apk", StringComparison.OrdinalIgnoreCase) ||
+                        cand.IndexOf("base", StringComparison.OrdinalIgnoreCase) < 0) continue;
                     if (IsValidEntryName(cand)) return cand;
                     Log("manifest.json base name rejected: " + cand);
+                    break;
                 }
             }
 
