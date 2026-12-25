@@ -239,6 +239,7 @@
   <data name="LegalWeb" xml:space="preserve"><value>Lire sur le web</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>Poser une question</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>Retour à À propos</value></data>
+  <data name="LegalBackLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Retour à À propos</value></data>
   <data name="LegalCard.Title" xml:space="preserve"><value>Confidentialité et conditions</value></data>
   <data name="LegalCard.Description" xml:space="preserve"><value>Ni compte, ni publicité, ni suivi. Les détails, en mots simples.</value></data>
   <data name="PrivacyShortTitle" xml:space="preserve"><value>En bref</value></data>

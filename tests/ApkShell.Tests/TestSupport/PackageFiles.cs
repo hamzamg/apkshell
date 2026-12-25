@@ -24,6 +24,22 @@ namespace ApkShell.Tests
             return path;
         }
 
+        /// <summary>Removes the folder when the run ends; a file still in use is left behind.</summary>
+        public static void DeleteDirectory()
+        {
+            if (!s_directory.IsValueCreated) return;
+            try
+            {
+                System.IO.Directory.Delete(s_directory.Value, true);
+            }
+            catch (IOException)
+            {
+            }
+            catch (UnauthorizedAccessException)
+            {
+            }
+        }
+
         private static byte[] Fixture(string name)
         {
             string path = RepoLayout.PathOf(FixtureDir + name);

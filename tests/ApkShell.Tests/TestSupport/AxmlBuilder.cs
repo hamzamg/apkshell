@@ -25,6 +25,7 @@ namespace ApkShell.Tests
         private const short AttributeStart = 20;
 
         /// <summary>Res_value data types the facts walk cares about.</summary>
+        public const byte TypeReference = 0x01;
         public const byte TypeString = 0x03;
         public const byte TypeIntDec = 0x10;
         public const byte TypeIntBoolean = 0x12;
@@ -235,6 +236,12 @@ namespace ApkShell.Tests
                 return this;
             }
 
+            public Element AndroidReference(string name, uint id)
+            {
+                attributes.Add(Attribute.Reference(AndroidNamespace, name, id));
+                return this;
+            }
+
             public Element AndroidBool(string name, bool value)
             {
                 attributes.Add(Attribute.Boolean(AndroidNamespace, name, value));
@@ -277,6 +284,11 @@ namespace ApkShell.Tests
                     throw new ArgumentNullException("value");
                 }
                 return new Attribute(ns, name, TypeString, 0, value);
+            }
+
+            public static Attribute Reference(string ns, string name, uint id)
+            {
+                return new Attribute(ns, name, TypeReference, id, null);
             }
 
             public static Attribute Integer(string ns, string name, int value)

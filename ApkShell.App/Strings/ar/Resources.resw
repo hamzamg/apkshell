@@ -239,6 +239,7 @@
   <data name="LegalWeb" xml:space="preserve"><value>اقرأها على الويب</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>اطرح سؤالاً</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>العودة إلى حول</value></data>
+  <data name="LegalBackLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>العودة إلى حول</value></data>
   <data name="LegalCard.Title" xml:space="preserve"><value>الخصوصية والشروط</value></data>
   <data name="LegalCard.Description" xml:space="preserve"><value>لا حسابات ولا إعلانات ولا تتبّع. اقرأ التفاصيل بكلمات بسيطة.</value></data>
   <data name="PrivacyShortTitle" xml:space="preserve"><value>باختصار</value></data>

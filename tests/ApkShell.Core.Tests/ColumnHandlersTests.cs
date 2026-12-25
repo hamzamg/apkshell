@@ -1,22 +1,23 @@
 using System.Diagnostics;
+using System.Security.Principal;
 using Microsoft.Win32;
 using NUnit.Framework;
 
 namespace ApkShell.Tests {
-    // Runs the real commands against a throwaway HKCU key, so no elevation is needed.
+    // Uses the user hive by SID: reg.exe does not see the HKCU override of this process.
     [TestFixture]
     public class ColumnHandlersTests {
-        private const string Root = @"Software\ApkShell.Tests.Columns";
+        private static readonly string Root = WindowsIdentity.GetCurrent().User!.Value + @"\Software\ApkShell.Tests.Columns";
         private ColumnHandlers _handlers = null!;
 
         [SetUp]
         public void SetUp() {
-            Registry.CurrentUser.DeleteSubKeyTree(Root, false);
-            _handlers = new ColumnHandlers(Registry.CurrentUser, Root);
+            Registry.Users.DeleteSubKeyTree(Root, false);
+            _handlers = new ColumnHandlers(Registry.Users, Root);
         }
 
         [TearDown]
-        public void TearDown() => Registry.CurrentUser.DeleteSubKeyTree(Root, false);
+        public void TearDown() => Registry.Users.DeleteSubKeyTree(Root, false);
 
         [Test]
         public void Commands_RegisterAndRemoveEveryExtension() {
@@ -33,8 +34,9 @@ namespace ApkShell.Tests {
         [Test]
         public void Commands_LeaveAnotherProgramsHandlerAlone() {
             const string other = "{11111111-2222-3333-4444-555555555555}";
-            using (RegistryKey key = Registry.CurrentUser.CreateSubKey(Root + @"\.appx")) key.SetValue(null, other);
+            using (RegistryKey key = Registry.Users.CreateSubKey(Root + @"\.appx")) key.SetValue(null, other);
             Run(_handlers.Command(true));
+            Assert.That(Read(".appx"), Is.EqualTo(other));
             Run(_handlers.Command(false));
             Assert.That(Read(".appx"), Is.EqualTo(other));
         }
@@ -55,13 +57,14 @@ namespace ApkShell.Tests {
         }
 
         private static void Run(string arguments) {
+            Assert.That(arguments, Is.Not.Empty, "cmd.exe without arguments would wait for input");
             using Process process = Process.Start(new ProcessStartInfo("cmd.exe", arguments) { UseShellExecute = false, CreateNoWindow = true })!;
-            process.WaitForExit();
+            Assert.That(process.WaitForExit(30000), Is.True, "the command did not end");
             Assert.That(process.ExitCode, Is.Zero);
         }
 
         private static string? Read(string ext) {
-            using RegistryKey? key = Registry.CurrentUser.OpenSubKey(Root + @"\" + ext);
+            using RegistryKey? key = Registry.Users.OpenSubKey(Root + @"\" + ext);
             return key?.GetValue(null) as string;
         }
     }

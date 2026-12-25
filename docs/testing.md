@@ -43,6 +43,9 @@ registration state of `repair` (`RepairTests`).
 The suite of the 4.x edition: readers, parsers, archive guards, CSV, verdicts, translations, the shell layer
 and registration. It runs on Windows only.
 
+`TestRunScope` points `HKCU` at a scratch key while Core.Tests and the net48 suite run, so the tests do not touch
+the settings of an installed ApkShell.
+
 ## AOT parity
 
 ```powershell
@@ -62,6 +65,8 @@ tests\ApkShell.Fuzz\run-fuzz.ps1 [-Seconds 60] [-Rounds 5] [-Seed 1]
 
 The fuzzer is a NativeAOT build. It mutates the samples (`png-icon.apk`, `webp-icon.apk`, `sample.aab`,
 `sample.ipa`, `sample.appx`) and reads each result the way Explorer would.
+About one input in eight is built instead of mutated: `FanOutPackages` makes small packages whose parts name each
+other many times (resource references, layer lists, plist objects, permissions).
 A round fails on a crash, on a read slower than 2 seconds, or on a file left open.
 Inputs that fail are copied to `tests\ApkShell.Fuzz\work\findings`.
 The script prints `FUZZ PASS` when every round passed.
@@ -133,6 +138,7 @@ Run a hook by hand with `lefthook run pre-push`. Skip one in an emergency with `
 
 ## Continuous integration
 
-`.github/workflows/` has two workflows: `ci.yml` (a job for each edition) and `codeql.yml` (code scanning).
+`.github/workflows/` has two workflows: `ci.yml` (the builds and tests of each edition, plus a job for AOT parity and
+two one-minute fuzz rounds with a new seed on each run) and `codeql.yml` (code scanning of the whole solution).
 Both use standard GitHub-hosted runners, which are free for public repositories. Do not switch them to larger
 runners, and review the cost first if the repository becomes private.
