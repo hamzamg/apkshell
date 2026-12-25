@@ -21,6 +21,7 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 ### Changed
 
 - A new look with colours that follow the logo, in the light and dark themes. High contrast keeps the system colours.
+- The app uses the open source font Readex Pro from Google Fonts for Arabic and Latin text. It ships with the app.
 - The device list on **Devices** is smaller and shows the model name instead of the raw `adb` line.
 - **Settings** is grouped by subject: general, File Explorer, icons, text patterns, store links and tools.
 - **About** and the other pages use the same cards and headings.

@@ -77,9 +77,12 @@ public sealed partial class DevicesPage : Page {
     private void OnAppMenu(object sender, RoutedEventArgs e) {
         if (sender is not Button { Tag: DeviceApp app } button) return;
         var menu = new MenuFlyout();
+        var font = (FontFamily)Application.Current.Resources["AppFontFamily"];
         void Add(string key, string glyph, string tint, Func<Task> action) {
             var brush = (Brush)Application.Current.Resources["Tint" + tint + "Brush"];
-            var item = new MenuFlyoutItem { Text = Localization.Get(key), Icon = new FontIcon { Glyph = glyph, Foreground = brush } };
+            var item = new MenuFlyoutItem {
+                Text = Localization.Get(key), Icon = new FontIcon { Glyph = glyph, Foreground = brush }, FontFamily = font,
+            };
             if (tint == "Red") item.Foreground = brush;
             item.Click += async (_, _) => await action();
             menu.Items.Add(item);

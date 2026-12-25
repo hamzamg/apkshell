@@ -18,7 +18,7 @@
                                 <FontIcon Glyph="{TemplateBinding Glyph}" FontSize="22" Foreground="{ThemeResource BannerTextBrush}" />
                             </Border>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource SubtitleTextBlockStyle}"
+                                <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource AppSubtitleTextStyle}"
                                            Foreground="{ThemeResource BannerTextBrush}" AutomationProperties.HeadingLevel="Level1" />
                                 <TextBlock Text="{TemplateBinding Subtitle}" TextWrapping="Wrap" Foreground="{ThemeResource BannerTextBrush}" />
                             </StackPanel>
@@ -49,9 +49,9 @@
                                     <FontIcon Glyph="{TemplateBinding Glyph}" FontSize="16" Foreground="{TemplateBinding Tint}" />
                                 </Grid>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
+                                    <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource AppBodyStrongTextStyle}" AutomationProperties.HeadingLevel="Level2" />
                                     <TextBlock x:Name="DescriptionText" Text="{TemplateBinding Description}" TextWrapping="Wrap"
-                                               Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                               Style="{StaticResource AppCaptionTextStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                 </StackPanel>
                             </Grid>
                             <ContentPresenter Content="{TemplateBinding Content}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
@@ -79,7 +79,7 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock Text="{TemplateBinding Title}" TextWrapping="Wrap" />
                                 <TextBlock x:Name="DescriptionText" Text="{TemplateBinding Description}" TextWrapping="Wrap"
-                                           Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                           Style="{StaticResource AppCaptionTextStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </StackPanel>
                             <ContentPresenter Grid.Column="2" Content="{TemplateBinding Content}" VerticalAlignment="Center" />
                         </Grid>

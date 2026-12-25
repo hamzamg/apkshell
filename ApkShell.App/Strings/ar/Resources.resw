@@ -223,7 +223,7 @@
   <data name="LinksCard.Title" xml:space="preserve"><value>روابط</value></data>
   <data name="NotesLink.Content" xml:space="preserve"><value>ما الجديد</value></data>
   <data name="CreditsCard.Title" xml:space="preserve"><value>الشكر</value></data>
-  <data name="CreditsCard.Description" xml:space="preserve"><value>ApkShell برنامج حر برخصة MIT.</value></data>
+  <data name="CreditsCard.Description" xml:space="preserve"><value>برنامج ApkShell حر برخصة MIT.</value></data>
   <data name="LibrariesCard.Title" xml:space="preserve"><value>المكتبات</value></data>
   <data name="TabApps.Text" xml:space="preserve"><value>التطبيقات المثبّتة</value></data>
   <data name="TabInstall.Text" xml:space="preserve"><value>تثبيت أو إزالة</value></data>

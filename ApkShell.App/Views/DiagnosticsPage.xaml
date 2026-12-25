@@ -34,7 +34,7 @@
                                     <FontIcon Glyph="{x:Bind Glyph}" FontSize="18" Foreground="{x:Bind Tint}" />
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{x:Bind Detail}" TextTrimming="CharacterEllipsis" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{x:Bind Tint}" />
+                                        <TextBlock Text="{x:Bind Detail}" TextTrimming="CharacterEllipsis" Style="{StaticResource AppCaptionTextStyle}" Foreground="{x:Bind Tint}" />
                                     </StackPanel>
                                     <FontIcon Grid.Column="2" Glyph="{x:Bind StateGlyph}" FontSize="14" Foreground="{x:Bind Tint}" />
                                 </Grid>
@@ -108,7 +108,7 @@
                                 <Border CornerRadius="4" Background="{x:Bind Tint}" Opacity="0.16" />
                                 <StackPanel Orientation="Horizontal" Spacing="5" Padding="7,2">
                                     <FontIcon Glyph="{x:Bind Glyph}" FontSize="11" Foreground="{x:Bind Tint}" />
-                                    <TextBlock Text="{x:Bind Level}" Foreground="{x:Bind Tint}" FontWeight="SemiBold" Style="{StaticResource CaptionTextBlockStyle}" />
+                                    <TextBlock Text="{x:Bind Level}" Foreground="{x:Bind Tint}" FontWeight="SemiBold" Style="{StaticResource AppCaptionTextStyle}" />
                                 </StackPanel>
                             </Grid>
                             <TextBlock Grid.Column="1" Text="{x:Bind Time}" FontFamily="Cascadia Mono, Consolas" FontSize="12" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />

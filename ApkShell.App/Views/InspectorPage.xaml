@@ -25,7 +25,7 @@
                 </Grid.ColumnDefinitions>
                 <Image Source="{x:Bind Model.Icon, Mode=OneWay}" Width="112" Height="112" VerticalAlignment="Top" />
                 <StackPanel Grid.Column="1" Spacing="6">
-                    <TextBlock Text="{x:Bind Model.Title, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
+                    <TextBlock Text="{x:Bind Model.Title, Mode=OneWay}" Style="{StaticResource AppSubtitleTextStyle}" IsTextSelectionEnabled="True" />
                     <ItemsControl ItemsSource="{x:Bind Model.Facts}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="x:Object">

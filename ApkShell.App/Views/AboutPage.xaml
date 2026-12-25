@@ -15,7 +15,7 @@
                 <TextBlock Text="{x:Bind Name}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                 <Grid Grid.Column="1" VerticalAlignment="Center">
                     <Border CornerRadius="4" Background="{ThemeResource TintTealBrush}" Opacity="0.16" />
-                    <TextBlock Text="{x:Bind Note}" Margin="8,2" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TintTealBrush}" />
+                    <TextBlock Text="{x:Bind Note}" Margin="8,2" Style="{StaticResource AppCaptionTextStyle}" Foreground="{ThemeResource TintTealBrush}" />
                 </Grid>
             </Grid>
         </DataTemplate>
@@ -32,7 +32,7 @@
                         <Image Source="ms-appx:///Assets/Square44x44Logo.targetsize-256.png" Width="72" Height="72" AutomationProperties.AccessibilityView="Raw" />
                     </Border>
                     <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-                        <TextBlock Text="ApkShell" Style="{StaticResource TitleTextBlockStyle}" Foreground="{ThemeResource BannerTextBrush}" AutomationProperties.HeadingLevel="Level1" />
+                        <TextBlock Text="ApkShell" Style="{StaticResource AppTitleTextStyle}" Foreground="{ThemeResource BannerTextBrush}" AutomationProperties.HeadingLevel="Level1" />
                         <TextBlock x:Name="VersionText" Foreground="{ThemeResource BannerTextBrush}" />
                         <TextBlock x:Uid="AboutText" TextWrapping="Wrap" Foreground="{ThemeResource BannerTextBrush}" />
                     </StackPanel>

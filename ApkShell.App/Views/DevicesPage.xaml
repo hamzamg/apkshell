@@ -127,7 +127,7 @@
                     </Grid>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Text="{x:Bind Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Text="{x:Bind Package}" TextTrimming="CharacterEllipsis" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind Package}" TextTrimming="CharacterEllipsis" Style="{StaticResource AppCaptionTextStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
                     <Button x:Uid="AppMenuButton" Grid.Column="2" Tag="{x:Bind}" Click="OnAppMenu" Style="{ThemeResource SubtleButtonStyle}" Padding="8">
                         <FontIcon Glyph="&#xE712;" FontSize="16" />

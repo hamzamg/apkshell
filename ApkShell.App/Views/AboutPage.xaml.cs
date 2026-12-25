@@ -23,6 +23,7 @@ public sealed partial class AboutPage : Page {
             new("Svg.NET", "MS-PL"),
             new("WebP-wrapper", "MIT"),
             new("libwebp", "BSD-3-Clause"),
+            new("Readex Pro (Google Fonts)", "OFL-1.1"),
         };
     }
 

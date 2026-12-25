@@ -15,7 +15,7 @@
         <Grid x:Name="TitleBarArea" Height="36" Padding="16,0" FlowDirection="LeftToRight">
             <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                 <Image Source="ms-appx:///Assets/Square44x44Logo.targetsize-32.png" Width="18" Height="18" />
-                <TextBlock x:Name="TitleText" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" />
+                <TextBlock x:Name="TitleText" VerticalAlignment="Center" Style="{StaticResource AppCaptionTextStyle}" />
             </StackPanel>
         </Grid>
         <InfoBar x:Name="UpdateBar" Grid.Row="1" Severity="Informational" IsOpen="False" Margin="12,0,12,6">
@@ -26,6 +26,7 @@
         <InfoBar x:Name="ErrorBar" Grid.Row="1" Severity="Error" IsOpen="False" Margin="12,0,12,6" />
         <NavigationView
             x:Name="Nav"
+            FontFamily="{StaticResource AppFontFamily}"
             Grid.Row="2"
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="False"
