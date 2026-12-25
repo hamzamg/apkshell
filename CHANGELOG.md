@@ -7,6 +7,20 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.1.5] - 2026-12-25 (modern edition)
+
+### Changed
+
+- Thumbnails are on by default, as the app's Settings page already showed. Turn them off there with **Thumbnails**.
+
+### Fixed
+
+- The Settings page showed `.appx` icons, the file type badge, adaptive icons and the APKMirror link as on while they
+  were off. It now shows the real defaults, and turning adaptive icons on refreshes the cached icons.
+- A damaged package stayed locked for a while after a failed read, so it could not be deleted or replaced.
+- A malformed `.hap` could keep the reading process busy.
+- CSV export writes a cell that starts with `=`, `+`, `-` or `@` as text, so a spreadsheet does not run it.
+
 ## [5.1.4] - 2026-12-25 (modern edition)
 
 ### Fixed
@@ -259,6 +273,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.1.5]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.5
 [5.1.4]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.4
 [5.1.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.3
 [5.1.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.1
