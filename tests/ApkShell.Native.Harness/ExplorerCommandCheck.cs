@@ -26,8 +26,8 @@ internal static unsafe partial class Harness {
     }
 
     private static int Walk(IExplorerCommand command, int depth) {
-        Check(depth < 4, "command tree depth");
         if (command.GetFlags(out uint flags) != 0 || (flags & 0x1u) == 0) return 0;
+        Check(depth == 0, "Explorer cannot show a nested submenu");
         Check(command.EnumSubCommands(out IEnumExplorerCommand? children) == 0 && children != null, "EnumSubCommands");
         int count = 0;
         nint child;
