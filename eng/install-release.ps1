@@ -69,7 +69,12 @@ try {
     Install-Staging
 } catch {
     if (-not $Update) { throw }
-    Set-Content (Join-Path $env:LOCALAPPDATA 'ApkShell\update\failed.txt') "$_" -Encoding UTF8
+    # The innermost error says what is wrong; the outer ones repeat whole files.
+    $reason = $_.Exception
+    while ($reason.InnerException) { $reason = $reason.InnerException }
+    $text = $reason.Message.Trim()
+    if ($text.Length -gt 400) { $text = $text.Substring(0, 400) + '...' }
+    Set-Content (Join-Path $env:LOCALAPPDATA 'ApkShell\update\failed.txt') $text -Encoding UTF8
 } finally {
     Remove-Folder $staging
 }

@@ -42,6 +42,7 @@ public sealed partial class MainWindow : Window {
 
     private async void OnUpdate(object sender, RoutedEventArgs e) {
         UpdateButton.IsEnabled = false;
+        UpdateBar.Severity = InfoBarSeverity.Informational;
         UpdateBar.IsClosable = false;
         try {
             if (UpdateInstaller.Supported) {
@@ -60,6 +61,8 @@ public sealed partial class MainWindow : Window {
             await Windows.System.Launcher.LaunchUriAsync(new Uri(UpdateChecker.ReleasesPage));
         } catch (Exception ex) {
             SharedSettings.LogError("App", "Update failed", ex);
+            // The release may have changed since, so the next click asks GitHub again.
+            _update = _update is { } failed ? failed with { Package = null } : null;
             UpdateBar.Severity = InfoBarSeverity.Error;
             UpdateBar.Message = Localization.Get("Failed") + " " + ex.Message;
         }
@@ -69,7 +72,9 @@ public sealed partial class MainWindow : Window {
 
     private void ShowUpdateFailure() {
         if (UpdateInstaller.TakeFailure() is not { } reason) return;
-        UpdateBar.IsOpen = false;
+        // The bar stays, so the person can try again; the next try asks GitHub again.
+        if (_update is { } failed) _update = failed with { Package = null };
+        UpdateBar.Message = "";
         UpdateBar.IsClosable = UpdateButton.IsEnabled = true;
         ShowError(Localization.Get("UpdateNotInstalled") + " " + reason);
     }

@@ -1,12 +1,11 @@
-using System.ComponentModel;
+using System.Diagnostics;
 using System.IO.Compression;
 using System.Net.Http;
-using System.Runtime.InteropServices;
 
 namespace ApkShell.App;
 
 // Downloads a release, checks its hash and starts the install script that comes with it.
-internal static partial class UpdateInstaller {
+internal static class UpdateInstaller {
     private const string Script = "install.ps1";
 
     // The manifest keeps this folder out of the private storage of the package.
@@ -85,68 +84,12 @@ internal static partial class UpdateInstaller {
         return File.ReadAllText(manifest).Contains("DesktopPreviewHandler", StringComparison.Ordinal);
     }
 
-    // The script must run outside this package, or Windows ends it together with the app.
-    private static unsafe void Start(string script, string options) {
+    // Windows starts it outside this package by default, so it goes on after the app is closed.
+    private static void Start(string script, string options) {
         string shell = Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe");
-        string line = $"\"{shell}\" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{script}\" -Update{options}\0";
-        nuint size = 0;
-        InitializeProcThreadAttributeList(0, 1, 0, ref size);
-        nint list = Marshal.AllocHGlobal((nint)size);
-        uint policy = BreakAwayOverride;
-        try {
-            if (!InitializeProcThreadAttributeList(list, 1, 0, ref size)) throw new Win32Exception();
-            if (!UpdateProcThreadAttribute(list, 0, DesktopAppPolicy, &policy, sizeof(uint), 0, 0)) throw new Win32Exception();
-            var startup = new StartupInfoEx { Size = (uint)sizeof(StartupInfoEx), Attributes = list };
-            ProcessInformation process;
-            fixed (char* command = line.ToCharArray()) {
-                if (!CreateProcessW(shell, command, 0, 0, false, NoWindow | ExtendedStartupInfo, 0, Path.GetTempPath(), &startup, &process))
-                    throw new Win32Exception();
-            }
-            CloseHandle(process.Thread);
-            CloseHandle(process.Process);
-        } finally {
-            DeleteProcThreadAttributeList(list);
-            Marshal.FreeHGlobal(list);
-        }
+        string line = $"-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"{script}\" -Update{options}";
+        using Process? process = Process.Start(new ProcessStartInfo(shell, line) {
+            UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetTempPath()
+        });
     }
-
-    private const uint NoWindow = 0x08000000;
-    private const uint ExtendedStartupInfo = 0x00080000;
-    private const nuint DesktopAppPolicy = 0x00020012;
-    private const uint BreakAwayOverride = 0x04;
-
-    [StructLayout(LayoutKind.Sequential)]
-    private unsafe struct StartupInfoEx {
-        public uint Size;
-        private readonly nint _reserved, _desktop, _title;
-        private fixed uint _layout[8];
-        private readonly nint _reservedSize, _reserved2, _input, _output, _error;
-        public nint Attributes;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct ProcessInformation {
-        public nint Process, Thread;
-        private readonly uint _processId, _threadId;
-    }
-
-    [LibraryImport("kernel32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static partial bool InitializeProcThreadAttributeList(nint list, uint count, uint flags, ref nuint size);
-
-    [LibraryImport("kernel32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static unsafe partial bool UpdateProcThreadAttribute(nint list, uint flags, nuint attribute, void* value, nuint size, nint previous, nint returned);
-
-    [LibraryImport("kernel32.dll")]
-    private static partial void DeleteProcThreadAttributeList(nint list);
-
-    [LibraryImport("kernel32.dll", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static unsafe partial bool CreateProcessW(string application, char* command, nint process, nint thread,
-        [MarshalAs(UnmanagedType.Bool)] bool inherit, uint flags, nint environment, string folder, StartupInfoEx* startup, ProcessInformation* result);
-
-    [LibraryImport("kernel32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static partial bool CloseHandle(nint handle);
 }
