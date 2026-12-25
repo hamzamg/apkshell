@@ -161,12 +161,6 @@
 Pamiętaj, że ta opcja może spowodować otwarcie wielu okien przeglądarki na raz i znacznie wpłynąć na wydajność.
 Domyślnie, odnośniki wyświetlane są tylko przy zaznaczeniu jednego pliku.</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>Sprawdzanie nowej wersji...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>Sprawdź stronę projektu, aby zaktualizować.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>Bieżąca wersja: {0}</value>
   </data>
@@ -179,9 +173,6 @@ Domyślnie, odnośniki wyświetlane są tylko przy zaznaczeniu jednego pliku.</v
   <data name="strLanguages" xml:space="preserve">
     <value>Wybór języka:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>Ta funkcja wymaga ApkShellextService. Upewnij się, że usługa działa.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Dostępna jest nowa wersja {0}</value>
   </data>
@@ -193,13 +184,6 @@ Domyślnie, odnośniki wyświetlane są tylko przy zaznaczeniu jednego pliku.</v
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>Użycie zmiennych: skorzystaj z Wiki projektu</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>Dla uniknięcia sytuacji, w której pakiety mają taki sam numer wersji, ale inny numer subwersji (najczęściej zdarza się dla aplikacji na Androida).
-Zaznaczając to, w przypadku gdy numer subwersji będzie się różnił, wykorzystany zostanie wzór %AppName%_%Version%_%Revision%, w przeciwnym razie - %AppName%_%Version%.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>Zeskanuj kod QR, aby pobrać</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Wyświetlaj ikonę aplikacji Windows (*.appx, *.appxbundle).</value>
@@ -218,15 +202,6 @@ Zaznaczając to, w przypadku gdy numer subwersji będzie się różnił, wykorzy
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>Anuluj</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>Nie</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>Tak</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>Potwierdzasz zmianę nazwy pliku na {0}?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>Wzór zmiany nazwy (bez rozszerzenia):</value>
@@ -270,27 +245,12 @@ Zaznaczając to, w przypadku gdy numer subwersji będzie się różnił, wykorzy
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>Wzór dymka z informacją o pliku:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>Przeglądaj</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>Wyszukaj</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>Określ ścieżkę do adb.exe</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>Przypominaj o nowej wersji</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>Miniatura</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Rozciągnij miniaturę, jeśli Windows zażąda większego rozmiaru</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>Pomóż w tłumaczeniu tego projektu.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>Wyczyść pamięć podręczną ikon i miniatur</value>
@@ -326,17 +286,11 @@ Zaznaczając to, w przypadku gdy numer subwersji będzie się różnił, wykorzy
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Obsługa ikon adaptacyjnych</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>Włącz logi debugowania</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>Wyeksportuj androidmanifest.xml</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>Wyeksportuj XML ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>Eksport XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>Ścieżka do pliku XML, np.: res\drawable\icon.xml</value>

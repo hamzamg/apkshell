@@ -81,7 +81,7 @@ del /q *.7z 2>nul
 REM Shipping manifest - explicit and toolchain-independent. Both build routes
 REM converge on exactly these root files; a missing entry FAILS the build here
 REM instead of silently packing a short archive (a bare *.bat wildcard would
-REM match nothing without any error - see compile_guidance gotcha 5).
+REM match nothing without any error - see docs/legacy/building.md gotcha 5).
 REM Nine root files: update.bat upgrades an existing installation without a
 REM manual rename/uninstall round-trip. The dll references framework assemblies
 REM only and nothing else belongs here: COM hosts (explorer/dllhost) probe the
@@ -102,7 +102,7 @@ REM  System.Resources.Extensions.dll - preserialized-resource support, emitted
 REM      only by dotnet-CLI builds. Shell extensions ship as VS-route
 REM      assemblies; dotnet-CLI output is NOT Explorer-host safe (its menu dies
 REM      silently in explorer because the host cannot probe this dll - full
-REM      analysis in compile_guidance §8). Never re-add it to the archive, and
+REM      analysis in docs/legacy/building.md §8). Never re-add it to the archive, and
 REM      never copy it by hand into a VS-route deployment folder.
 REM Satellites live in the per-locale subfolders of TargetDir (one
 REM ApkShell.resources.dll each). They belong in the main archive: an

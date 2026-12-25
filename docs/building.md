@@ -1,7 +1,7 @@
 # Building the modern edition
 
 This page covers the .NET 10 edition. To build the 4.x edition (.NET Framework 4.8, 7z package), follow
-[compile_guidance.md](../compile_guidance.md).
+[legacy/building.md](legacy/building.md).
 
 ## Requirements
 
@@ -100,6 +100,8 @@ This draws the app icon and writes every MSIX asset size.
 |--------|---------|
 | `build-package.ps1` | Build the MSIX (above). |
 | `dev-install.ps1` | Install the built MSIX for testing. See [installing.md](installing.md). |
+| `install-release.ps1` | Shipped as `install.ps1` in the release zip. Installs the unsigned package. |
+| `build-solution.ps1` | Build the solution for the pre-push hook. |
 | `native/*.ps1` | Register the DLL in Windows Sandbox. See [testing.md](testing.md#windows-sandbox). |
 | `check-layers.ps1` | 4.x: fail when the parsing layer reaches into the shell layer. |
 | `check-layout.ps1` | 4.x: check the publish layout of a Release build. |

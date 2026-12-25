@@ -145,9 +145,6 @@
   </data>
   
   
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>בדיקת גירסה חדשה...</value>
-  </data>
   
   <data name="strCurrVersion" xml:space="preserve">
     <value>הגירסה הנוכחית: {0}</value>
@@ -233,9 +230,6 @@
 שימו לב, עשויים להיפתח חלונות דפדפן רבים וזה ישפיע משמעותית על הביצועים.
 כברירת מחדל, התפריט מוצג רק כאשר נבחר קובץ אחד</value>
   </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>בדוק באתר הפרוייקט לעדכון.</value>
-  </data>
   <data name="strGotLatest" xml:space="preserve">
     <value>מצוין! יש לך את הגירסה העדכנית.</value>
   </data>
@@ -244,9 +238,6 @@
   </data>
   <data name="strLanguages" xml:space="preserve">
     <value>שימוש בשפה:</value>
-  </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>תכונה זו דורשת את ApkShellextService, נא לוודא שהשירות פועל.</value>
   </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>גירסה חדשה {0} זמינה</value>
@@ -259,13 +250,6 @@
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>לשימוש במשתנים עיין בויקי של הפרוייקט</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>למניעת מצב של אותה גירסה עם מספר גרסאת משנה שונה, מה שקורה לרוב בקבצי אפליקציות android. 
-אם מסומן, קובץ האפליקציה ייקרא %AppName%_%Version%_%Revision%, אחרת %AppName%_%Version%.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>סרוק קוד QR להורדה</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>הצג סמל של אפליקציות WindowsPhone (appx, appxbundle).</value>
@@ -284,15 +268,6 @@
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>ביטול</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>לא</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>כן</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>לאשר שינוי שם הקובץ ל-{0}?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>דפוס שינוי שם: (ללא סיומת)</value>
@@ -333,29 +308,14 @@
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>דפוס תצוגת המידע:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>עיין</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>חיפוש</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>נא לציין את הנתיב של adb.exe</value>
-  </data>
   <data name="strReplaceSpaceWith_" xml:space="preserve">
     <value>החלף רווח ב-</value>
   </data>
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>הודע לי כאשר גירסה חדשה זמינה</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>תמונה ממוזערת</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>מרח את התמונה הממוזערת אם Windows מבקש גודל גדול יותר</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>עזרו לתרגם את הפרוייקט הזה.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>נקה מטמון סמלים ותמונות ממוזערות</value>
@@ -378,17 +338,11 @@
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>תמיכה בסמלים מסתגלים</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>אפשר רישום יומן אבחון</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>ייצוא androidmanifest.xml</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>ייצוא XML ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>ייצוא XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>נתיב ל-XML, למשל: res\drawable\icon.xml</value>

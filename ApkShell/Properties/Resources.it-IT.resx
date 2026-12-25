@@ -161,12 +161,6 @@
 Si apriranno più finestre del Browser e questo potrebbe influire sulle prestazioni del Computer in modo significativo.
 Per impostazione predefinita il Menu verrà mostrato quando si seleziona solo un File</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>Verificando nuova versione ...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>Cerca aggiornamenti sul sito del progetto.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>Versione attuale: {0}</value>
   </data>
@@ -179,9 +173,6 @@ Per impostazione predefinita il Menu verrà mostrato quando si seleziona solo un
   <data name="strLanguages" xml:space="preserve">
     <value>Lingua:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>Questa funzionalità richiede ApkShellextService, si prega di assicurarsi che il servizio sia avviato.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Nuova versione {0} disponibile</value>
   </data>
@@ -193,13 +184,6 @@ Per impostazione predefinita il Menu verrà mostrato quando si seleziona solo un
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>Per l'utilizzo delle variabili fare riferimento al Wiki del progetto</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>Per evitare situazioni del tipo: stessa Versione ma numero Revisione differente, come spesso succede nelle App Android. Selezionando questo, i file verranno rinominati come segue
-%AppName%_%Version%_%Revision%, altrimenti usa %AppName%_%Version%.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>Scansiona il codice QR per scaricare</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Visualizza le icone delle App Windows Phone (appx, appxbundle).</value>
@@ -218,15 +202,6 @@ Per impostazione predefinita il Menu verrà mostrato quando si seleziona solo un
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>Annulla</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>No</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>Si</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>Confermi di rinominare il file come {0}?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>Modello di rinomina: (senza estensione)</value>
@@ -270,27 +245,12 @@ Per impostazione predefinita il Menu verrà mostrato quando si seleziona solo un
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>Modello InfoTip:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>Sfoglia</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>Cerca</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>Specifica il percorso di adb.exe</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>Avvisami quando è disponibile una nuova versione</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>Anteprima</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Ridimensione l'anteprima se Windows richiede dimensioni maggiori</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>Aiutaci a tradurre questo progetto.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>Pulisci la cache icone ed anteprime</value>
@@ -326,17 +286,11 @@ Per impostazione predefinita il Menu verrà mostrato quando si seleziona solo un
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Supporto icone adaptive</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>Abilita log di debug</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>Estrai androidmanifest.xml</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>Estrai XML ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>Estrai XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>Percorso del file XML, es.: res\drawable\icon.xml</value>

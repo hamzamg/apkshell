@@ -1,9 +1,9 @@
 # Installing
 
-## Modern edition (5.0)
+## Modern edition (5.x)
 
-5.3.2 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
-extract `ApkShell-5.3.2-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
+5.3.3 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
+extract `ApkShell-5.3.3-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
 The steps below install a local build instead. Build it first: see [building.md](building.md).
 
 ### Install for testing
@@ -42,7 +42,7 @@ Turning the option off removes only the keys the app wrote.
 
 | Without the option | With the option |
 |--------------------|-----------------|
-| Real icon for `.apk` only, from the Medium icons view up (thumbnail) | Real icon for all types in every view |
+| Real icon for `.apk`, `.ipa`, `.appx`, `.msix`, their bundles and `.hap`, from the Medium icons view up (thumbnail) | Real icon for all types in every view |
 | Generic icon in Details and List views | Real icon in Details and List views |
 | No info tip | Info tip on hover |
 | Thumbnails only for types whose default app is ApkShell | Thumbnails whatever the default app is |
@@ -75,6 +75,7 @@ See [cli.md](cli.md#repair).
 
 ### Known limitations
 
+- The ARM64 package is cross-built and has not been run on an ARM64 device yet.
 - Not tested yet: release signing, and drag and drop into the app.
 - Windows Sandbox runs elevated with UAC off, so COM ignores HKCU classes there. The per-user option cannot be
   checked in Sandbox.

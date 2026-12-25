@@ -161,12 +161,6 @@
 Nota: pueden abrirse muchas ventanas del navegador y afectar significativamente al rendimiento.
 Por defecto, sólo mostrar el menú cuando se selecciona un archivo</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>Comprobando nueva versión ...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>Busque actualizaciones en el sitio del proyecto.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>Versión Actual: {0}</value>
   </data>
@@ -179,9 +173,6 @@ Por defecto, sólo mostrar el menú cuando se selecciona un archivo</value>
   <data name="strLanguages" xml:space="preserve">
     <value>Idioma:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>Esta característica requiere ApkShellextService, por favor, asegúrese de que ha iniciado el servicio.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>La nueva versión {0} esta disponible</value>
   </data>
@@ -193,13 +184,6 @@ Por defecto, sólo mostrar el menú cuando se selecciona un archivo</value>
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>Para información sobre uso de variables, por favor consulta la wiki del proyecto</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>Para evitar la situación de la misma versión pero el diferente número de revisión, especialmente en los archivos de aplicaciones para Android. 
-Tildando eso, cambia el nombre del archivo de app a %AppName%_%Version%_%Revision%, De lo contrario, se va a mostrar como %AppName%_%Version%.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>Escanear código QR para descargar</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Muestra el icono de apps de Windows Phone (appx, appxbundle).</value>
@@ -218,15 +202,6 @@ Tildando eso, cambia el nombre del archivo de app a %AppName%_%Version%_%Revisio
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>Cancelar</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>No</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>Sí</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>¿Confirmar para cambiar el nombre de este archivo a {0}?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>Cambiar patrón: (sin extensión)</value>
@@ -270,27 +245,12 @@ Tildando eso, cambia el nombre del archivo de app a %AppName%_%Version%_%Revisio
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>Patrón de InfoTip:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>Examinar</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>Buscar</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>Por favor especifica la ruta de adb.exe</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>Avisar sobre nueva versión</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>Miniatura</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Estirar miniatura si Windows solicita mayor tamaño</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>Coopera con la traducción de este proyecto.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>Limpiar caché de íconos y miniaturas</value>
@@ -326,17 +286,11 @@ Tildando eso, cambia el nombre del archivo de app a %AppName%_%Version%_%Revisio
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Admitir íconos adaptativos</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>Activar registro de depuración</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>Extraer androidmanifest.xml</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>Extraer XML ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>Extraer XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>Ruta al XML, ej.: res\drawable\icon.xml</value>

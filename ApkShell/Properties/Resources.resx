@@ -161,12 +161,6 @@
 Please note, you may open a lot of browser window and impact the performance significantly.
 By default, only show the menu when one file selected</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>Checking new version ...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>Check project site for update.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>Current Version: {0}</value>
   </data>
@@ -178,9 +172,6 @@ By default, only show the menu when one file selected</value>
   </data>
   <data name="strLanguages" xml:space="preserve">
     <value>Use Language:</value>
-  </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>This feature requires ApkShellextService, please make sure the service started.</value>
   </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>New version {0} is available</value>
@@ -242,13 +233,6 @@ By default, only show the menu when one file selected</value>
   <data name="strVarAttributeDescription" xml:space="preserve">
     <value>Manifest attribute, e.g. %Attr(minSdkVersion,sdkVersion)%</value>
   </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>For avoiding situation of same Version but different revision number, this most like happens in android app files. 
-By checking this, rename app file as %AppName%_%Version%_%Revision%, otherwise, use %AppName%_%Version%.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>Scan QR code to download</value>
-  </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Display WindowsPhone app (appx, appxbundle) icon.</value>
   </data>
@@ -266,15 +250,6 @@ By checking this, rename app file as %AppName%_%Version%_%Revision%, otherwise, 
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>No</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>Yes</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>Confirm to rename this file as {0}?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>Rename Pattern: (without extension)</value>
@@ -321,29 +296,14 @@ By checking this, rename app file as %AppName%_%Version%_%Revision%, otherwise, 
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>Info Tip Pattern:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>Browse</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>Search</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>Please specify path of adb.exe</value>
-  </data>
   <data name="strReplaceSpaceWith_" xml:space="preserve">
     <value>Replace Space with :</value>
   </data>
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>Notice me when new version is available</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>Thumbnail</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>Stretch thumbnail if Windows requesting larger size</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>Help to translate this project.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>Clear Icon and Thumbnail cache</value>
@@ -366,17 +326,11 @@ By checking this, rename app file as %AppName%_%Version%_%Revision%, otherwise, 
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Support Adaptive Icon</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>Enable debug logging</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>Extract AndroidManifest.xml…</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>Extract an XML entry…</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>Dump XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>XML entry, for example: res/drawable/icon.xml</value>

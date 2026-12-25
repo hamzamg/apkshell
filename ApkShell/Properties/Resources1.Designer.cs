@@ -61,15 +61,6 @@ namespace ApkShell.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Browse.
-        /// </summary>
-        internal static string btnBrowse {
-            get {
-                return ResourceManager.GetString("btnBrowse", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Cancel.
         /// </summary>
         internal static string btnCancel {
@@ -84,15 +75,6 @@ namespace ApkShell.Properties {
         internal static string btnGitHub {
             get {
                 return ResourceManager.GetString("btnGitHub", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No.
-        /// </summary>
-        internal static string btnNo {
-            get {
-                return ResourceManager.GetString("btnNo", resourceCulture);
             }
         }
         
@@ -115,15 +97,6 @@ namespace ApkShell.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Search.
-        /// </summary>
-        internal static string btnSearchAdb {
-            get {
-                return ResourceManager.GetString("btnSearchAdb", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Update.
         /// </summary>
         internal static string btnUpdate {
@@ -138,15 +111,6 @@ namespace ApkShell.Properties {
         internal static string btnUpdateToolTip {
             get {
                 return ResourceManager.GetString("btnUpdateToolTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Yes.
-        /// </summary>
-        internal static string btnYes {
-            get {
-                return ResourceManager.GetString("btnYes", resourceCulture);
             }
         }
         
@@ -340,15 +304,6 @@ namespace ApkShell.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please specify path of adb.exe.
-        /// </summary>
-        internal static string strAdbPath {
-            get {
-                return ResourceManager.GetString("strAdbPath", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Show app store menus when selected multiple files.
         /// </summary>
         internal static string strAlwaysShowGooglePlay {
@@ -365,24 +320,6 @@ namespace ApkShell.Properties {
         internal static string strAlwaysShowGooglePlayToolTip {
             get {
                 return ResourceManager.GetString("strAlwaysShowGooglePlayToolTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Checking new version ....
-        /// </summary>
-        internal static string strCheckingNewVersion {
-            get {
-                return ResourceManager.GetString("strCheckingNewVersion", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Check project site for update..
-        /// </summary>
-        internal static string strCheckProjectSite {
-            get {
-                return ResourceManager.GetString("strCheckProjectSite", resourceCulture);
             }
         }
         
@@ -405,29 +342,11 @@ namespace ApkShell.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Dump XML.
-        /// </summary>
-        internal static string strDumpXML {
-            get {
-                return ResourceManager.GetString("strDumpXML", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to XML entry, for example: res/drawable/icon.xml.
         /// </summary>
         internal static string strDumpXMLPrompt {
             get {
                 return ResourceManager.GetString("strDumpXMLPrompt", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable debug logging.
-        /// </summary>
-        internal static string strEnableLog {
-            get {
-                return ResourceManager.GetString("strEnableLog", resourceCulture);
             }
         }
         
@@ -486,15 +405,6 @@ namespace ApkShell.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Help to translate this project..
-        /// </summary>
-        internal static string strHelpTranslate {
-            get {
-                return ResourceManager.GetString("strHelpTranslate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Info Tip Pattern:.
         /// </summary>
         internal static string strInfoTipPattern {
@@ -509,15 +419,6 @@ namespace ApkShell.Properties {
         internal static string strLanguages {
             get {
                 return ResourceManager.GetString("strLanguages", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This feature requires ApkShellextService, please make sure the service started..
-        /// </summary>
-        internal static string strNeedApkShellextService {
-            get {
-                return ResourceManager.GetString("strNeedApkShellextService", resourceCulture);
             }
         }
         
@@ -594,15 +495,6 @@ namespace ApkShell.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Confirm to rename this file as {0}?.
-        /// </summary>
-        internal static string strRenameConfirm {
-            get {
-                return ResourceManager.GetString("strRenameConfirm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Rename Pattern: (without extension).
         /// </summary>
         internal static string strRenamePattern {
@@ -612,30 +504,11 @@ namespace ApkShell.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to For avoiding situation of same Version but different revision number, this most like happens in android app files. 
-        ///By checking this, rename app file as %AppName%_%Version%_%Revision%, otherwise, use %AppName%_%Version%..
-        /// </summary>
-        internal static string strRenameToolTip {
-            get {
-                return ResourceManager.GetString("strRenameToolTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Replace Space with :.
         /// </summary>
         internal static string strReplaceSpaceWith_ {
             get {
                 return ResourceManager.GetString("strReplaceSpaceWith_", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Scan QR code to download.
-        /// </summary>
-        internal static string strScanToDownload {
-            get {
-                return ResourceManager.GetString("strScanToDownload", resourceCulture);
             }
         }
         
@@ -960,15 +833,6 @@ namespace ApkShell.Properties {
         internal static string twRename {
             get {
                 return ResourceManager.GetString("twRename", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Thumbnail.
-        /// </summary>
-        internal static string twThumbnail {
-            get {
-                return ResourceManager.GetString("twThumbnail", resourceCulture);
             }
         }
     }

@@ -161,12 +161,6 @@
 لطفا توجه کنید ممکن است شما پنجره های باز دیگری هم داشته باشید که انتخاب این گزینه باعث پایین آمدن کارایی سیستم میشود
 بصورت پیشفرض، منو فقط زمانی که یک فایل انتخاب شده باشد نمایش داده میشود</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>جستجوی نسخه جدید...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>جستجوی نسخه جدید در سایت پروژه.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>نسخه فعلی:{0}</value>
   </data>
@@ -179,9 +173,6 @@
   <data name="strLanguages" xml:space="preserve">
     <value>زبان مورد استفاده:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>این ابزار نیازمند ApkShellextService میباشد، لطفا مطمئن شوید سرویس در حال اجرا است.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>نسخه جدید {0} موجود است</value>
   </data>
@@ -193,13 +184,6 @@
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>برای استفاده از متغیرها به ویکی پروژه مراجعه کنید</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>برای جلوگیری از همنام شدن فایلهای مشابه با ورژن متفاوت که معمولا در برنامه های اندروید پیش می آید.
-با انتخاب این گزینه تغییر نام بصورت %AppName%_%Version%_%Revision%، در غیر اینصورت تغییر نام بصورت %AppName%_%Version% انجام خواهد شد.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>برای دانلود کد QR را اسکن کنید</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>نمایش ایکون برنامه های ویندوز فون (appx, appxbundle).</value>
@@ -218,15 +202,6 @@
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>لغو</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>خير</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>بله</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>تغییر نام این فایل به {0}؟</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>الگوی تغییر نام: (بدون پسوند فایل)</value>
@@ -270,27 +245,12 @@
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>الگوی نمایش توضیحات:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>مرور</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>جستجو</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>لطفا مسیر adb.exe را تعیین کنید</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>یادآوری نسخه جدید</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>تصویر بند انگشتی</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>اگر ویندوز آیکن بزرگتر را درخواست کرد، تصویر بند انگشتی را بزرگتر نشان بده</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>کمک به ترجمه پروژه.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>حافظه موقت آیکن و تصویر بند انگشتی را پاک کن</value>
@@ -326,17 +286,11 @@
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>پشتیبانی از آیکن تطبیقی</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>فعال کردن گزارش اشکال زدایی</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>استخراج androidmanifest.xml</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>استخراج XML ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>استخراج XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>مسیر XML، مثال: res\drawable\icon.xml</value>

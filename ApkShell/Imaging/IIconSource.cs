@@ -26,7 +26,7 @@ namespace ApkShell
         BundleRootIcon
     }
 
-    /// <summary>One icon lookup; ForPath/ForSize clone it so nested lookups stay safe.</summary>
+    /// <summary>One icon lookup; ForPath clones it so nested lookups stay safe.</summary>
     public sealed class IconRequest
     {
         public IconRequest(Size size)
@@ -98,14 +98,6 @@ namespace ApkShell
             IconRequest nested = (IconRequest)MemberwiseClone();
             nested.Lookup = IconLookupKind.ArchivePath;
             nested.Path = path;
-            return nested;
-        }
-
-        /// <summary>A clone of this request at another size (bundle root icon resize).</summary>
-        public IconRequest ForSize(Size size)
-        {
-            IconRequest nested = (IconRequest)MemberwiseClone();
-            nested.Size = size;
             return nested;
         }
 

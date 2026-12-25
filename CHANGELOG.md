@@ -7,6 +7,20 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.3.3] - 2026-12-25 (modern edition)
+
+### Changed
+
+- The documentation starts from one index, `docs/README.md`. The 4.x guide moved to `docs/legacy/`, and the pages
+  match the current program again.
+- The pictures of the app show the current look.
+- The tests write to a scratch error log, so a test run no longer fills the log on the Diagnostics page.
+
+### Removed
+
+- Code that nothing used, 15 interface strings that no part of the program showed (in 20 languages),
+  three files of the SVG library that were never compiled, and two old scripts from the 4.x guide.
+
 ## [5.3.2] - 2026-12-25 (modern edition)
 
 ### Fixed
@@ -161,7 +175,7 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 ## [5.0.0] - 2026-12-20 (modern edition)
 
 The modern edition rebuilds ApkShell on .NET 10 for Windows 11 x64.
-See [docs/modern-edition.md](docs/modern-edition.md).
+See [docs/README.md](docs/README.md).
 
 ### Added
 
@@ -354,6 +368,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.3.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.3
 [5.3.2]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.2
 [5.3.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.1
 [5.3.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.0

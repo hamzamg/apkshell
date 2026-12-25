@@ -153,9 +153,6 @@
     <value>Εμφάνιση συντομεύσεων για app stores όταν έχουν επιλεχθεί πολλά αρχεία</value>
   </data>
   
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>Έλεγχος για νέα έκδοση...</value>
-  </data>
   
   
   
@@ -226,9 +223,6 @@
 Λάβετε υπόψη ότι μπορεί να ανοίξουν πολλά παράθυρα προγράμματος περιήγησης και να επηρεάσουν σημαντικά την απόδοση.
 Από προεπιλογή, το μενού εμφανίζεται μόνο όταν έχει επιλεγεί ένα αρχείο</value>
   </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>Ελέγξτε την σελίδα του project για ενημέρωση.</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>Τρέχουσα έκδοση: {0}</value>
   </data>
@@ -241,9 +235,6 @@
   <data name="strLanguages" xml:space="preserve">
     <value>Χρήση γλώσσας:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>Αυτή η λειτουργία απαιτεί το ApkShellextService, βεβαιωθείτε ότι η υπηρεσία έχει ξεκινήσει.</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Διαθέσιμη νέα έκδοση {0}</value>
   </data>
@@ -255,13 +246,6 @@
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>Για χρήση μεταβλητών δείτε το Wiki του έργου</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>Για αποφυγή περιπτώσεων ίδιας έκδοσης με διαφορετικό αριθμό αναθεώρησης, που συμβαίνει συχνά στα αρχεία εφαρμογών android. 
-Εάν είναι επιλεγμένο, το αρχείο μετονομάζεται ως %AppName%_%Version%_%Revision%, αλλιώς ως %AppName%_%Version%.</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>Σαρώστε τον κωδικό QR για λήψη</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>Εμφάνιση εικονιδίου εφαρμογών WindowsPhone (appx, appxbundle).</value>
@@ -280,15 +264,6 @@
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>Άκυρο</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>Όχι</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>Ναι</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>Επιβεβαίωση μετονομασίας αυτού του αρχείου σε {0};</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>Μοτίβο μετονομασίας: (χωρίς επέκταση)</value>
@@ -332,26 +307,11 @@
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>Μοτίβο Info Tip:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>Εξερεύνηση</value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>Αναζήτηση</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>Καθορίστε την διαδρομή του adb.exe</value>
-  </data>
   <data name="strReplaceSpaceWith_" xml:space="preserve">
     <value>Αντικατάσταση κενού με:</value>
   </data>
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>Ειδοποίηση όταν είναι διαθέσιμη νέα έκδοση</value>
-  </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>Μικρογραφία</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>Βοηθήστε στη μετάφραση αυτού του έργου.</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>Καθαρισμός προσωρινής μνήμης εικονιδίων και μικρογραφιών</value>
@@ -374,17 +334,11 @@
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>Υποστήριξη προσαρμοστικών εικονιδίων</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>Ενεργοποίηση καταγραφής εντοπισμού σφαλμάτων</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>Εξαγωγή androidmanifest.xml</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>Εξαγωγή XML ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>Εξαγωγή XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>Διαδρομή προς XML, π.χ.: res\drawable\icon.xml</value>

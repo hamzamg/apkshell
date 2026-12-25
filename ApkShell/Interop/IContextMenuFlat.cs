@@ -14,7 +14,7 @@ namespace ApkShell.Interop {
         [PreserveSig]
         int QueryContextMenu(IntPtr hMenu, uint indexMenu, int idCmdFirst, int idCmdLast, CMF uFlags);
 
-        /// <summary>Runs the verb; check <c>CMIC.UNICODE</c> before reading the wide strings.</summary>
+        /// <summary>Runs the verb; check CMIC_MASK_UNICODE before reading the wide strings.</summary>
         [PreserveSig]
         int InvokeCommand(IntPtr pici);
 

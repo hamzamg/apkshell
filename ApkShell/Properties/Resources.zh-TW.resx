@@ -161,12 +161,6 @@
 請注意，可能會開啟大量瀏覽器視窗，並顯著影響效能。
 預設情況下，僅選擇一個檔時顯示功能表</value>
   </data>
-  <data name="strCheckingNewVersion" xml:space="preserve">
-    <value>正在檢查新版本...</value>
-  </data>
-  <data name="strCheckProjectSite" xml:space="preserve">
-    <value>至專案網站檢查更新。</value>
-  </data>
   <data name="strCurrVersion" xml:space="preserve">
     <value>當前版本: {0}</value>
   </data>
@@ -179,9 +173,6 @@
   <data name="strLanguages" xml:space="preserve">
     <value>語言:</value>
   </data>
-  <data name="strNeedApkShellextService" xml:space="preserve">
-    <value>此功能需要 ApkShellextService，請確保服務已啟動。</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>有新版本 {0} 可用</value>
   </data>
@@ -193,13 +184,6 @@
   </data>
   <data name="strReferToWiki" xml:space="preserve">
     <value>變數用法請參照專案 Wiki</value>
-  </data>
-  <data name="strRenameToolTip" xml:space="preserve">
-    <value>為避免版本號相同但修訂號不同的情況（最常發生在 Android 應用程式檔案）。
-勾選後將以 %AppName%_%Version%_%Revision% 重新命名檔案，否則使用 %AppName%_%Version%。</value>
-  </data>
-  <data name="strScanToDownload" xml:space="preserve">
-    <value>掃描 QR Code 下載</value>
   </data>
   <data name="strShowAppxIcon" xml:space="preserve">
     <value>顯示 WindowsPhone (appx，appxbundle) 的應用程式圖示。</value>
@@ -218,15 +202,6 @@
   </data>
   <data name="btnCancel" xml:space="preserve">
     <value>取消</value>
-  </data>
-  <data name="btnNo" xml:space="preserve">
-    <value>不</value>
-  </data>
-  <data name="btnYes" xml:space="preserve">
-    <value>是</value>
-  </data>
-  <data name="strRenameConfirm" xml:space="preserve">
-    <value>確認重命名此檔作為 {0} 嗎?</value>
   </data>
   <data name="strRenamePattern" xml:space="preserve">
     <value>重命名模式: (不帶副檔名)</value>
@@ -270,27 +245,12 @@
   <data name="strInfoTipPattern" xml:space="preserve">
     <value>資訊提示模式:</value>
   </data>
-  <data name="btnBrowse" xml:space="preserve">
-    <value>瀏覽 </value>
-  </data>
-  <data name="btnSearchAdb" xml:space="preserve">
-    <value>搜索</value>
-  </data>
-  <data name="strAdbPath" xml:space="preserve">
-    <value>請指定 adb.exe 的路徑</value>
-  </data>
   
   <data name="strShowNewVerInfo" xml:space="preserve">
     <value>在內容功能表中提醒新版本</value>
   </data>
-  <data name="twThumbnail" xml:space="preserve">
-    <value>縮略圖</value>
-  </data>
   <data name="strStretchThumbnail" xml:space="preserve">
     <value>如果 Windows 要求更大的尺寸，則拉伸縮略圖</value>
-  </data>
-  <data name="strHelpTranslate" xml:space="preserve">
-    <value>請幫忙翻譯這個專案。</value>
   </data>
   <data name="strClearCache" xml:space="preserve">
     <value>清除圖示和縮略圖的緩存</value>
@@ -333,17 +293,11 @@
   <data name="strSupportAdaptiveIcon" xml:space="preserve">
     <value>支持自適應圖示</value>
   </data>
-  <data name="strEnableLog" xml:space="preserve">
-    <value>啟用除錯日誌</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>提取 androidmanifest.xml</value>
   </data>
   <data name="menuDumpOthers" xml:space="preserve">
     <value>提取 XML ...</value>
-  </data>
-  <data name="strDumpXML" xml:space="preserve">
-    <value>提取 XML</value>
   </data>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>XML 路徑,例如: res\drawable\icon.xml</value>
