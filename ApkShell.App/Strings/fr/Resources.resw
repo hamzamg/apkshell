@@ -240,7 +240,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>Ce qu'ApkShell fait de vos données, et ce qu'il ne fait jamais.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>Conditions d'utilisation</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>Ce que vous pouvez faire avec ApkShell, et ce que vous pouvez en attendre.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>Dernière mise à jour : 25 décembre 2026. Concerne l'application, sa partie dans l'Explorateur de fichiers et l'outil en ligne de commande, à partir de la version 5.4.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>Dernière mise à jour : 26 décembre 2026. Concerne l'application, sa partie dans l'Explorateur de fichiers et l'outil en ligne de commande, à partir de la version 5.4.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>Lire sur le web</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>Poser une question</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>Retour à À propos</value></data>

@@ -240,7 +240,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>What ApkShell does with your data, and what it never does.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>Terms of Service</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>What you may do with ApkShell, and what to expect from it.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>Last updated: December 25, 2026. Covers the app, its part in File Explorer and the command line tool, from version 5.4.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>Last updated: December 26, 2026. Covers the app, its part in File Explorer and the command line tool, from version 5.4.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>Read on the web</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>Ask a question</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>Back to About</value></data>
