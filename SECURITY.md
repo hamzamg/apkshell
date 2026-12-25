@@ -4,5 +4,5 @@
 
 Scope: the shell DLL runs inside `explorer.exe` and parses untrusted packages, so parser bugs there count as security issues. In the modern edition, `apkshellext share` and the app's Share page open a temporary HTTP server on the local network; issues that expose files beyond the one being shared are in scope too.
 
-For already-fixed issues this project tracks the upstream advisories of its bundled dependencies (e.g. libwebp CVE-2023-4863, fixed in 1.6.0 / release 3.1.0); the changelog on the releases page records each dependency security bump.
+For already-fixed issues this project tracks the upstream advisories of its bundled dependencies (e.g. libwebp CVE-2023-4863, fixed in 1.6.0 / release 3.1.0); [CHANGELOG.md](CHANGELOG.md) records each dependency security bump.
 

@@ -55,7 +55,7 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 
     <!-- Strong naming: the .snk is NOT in the repo (gitignored) - generate one locally,
-         see compile_guidance.md §4.3. Roslyn signs directly; no sn.exe needed. -->
+         see docs/legacy/building.md §4.2. Roslyn signs directly; no sn.exe needed. -->
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>apkshell_hy.snk</AssemblyOriginatorKeyFile>
 
@@ -97,7 +97,7 @@
          in ComLayout.cs that the handlers and the registrar both depend on. -->
     <Compile Include="Interop\**\*.cs" />
     <!-- Registration\: the shell registrar that writes the class, ProgID and association keys
-         itself; see compile_guidance.md "Interop and the registrar". -->
+         itself; see docs/legacy/architecture.md section 2. -->
     <Compile Include="Registration\**\*.cs" />
     <!-- Preferences\: the WinForms settings form and its designer file; the .resx stays
          at the project root so its embedded resource name is unchanged. -->

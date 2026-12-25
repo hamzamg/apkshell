@@ -115,7 +115,7 @@ jobs:
 
       # The parsing layer (Formats\ + Imaging\) must stay loadable and testable without
       # explorer: no shell/COM/WinForms/WPF references. Text scan, so it fails fast
-      # (compile_guidance.md section 9, "Testability gate").
+      # (docs/legacy/building.md section 9, "Testability gate").
       - name: Check parsing layer dependencies
         shell: pwsh
         run: |

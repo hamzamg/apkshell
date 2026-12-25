@@ -40,7 +40,7 @@ if ($missingSatellites.Count -gt 0) {
 if ($Route -eq 'vs') {
     # Preserialized resources are a dotnet-CLI-only compile artifact; a VS-route
     # output carrying this dll would be a packaging regression (see
-    # compile_guidance.md §8 and the exclusions in Resources\postbuild.cmd).
+    # docs/legacy/building.md §8 and the exclusions in Resources\postbuild.cmd).
     if (Test-Path (Join-Path $OutputDir 'System.Resources.Extensions.dll')) {
         throw 'System.Resources.Extensions.dll must not exist in a VS-route output'
     }

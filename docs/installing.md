@@ -1,6 +1,6 @@
 # Installing
 
-## Modern edition (5.0)
+## Modern edition (5.x)
 
 5.1.1 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
 extract `ApkShell-5.1.1-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
@@ -42,7 +42,7 @@ Turning the option off removes only the keys the app wrote.
 
 | Without the option | With the option |
 |--------------------|-----------------|
-| Real icon for `.apk` only, from the Medium icons view up (thumbnail) | Real icon for all types in every view |
+| Real icon for `.apk`, `.ipa`, `.appx`, `.appxbundle` and `.hap`, from the Medium icons view up (thumbnail) | Real icon for all types in every view |
 | Generic icon in Details and List views | Real icon in Details and List views |
 | No info tip | Info tip on hover |
 
@@ -72,6 +72,8 @@ See [cli.md](cli.md#repair).
 
 ### Known limitations
 
+- `.appx` thumbnails may not show, because Windows App Installer owns that file type.
+- The ARM64 package is cross-built and has not been run on an ARM64 device yet.
 - Not tested yet: the per-user option on a normal (non-Sandbox) Windows, release signing, ADB with a real
   device, and drag and drop into the app.
 - Windows Sandbox runs elevated with UAC off, so COM ignores HKCU classes there. The per-user option cannot be

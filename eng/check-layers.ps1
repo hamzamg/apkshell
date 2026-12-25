@@ -9,7 +9,7 @@
 # The scan is textual and deliberately conservative: it flags a forbidden namespace or type
 # token anywhere in the code (comments excluded), so a future `using System.Windows.Forms;`
 # fails the gate even when no type from it is used yet. The exact allow list and the
-# negative-test recipe are documented in compile_guidance.md section 9.
+# negative-test recipe are documented in docs/legacy/building.md section 9.
 param(
     [string]$SourceRoot = 'ApkShell'
 )

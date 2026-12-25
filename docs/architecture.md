@@ -1,7 +1,7 @@
 # Architecture (modern edition)
 
 This page describes the .NET 10 edition. The 4.x edition is described in
-[compile_guidance.md](../compile_guidance.md), sections 5.4 to 5.6.
+[legacy/architecture.md](legacy/architecture.md).
 
 ## Projects
 
@@ -9,12 +9,12 @@ This page describes the .NET 10 edition. The 4.x edition is described in
 |---------|--------|------|
 | `ApkShell/` | `ApkShell.dll` (net48) | The 4.x shell extension. Its parsers, imaging code and vendored libraries are also the shared sources of the modern edition. |
 | `ApkShell.Core` | class library (net10) | Links the shared sources and adds settings, the menu model, preview rendering and the per-user handler registration. |
-| `ApkShell.Native` | `ApkShell.Native.dll` (NativeAOT) | COM server loaded by Explorer: icon, thumbnail, info tip, preview, classic menu and Windows 11 menu. |
+| `ApkShell.Native` | `ApkShell.Native.dll` (NativeAOT) | COM server loaded by Explorer: icon, thumbnail, info tip, preview, property, classic menu and Windows 11 menu. |
 | `ApkShell.Cli` | `apkshellext.exe` (NativeAOT) | Command line tool. See [cli.md](cli.md). |
 | `ApkShell.App` | MSIX package (WinUI 3) | Desktop app. It also carries the shell DLL and declares its handlers. |
 | `tests/*` | test projects and tools | See [testing.md](testing.md). |
 
-All net10 projects import `eng/Modern.props`: target `net10.0-windows`, platform x64, central package versions
+All net10 projects import `eng/Modern.props`: target `net10.0-windows`, platform x64 or ARM64, central package versions
 from `Directory.Packages.props`, and AOT/trimming warnings treated as errors. `version.txt` is the single version
 source for both editions.
 
@@ -23,7 +23,7 @@ source for both editions.
 ```mermaid
 flowchart TD
     subgraph Shared["ApkShell/ (shared sources)"]
-        Formats["Formats<br/>APK, AAB, IPA, APPX readers, ARSC and AXML parsers"]
+        Formats["Formats<br/>APK, AAB, IPA, APPX, HAP readers, ARSC and AXML parsers"]
         Imaging["Imaging<br/>safe archive, icon source chain, vector drawables"]
         Vendored["Vendored<br/>SVG, PlistCS, PNGDecrush, WebP-wrapper"]
         ShellShared["Shell<br/>command catalog, info tip, icon and thumbnail renderers"]
@@ -73,16 +73,22 @@ values, so an upgrade can find and remove the old registration (ADR-006).
 
 | Handler | CLSID | Interfaces | File types | Registered by |
 |---------|-------|------------|------------|---------------|
-| Icon | `{1F869CEE-4FDA-35D9-896F-43975A87D1F6}` | `IPersistFile`, `IExtractIconW` | all 8 | app option (HKCU) |
+| Icon | `{1F869CEE-4FDA-35D9-896F-43975A87D1F6}` | `IPersistFile`, `IExtractIconW` | all 9 | app option (HKCU) |
 | Info tip | `{946435A5-FE96-416D-99DB-E94EE9FB46C8}` | `IPersistFile`, `IQueryInfo` | all but `.aab` | app option (HKCU) |
-| Thumbnail | `{D747C5A7-2F66-4B7D-8301-8531838E4ED3}` | `IInitializeWithStream`, `IThumbnailProvider` | `.apk` | MSIX manifest |
-| Preview | `{3E468362-BB85-4A2C-8045-B7FE66954FDB}` | `IInitializeWithFile`, `IObjectWithSite`, `IOleWindow`, `IPreviewHandler`, `IPreviewHandlerVisuals` | all 8 | MSIX manifest |
-| Classic menu | `{DCB629FC-F86F-456F-8E24-98B9B2643A9B}` | `IShellExtInit`, `IContextMenu` | all 8 | Sandbox test scripts only |
-| Windows 11 menu | `{0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071}` | `IExplorerCommand` | all 8 | MSIX manifest |
+| Thumbnail | `{D747C5A7-2F66-4B7D-8301-8531838E4ED3}` | `IInitializeWithStream`, `IThumbnailProvider` | `.apk`, `.ipa`, `.appx`, `.appxbundle`, `.hap` | MSIX manifest |
+| Preview | `{3E468362-BB85-4A2C-8045-B7FE66954FDB}` | `IInitializeWithFile`, `IObjectWithSite`, `IOleWindow`, `IPreviewHandler`, `IPreviewHandlerVisuals` | all 9 | MSIX manifest |
+| Classic menu | `{DCB629FC-F86F-456F-8E24-98B9B2643A9B}` | `IShellExtInit`, `IContextMenu` | all but `.hap` | Sandbox test scripts only |
+| Windows 11 menu | `{0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071}` | `IExplorerCommand` | all 9 | MSIX manifest |
+| Property | `{CED1AC15-700D-4B8A-8489-A241284D6D9B}` | `IInitializeWithStream`, `IPropertyStore`, `IPropertyStoreCapabilities` | same as thumbnail | MSIX manifest, plus one machine-wide entry per file type |
 
-"All 8" means `.apk`, `.apks`, `.apkm`, `.xapk`, `.aab`, `.ipa`, `.appx` and `.appxbundle`.
-The manifest also lists `.msix` and `.msixbundle` for the preview and the Windows 11 menu.
-The readers do not map these two extensions yet.
+"All 9" means `.apk`, `.apks`, `.apkm`, `.xapk`, `.aab`, `.ipa`, `.appx`, `.appxbundle` and `.hap`.
+The manifest also lists `.msix` and `.msixbundle` for the thumbnail, preview, property and Windows 11 menu handlers.
+The reader factory does not map these two extensions by name.
+
+The property handler fills the Explorer columns: Title, Subject, File version, Product version and Company.
+Windows ignores the packaged declaration unless
+`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\PropertySystem\PropertyHandlers\<ext>` names the CLSID.
+A package cannot write that key, so an app option does it after an administrator prompt (ADR-021).
 
 The preview handler runs in `prevhost.exe`, not in Explorer (ADR-014). The script registration sets the
 64-bit prevhost AppID `{6d2b5079-2f0b-48dd-ab7f-97cec514d30b}`.
@@ -119,9 +125,9 @@ The icon cache holds 64 entries.
 
 ### MSIX package
 
-`ApkShell.App/Package.appxmanifest` declares the DLL as a COM surrogate server with three classes:
-thumbnail, preview and Windows 11 menu. File type associations attach the thumbnail (`.apk`) and the preview
-(all types). `windows.fileExplorerContextMenus` adds the Windows 11 verb. Windows adds all of this on install
+`ApkShell.App/Package.appxmanifest` declares the DLL as a COM surrogate server with four classes:
+thumbnail, preview, property and Windows 11 menu. File type associations attach the preview to all types, and
+the thumbnail and property handlers to the types in the table above. `windows.fileExplorerContextMenus` adds the Windows 11 verb. Windows adds all of this on install
 and removes it on uninstall. The package needs Windows 10.0.22000 or later (ADR-019).
 
 ### Per-user option (ADR-020)
@@ -137,7 +143,7 @@ It writes these keys for the current user only, through `PerFileHandlers` in `Ap
 
 Every key it writes carries an owner value, and removal deletes only owned keys.
 After a package update the path changes; the app rewrites it the next time it starts.
-Without the option, Explorer shows the real icon only for `.apk`, through the thumbnail, from the Medium icons
+Without the option, Explorer shows the real icon only for the types with a thumbnail, from the Medium icons
 view up.
 Turn the option off before uninstalling the app; otherwise the keys point to a removed DLL.
 

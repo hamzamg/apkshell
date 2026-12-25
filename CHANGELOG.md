@@ -41,7 +41,7 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 ## [5.0.0] - 2026-12-20 (modern edition)
 
 The modern edition rebuilds ApkShell on .NET 10 for Windows 11 x64.
-See [docs/modern-edition.md](docs/modern-edition.md).
+See [docs/README.md](docs/README.md).
 
 ### Added
 
