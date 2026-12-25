@@ -48,6 +48,16 @@ Turning the option off removes only the keys the app wrote.
 
 See [architecture.md](architecture.md#per-user-option-adr-020) for the keys.
 
+### Explorer columns
+
+The app name, version and publisher columns need one entry per file type under
+`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\PropertySystem\PropertyHandlers`. A package cannot write there.
+
+In the app, open **Settings** and turn on **App name, version and publisher columns in Explorer**, then approve the
+administrator prompt. The app never replaces a handler that another program registered.
+In File Explorer, use the Details view, right-click a column header, choose **More** and add Title, Subject,
+Company or File version. Turn the option off before you uninstall the app.
+
 ### Repair
 
 ```powershell

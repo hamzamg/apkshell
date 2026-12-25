@@ -14,6 +14,8 @@
             <TextBlock x:Uid="ProvidersHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
             <ToggleSwitch x:Name="PerFileToggle" x:Uid="PerFileToggle" Toggled="OnPerFile" />
             <TextBlock x:Name="PerFileHint" x:Uid="PerFileHint" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <ToggleSwitch x:Name="ColumnsToggle" x:Uid="ColumnsToggle" Toggled="OnColumns" />
+            <TextBlock x:Uid="ColumnsHint" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             <StackPanel x:Name="Switches" Spacing="2" />
             <TextBlock x:Uid="ToolsHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
             <StackPanel Orientation="Horizontal" Spacing="8">

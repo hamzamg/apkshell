@@ -7,6 +7,12 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Explorer columns stayed empty after installing the package, because Windows reads property handlers from a
+  machine-wide list only. **App name, version and publisher columns** in Settings now adds the entries, with
+  administrator approval (ADR-021).
+
 ## [5.1.0] - 2026-12-25 (modern edition)
 
 ### Added
