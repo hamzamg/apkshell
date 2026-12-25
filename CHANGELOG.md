@@ -19,7 +19,7 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 ### Fixed
 
 - A terminal window opened every time you went to the **Devices** page, and during install and uninstall there.
-- `.msix` and `.msixbundle` files had no icon, details or menu.
+- `.msix` and `.msixbundle` files had a generic icon, no tooltip and no menu.
 - An `.ipa` with an App Store id above 2147483647 failed or linked to the wrong app. An `.ipa` with a watch app could
   show the watch app's details.
 - `.aab` files now show the app's own icon.
