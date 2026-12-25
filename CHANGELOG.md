@@ -7,6 +7,16 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.3.1] - 2026-12-25 (modern edition)
+
+### Fixed
+
+- Damaged `.apk`, `.aab`, `.ipa` and `.hap` files could keep the readers busy for a long time or use a lot of memory.
+  The work for one file is now limited.
+- Icons could fail when File Explorer asked for the same one several times at once.
+- The icon and info tip handlers now cover `.msix` and `.msixbundle`.
+- Apps from Google Play were marked "Suspicious" because of the data block that Google Play adds.
+
 ## [5.3.0] - 2026-12-25 (modern edition)
 
 ### Added
@@ -331,6 +341,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.3.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.1
 [5.3.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.0
 [5.2.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.2.0
 [5.1.6]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.6

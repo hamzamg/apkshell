@@ -176,9 +176,10 @@ namespace ApkQuickReader {
         private void ReadPermissions() {
             object list = MiniJson.Path(manifest, "module", stageModel ? "requestPermissions" : "reqPermissions");
             if (!(list is List<object> items)) return;
+            var seen = new HashSet<string>(StringComparer.Ordinal);
             foreach (object item in items) {
                 string name = MiniJson.Text(MiniJson.Path(item, "name"));
-                if (name.Length > 0 && !permissions.Contains(name)) permissions.Add(name);
+                if (name.Length > 0 && seen.Add(name)) permissions.Add(name);
             }
         }
 

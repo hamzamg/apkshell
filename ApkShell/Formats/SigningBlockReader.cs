@@ -93,22 +93,25 @@ namespace ApkQuickReader {
             }
         }
 
-        /// <summary>Walks the id-value pairs in order and names the first known id.</summary>
+        /// <summary>Names the first packer in the id-value pairs; Frosting only when alone.</summary>
         private static string FirstKnownPair(byte[] block, ulong blockSize)
         {
             long pairsEnd = (long)blockSize + 8 - BlockFooterSize;
             long cursor = 8;
             int seen = 0;
+            string found = "";
             while (cursor + 12 <= pairsEnd && seen < MaxPairs) {
                 ulong pairLength = BitConverter.ToUInt64(block, (int)cursor);
-                if (pairLength < 4 || (long)pairLength > pairsEnd - cursor - 8) return "";
+                if (pairLength < 4 || (long)pairLength > pairsEnd - cursor - 8) return found;
                 uint id = BitConverter.ToUInt32(block, (int)cursor + 8);
                 string name = NameOf(id);
-                if (name != null) return name;
+                // Google Play adds Frosting itself, so it must not hide a real packer.
+                if (name != null && id != FrostingId) return name;
+                if (name != null) found = name;
                 cursor += 8 + (long)pairLength;
                 seen++;
             }
-            return "";
+            return found;
         }
 
         private static string NameOf(uint id)

@@ -8,6 +8,7 @@ namespace ApkShell.Aapt2 {
         public const uint AnyDensity = 0xFFFE;
         private const int MaxValues = 1 << 20;
         private const int MaxReferenceDepth = 8;
+        private const int MaxFileCandidates = 256;
 
         private sealed class ConfigValue {
             public uint Density;
@@ -140,19 +141,21 @@ namespace ApkShell.Aapt2 {
         // Every file an id may point to, adaptive (anydpi) first and then by falling density.
         public List<string> FileCandidates(uint id) {
             List<string> result = new List<string>();
-            CollectFiles(id, 0, result);
+            CollectFiles(id, 0, result, new HashSet<uint>(), new HashSet<string>(StringComparer.Ordinal));
             return result;
         }
 
-        private void CollectFiles(uint id, int depth, List<string> into) {
+        // Each id is followed once, so shared references cannot multiply the work.
+        private void CollectFiles(uint id, int depth, List<string> into, HashSet<uint> followed, HashSet<string> seen) {
             List<ConfigValue> list;
-            if (depth > MaxReferenceDepth || !_values.TryGetValue(id, out list)) return;
+            if (depth > MaxReferenceDepth || !_values.TryGetValue(id, out list) || !followed.Add(id)) return;
             List<ConfigValue> sorted = new List<ConfigValue>(list);
             sorted.RemoveAll(v => v.Night || v.Locale.Length > 0);
             sorted.Sort((a, b) => DensityRank(b.Density).CompareTo(DensityRank(a.Density)));
             foreach (ConfigValue v in sorted) {
-                if (v.Item.IsReference) CollectFiles(v.Item.RefId, depth + 1, into);
-                else if (v.Item.IsFile && !into.Contains(FilePrefix + v.Item.Text)) into.Add(FilePrefix + v.Item.Text);
+                if (into.Count >= MaxFileCandidates) return;
+                if (v.Item.IsReference) CollectFiles(v.Item.RefId, depth + 1, into, followed, seen);
+                else if (v.Item.IsFile && seen.Add(v.Item.Text)) into.Add(FilePrefix + v.Item.Text);
             }
         }
 

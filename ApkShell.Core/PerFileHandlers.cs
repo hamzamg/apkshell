@@ -13,7 +13,7 @@ namespace ApkShell {
         private const string OwnerValue = "ApkShell.App";
         private const string ThumbnailSlot = "{e357fccd-a995-4576-b01f-234630154e96}";
 
-        public static readonly string[] Extensions = { ".apk", ".ipa", ".aab", ".appx", ".appxbundle", ".apks", ".apkm", ".xapk", ".hap" };
+        public static readonly string[] Extensions = { ".apk", ".ipa", ".aab", ".appx", ".appxbundle", ".apks", ".apkm", ".xapk", ".hap", ".msix", ".msixbundle" };
 
         // Same CLSIDs and slots as eng/native/common.ps1; no info tip for .aab, as in the net48 build.
         private static readonly (string Name, string Clsid, string Slot, string[] Extensions)[] ViewHandlers = {

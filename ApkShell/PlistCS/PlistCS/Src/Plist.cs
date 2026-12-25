@@ -62,6 +62,9 @@ namespace PlistCS
         // well below ten levels.
         private const int MaxBinaryPlistDepth = 32;
 
+        // objects may share references, so a small file can expand to a huge tree
+        private const int MaxBinaryPlistObjects = 200000;
+
         // the XML reader walks nested <dict>/<array> elements recursively as well;
         // XmlDocument itself loads arbitrarily deep documents without recursing,
         // so the stack is only at risk once parse() descends into them
@@ -731,6 +734,8 @@ namespace PlistCS
             private int objRefSize;
             private int offsetByteSize;
             private long offsetTableOffset;
+            private int objectsRead;
+            private readonly Dictionary<int, object> scalars = new Dictionary<int, object>();
 
             internal BinaryPlistReader(byte[] data)
             {
@@ -922,7 +927,30 @@ namespace PlistCS
                 if (depth > MaxBinaryPlistDepth)
                     throw new PlistFormatException("binary plist nesting exceeds " + MaxBinaryPlistDepth + " levels");
 
+                if (++objectsRead > MaxBinaryPlistObjects)
+                    throw new PlistFormatException("binary plist expands to more than " + MaxBinaryPlistObjects + " objects");
+
                 int objPosition = getObjectPosition(objRef);
+                switch (objectTable[objPosition] & 0xF0)
+                {
+                    case 0xD0:
+                        return parseBinaryDictionary(objRef, depth + 1);
+                    case 0xA0:
+                        return parseBinaryArray(objRef, depth + 1);
+                }
+
+                // a scalar that many containers share is decoded once
+                object scalar;
+                if (!scalars.TryGetValue(objRef, out scalar))
+                {
+                    scalar = parseBinaryScalar(objPosition);
+                    scalars[objRef] = scalar;
+                }
+                return scalar;
+            }
+
+            private object parseBinaryScalar(int objPosition)
+            {
                 byte header = objectTable[objPosition];
                 switch (header & 0xF0)
                 {
@@ -957,14 +985,6 @@ namespace PlistCS
                     case 0x60://String Unicode
                         {
                             return parseBinaryUnicodeString(objPosition);
-                        }
-                    case 0xD0:
-                        {
-                            return parseBinaryDictionary(objRef, depth + 1);
-                        }
-                    case 0xA0:
-                        {
-                            return parseBinaryArray(objRef, depth + 1);
                         }
                 }
                 throw new Exception("This type is not supported");

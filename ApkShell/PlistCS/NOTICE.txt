@@ -22,8 +22,10 @@ Local modifications (see `git log -- ApkShell/PlistCS`):
     stack;
   - move the binary plist parse state into a per-call reader instance, so
     concurrent parses (explorer COM handler) no longer share static state;
-  - bound xml plist recursion depth (32) for the same reason.
+  - bound xml plist recursion depth (32) for the same reason;
+  - bound the number of objects a binary plist expands to (200000) and decode
+    each shared scalar once.
 
 When updating from upstream, do not copy upstream Plist.cs over this file.
-Re-read `git log -- ApkShell/PlistCS/PlistCS/Src/Plist.cs` first: the depth
-and index guards plus the per-call reader must be preserved.
+Re-read `git log -- ApkShell/PlistCS/PlistCS/Src/Plist.cs` first: the depth,
+object count and index guards plus the per-call reader must be preserved.
