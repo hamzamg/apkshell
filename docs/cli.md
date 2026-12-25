@@ -1,7 +1,7 @@
 # `apkshellext` command line tool
 
 `apkshellext.exe` is part of the modern edition. It is built with NativeAOT from `ApkShell.Cli`.
-Build it with `dotnet publish ApkShell.Cli -c Release -o ApkShell.Cli\out`.
+Build it with `dotnet publish src\ApkShell.Cli -c Release -o src\ApkShell.Cli\out`.
 
 Every command prints its own help with `--help`, for example `apkshellext adb install --help`.
 Output is UTF-8.

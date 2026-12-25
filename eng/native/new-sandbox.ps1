@@ -19,7 +19,7 @@ Get-ChildItem $stage -Recurse -Filter *.pdb | Remove-Item
 $msix = Get-ChildItem "$repo\artifacts\msix" -Recurse -Filter *.msix -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1
 if ($msix) { Copy-Item $msix.FullName "$stage\package\ApkShell.msix" } else { Write-Warning 'No MSIX; run eng\build-package.ps1 to include the package test.' }
 
-python "$repo\tests\ApkShell.Core.AotSmoke\samples\make_samples.py" "$repo\tests\ApkShell.Tests\fixtures" "$stage\samples"
+python "$repo\tests\ApkShell.Core.AotSmoke\samples\make_samples.py" "$repo\tests\ApkShell.Core.Tests\fixtures" "$stage\samples"
 Copy-Item "$PSScriptRoot\common.ps1", "$PSScriptRoot\register.ps1", "$PSScriptRoot\unregister.ps1", "$PSScriptRoot\run-in-sandbox.ps1" "$stage\scripts"
 
 $sandboxDir = 'C:\Users\WDAGUtilityAccount\Desktop\ApkShell-staged'

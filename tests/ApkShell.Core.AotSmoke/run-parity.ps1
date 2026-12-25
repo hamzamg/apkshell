@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $env:PATH += ';C:\Program Files (x86)\Microsoft Visual Studio\Installer'
-python samples/make_samples.py ../ApkShell.Tests/fixtures samples
+python samples/make_samples.py ../ApkShell.Core.Tests/fixtures samples
 if ($LASTEXITCODE) { throw 'the samples could not be made; this script needs Python 3 with Pillow' }
 $inputs = @(Get-ChildItem samples -File | Where-Object Extension -ne '.py' | ForEach-Object FullName)
 dotnet build -c Release | Out-Null

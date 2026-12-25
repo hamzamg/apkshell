@@ -9,7 +9,7 @@ namespace ApkShell.Core.Tests {
     [TestFixture]
     public class PartialApkTests {
         private static byte[] Fixture(string name) =>
-            File.ReadAllBytes(RepoLayout.PathOf("tests/ApkShell.Tests/fixtures/" + name));
+            File.ReadAllBytes(RepoLayout.PathOf("tests/ApkShell.Core.Tests/fixtures/" + name));
 
         private static PartialApk Spectroid() => new(Fixture("spectroid-manifest.bin"), Fixture("spectroid-resources.arsc"));
 

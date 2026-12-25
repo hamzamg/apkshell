@@ -106,7 +106,7 @@ namespace ApkShell.Tests {
 
         [Test]
         public void KeysToUnvirtualize_MatchThePackageManifest() {
-            string manifest = System.IO.Path.Combine(RepoLayout.Root, "ApkShell.App", "Package.appxmanifest");
+            string manifest = System.IO.Path.Combine(RepoLayout.Root, "src", "ApkShell.App", "Package.appxmanifest");
             var excluded = new System.Collections.Generic.List<string>();
             foreach (var element in System.Xml.Linq.XDocument.Load(manifest).Descendants()) {
                 if (element.Name.LocalName == "ExcludedKey" && element.Value.Contains(@"\Classes\")) excluded.Add(element.Value);

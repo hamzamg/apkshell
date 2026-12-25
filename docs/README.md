@@ -21,7 +21,7 @@ This branch holds 5.x. The 4.x edition has its own branch and gets fixes only.
 | [architecture.md](architecture.md) | Projects, layering, hosting model, COM handlers, registration, settings |
 | [building.md](building.md) | Requirements, MSIX package, DLL and CLI builds |
 | [testing.md](testing.md) | Unit tests, AOT parity, fuzzing, native harness, Windows Sandbox, CI |
-| [../build/libwebp/README.md](../build/libwebp/README.md) | Rebuild the native libwebp DLLs |
+| [../third_party/libwebp/README.md](../third_party/libwebp/README.md) | Rebuild the native libwebp DLLs |
 | [decisions/README.md](decisions/README.md) | Architecture decision records |
 | [decisions/hosting-spike.md](decisions/hosting-spike.md) | Measurements behind the NativeAOT choice |
 

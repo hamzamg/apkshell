@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $env:PATH += ';C:\Program Files (x86)\Microsoft Visual Studio\Installer'
-$nativeOut = Join-Path $root 'ApkShell.Native\out'
+$nativeOut = Join-Path $root 'src\ApkShell.Native\out'
 # One architecture at a time: a DLL left from the other one must not end up in the package.
 if (Test-Path $nativeOut) { Remove-Item $nativeOut -Recurse -Force }
 dotnet publish (Join-Path $root 'ApkShell.Native') -c Release "-p:Platform=$Platform" -o $nativeOut

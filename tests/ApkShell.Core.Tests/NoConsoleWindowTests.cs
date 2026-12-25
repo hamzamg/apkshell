@@ -8,7 +8,7 @@ namespace ApkShell.Core.Tests {
     /// <summary>The app must never flash a terminal, so programs start without a window.</summary>
     [TestFixture]
     public sealed class NoConsoleWindowTests {
-        private static readonly string[] Folders = { "ApkShell", "ApkShell.App", "ApkShell.Cli", "ApkShell.Core", "ApkShell.Native" };
+        private static readonly string[] Folders = { "src", "third_party" };
 
         [Test]
         public void EveryProgramStartHidesItsWindowOrGoesThroughTheShell() {

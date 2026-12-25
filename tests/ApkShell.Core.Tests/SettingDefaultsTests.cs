@@ -18,13 +18,13 @@ namespace ApkShell.Core.Tests {
         [Test]
         public void EveryReaderOfASettingUsesTheDefaultTheAppShows() {
             var shown = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
-            foreach (Match m in Toggle().Matches(File.ReadAllText(RepoLayout.PathOf("ApkShell.App/Views/SettingsPage.xaml.cs"))))
+            foreach (Match m in Toggle().Matches(File.ReadAllText(RepoLayout.PathOf("src/ApkShell.App/Views/SettingsPage.xaml.cs"))))
                 shown.Add(m.Groups[1].Value, m.Groups[2].Value == "true");
             Assert.That(shown, Has.Count.GreaterThan(10));
 
             var problems = new List<string>();
-            foreach (string folder in new[] { "Shell", "Formats", "Imaging", "Diagnostics" }) {
-                foreach (string file in Directory.GetFiles(RepoLayout.PathOf("ApkShell/" + folder), "*.cs", SearchOption.AllDirectories)) {
+            foreach (string folder in new[] { "ApkShell.Core", "ApkShell.Native" }) {
+                foreach (string file in Directory.GetFiles(RepoLayout.PathOf("src/" + folder), "*.cs", SearchOption.AllDirectories)) {
                     foreach (Match m in Read().Matches(File.ReadAllText(file))) {
                         bool used = m.Groups[2].Value == "true";
                         if (shown.TryGetValue(m.Groups[1].Value, out bool expected) && used != expected)

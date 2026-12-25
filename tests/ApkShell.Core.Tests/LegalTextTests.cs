@@ -18,7 +18,7 @@ namespace ApkShell.Core.Tests {
         private static partial Regex Tag();
 
         private static List<KeyValuePair<string, string>> Strings(string language) =>
-            XDocument.Load(RepoLayout.PathOf("ApkShell.App/Strings/" + language + "/Resources.resw")).Root!.Elements("data")
+            XDocument.Load(RepoLayout.PathOf("src/ApkShell.App/Strings/" + language + "/Resources.resw")).Root!.Elements("data")
                 .Select(d => new KeyValuePair<string, string>((string)d.Attribute("name")!, (string)d.Element("value")!)).ToList();
 
         private static List<string> Titles(string language, string page) =>
@@ -26,7 +26,7 @@ namespace ApkShell.Core.Tests {
 
         [Test]
         public void ThePagesShowEverySectionInOrder() {
-            string code = string.Concat(new[] { "Privacy", "Terms" }.Select(p => File.ReadAllText(RepoLayout.PathOf("ApkShell.App/Views/" + p + "Page.xaml.cs"))));
+            string code = string.Concat(new[] { "Privacy", "Terms" }.Select(p => File.ReadAllText(RepoLayout.PathOf("src/ApkShell.App/Views/" + p + "Page.xaml.cs"))));
             var shown = Section().Matches(code).Select(m => m.Groups[1].Value).ToList();
             foreach (string language in new[] { "en-US", "ar", "fr" }) {
                 Assert.That(shown, Is.EqualTo(Titles(language, "Privacy").Concat(Titles(language, "Terms"))), language);

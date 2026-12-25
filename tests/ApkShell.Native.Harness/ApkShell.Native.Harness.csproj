@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <Compile Include="*.cs" />
-    <Compile Include="..\..\ApkShell.Native\ComInterfaces.cs" Link="Shared\ComInterfaces.cs" />
-    <Compile Include="..\..\ApkShell.Native\HResults.cs" Link="Shared\HResults.cs" />
+    <Compile Include="..\..\src\ApkShell.Native\ComInterfaces.cs" Link="Shared\ComInterfaces.cs" />
+    <Compile Include="..\..\src\ApkShell.Native\HResults.cs" Link="Shared\HResults.cs" />
   </ItemGroup>
 </Project>

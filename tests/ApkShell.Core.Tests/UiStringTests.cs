@@ -19,7 +19,7 @@ namespace ApkShell.Core.Tests {
         private static partial Regex CodeKey();
 
         private static Dictionary<string, string> Strings(string language) =>
-            XDocument.Load(RepoLayout.PathOf("ApkShell.App/Strings/" + language + "/Resources.resw")).Root!.Elements("data")
+            XDocument.Load(RepoLayout.PathOf("src/ApkShell.App/Strings/" + language + "/Resources.resw")).Root!.Elements("data")
                 .ToDictionary(d => (string)d.Attribute("name")!, d => (string)d.Element("value")!);
 
         [Test]
@@ -38,7 +38,7 @@ namespace ApkShell.Core.Tests {
             var keys = Strings("en-US").Keys;
             var owners = keys.Where(k => k.Contains('.')).Select(k => k.Split('.')[0]).ToHashSet();
             var problems = new List<string>();
-            foreach (string file in Directory.GetFiles(RepoLayout.PathOf("ApkShell.App"), "*.*", SearchOption.AllDirectories)) {
+            foreach (string file in Directory.GetFiles(RepoLayout.PathOf("src/ApkShell.App"), "*.*", SearchOption.AllDirectories)) {
                 if (file.Replace('\\', '/').Split('/').Any(p => p == "obj" || p == "bin")) continue;
                 string name = Path.GetFileName(file);
                 if (name.EndsWith(".xaml", System.StringComparison.Ordinal))

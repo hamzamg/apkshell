@@ -12,6 +12,6 @@
     <PackageReference Include="NUnit" />
     <PackageReference Include="NUnit3TestAdapter" />
     <PackageReference Include="NUnit.Analyzers" PrivateAssets="all" />
-    <ProjectReference Include="..\..\ApkShell.Cli\ApkShell.Cli.csproj" />
+    <ProjectReference Include="..\..\src\ApkShell.Cli\ApkShell.Cli.csproj" />
   </ItemGroup>
 </Project>

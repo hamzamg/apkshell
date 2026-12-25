@@ -13,10 +13,10 @@ namespace ApkShell.Core.Tests {
 
         // Third-party sources keep their own style; generated files are rewritten by tools.
         private static readonly string[] ThirdPartyFolders = {
-            "ApkShell/SVG",
-            "ApkShell/WebP-wrapper",
-            "ApkShell/PlistCS",
-            "ApkShell/PNGDecrush",
+            "third_party/SVG",
+            "third_party/WebP-wrapper",
+            "third_party/PlistCS",
+            "third_party/PNGDecrush",
         };
 
         [GeneratedRegex(@"^\s*//")]
