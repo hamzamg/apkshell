@@ -15,7 +15,7 @@ Every test project must keep passing. Build requirements are in [building.md](bu
 | Register and check in Explorer | `eng/native/*.ps1` | see [Windows Sandbox](#windows-sandbox) |
 
 `ApkShell.Tests` and `ApkShell.Fuzz` are not in `ApkShell.sln`; run them by path.
-Python 3 is needed by `run-parity.ps1` and `new-sandbox.ps1`: they generate the sample packages.
+Python 3 with Pillow is needed by `run-parity.ps1` and `new-sandbox.ps1`: they generate the sample packages.
 
 ## Unit tests
 

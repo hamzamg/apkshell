@@ -67,7 +67,11 @@ jobs:
         with:
           global-json-file: global.json
 
-      # The first step also makes the samples that the fuzzer starts from.
+      # The script draws the sample icons with Pillow; another version could encode them differently.
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check pillow==13.0.0
+
+      # The next step also makes the samples that the fuzzer starts from.
       - name: Compare JIT and NativeAOT output
         shell: pwsh
         run: .\tests\ApkShell.Core.AotSmoke\run-parity.ps1
