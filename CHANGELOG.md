@@ -7,6 +7,14 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.1.2] - 2026-12-25 (modern edition)
+
+### Fixed
+
+- **Copy info** and **Search in Stores** opened blank in the Windows 11 context menu, and with a white frame in the
+  classic one. Explorer supports one submenu level for packaged commands, so their entries are now listed
+  directly under **APK Shell Extension**.
+
 ## [5.1.1] - 2026-12-25 (modern edition)
 
 ### Fixed
