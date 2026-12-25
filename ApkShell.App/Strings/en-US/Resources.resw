@@ -75,7 +75,12 @@
   <data name="PerFileMissing" xml:space="preserve"><value>The shell DLL is not in this build, so this option is not available.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>The change failed: {0}</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>Version {0} is available.</value></data>
-  <data name="UpdateLink.Content" xml:space="preserve"><value>Download</value></data>
+  <data name="UpdateInstall" xml:space="preserve"><value>Install</value></data>
+  <data name="UpdateDownload" xml:space="preserve"><value>Download</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Downloading: {0}%</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Installing. The app closes and opens again.</value></data>
+  <data name="UpdateHashError" xml:space="preserve"><value>The downloaded file is not the one that was released, so it was not installed.</value></data>
+  <data name="UpdateNotInstalled" xml:space="preserve"><value>The update was not installed, and the previous version is back.</value></data>
   <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Check for updates</value></data>
   <data name="UpToDate" xml:space="preserve"><value>You have the latest version.</value></data>
   <data name="UpdateFound" xml:space="preserve"><value>A new version is available.</value></data>
@@ -235,7 +240,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>What ApkShell does with your data, and what it never does.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>Terms of Service</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>What you may do with ApkShell, and what to expect from it.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>Last updated: December 25, 2026. Covers the app, its part in File Explorer and the command line tool, from version 5.3.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>Last updated: December 26, 2026. Covers the app, its part in File Explorer and the command line tool, from version 5.4.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>Read on the web</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>Ask a question</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>Back to About</value></data>
@@ -252,10 +257,12 @@
 - **Settings**, such as the language, the window size and the date of the last update check: `HKCU\Software\ApkShell`.
 - **Error log**, about 1 MB plus one older file: `%LOCALAPPDATA%\ApkShell\Logs`. It can contain the names and paths of your files.
 - **Detailed log**, off unless you turn it on. It is in the same folder, also saves pictures of icons, and has no size limit.
-- **App names** read from a connected phone, with the package name and version, so the list opens faster: `%LOCALAPPDATA%\ApkShell\app-names.json`.
+- **App names and icons** read from a connected phone, with the package name and version, so the list opens faster: `app-names.json` and `app-icons` in `%LOCALAPPDATA%\ApkShell`.
+- **An update** you asked for, until it is installed: `%LOCALAPPDATA%\ApkShell\update`.
 - **Temporary copies** made while installing, saving or drawing a thumbnail. They are deleted when the work ends; a crash can leave one in the Windows temporary folder.</value></data>
   <data name="PrivacyOnlineTitle" xml:space="preserve"><value>When the app goes online</value></data>
   <data name="PrivacyOnlineText" xml:space="preserve"><value>- **Update check.** When the app starts, it asks `api.github.com` for the number of the latest version. After a successful check it does not ask again that day.
+- **Installing an update.** Only when you press **Install** does the app download the new version from the releases of this project on `github.com`. It checks the file against the hash that GitHub publishes before it uses it.
 - **What GitHub sees:** your IP address and the program name `ApkShell-App`, like any site you visit. ApkShell adds no identifier and nothing about your files.
 - **To turn it off:** open Settings, then General. After that, only the button on the About page checks.
 - The part that works inside File Explorer opens no connection of its own, and the command line tool never looks for updates.</value></data>
@@ -270,7 +277,7 @@
 - The transfer is not encrypted, and anyone on the same network who has the link can download the file. Share only on a network you trust.</value></data>
   <data name="PrivacyDevicesTitle" xml:space="preserve"><value>Your phone</value></data>
   <data name="PrivacyDevicesText" xml:space="preserve"><value>- The Devices page talks to your phone through `adb`, a separate Google tool that you install yourself.
-- It reads the phone's model and serial number, and the names, versions and details of its apps, to show them to you. Only the app names described above are kept.
+- It reads the phone's model and serial number, and the names, versions and details of its apps, to show them to you. Only the app names and icons described above are kept.
 - It installs, saves, stops, clears or removes an app only when you ask.</value></data>
   <data name="PrivacyControlTitle" xml:space="preserve"><value>Your choices</value></data>
   <data name="PrivacyControlText" xml:space="preserve"><value>- **Clear the log** on the Diagnostics page. To remove the older file and the detailed log too, delete the `Logs` folder.
@@ -310,7 +317,7 @@
 - ApkShell is an independent project. Google, Apple, Microsoft, Amazon and the other companies named in it do not make it, sponsor it or endorse it.
 - Product names, logos and app icons belong to their owners.</value></data>
   <data name="TermsUpdatesTitle" xml:space="preserve"><value>Updates and support</value></data>
-  <data name="TermsUpdatesText" xml:space="preserve"><value>- The app tells you about a new version but never installs it by itself.
+  <data name="TermsUpdatesText" xml:space="preserve"><value>- The app tells you about a new version and installs it only when you press **Install**.
 - Features can change or end, and help is given when time allows, without a promise.
 - You may keep using any version you have, under its license.</value></data>
   <data name="TermsWarrantyTitle" xml:space="preserve"><value>No warranty</value></data>

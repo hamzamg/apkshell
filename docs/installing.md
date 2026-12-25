@@ -2,8 +2,8 @@
 
 ## Modern edition (5.x)
 
-5.3.3 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
-extract `ApkShell-5.3.3-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
+5.4.0 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
+extract `ApkShell-5.4.0-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
 The steps below install a local build instead. Build it first: see [building.md](building.md).
 
 ### Install for testing
@@ -21,6 +21,16 @@ The steps below install a local build instead. Build it first: see [building.md]
 registers that folder with `Add-AppxPackage -Register`. No certificate is needed.
 Without `-WithShellHandlers`, the script removes the `Extensions` from the manifest first, so Explorer is not
 touched. An installed copy is always removed before the new one is registered.
+
+### Update
+
+When a newer version exists, the app shows a bar with **Install**. It downloads the package for your PC from the
+releases of this project, compares its size and SHA-256 with what GitHub publishes, and starts the `install.ps1`
+inside it without a window. Windows closes the app while the package is replaced; the script then opens it again.
+
+The script unpacks the new version first and keeps a copy of the old one. If Windows refuses the new version, the old
+one is registered again and the app shows the reason. The shell handlers stay on if they were on.
+A copy that runs without a package shows **Download** instead, which opens the releases page.
 
 ### Remove
 

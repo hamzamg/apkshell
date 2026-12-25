@@ -4,7 +4,7 @@
 
 [English](README.md) | **العربية**
 
-[![release](https://img.shields.io/badge/release-5.3.3-blue)](https://github.com/hamzamg/apkshell/releases/latest)
+[![release](https://img.shields.io/badge/release-5.4.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/README.md)
 [![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](docs/legacy/building.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -23,7 +23,7 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 | النسخة | تعمل على | تُوزَّع بصيغة | الحالة |
 |--------|----------|---------------|--------|
 | **4.x (القديمة)** | Windows 10 و11، .NET Framework 4.8 | أرشيف 7z مع `install.bat` | قديمة، [إصداراتها في nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
-| **5.x (الحديثة)** | Windows 11 x64 أو ARM64 (build 22000 فأحدث)، .NET 10 | MSIX: DLL للواجهة مبني بـ NativeAOT، وتطبيق WinUI 3، وأداة `apkshellext` | [الإصدار الحالي (5.3.3)](https://github.com/hamzamg/apkshell/releases/latest) |
+| **5.x (الحديثة)** | Windows 11 x64 أو ARM64 (build 22000 فأحدث)، .NET 10 | MSIX: DLL للواجهة مبني بـ NativeAOT، وتطبيق WinUI 3، وأداة `apkshellext` | [الإصدار الحالي (5.4.0)](https://github.com/hamzamg/apkshell/releases/latest) |
 
 تشترك النسختان في محللات الحزم الموجودة في `ApkShell/`.
 
@@ -52,7 +52,7 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 | **لوحة المعاينة (5.0)** | الأيقونة والاسم ومعلومات الحزمة في لوحة المعاينة. وتنعكس الواجهة للغات التي تُكتب من اليمين إلى اليسار. |
 | **قائمة السياق** | إعادة التسمية بنمط، ونسخ المعلومات، وصفحات المتاجر (Google Play وAmazon وAPKMirror وApp Store وMicrosoft Store)، والبحث عن البصمة في VirusTotal. وفي 4.x يمكن أيضاً التصدير إلى CSV واستخراج XML من القائمة. |
 | **قائمة Windows 11** | تضيف النسختان 4.x و5.0 مدخلاً في أعلى قائمة Windows 11. وتبقى القائمة الكلاسيكية تحت *Show more options*. |
-| **تطبيق سطح المكتب (5.0)** | فاحص الحزم مع قائمة الصلاحيات (الخطرة منها مميزة)، ومقارنة حزمتين جنباً إلى جنب، وأجهزة ADB مع التثبيت بالسحب والإفلات على جهاز تختاره، والمشاركة على الشبكة المحلية برمز QR، والإعدادات، والتشخيص، والتحقق من التحديثات. بالإنجليزية والعربية والفرنسية. |
+| **تطبيق سطح المكتب (5.0)** | فاحص الحزم مع قائمة الصلاحيات (الخطرة منها مميزة)، ومقارنة حزمتين جنباً إلى جنب، وأجهزة ADB مع التثبيت بالسحب والإفلات على جهاز تختاره وقائمة تطبيقاته بأيقوناتها، والمشاركة على الشبكة المحلية برمز QR، والإعدادات، والتشخيص، وتحديثات تُثبَّت من التطبيق. بالإنجليزية والعربية والفرنسية. |
 | **سطر الأوامر (5.0)** | الأوامر `apkshellext info` (مع `--permissions`) و`compare` و`icon` و`csv` و`xml` و`rename` و`adb` و`share` و`repair`. انظر [docs/cli.md](docs/cli.md). |
 | **تحليل محصَّن** | لكل قراءة حد للحجم ولنسبة الضغط. وتُختبر المحللات بالـ fuzzing. وتُفك أيقونات WebP بمكتبة libwebp 1.6.0. |
 | **اللغات** | نصوص الواجهة في 4.x متوفرة بـ 19 لغة. |
@@ -124,7 +124,7 @@ flowchart TD
 
 ## التثبيت
 
-**النسخة 5.0 (الحديثة):** نزّل `ApkShell-5.3.3-x64.zip` من [آخر إصدار](https://github.com/hamzamg/apkshell/releases/latest) وفك ضغطه.
+**النسخة 5.0 (الحديثة):** نزّل `ApkShell-5.4.0-x64.zip` من [آخر إصدار](https://github.com/hamzamg/apkshell/releases/latest) وفك ضغطه.
 الحزمة غير موقّعة بعد: فعّل Developer Mode، ثم شغّل `.\install.ps1 -WithShellHandlers` في ذلك المجلد.
 ولتجربة نسخة مبنية محلياً بدلاً من ذلك، شغّل `.\eng\build-package.ps1` و`.\eng\dev-install.ps1 -WithShellHandlers`.
 في التطبيق، افتح Settings وفعّل الخيار **Icons and tooltips in every Explorer view** لتظهر الأيقونات في كل العروض ويظهر التلميح.

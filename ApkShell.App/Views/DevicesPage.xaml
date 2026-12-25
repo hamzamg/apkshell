@@ -121,9 +121,12 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Grid Width="36" Height="36">
-                        <Border CornerRadius="10" Background="{x:Bind Tint}" Opacity="0.18" />
-                        <TextBlock Text="{x:Bind Initial, Mode=OneWay}" Foreground="{x:Bind Tint}" FontWeight="SemiBold" FontSize="16"
+                        <Border CornerRadius="10" Background="{x:Bind Tint}" Opacity="0.18" Visibility="{x:Bind vm:DeviceApp.ShowLetter(Icon), Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind Initial, Mode=OneWay}" Visibility="{x:Bind vm:DeviceApp.ShowLetter(Icon), Mode=OneWay}" Foreground="{x:Bind Tint}" FontWeight="SemiBold" FontSize="16"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                        <Border CornerRadius="8">
+                            <Image Source="{x:Bind Icon, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" FlowDirection="LeftToRight" />
+                        </Border>
                     </Grid>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Text="{x:Bind Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" />

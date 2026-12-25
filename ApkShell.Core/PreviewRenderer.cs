@@ -24,6 +24,7 @@ namespace ApkShell {
 
         public static PreviewContent Load(string path, string module) {
             Utility.Localize();
+            string tip = Properties.Resources.strReadFileFailed;
             var content = new PreviewContent {
                 RightToLeft = (Properties.Resources.Culture ?? System.Globalization.CultureInfo.CurrentUICulture).TextInfo.IsRightToLeft
             };
@@ -36,11 +37,11 @@ namespace ApkShell {
                     ErrorLog.Warn(module, "Preview icon failed", ex);
                 }
                 content.Icon ??= Utility.AppTypeIcon(((AppPackageReader)reader).Type);
+                tip = InfoTipRenderer.RenderFrom(reader, module) ?? "";
             } catch (Exception ex) {
                 ErrorLog.Warn(module, "Preview could not read " + System.IO.Path.GetFileName(path), ex);
             }
             content.Icon ??= Utility.AppTypeIcon(TypeFromExtension(path));
-            string tip = InfoTipRenderer.Render(path, module) ?? "";
             string[] lines = tip.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
             if (lines.Length > 0 && lines[0] == content.Title) lines = lines[1..];
             content.Lines = lines;

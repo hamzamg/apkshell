@@ -104,6 +104,14 @@ internal static partial class AdbPlan {
         return written;
     }
 
+    // A copy that is still in use must not hide the result of the install; Windows clears it later.
+    public static void DeleteFolder(string folder) {
+        try {
+            Directory.Delete(folder, true);
+        } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) {
+        }
+    }
+
     private static void CopyBounded(Stream source, Stream output, long declared) {
         byte[] buffer = new byte[81920];
         long copied = 0;

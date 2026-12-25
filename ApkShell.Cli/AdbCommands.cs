@@ -69,7 +69,7 @@ internal static class AdbCommands {
                 var args = AdbPlan.Install(result.GetValue(serial), apks, result.GetValue(replace), result.GetValue(downgrade));
                 return runner.Run(args, echo: true).Exit;
             } finally {
-                if (temp != null) Directory.Delete(temp, recursive: true);
+                if (temp != null) AdbPlan.DeleteFolder(temp);
             }
         });
         return command;

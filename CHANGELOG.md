@@ -7,6 +7,26 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.4.0] - 2026-12-26 (modern edition)
+
+### Added
+
+- **Install** in the update bar downloads the new version, compares it with the hash that GitHub publishes, installs it
+  and opens the app again. When something goes wrong the previous version comes back, and the app says why.
+- The Devices page shows the real icons of the apps on the phone. They stay on this PC, so the next time is quicker.
+
+### Changed
+
+- The names on the Devices page appear sooner: one adb call reads several apps, packed by the phone when it can.
+- Explorer reads a package once for both icon sizes, and the preview pane reads it once for the icon and the text.
+- `install.ps1` unpacks the new version before it removes the old one, and puts the old one back if Windows refuses it.
+- The privacy policy and the terms describe the update download and the kept icons.
+
+### Fixed
+
+- Icons stored under a wrong or shortened name, such as a PNG called `.webp`, are drawn. Resource shrinkers make these.
+- A temporary file that could not be deleted no longer hides the result of an install or a save on the Devices page.
+
 ## [5.3.3] - 2026-12-25 (modern edition)
 
 ### Changed
@@ -368,6 +388,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.4.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.0
 [5.3.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.3
 [5.3.2]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.2
 [5.3.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.1

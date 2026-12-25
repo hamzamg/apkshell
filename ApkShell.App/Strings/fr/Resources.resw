@@ -75,7 +75,12 @@
   <data name="PerFileMissing" xml:space="preserve"><value>La DLL n'est pas dans cette version ; l'option n'est pas disponible.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>La modification a échoué : {0}</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>La version {0} est disponible.</value></data>
-  <data name="UpdateLink.Content" xml:space="preserve"><value>Télécharger</value></data>
+  <data name="UpdateInstall" xml:space="preserve"><value>Installer</value></data>
+  <data name="UpdateDownload" xml:space="preserve"><value>Télécharger</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>Téléchargement : {0} %</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Installation. L'application se ferme puis se rouvre.</value></data>
+  <data name="UpdateHashError" xml:space="preserve"><value>Le fichier téléchargé n'est pas celui qui a été publié, il n'a donc pas été installé.</value></data>
+  <data name="UpdateNotInstalled" xml:space="preserve"><value>La mise à jour n'a pas été installée et la version précédente est rétablie.</value></data>
   <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Rechercher les mises à jour</value></data>
   <data name="UpToDate" xml:space="preserve"><value>Vous avez la dernière version.</value></data>
   <data name="UpdateFound" xml:space="preserve"><value>Une nouvelle version est disponible.</value></data>
@@ -235,7 +240,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>Ce qu'ApkShell fait de vos données, et ce qu'il ne fait jamais.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>Conditions d'utilisation</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>Ce que vous pouvez faire avec ApkShell, et ce que vous pouvez en attendre.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>Dernière mise à jour : 25 décembre 2026. Concerne l'application, sa partie dans l'Explorateur de fichiers et l'outil en ligne de commande, à partir de la version 5.3.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>Dernière mise à jour : 26 décembre 2026. Concerne l'application, sa partie dans l'Explorateur de fichiers et l'outil en ligne de commande, à partir de la version 5.4.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>Lire sur le web</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>Poser une question</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>Retour à À propos</value></data>
@@ -252,10 +257,12 @@
 - **Paramètres**, comme la langue, la taille de la fenêtre et la date de la dernière recherche de mise à jour : `HKCU\Software\ApkShell`.
 - **Journal des erreurs**, environ 1 Mo plus un fichier plus ancien : `%LOCALAPPDATA%\ApkShell\Logs`. Il peut contenir les noms et les chemins de vos fichiers.
 - **Journal détaillé**, désactivé sauf si vous l'activez. Il est dans le même dossier, enregistre aussi des images d'icônes et n'a pas de limite de taille.
-- **Noms des applications** lus sur un téléphone connecté, avec le nom du paquet et la version, pour ouvrir la liste plus vite : `%LOCALAPPDATA%\ApkShell\app-names.json`.
+- **Noms et icônes des applications** lus sur un téléphone connecté, avec le nom du paquet et la version, pour ouvrir la liste plus vite : `app-names.json` et `app-icons` dans `%LOCALAPPDATA%\ApkShell`.
+- **Une mise à jour** que vous avez demandée, jusqu'à son installation : `%LOCALAPPDATA%\ApkShell\update`.
 - **Copies temporaires** créées pendant une installation, un enregistrement ou le dessin d'une miniature. Elles sont supprimées à la fin ; un arrêt brutal peut en laisser une dans le dossier temporaire de Windows.</value></data>
   <data name="PrivacyOnlineTitle" xml:space="preserve"><value>Quand l'application se connecte</value></data>
   <data name="PrivacyOnlineText" xml:space="preserve"><value>- **Recherche de mise à jour.** Au démarrage, l'application demande à `api.github.com` le numéro de la dernière version. Après une recherche réussie, elle ne redemande pas ce jour-là.
+- **Installation d'une mise à jour.** L'application ne télécharge la nouvelle version, depuis les versions publiées de ce projet sur `github.com`, que si vous appuyez sur **Installer**. Elle compare le fichier à l'empreinte publiée par GitHub avant de l'utiliser.
 - **Ce que voit GitHub :** votre adresse IP et le nom du programme `ApkShell-App`, comme tout site que vous visitez. ApkShell n'ajoute aucun identifiant ni rien sur vos fichiers.
 - **Pour la désactiver :** ouvrez Paramètres, puis Général. Ensuite, seul le bouton de la page À propos lance une recherche.
 - La partie qui fonctionne dans l'Explorateur de fichiers n'ouvre aucune connexion, et l'outil en ligne de commande ne cherche jamais de mise à jour.</value></data>
@@ -270,7 +277,7 @@
 - Le transfert n'est pas chiffré, et toute personne du même réseau qui a le lien peut télécharger le fichier. Partagez seulement sur un réseau de confiance.</value></data>
   <data name="PrivacyDevicesTitle" xml:space="preserve"><value>Votre téléphone</value></data>
   <data name="PrivacyDevicesText" xml:space="preserve"><value>- La page Appareils communique avec votre téléphone par `adb`, un outil séparé de Google que vous installez vous-même.
-- Elle lit le modèle et le numéro de série du téléphone, ainsi que les noms, versions et détails de ses applications, pour vous les montrer. Seuls les noms décrits plus haut sont conservés.
+- Elle lit le modèle et le numéro de série du téléphone, ainsi que les noms, versions et détails de ses applications, pour vous les montrer. Seuls les noms et les icônes décrits plus haut sont conservés.
 - Elle n'installe, n'enregistre, n'arrête, n'efface ou ne supprime une application que si vous le demandez.</value></data>
   <data name="PrivacyControlTitle" xml:space="preserve"><value>Vos choix</value></data>
   <data name="PrivacyControlText" xml:space="preserve"><value>- **Effacez le journal** dans la page Diagnostic. Pour supprimer aussi le fichier plus ancien et le journal détaillé, supprimez le dossier `Logs`.
@@ -310,7 +317,7 @@
 - ApkShell est un projet indépendant. Google, Apple, Microsoft, Amazon et les autres sociétés citées ne le créent pas, ne le parrainent pas et ne l'approuvent pas.
 - Les noms de produits, les logos et les icônes d'applications appartiennent à leurs propriétaires.</value></data>
   <data name="TermsUpdatesTitle" xml:space="preserve"><value>Mises à jour et aide</value></data>
-  <data name="TermsUpdatesText" xml:space="preserve"><value>- L'application vous signale une nouvelle version mais ne l'installe jamais d'elle-même.
+  <data name="TermsUpdatesText" xml:space="preserve"><value>- L'application vous signale une nouvelle version et ne l'installe que si vous appuyez sur **Installer**.
 - Des fonctions peuvent changer ou disparaître, et l'aide est donnée selon le temps disponible, sans promesse.
 - Vous pouvez continuer à utiliser toute version que vous avez, selon sa licence.</value></data>
   <data name="TermsWarrantyTitle" xml:space="preserve"><value>Aucune garantie</value></data>

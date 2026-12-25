@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 
 namespace ApkShell.App;
@@ -9,7 +10,10 @@ internal static class UpdateChecker {
     public const string ReleasesPage = "https://github.com/hamzamg/apkshell/releases/latest";
     private const string LatestApi = "https://api.github.com/repos/hamzamg/apkshell/releases/latest";
 
-    public sealed record Update(Version Version, string Url);
+    public const string UserAgent = "ApkShell-App";
+
+    // Package is null when the version is known from an earlier day, or cannot be installed from here.
+    public sealed record Update(Version Version, ReleasePackage? Package);
 
     // True when the last request did not reach GitHub or could not be read.
     public static bool LastFailed { get; private set; }
@@ -35,15 +39,15 @@ internal static class UpdateChecker {
         LastFailed = false;
         try {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-            http.DefaultRequestHeaders.UserAgent.ParseAdd("ApkShell-App");
+            http.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
             http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
             using var stream = await http.GetStreamAsync(LatestApi);
             using JsonDocument doc = await JsonDocument.ParseAsync(stream);
-            string tag = doc.RootElement.GetProperty("tag_name").GetString() ?? "";
+            ReleaseInfo? release = ReleaseInfo.Parse(doc.RootElement, RuntimeInformation.ProcessArchitecture.ToString());
             SharedSettings.Set("LastCheckUpdateTime", DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
-            if (ParseTag(tag) is not { } latest) return null;
-            SharedSettings.Set("LatestVersion", latest.ToString());
-            return Newer(latest);
+            if (release == null) return null;
+            SharedSettings.Set("LatestVersion", release.Version.ToString());
+            return Newer(release.Version, release.Package);
         } catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException or KeyNotFoundException or InvalidOperationException) {
             LastFailed = true;
             return null;
@@ -52,17 +56,13 @@ internal static class UpdateChecker {
 
     // A newer version found on an earlier day is still announced without a new request.
     private static Update? Pending() =>
-        ParseTag(SharedSettings.Get("LatestVersion", "")) is { } known ? Newer(known) : null;
+        ReleaseInfo.ParseTag(SharedSettings.Get("LatestVersion", "")) is { } known ? Newer(known, null) : null;
 
-    private static Update? Newer(Version latest) => Normalize(latest) > Normalize(Current) ? new Update(latest, ReleasesPage) : null;
+    private static Update? Newer(Version latest, ReleasePackage? package) =>
+        Normalize(latest) > Normalize(Current) ? new Update(latest, package) : null;
 
     private static DateTime ParseDay(string text) =>
         DateTime.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime day) ? day : DateTime.MinValue;
-
-    public static Version? ParseTag(string tag) {
-        string text = tag.Trim().TrimStart('v', 'V');
-        return Version.TryParse(text, out Version? v) ? v : null;
-    }
 
     private static Version Normalize(Version v) => new(v.Major, v.Minor, Math.Max(0, v.Build), Math.Max(0, v.Revision));
 }

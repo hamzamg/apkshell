@@ -2,6 +2,7 @@ using ApkShell.Cli;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace ApkShell.App.ViewModels;
 
@@ -11,12 +12,14 @@ public sealed partial class DeviceApp : ObservableObject {
 
     [ObservableProperty] public partial string Name { get; set; }
     [ObservableProperty] public partial string Initial { get; set; }
+    [ObservableProperty] public partial ImageSource? Icon { get; set; }
 
     internal DeviceApp(AdbApp app, bool isSystem) {
         App = app;
         IsSystem = isSystem;
         Initial = "";
-        Name = AppNames.Known(app) ?? app.Package;
+        Name = app.Package;
+        if (AppNames.Known(app) is { } known) Show(known);
         // The same app keeps its colour between runs, which string.GetHashCode does not promise.
         int sum = app.Package.Sum(c => c);
         Tint = (Brush)Application.Current.Resources["Tint" + Tints[sum % Tints.Length] + "Brush"];
@@ -26,6 +29,14 @@ public sealed partial class DeviceApp : ObservableObject {
     public string Package => App.Package;
     public bool IsSystem { get; }
     public Brush Tint { get; }
+
+    // The letter stays when the app has no icon that can be read.
+    internal void Show(AppNames.Entry entry) {
+        if (entry.Name.Length > 0) Name = entry.Name;
+        if (!string.IsNullOrEmpty(entry.Icon)) Icon = new BitmapImage(new Uri(AppNames.IconPath(entry.Icon)));
+    }
+
+    public static Visibility ShowLetter(ImageSource? icon) => icon == null ? Visibility.Visible : Visibility.Collapsed;
 
     public bool Matches(string text) =>
         Name.Contains(text, StringComparison.CurrentCultureIgnoreCase) || Package.Contains(text, StringComparison.OrdinalIgnoreCase);
