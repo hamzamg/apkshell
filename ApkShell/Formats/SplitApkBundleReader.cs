@@ -12,7 +12,7 @@ using ApkShell;
 namespace ApkQuickReader {
     /// <summary>Reader for .apks/.apkm/.xapk split containers; identity is the base apk.</summary>
     public class SplitApkBundleReader : AppPackageReader {
-        private FileStream outerStream;
+        private Stream outerStream;
         private IArchive outer;
         private AppPackageReader inner;
         private string baseEntryName;
@@ -33,13 +33,16 @@ namespace ApkQuickReader {
 
         public SplitApkBundleReader(string filename) {
             FileName = filename;
-            outerStream = new FileStream(filename, FileMode.Open, FileAccess.Read,
-                FileShare.Read | FileShare.Delete);
-            outer = SafeArchive.Open(outerStream);
+            SafeArchive.ReadFile(filename, openStream);
+        }
+
+        private void openStream(Stream stream) {
+            outerStream = stream;
+            outer = SafeArchive.Open(stream);
 
             baseEntryName = selectBaseEntry();
             if (baseEntryName == null)
-                throw new NotSupportedException(filename + " contains no base apk (encrypted apkm or unsupported layout?)");
+                throw new NotSupportedException(FileName + " contains no base apk (encrypted apkm or unsupported layout?)");
             // The base apk is inflated on demand: icon and infotip usually come from the root icon.png.
         }
 

@@ -45,8 +45,7 @@ namespace ApkQuickReader
         /// <summary>Opens an apk and reads its manifest and resource table.</summary>
         public ApkReader(string filename, string culture = "") {
             FileName = filename;
-            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
-            openStream(new FileStream(filename, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
+            SafeArchive.ReadFile(filename, openStream);
         }
 
         public ApkReader(Stream stream, string culture = "") {

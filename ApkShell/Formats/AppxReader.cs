@@ -56,14 +56,16 @@ namespace ApkShell {
 
         public AppxReader(Stream stream) {
             FileName = "";
-            zip = SafeArchive.Open(stream);
-            Extract();
+            openStream(stream);
         }
 
         public AppxReader(string path) {
             FileName = path;
-            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
-            zip = SafeArchive.Open(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
+            SafeArchive.ReadFile(path, openStream);
+        }
+
+        private void openStream(Stream stream) {
+            zip = SafeArchive.Open(stream);
             Extract();
         }
 

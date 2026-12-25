@@ -79,7 +79,7 @@ namespace ApkShell {
 
         private static string SettingsStamp() {
             return Utility.GetSetting(AdaptiveIconMask.SettingName, "None") + "|" +
-                Utility.GetSettingBool("SupportAdaptiveIcon", true) + "|" +
+                Utility.GetSettingBool("SupportAdaptiveIcon", false) + "|" +
                 Utility.GetSettingBool("ShowIpaIcon", true) + "|" +
                 Utility.GetSettingBool("ShowAppxIcon", false);
         }

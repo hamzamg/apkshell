@@ -46,8 +46,7 @@ namespace ApkShell
         {
             Log("create AabReader new");
             FileName = path;
-            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
-            openStream(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
+            SafeArchive.ReadFile(path, openStream);
         }
 
         private void openStream(Stream stream)

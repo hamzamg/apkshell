@@ -14,20 +14,24 @@ namespace ApkQuickReader {
         private const string ResourceIndex = "resources.index";
         private static readonly string[] ImageExtensions = { ".png", ".webp", ".jpg", ".jpeg" };
 
-        private readonly IArchive zip;
-        private readonly object manifest;
-        private readonly bool stageModel;
+        private IArchive zip;
+        private object manifest;
+        private bool stageModel;
         private readonly List<string> permissions = new List<string>();
         private HapResourceIndex resources;
         private bool resourcesRead;
 
-        public HapReader(string path)
-            : this(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete)) {
+        public HapReader(string path) {
             FileName = path;
+            SafeArchive.ReadFile(path, openStream);
         }
 
         public HapReader(Stream stream) {
             FileName = "";
+            openStream(stream);
+        }
+
+        private void openStream(Stream stream) {
             zip = SafeArchive.Open(stream);
             IArchiveEntry entry = zip.GetEntryExact(StageManifest);
             stageModel = entry != null;

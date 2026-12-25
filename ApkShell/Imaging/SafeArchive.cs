@@ -54,6 +54,18 @@ namespace ApkQuickReader {
             return new SafeArchive(stream, MaxTotalReadBytes);
         }
 
+        /// <summary>Opens a package file for a reader; a failed read closes it at once.</summary>
+        internal static void ReadFile(string path, Action<Stream> read) {
+            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
+            FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+            try {
+                read(stream);
+            } catch {
+                stream.Dispose();
+                throw;
+            }
+        }
+
         /// <summary>Opens with an explicit total budget so tests can drive the limit cheaply.</summary>
         internal SafeArchive(Stream stream, long maxTotalReadBytes) {
             if (stream == null)

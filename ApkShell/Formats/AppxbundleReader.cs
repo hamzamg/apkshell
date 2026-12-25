@@ -35,8 +35,7 @@ namespace ApkShell {
 
         public AppxBundleReader(string path) {
             FileName = path;
-            // FileShare.Delete lets Explorer delete/rename the package while handlers are alive (#103)
-            openFile(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
+            SafeArchive.ReadFile(path, openFile);
         }
 
         private void openFile(Stream stream) {
