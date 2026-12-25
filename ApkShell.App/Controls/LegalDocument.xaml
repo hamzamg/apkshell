@@ -26,7 +26,7 @@
     </UserControl.Resources>
     <ScrollViewer>
         <StackPanel x:Name="Sections" Spacing="12" MaxWidth="1000" Margin="24,20,24,24">
-            <HyperlinkButton Click="OnBack" Padding="8,4">
+            <HyperlinkButton x:Uid="LegalBackLink" Click="OnBack" Padding="8,4">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon x:Name="BackIcon" Glyph="&#xE72B;" FontSize="14" />
                     <TextBlock x:Uid="LegalBack" />

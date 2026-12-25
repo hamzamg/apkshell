@@ -5,6 +5,7 @@ $here = $PSScriptRoot
 $samples = Join-Path $here '..\ApkShell.Core.AotSmoke\samples'
 $env:PATH += ';C:\Program Files (x86)\Microsoft Visual Studio\Installer'
 dotnet publish $here -c Release -o (Join-Path $here 'out') | Out-Null
+if ($LASTEXITCODE) { throw 'publish failed' }
 $work = Join-Path $here 'work'
 New-Item -ItemType Directory -Force $work | Out-Null
 $files = 'png-icon.apk', 'webp-icon.apk', 'sample.aab', 'sample.ipa', 'sample.appx' | ForEach-Object { Join-Path $samples $_ }
