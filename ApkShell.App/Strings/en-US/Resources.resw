@@ -116,6 +116,8 @@
   <data name="PerFileAction" xml:space="preserve"><value>Add</value></data>
   <data name="PerFileMissing" xml:space="preserve"><value>The shell DLL is not in this build, so this option is not available.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>The change failed: {0}</value></data>
+  <data name="ColumnsToggle.Header" xml:space="preserve"><value>App name, version and publisher columns in Explorer</value></data>
+  <data name="ColumnsHint.Text" xml:space="preserve"><value>Fills the Title, Subject, Company and File version columns and the details pane. Windows keeps this list for the whole PC, so it asks for administrator approval. Turn it off before you uninstall the app.</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>Version {0} is available.</value></data>
   <data name="UpdateLink.Content" xml:space="preserve"><value>Download</value></data>
   <data name="SettingCheckForUpdates" xml:space="preserve"><value>Check for updates once a day</value></data>

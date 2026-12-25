@@ -19,12 +19,13 @@ Each line is a short English summary. "Owner" marks a decision the project owner
 | ADR-012 | No SharpShell; generated COM | Accepted | The DLL uses `[GeneratedComInterface]`, `[GeneratedComClass]` and `StrategyBasedComWrappers`. Commands that need a window move to the app or the CLI. |
 | ADR-013 | IPA icons and `Assets.car` | Accepted | Do not parse `Assets.car`. When the plist icon is small, use `iTunesArtwork@2x` or `iTunesArtwork` from the package root. |
 | ADR-014 | Preview handler | Accepted | `IInitializeWithFile` in `prevhost.exe`, drawn with GDI without WinForms, mirrored for RTL. New CLSID `{3E468362-BB85-4A2C-8045-B7FE66954FDB}`. |
-| ADR-015 | Properties tab or property handler | Proposed | Prefer a property handler (`IPropertyStore`) with system properties over a properties tab. Deferred, because it likely needs machine-wide registration. |
+| ADR-015 | Properties tab or property handler | Proposed | Prefer a property handler (`IPropertyStore`) with system properties over a properties tab. It needs machine-wide registration, see ADR-021. |
 | ADR-016 | Windows 11 top-level menu | Accepted (owner), updated by ADR-018 and ADR-020 | Classic menu first, top-level menu later. The MSIX package identity now provides the top-level menu, so no sparse package is needed. |
 | ADR-017 | CLI, ADB and QR sharing | Accepted | `apkshellext.exe` with System.CommandLine. ADB through the local `adb.exe` with argument lists. QR sharing with a one-file server on a private LAN address. |
 | ADR-018 | Package the app as MSIX now | Accepted (owner) | The app ships as MSIX with a package identity. Development builds are unsigned. Settings stay in the real HKCU. |
 | ADR-019 | Windows 11 only | Accepted (owner) | Minimum version 10.0.22000, x64. Windows 10 is dropped from the modern edition docs. |
 | ADR-020 | Where Explorer handlers are registered | Accepted (owner) | The package declares thumbnail, preview and the Windows 11 menu. The app offers a per-user option for the icon and info tip handlers, which a package cannot declare. |
+| ADR-021 | Explorer columns | Accepted | Windows ignores the packaged property handler unless `HKLM\...\PropertySystem\PropertyHandlers\<ext>` names its CLSID. An app option writes those values after an administrator prompt. The packaged COM class still loads the DLL, so package updates need no change. |
 
 ## Related
 

@@ -2,8 +2,8 @@
 
 ## Modern edition (5.0)
 
-5.1.0 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
-extract `ApkShell-5.1.0-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
+5.1.1 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
+extract `ApkShell-5.1.1-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
 The steps below install a local build instead. Build it first: see [building.md](building.md).
 
 ### Install for testing
@@ -47,6 +47,16 @@ Turning the option off removes only the keys the app wrote.
 | No info tip | Info tip on hover |
 
 See [architecture.md](architecture.md#per-user-option-adr-020) for the keys.
+
+### Explorer columns
+
+The app name, version and publisher columns need one entry per file type under
+`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\PropertySystem\PropertyHandlers`. A package cannot write there.
+
+In the app, open **Settings** and turn on **App name, version and publisher columns in Explorer**, then approve the
+administrator prompt. The app never replaces a handler that another program registered.
+In File Explorer, use the Details view, right-click a column header, choose **More** and add Title, Subject,
+Company or File version. Turn the option off before you uninstall the app.
 
 ### Repair
 

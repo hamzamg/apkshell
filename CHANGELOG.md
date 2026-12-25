@@ -7,6 +7,14 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.1.1] - 2026-12-25 (modern edition)
+
+### Fixed
+
+- Explorer columns stayed empty after installing the package, because Windows reads property handlers from a
+  machine-wide list only. **App name, version and publisher columns** in Settings now adds the entries, with
+  administrator approval (ADR-021).
+
 ## [5.1.0] - 2026-12-25 (modern edition)
 
 ### Added
@@ -226,6 +234,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.1.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.1
 [5.1.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.0
 [5.0.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.0.0
 [4.2.0]: https://github.com/nkh0472/apkshellext/releases

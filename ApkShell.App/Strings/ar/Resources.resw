@@ -116,6 +116,8 @@
   <data name="PerFileAction" xml:space="preserve"><value>إضافة</value></data>
   <data name="PerFileMissing" xml:space="preserve"><value>الـ DLL غير موجود في هذا البناء، فالخيار غير متاح.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>فشل التغيير: {0}</value></data>
+  <data name="ColumnsToggle.Header" xml:space="preserve"><value>أعمدة اسم التطبيق والإصدار والناشر في Explorer</value></data>
+  <data name="ColumnsHint.Text" xml:space="preserve"><value>يملأ أعمدة العنوان والموضوع والشركة وإصدار الملف ولوحة التفاصيل. يحفظ Windows هذه القائمة على مستوى الجهاز، لذلك يطلب موافقة المسؤول. أوقفه قبل إلغاء تثبيت التطبيق.</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>الإصدار {0} متاح.</value></data>
   <data name="UpdateLink.Content" xml:space="preserve"><value>تنزيل</value></data>
   <data name="SettingCheckForUpdates" xml:space="preserve"><value>التحقق من التحديثات مرة في اليوم</value></data>

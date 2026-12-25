@@ -13,6 +13,7 @@ public sealed partial class SettingsPage : Page {
         ("SupportAdaptiveIcon", true), ("ShowMenuIcon", true), ("ShowGooglePlay", true), ("ShowAmazonStore", true),
         ("ShowApkMirror", true), ("ShowAppleStore", true), ("ShowMSStore", true), ("CheckForUpdates", true), ("DebugLog", false),
     ];
+    private const int ErrorCancelled = 1223;
     private bool _loading = true;
 
     public SettingsPage() {
@@ -33,6 +34,8 @@ public sealed partial class SettingsPage : Page {
         PerFileToggle.IsOn = new PerFileHandlers().IsRegistered;
         PerFileToggle.IsEnabled = File.Exists(ShellDll);
         if (!PerFileToggle.IsEnabled) PerFileHint.Text = Localization.Get("PerFileMissing");
+        ColumnsToggle.IsOn = new ColumnHandlers().IsRegistered;
+        ColumnsToggle.IsEnabled = PerFileToggle.IsEnabled;
         _loading = false;
     }
 
@@ -58,6 +61,36 @@ public sealed partial class SettingsPage : Page {
             ToolStatus.Text = Localization.Format("PerFileFailed", ex.Message);
         }
         SetToggle(handlers.IsRegistered);
+    }
+
+    // The list is under HKLM, so Windows asks for administrator approval once per change.
+    private async void OnColumns(object sender, RoutedEventArgs e) {
+        if (_loading) return;
+        var handlers = new ColumnHandlers();
+        bool on = ColumnsToggle.IsOn;
+        if (on == handlers.IsRegistered) return;
+        ColumnsToggle.IsEnabled = false;
+        try {
+            string command = handlers.Command(on);
+            if (command.Length > 0) await RunElevated(command);
+            ShellNotify.AssociationsChanged();
+        } catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == ErrorCancelled) {
+            // The user declined the administrator prompt; the switch goes back below.
+        } catch (Exception ex) {
+            ToolStatus.Text = Localization.Format("PerFileFailed", ex.Message);
+        }
+        _loading = true;
+        ColumnsToggle.IsOn = handlers.IsRegistered;
+        ColumnsToggle.IsEnabled = true;
+        _loading = false;
+    }
+
+    private static async Task RunElevated(string arguments) {
+        var start = new System.Diagnostics.ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "cmd.exe"), arguments) {
+            UseShellExecute = true, Verb = "runas", WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden,
+        };
+        using System.Diagnostics.Process? process = System.Diagnostics.Process.Start(start);
+        if (process != null) await process.WaitForExitAsync();
     }
 
     private void SetToggle(bool on) {

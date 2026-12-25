@@ -116,6 +116,8 @@
   <data name="PerFileAction" xml:space="preserve"><value>Ajouter</value></data>
   <data name="PerFileMissing" xml:space="preserve"><value>La DLL n'est pas dans cette version ; l'option n'est pas disponible.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>La modification a échoué : {0}</value></data>
+  <data name="ColumnsToggle.Header" xml:space="preserve"><value>Colonnes nom, version et éditeur dans l'Explorateur</value></data>
+  <data name="ColumnsHint.Text" xml:space="preserve"><value>Remplit les colonnes Titre, Objet, Société et Version du fichier ainsi que le volet des détails. Windows garde cette liste pour tout le PC et demande donc l'accord d'un administrateur. Désactivez-la avant de désinstaller l'application.</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>La version {0} est disponible.</value></data>
   <data name="UpdateLink.Content" xml:space="preserve"><value>Télécharger</value></data>
   <data name="SettingCheckForUpdates" xml:space="preserve"><value>Rechercher les mises à jour une fois par jour</value></data>
