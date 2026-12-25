@@ -5,11 +5,11 @@ using ApkQuickReader;
 using ApkShell.Diagnostics;
 
 namespace ApkShell {
-    /// <summary>Thumbnail pipeline; opt-in because each thumbnail decodes a whole package.</summary>
+    /// <summary>Thumbnail pipeline; on by default, off with EnableThumbnail.</summary>
     internal static class ThumbnailRenderer {
         /// <summary>Thumbnail at the requested width, or null when disabled or unreadable.</summary>
         internal static Bitmap Render(Stream stream, uint width, string module, Action<string> log = null) {
-            if (!Utility.GetSettingBool("EnableThumbnail")) return null;
+            if (!Utility.GetSettingBool("EnableThumbnail", true)) return null;
 
             Bitmap m_icon = null;
             try {
