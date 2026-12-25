@@ -18,7 +18,24 @@ namespace ApkShell
 {
     public partial class AabReader
     {
+        // recursion guard for xml drawables that reference each other, as in ApkReader
+        private int xmlDepth;
+
         Bitmap IVectorIconRenderer.RenderXmlDrawable(IconRequest request, string path)
+        {
+            if (xmlDepth >= 8) throw new Exception("drawable xml reference nesting too deep at " + path);
+            xmlDepth++;
+            try
+            {
+                return renderXmlDrawable(request, path);
+            }
+            finally
+            {
+                xmlDepth--;
+            }
+        }
+
+        private Bitmap renderXmlDrawable(IconRequest request, string path)
         {
             XmlDocument doc = ExtractCompressedXml(path);
             if (doc.FirstChild.Name == "adaptive-icon")
