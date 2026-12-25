@@ -44,8 +44,7 @@ namespace ApkShell
 
         public IpaReader(string path) {
             FileName = path;
-            // FileShare.Delete lets Explorer delete/rename the package while handlers live (#103).
-            openStream(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete));
+            SafeArchive.ReadFile(path, openStream);
         }
 
         public IpaReader(Stream stream) {
