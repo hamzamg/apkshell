@@ -7,7 +7,7 @@ using Microsoft.UI.Xaml.Controls;
 namespace ApkShell.App.ViewModels;
 
 public sealed partial class DevicesViewModel : ObservableObject {
-    private const int NameReaders = 4;
+    private const int AppReaders = 6;
 
     [ObservableProperty] public partial string Log { get; set; } = "";
     [ObservableProperty] public partial bool IsBusy { get; set; }
@@ -125,26 +125,39 @@ public sealed partial class DevicesViewModel : ObservableObject {
             _allApps = Sorted(found.Select(a => new DeviceApp(a, system)));
             ApplyFilter();
         });
-        if (!current.IsCancellationRequested && Runner() is { } reader) await ReadNamesAsync(reader, device.Serial, current.Token);
+        if (!current.IsCancellationRequested && Runner() is { } reader) await ReadAppsAsync(reader, device.Serial, current.Token);
     }
 
     private static List<DeviceApp> Sorted(IEnumerable<DeviceApp> apps) =>
         apps.OrderBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
 
     // Runs on the UI thread between reads, so the rows change where the list can see it.
-    private async Task ReadNamesAsync(AdbRunner runner, string serial, CancellationToken cancel) {
-        var waiting = new Queue<DeviceApp>(_allApps.Where(a => AppNames.Known(a.App) == null));
+    private async Task ReadAppsAsync(AdbRunner runner, string serial, CancellationToken cancel) {
+        var waiting = new Queue<DeviceApp>(_allApps.Where(a => !AppNames.IsComplete(a.App)));
         bool changed = false;
+        SynchronizationContext? ui = SynchronizationContext.Current;
         async Task Worker() {
-            while (!cancel.IsCancellationRequested && waiting.TryDequeue(out DeviceApp? app)) {
-                string? name = await Task.Run(() => AppNames.ReadAsync(runner, serial, app.App, cancel));
-                if (name == null) continue;
-                AppNames.Remember(app.App, name);
-                app.Name = name;
-                changed = true;
+            while (!cancel.IsCancellationRequested && waiting.Count > 0) {
+                var batch = new List<DeviceApp>();
+                while (batch.Count < AppNames.BatchSize && waiting.TryDequeue(out DeviceApp? next)) batch.Add(next);
+                AdbApp[] apps = [.. batch.Select(a => a.App)];
+                AppNames.Entry?[] entries = await Task.Run(() => AppNames.ReadAsync(runner, serial, apps, ShowNames, cancel));
+                if (cancel.IsCancellationRequested) return;
+                void ShowNames(AppNames.Entry?[] known) {
+                    AppNames.Entry?[] copy = [.. known];
+                    ui?.Post(_ => {
+                        for (int i = 0; i < copy.Length; i++) if (copy[i] is { } entry) batch[i].Show(entry);
+                    }, null);
+                }
+                for (int i = 0; i < apps.Length; i++) {
+                    if (entries[i] is not { } entry) continue;
+                    AppNames.Remember(apps[i], entry);
+                    batch[i].Show(entry);
+                    changed = true;
+                }
             }
         }
-        await Task.WhenAll(Enumerable.Range(0, NameReaders).Select(_ => Worker()));
+        await Task.WhenAll(Enumerable.Range(0, AppReaders).Select(_ => Worker()));
         if (cancel.IsCancellationRequested || !changed) return;
         AppNames.Save();
         _allApps = Sorted(_allApps);
@@ -186,7 +199,7 @@ public sealed partial class DevicesViewModel : ObservableObject {
             Report(exit == 0, output + error, Localization.Format("InstallDone", Localization.Isolate(file)));
             if (exit == 0 && serial == Serial) _ = LoadAppsAsync();
         } finally {
-            if (temp != null) Directory.Delete(temp, true);
+            if (temp != null) AdbPlan.DeleteFolder(temp);
         }
     });
 
@@ -276,7 +289,7 @@ public sealed partial class DevicesViewModel : ObservableObject {
                 if (File.Exists(target) && new FileInfo(target).Length == 0) File.Delete(target);
                 throw;
             } finally {
-                Directory.Delete(temp, true);
+                AdbPlan.DeleteFolder(temp);
             }
         });
     }

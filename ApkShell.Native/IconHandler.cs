@@ -29,8 +29,12 @@ namespace ApkShell.Native {
                 if (string.IsNullOrEmpty(SelectedPath) || !File.Exists(SelectedPath)) return HResults.S_OK;
                 uint large = nIconSize & 0xFFFF;
                 uint small = nIconSize >> 16;
-                if (large > 0 && phiconLarge != null) *phiconLarge = HandleOf(IconRenderer.Render(SelectedPath, large, ModuleName));
-                if (small > 0 && phiconSmall != null) *phiconSmall = HandleOf(IconRenderer.Render(SelectedPath, small, ModuleName));
+                if (phiconLarge == null) large = 0;
+                if (phiconSmall == null) small = 0;
+                // One read gives both: the small icon is the large one scaled down.
+                Icon?[] icons = IconRenderer.Render(SelectedPath, new[] { large, small }, ModuleName);
+                if (large > 0) *phiconLarge = HandleOf(icons[0]);
+                if (small > 0) *phiconSmall = HandleOf(icons[1]);
                 return HResults.S_OK;
             } catch (Exception ex) {
                 ErrorLog.Error(ModuleName, "Extract failed for " + Path.GetFileName(SelectedPath ?? string.Empty), ex);

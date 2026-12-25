@@ -15,15 +15,28 @@ namespace ApkShell {
 
         /// <summary>Icon at the requested size, or null when none exists.</summary>
         internal static Icon Render(string path, uint iconSize, string module) {
-            Bitmap baseIcon = ResolveBaseIcon(path, iconSize, module);
-            if (baseIcon == null) return null;
+            return Render(path, new[] { iconSize }, module)[0];
+        }
+
+        /// <summary>Icons at several sizes from one read of the file; null at a size of zero.</summary>
+        internal static Icon[] Render(string path, uint[] sizes, string module) {
+            Icon[] icons = new Icon[sizes.Length];
+            uint largest = 0;
+            foreach (uint size in sizes) largest = Math.Max(largest, size);
+            Bitmap baseIcon = largest == 0 ? null : ResolveBaseIcon(path, largest, module);
+            if (baseIcon == null) return icons;
             // The cache shares this bitmap between threads, and GDI+ allows one user at a time.
             lock (baseIcon) {
                 Bitmap finished = ApplyOverlay(baseIcon, path, module);
                 DbgLog.W("ICON result " + Path.GetFileName(path) + " -> " + DbgLog.Sample(finished));
-                // ResizeBitmap returns a fresh bitmap; Icon.FromHandle does not own the HICON.
-                using (Bitmap resized = Utility.ResizeBitmap(finished, new Size((int)iconSize, (int)iconSize)))
-                    return resized == null ? null : Icon.FromHandle(resized.GetHicon());
+                for (int i = 0; i < sizes.Length; i++) {
+                    if (sizes[i] == 0) continue;
+                    // ResizeBitmap returns a fresh bitmap; Icon.FromHandle does not own the HICON.
+                    using (Bitmap resized = Utility.ResizeBitmap(finished, new Size((int)sizes[i], (int)sizes[i])))
+                        icons[i] = resized == null ? null : Icon.FromHandle(resized.GetHicon());
+                }
+                if (!ReferenceEquals(finished, baseIcon)) finished.Dispose();
+                return icons;
             }
         }
 

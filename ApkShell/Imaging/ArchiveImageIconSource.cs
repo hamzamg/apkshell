@@ -23,7 +23,9 @@ namespace ApkShell
             string ext = Path.GetExtension(request.Path).ToLowerInvariant();
             bool bitmapFormat = ext == ".png" || ext == ".jpg" || ext == ".jpeg" ||
                 ext == ".gif" || ext == ".tif" || ext == ".tiff";
-            if (!bitmapFormat && ext != ".webp")
+            // Resource shrinkers cut names such as "res/Ov", so the content decides for those.
+            bool unnamed = ext.Length == 0;
+            if (!bitmapFormat && !unnamed && ext != ".webp")
             {
                 return false;
             }
@@ -42,8 +44,13 @@ namespace ApkShell
             // bounded read: attacker-declared size must never drive allocation or casts
             byte[] raw = archive.ReadEntryBounded(entry, SafeArchive.MAX_ICON, (ext == ".webp" ? "webp " : "image ") + request.Path);
 
-            // build tools may store WebP bytes under a .png name, so sniff the header too
-            if (ext == ".webp" || IsWebP(raw))
+            if (unnamed && !IsWebP(raw) && !IsBitmap(raw))
+            {
+                return false;
+            }
+
+            // Build tools store WebP under a .png name and PNG under a .webp name, so only the header counts.
+            if (IsWebP(raw))
             {
                 WebP webp = new WebP();
                 icon = Utility.ResizeBitmap(webp.Decode(raw), request.Size);
@@ -58,6 +65,15 @@ namespace ApkShell
                 icon = Utility.ResizeBitmap(decoded, request.Size);
             }
             return icon != null;
+        }
+
+        // PNG, JPEG or GIF.
+        private static bool IsBitmap(byte[] data)
+        {
+            return data.Length >= 4 &&
+                ((data[0] == 0x89 && data[1] == (byte)'P' && data[2] == (byte)'N' && data[3] == (byte)'G') ||
+                 (data[0] == 0xFF && data[1] == 0xD8 && data[2] == 0xFF) ||
+                 (data[0] == (byte)'G' && data[1] == (byte)'I' && data[2] == (byte)'F' && data[3] == (byte)'8'));
         }
 
         // RIFF container with the WEBP form type.

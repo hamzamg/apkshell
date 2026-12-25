@@ -20,7 +20,7 @@
         </Grid>
         <InfoBar x:Name="UpdateBar" Grid.Row="1" Severity="Informational" IsOpen="False" Margin="12,0,12,6">
             <InfoBar.ActionButton>
-                <HyperlinkButton x:Name="UpdateLink" x:Uid="UpdateLink" />
+                <Button x:Name="UpdateButton" Click="OnUpdate" />
             </InfoBar.ActionButton>
         </InfoBar>
         <InfoBar x:Name="ErrorBar" Grid.Row="1" Severity="Error" IsOpen="False" Margin="12,0,12,6" />

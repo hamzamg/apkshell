@@ -75,7 +75,12 @@
   <data name="PerFileMissing" xml:space="preserve"><value>الـ DLL غير موجود في هذا البناء، فالخيار غير متاح.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>فشل التغيير: {0}</value></data>
   <data name="UpdateTitle" xml:space="preserve"><value>الإصدار {0} متاح.</value></data>
-  <data name="UpdateLink.Content" xml:space="preserve"><value>تنزيل</value></data>
+  <data name="UpdateInstall" xml:space="preserve"><value>تثبيت</value></data>
+  <data name="UpdateDownload" xml:space="preserve"><value>تنزيل</value></data>
+  <data name="UpdateDownloading" xml:space="preserve"><value>جارٍ التنزيل: {0}%</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>جارٍ التثبيت. سيُغلق التطبيق ثم يُفتح من جديد.</value></data>
+  <data name="UpdateHashError" xml:space="preserve"><value>الملف الذي نُزّل ليس هو الملف المنشور، لذلك لم يُثبَّت.</value></data>
+  <data name="UpdateNotInstalled" xml:space="preserve"><value>لم يُثبَّت التحديث، وعادت النسخة السابقة.</value></data>
   <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>التحقق من التحديثات</value></data>
   <data name="UpToDate" xml:space="preserve"><value>لديك أحدث إصدار.</value></data>
   <data name="UpdateFound" xml:space="preserve"><value>يتوفر إصدار جديد.</value></data>
@@ -235,7 +240,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>ما يفعله ApkShell ببياناتك، وما لا يفعله أبداً.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>شروط الخدمة</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>ما يحق لك فعله بـ ApkShell، وما يمكنك توقعه منه.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>آخر تحديث: 25 ديسمبر 2026. تشمل التطبيق والجزء الذي يعمل في مستكشف الملفات وأداة سطر الأوامر، بدءاً من الإصدار 5.3.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>آخر تحديث: 25 ديسمبر 2026. تشمل التطبيق والجزء الذي يعمل في مستكشف الملفات وأداة سطر الأوامر، بدءاً من الإصدار 5.4.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>اقرأها على الويب</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>اطرح سؤالاً</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>العودة إلى حول</value></data>
@@ -252,10 +257,12 @@
 - **الإعدادات**، مثل اللغة وحجم النافذة وتاريخ آخر تحقق من التحديثات: `HKCU\Software\ApkShell`.
 - **سجل الأخطاء**، وحجمه نحو 1 ميغابايت مع ملف أقدم واحد: `%LOCALAPPDATA%\ApkShell\Logs`. قد يحتوي على أسماء ملفاتك ومساراتها.
 - **السجل المفصّل**، وهو متوقف ما لم تشغّله. يُحفظ في المجلد نفسه مع صور للأيقونات، وليس لحجمه حد.
-- **أسماء التطبيقات** المقروءة من هاتف متصل، مع اسم الحزمة والإصدار، لتُفتح القائمة أسرع: `%LOCALAPPDATA%\ApkShell\app-names.json`.
+- **أسماء التطبيقات وأيقوناتها** المقروءة من هاتف متصل، مع اسم الحزمة والإصدار، لتُفتح القائمة أسرع: `app-names.json` و`app-icons` في `%LOCALAPPDATA%\ApkShell`.
+- **تحديث** طلبته، إلى أن يُثبَّت: `%LOCALAPPDATA%\ApkShell\update`.
 - **نسخ مؤقتة** تُنشأ أثناء التثبيت أو الحفظ أو رسم صورة مصغّرة. تُحذف عند انتهاء العمل، وقد يترك توقف مفاجئ إحداها في مجلد Windows المؤقت.</value></data>
   <data name="PrivacyOnlineTitle" xml:space="preserve"><value>متى يتصل التطبيق بالإنترنت</value></data>
   <data name="PrivacyOnlineText" xml:space="preserve"><value>- **التحقق من التحديثات.** عند تشغيل التطبيق يسأل `api.github.com` عن رقم آخر إصدار. وبعد نجاح التحقق لا يسأل مرة أخرى في اليوم نفسه.
+- **تثبيت تحديث.** لا ينزّل التطبيق الإصدار الجديد إلا حين تضغط **تثبيت**، ويأخذه من إصدارات هذا المشروع على `github.com`. ويطابق الملف مع البصمة التي ينشرها GitHub قبل أن يستخدمه.
 - **ما يراه GitHub:** عنوان IP الخاص بك واسم البرنامج `ApkShell-App`، كأي موقع تزوره. لا يضيف ApkShell أي معرّف ولا أي شيء عن ملفاتك.
 - **لإيقافه:** افتح الإعدادات ثم عام. بعد ذلك لا يتحقق إلا الزر الموجود في صفحة حول.
 - الجزء الذي يعمل داخل مستكشف الملفات لا يفتح أي اتصال بنفسه، وأداة سطر الأوامر لا تبحث عن التحديثات أبداً.</value></data>
@@ -270,7 +277,7 @@
 - النقل غير مشفّر، وكل من يملك الرابط على الشبكة نفسها يستطيع تنزيل الملف. شارك على شبكة تثق بها فقط.</value></data>
   <data name="PrivacyDevicesTitle" xml:space="preserve"><value>هاتفك</value></data>
   <data name="PrivacyDevicesText" xml:space="preserve"><value>- تتواصل صفحة الأجهزة مع هاتفك عبر `adb`، وهي أداة منفصلة من Google تثبّتها بنفسك.
-- تقرأ طراز الهاتف ورقمه التسلسلي، وأسماء تطبيقاته وإصداراتها وتفاصيلها، لتعرضها عليك. ولا يُحفظ منها إلا أسماء التطبيقات المذكورة أعلاه.
+- تقرأ طراز الهاتف ورقمه التسلسلي، وأسماء تطبيقاته وإصداراتها وتفاصيلها، لتعرضها عليك. ولا يُحفظ منها إلا أسماء التطبيقات وأيقوناتها المذكورة أعلاه.
 - لا تثبّت تطبيقاً ولا تحفظه ولا توقفه ولا تمسح بياناته ولا تحذفه إلا بطلب منك.</value></data>
   <data name="PrivacyControlTitle" xml:space="preserve"><value>خياراتك</value></data>
   <data name="PrivacyControlText" xml:space="preserve"><value>- **امسح السجل** من صفحة التشخيص. ولحذف الملف الأقدم والسجل المفصّل أيضاً، احذف المجلد `Logs`.
@@ -310,7 +317,7 @@
 - ‏ApkShell مشروع مستقل. لم تصنعه Google أو Apple أو Microsoft أو Amazon ولا الشركات الأخرى المذكورة فيه، ولا ترعاه ولا تؤيده.
 - أسماء المنتجات والشعارات وأيقونات التطبيقات ملك لأصحابها.</value></data>
   <data name="TermsUpdatesTitle" xml:space="preserve"><value>التحديثات والدعم</value></data>
-  <data name="TermsUpdatesText" xml:space="preserve"><value>- يخبرك التطبيق بوجود إصدار جديد، لكنه لا يثبّته من تلقاء نفسه أبداً.
+  <data name="TermsUpdatesText" xml:space="preserve"><value>- يخبرك التطبيق بوجود إصدار جديد، ولا يثبّته إلا حين تضغط **تثبيت**.
 - قد تتغير المزايا أو تتوقف، وتُقدَّم المساعدة حين يسمح الوقت دون وعد بها.
 - يحق لك الاستمرار في استخدام أي إصدار لديك وفق رخصته.</value></data>
   <data name="TermsWarrantyTitle" xml:space="preserve"><value>لا ضمان</value></data>

@@ -36,7 +36,11 @@ public class AdbAppsTests {
     [TestCase("data/a.apk", false)]
     public void AcceptsOnlyPlainDevicePaths(string path, bool ok) {
         Assert.That(AdbPlan.IsDevicePath(path), Is.EqualTo(ok));
-        if (!ok) Assert.Throws<ArgumentException>(() => AdbPlan.ReadNameParts(null, path));
+        if (!ok) {
+            Assert.Throws<ArgumentException>(() => AdbPlan.ReadAppParts(null, [path]));
+            Assert.Throws<ArgumentException>(() => AdbPlan.ReadSplitParts(null, [path]));
+            Assert.Throws<ArgumentException>(() => AdbPlan.ReadEntries(null, [(path, "res/a.png")]));
+        }
     }
 
     [Test]
@@ -69,20 +73,57 @@ public class AdbAppsTests {
     [Test]
     public void AddsUpFileSizes() => Assert.That(AdbPlan.SumSizes("10\r\n32\r\nstat: error\r\n"), Is.EqualTo(42));
 
-    [Test]
-    public void SplitsTheTwoFilesAndPacksThemAgain() {
-        byte[] manifest = [3, 0, 8, 0, 9, 0, 0, 0, 1], table = [2, 0, 12, 0, 10, 0, 0, 0, 7, 8];
-        var parts = AdbPlan.SplitNameParts([.. table, .. manifest]);
-        Assert.That(parts, Is.Not.Null);
-        using var zip = new ZipArchive(new MemoryStream(AdbPlan.BuildNameApk(parts!.Value.Manifest, parts.Value.Table)));
-        Assert.That(zip.GetEntry("AndroidManifest.xml")!.Length, Is.EqualTo(9));
-        Assert.That(zip.GetEntry("resources.arsc")!.Length, Is.EqualTo(10));
+    private static readonly byte[] Marker = "APKSHELL-APP\n"u8.ToArray();
+    private static readonly byte[] Manifest = [3, 0, 8, 0, 9, 0, 0, 0, 1];
+    private static readonly byte[] Table = [2, 0, 12, 0, 10, 0, 0, 0, 7, 8];
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void SplitsTheFilesOfSeveralApps(bool packed) {
+        // The second app could not be read, and the order of the two files can differ.
+        byte[] data = [.. Marker, .. Table, .. Manifest, .. Marker, .. Marker, .. Manifest, .. Table];
+        var apps = AdbPlan.SplitAppParts(packed ? Pack(data) : data, 4, 1 << 20);
+        Assert.That(apps.Select(a => a != null), Is.EqualTo(new[] { true, false, true, false }));
+        Assert.That(apps[2]!.Value.Manifest, Is.EqualTo(Manifest));
+        Assert.That(apps[2]!.Value.Table, Is.EqualTo(Table));
     }
 
     [Test]
     public void RefusesIncompleteOrFalseSizes() {
-        Assert.That(AdbPlan.SplitNameParts([3, 0, 8, 0, 255, 255, 255, 255]), Is.Null);
-        Assert.That(AdbPlan.SplitNameParts([3, 0, 8, 0, 0, 0, 0, 0]), Is.Null);
-        Assert.That(AdbPlan.SplitNameParts([]), Is.Null);
+        Assert.That(AdbPlan.SplitAppParts([.. Marker, 3, 0, 8, 0, 255, 255, 255, 255], 1, 100)[0], Is.Null);
+        Assert.That(AdbPlan.SplitAppParts([.. Marker, 3, 0, 8, 0, 0, 0, 0, 0], 1, 100)[0], Is.Null);
+        Assert.That(AdbPlan.SplitAppParts([], 1, 100)[0], Is.Null);
+    }
+
+    [Test]
+    public void StopsUnpackingAtTheLimit() =>
+        Assert.Throws<InvalidDataException>(() => AdbPlan.SplitAppParts(Pack(new byte[1 << 20]), 1, 1 << 16));
+
+    [TestCase("res/mipmap-mdpi-v4/ic_launcher.png", true)]
+    [TestCase("res/$avd_hide_password__0.xml", true)]
+    [TestCase("res/Ov", true)]
+    [TestCase("res/a'b.png", false)]
+    [TestCase("res/a b.png", false)]
+    [TestCase("res/*.png", false)]
+    [TestCase("res/a;reboot", false)]
+    [TestCase("res/a\nb", false)]
+    [TestCase("-p", false)]
+    [TestCase("", false)]
+    public void AcceptsOnlyPlainFileNames(string name, bool ok) {
+        Assert.That(AdbPlan.IsEntryName(name), Is.EqualTo(ok));
+        if (!ok) Assert.Throws<ArgumentException>(() => AdbPlan.ReadEntries(null, [(ApkPath, name)]));
+    }
+
+    [Test]
+    public void ReadsOneFileForEachLine() {
+        var files = AdbPlan.ParseEntries("AQID\r\n\nnot base64\n", 4);
+        Assert.That(files[0], Is.EqualTo(new byte[] { 1, 2, 3 }));
+        Assert.That(files.Skip(1), Is.All.Null);
+    }
+
+    private static byte[] Pack(byte[] data) {
+        using var packed = new MemoryStream();
+        using (var gzip = new GZipStream(packed, CompressionLevel.Fastest)) gzip.Write(data);
+        return packed.ToArray();
     }
 }

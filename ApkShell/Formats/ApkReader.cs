@@ -53,9 +53,18 @@ namespace ApkQuickReader
             openStream(stream);
         }
 
+        /// <summary>Reads from an archive that is open already.</summary>
+        internal ApkReader(IArchive archive) {
+            openArchive(archive);
+        }
+
         private void openStream(Stream stream) {
             archiveStream = stream;
-            zip = SafeArchive.Open(stream);
+            openArchive(SafeArchive.Open(stream));
+        }
+
+        private void openArchive(IArchive archive) {
+            zip = archive;
             // Bounded reads: attacker-declared entry sizes must never drive casts or allocations.
             manifest = zip.ReadEntryBounded(zip.GetEntry(AndroidManifestXML),
                 SafeArchive.MAX_MANIFEST, "AndroidManifest.xml");

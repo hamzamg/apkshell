@@ -23,7 +23,7 @@
   <main class="legal wrap">
     <h1>Privacy Policy</h1>
     <p class="lead">What ApkShell does with your data, and what it never does.</p>
-    <p class="updated">Last updated: December 25, 2026. Covers the app, its part in File Explorer and the command line tool, from version 5.3.</p>
+    <p class="updated">Last updated: December 25, 2026. Covers the app, its part in File Explorer and the command line tool, from version 5.4.</p>
     <div class="stack">
       <section class="card">
         <h2>In short</h2>
@@ -41,7 +41,8 @@
           <li><b>Settings</b>, such as the language, the window size and the date of the last update check: <code dir="ltr">HKCU\Software\ApkShell</code>.</li>
           <li><b>Error log</b>, about 1 MB plus one older file: <code dir="ltr">%LOCALAPPDATA%\ApkShell\Logs</code>. It can contain the names and paths of your files.</li>
           <li><b>Detailed log</b>, off unless you turn it on. It is in the same folder, also saves pictures of icons, and has no size limit.</li>
-          <li><b>App names</b> read from a connected phone, with the package name and version, so the list opens faster: <code dir="ltr">%LOCALAPPDATA%\ApkShell\app-names.json</code>.</li>
+          <li><b>App names and icons</b> read from a connected phone, with the package name and version, so the list opens faster: <code dir="ltr">app-names.json</code> and <code dir="ltr">app-icons</code> in <code dir="ltr">%LOCALAPPDATA%\ApkShell</code>.</li>
+          <li><b>An update</b> you asked for, until it is installed: <code dir="ltr">%LOCALAPPDATA%\ApkShell\update</code>.</li>
           <li><b>Temporary copies</b> made while installing, saving or drawing a thumbnail. They are deleted when the work ends; a crash can leave one in the Windows temporary folder.</li>
         </ul>
       </section>
@@ -49,6 +50,7 @@
         <h2>When the app goes online</h2>
         <ul>
           <li><b>Update check.</b> When the app starts, it asks <code dir="ltr">api.github.com</code> for the number of the latest version. After a successful check it does not ask again that day.</li>
+          <li><b>Installing an update.</b> Only when you press <b>Install</b> does the app download the new version from the releases of this project on <code dir="ltr">github.com</code>. It checks the file against the hash that GitHub publishes before it uses it.</li>
           <li><b>What GitHub sees:</b> your IP address and the program name <code dir="ltr">ApkShell-App</code>, like any site you visit. ApkShell adds no identifier and nothing about your files.</li>
           <li><b>To turn it off:</b> open Settings, then General. After that, only the button on the About page checks.</li>
           <li>The part that works inside File Explorer opens no connection of its own, and the command line tool never looks for updates.</li>
@@ -75,7 +77,7 @@
         <h2>Your phone</h2>
         <ul>
           <li>The Devices page talks to your phone through <code dir="ltr">adb</code>, a separate Google tool that you install yourself.</li>
-          <li>It reads the phone's model and serial number, and the names, versions and details of its apps, to show them to you. Only the app names described above are kept.</li>
+          <li>It reads the phone's model and serial number, and the names, versions and details of its apps, to show them to you. Only the app names and icons described above are kept.</li>
           <li>It installs, saves, stops, clears or removes an app only when you ask.</li>
         </ul>
       </section>
