@@ -19,6 +19,7 @@ namespace ApkQuickReader
     {
         /// <summary>Renders an XML drawable; a depth guard stops self-reference overflow.</summary>
         private Bitmap renderXmlDrawable(string path, Size size) {
+            if (_xmlDepth == 0) layerBudget.Reset();
             if (++_xmlDepth > 8) {
                 _xmlDepth--;
                 throw new Exception("drawable xml reference nesting too deep at " + path);
@@ -46,37 +47,36 @@ namespace ApkQuickReader
 
         // recursion guard for xml drawable references (adaptive/layer -> getImage -> xml...)
         private int _xmlDepth = 0;
+        private readonly DrawableLayerBudget layerBudget = new DrawableLayerBudget();
 
         private Bitmap parseLayerDrawable(XmlNode node, Size size) {
             try {
                 XmlNodeList nl = node.SelectNodes("/layer-list/item");
-                List<Bitmap> bitmapList = new List<Bitmap>(nl.Count);
-                foreach (XmlElement e in nl) {
-                    if (e.HasAttribute("drawable")) {
-                        Bitmap b = getImage(e.GetAttribute("drawable"), size);
-                        bitmapList.Add(b);
-                    } else {
-                        XmlElement shape = (XmlElement)e.SelectSingleNode("shape");
-                        if (shape != null) {
-                            bitmapList.Add(parseShape(shape, size));
-                        } else {
-                            throw new Exception("unrecorgnized element in layer-list.");
+                Bitmap bmp = new Bitmap(size.Width, size.Height);
+                try {
+                    using (Graphics g = Graphics.FromImage(bmp)) {
+                        foreach (XmlElement e in nl) {
+                            using (Bitmap b = parseLayer(e, size))
+                            using (Bitmap scaled = Utility.ResizeBitmap(b, size))
+                                if (scaled != null) g.DrawImage(scaled, 0, 0);
                         }
                     }
+                } catch {
+                    bmp.Dispose();
+                    throw;
                 }
-                Bitmap bmp = new Bitmap(size.Width, size.Height);
-                using (Graphics g = Graphics.FromImage(bmp)) {
-                    foreach (Bitmap b in bitmapList) {
-                        if (b == null) continue;
-                        using (Bitmap scaled = Utility.ResizeBitmap(b, new Size(bmp.Width, bmp.Height)))
-                            g.DrawImage(scaled, 0, 0);
-                    }
-                }
-                foreach (Bitmap b in bitmapList) if (b != null) b.Dispose();
                 return bmp;
             } catch (Exception ex) {
                 throw new Exception(ex.Message + "\nError happens during parsing layer-list: " + node.InnerXml);
             }
+        }
+
+        private Bitmap parseLayer(XmlElement item, Size size) {
+            if (item.HasAttribute("drawable")) return getImage(item.GetAttribute("drawable"), size);
+            XmlElement shape = (XmlElement)item.SelectSingleNode("shape");
+            if (shape == null) throw new Exception("unrecorgnized element in layer-list.");
+            layerBudget.Take("shape");
+            return parseShape(shape, size);
         }
 
         /// <summary>Renders a &lt;bitmap&gt; drawable; round="true" maps to a circular mask.</summary>

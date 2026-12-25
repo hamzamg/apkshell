@@ -16,11 +16,16 @@ namespace ApkQuickReader
         internal const int MaxResourceEntries = 0x10000;    // entry offset index is 16 bits
         internal const int MaxResourceRefDepth = 32;        // resource reference chains are shallow
 
+        internal const int MaxChunkSteps = 20000000;        // chunks walked by all lookups of one parser
+
         private readonly byte[] table;
         private readonly Func<byte[], uint, string> readStringPool;
 
         // for handling loop reference
         private readonly Stack<UInt32> searchstack = new Stack<UInt32>();
+        // Ids already followed by the current lookup, so shared references are read once.
+        private readonly HashSet<UInt32> followed = new HashSet<UInt32>();
+        private int chunkSteps;
 
         public ArscParser(byte[] table, Func<byte[], uint, string> readStringPool)
         {
@@ -47,6 +52,8 @@ namespace ApkQuickReader
             // Reference chains are file-chosen: stop before they can exhaust the stack.
             if (searchstack.Count >= MaxResourceRefDepth)
                 return res;
+            if (searchstack.Count == 0) followed.Clear();
+            followed.Add(id);
             searchstack.Push(id);
             try {
                 if (table == null || table.Length < 12)
@@ -97,6 +104,8 @@ namespace ApkQuickReader
                         // Typespec and type chunks may follow each other in a row.
                         long chunkPos = keyStringsPos;
                         while (chunkPos + 8 <= packEnd) {
+                            if (chunkSteps >= MaxChunkSteps) return res;
+                            chunkSteps++;
                             ms.Seek(chunkPos, SeekOrigin.Begin);
                             short chunkType = br.ReadInt16();
                             short chunkHeaderSize = br.ReadInt16();
@@ -146,8 +155,8 @@ namespace ApkQuickReader
                                             // Self reference: searchstack stops it; the log keeps it diagnosable.
                                             if (data == id) {
                                                 ApkShell.DbgLog.W("ARSC self reference 0x" + id.ToString("X8") + " ignored");
-                                            } else if (data != 0x00000000 && !searchstack.Contains(data)) {
-                                                // the entry is null, or it's referencing in loop, skip it
+                                            } else if (data != 0x00000000 && !followed.Contains(data)) {
+                                                // the entry is null, in a loop or already read: skip it
                                                 res.Add(QuickSearchResource((UInt32)data));
                                             }
                                         } else { // Only string, reference and integer types are expected; complex is not handled

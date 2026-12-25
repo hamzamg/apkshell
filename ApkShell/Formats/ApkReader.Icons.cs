@@ -123,6 +123,7 @@ namespace ApkQuickReader
 
         /// <summary>Bitmap of a png, adaptive-icon or vector drawable path inside the apk.</summary>
         public Bitmap getImage(string path, Size size) {
+            if (_xmlDepth > 0) layerBudget.Take(path);
             IconSourceChain chain = ImageDecodeChain();
             IconRequest request = new IconRequest(size, zip) {
                 Reader = IconReaderKind.Apk,

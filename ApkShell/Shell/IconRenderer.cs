@@ -17,16 +17,20 @@ namespace ApkShell {
         internal static Icon Render(string path, uint iconSize, string module) {
             Bitmap baseIcon = ResolveBaseIcon(path, iconSize, module);
             if (baseIcon == null) return null;
-            DbgLog.W("ICON result " + Path.GetFileName(path) + " -> " + DbgLog.Sample(baseIcon));
-            // ResizeBitmap returns a fresh bitmap; Icon.FromHandle does not own the HICON.
-            using (Bitmap resized = Utility.ResizeBitmap(baseIcon, new Size((int)iconSize, (int)iconSize)))
-                return resized == null ? null : Icon.FromHandle(resized.GetHicon());
+            // The cache shares this bitmap between threads, and GDI+ allows one user at a time.
+            lock (baseIcon) {
+                Bitmap finished = ApplyOverlay(baseIcon, path, module);
+                DbgLog.W("ICON result " + Path.GetFileName(path) + " -> " + DbgLog.Sample(finished));
+                // ResizeBitmap returns a fresh bitmap; Icon.FromHandle does not own the HICON.
+                using (Bitmap resized = Utility.ResizeBitmap(finished, new Size((int)iconSize, (int)iconSize)))
+                    return resized == null ? null : Icon.FromHandle(resized.GetHicon());
+            }
         }
 
         private static Bitmap ResolveBaseIcon(string path, uint iconSize, string module) {
             string key = IconCacheKey(path, iconSize);
             Bitmap icon = LookupIcon(key);
-            if (icon != null) return ApplyOverlay(icon, path, module);
+            if (icon != null) return icon;
 
             try {
                 using (IPackageReader reader = PackageReaderFactory.Create(path)) {
@@ -51,11 +55,11 @@ namespace ApkShell {
                 // The key changes with the file, so a damaged one is not parsed again on every refresh.
                 if (IsLastingFailure(ex)) StoreIcon(key, icon);
             }
-            return ApplyOverlay(icon, path, module);
+            return icon;
         }
 
         private static Bitmap ApplyOverlay(Bitmap icon, string path, string module) {
-            if (icon == null || !Utility.GetSettingBool("ShowOverLayIcon", false)) return icon;
+            if (!Utility.GetSettingBool("ShowOverLayIcon", false)) return icon;
             try {
                 Bitmap composed = Utility.CombineBitmap(icon,
                     Utility.AppTypeIcon(PackageReaderFactory.GetAppType(path)),

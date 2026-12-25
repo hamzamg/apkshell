@@ -99,7 +99,6 @@ namespace ApkShell.Tests
         }
 
         [TestCase(SigningBlockBuilder.Walle, "Walle")]
-        [TestCase(SigningBlockBuilder.Frosting, "Frosting")]
         [TestCase(SigningBlockBuilder.PackerNg, "PackerNG")]
         [TestCase(SigningBlockBuilder.VasDollyV2, "VasDollyV2")]
         public void APackerNamedByTheSigningBlockIsSuspicious(uint blockId, string packer)
@@ -110,6 +109,30 @@ namespace ApkShell.Tests
                 Assert.That(reader.Packer, Is.EqualTo(packer));
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Suspicious));
                 Assert.That(reader.VerdictEvidence, Is.EqualTo("signed by " + packer));
+            }
+        }
+
+        [Test]
+        public void TheGooglePlayBlockIsNotSuspicious()
+        {
+            byte[] apk = SigningBlockBuilder.Insert(Apk(Manifest()), SigningBlockBuilder.Block(SigningBlockBuilder.Pair.Of(SigningBlockBuilder.Frosting)));
+            using (ApkQuickReader.ApkReader reader = Open(apk))
+            {
+                Assert.That(reader.Packer, Is.EqualTo("Frosting"));
+                Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Info));
+                Assert.That(reader.VerdictEvidence, Is.Empty);
+            }
+        }
+
+        [Test]
+        public void TheGooglePlayBlockDoesNotHideAPacker()
+        {
+            byte[] apk = SigningBlockBuilder.Insert(Apk(Manifest()), SigningBlockBuilder.Block(
+                SigningBlockBuilder.Pair.Of(SigningBlockBuilder.Frosting), SigningBlockBuilder.Pair.Of(SigningBlockBuilder.Walle)));
+            using (ApkQuickReader.ApkReader reader = Open(apk))
+            {
+                Assert.That(reader.Packer, Is.EqualTo("Walle"));
+                Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Suspicious));
             }
         }
 

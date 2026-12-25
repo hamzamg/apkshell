@@ -36,6 +36,7 @@ namespace ApkShell
         /// <summary>Gets an icon bitmap referenced by a manifest tag attribute.</summary>
         public Bitmap getImage(string tag, string attr, Size size)
         {
+            layerBudget.Reset();
             Log(tag+ "..." + attr + "..." + size.ToString());
             if (protoManifest != null)
             {
@@ -65,6 +66,7 @@ namespace ApkShell
         /// <summary>Returns the bitmap of a png, adaptive-icon or vector drawable inside the zip.</summary>
         public Bitmap getImage(string path, Size size)
         {
+            layerBudget.Take(path);
             IconSourceChain chain = ImageDecodeChain();
             IconRequest request = new IconRequest(size, zip)
             {
