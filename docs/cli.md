@@ -83,6 +83,7 @@ apkshellext csv <files>... --output <csv>
 | `--output`, `-o` | CSV to write (required) |
 
 Uses the same writer as the 4.x **Export** command: one row per file, also for unreadable files.
+A cell that starts with `=`, `+`, `-` or `@` gets a leading `'`, so a spreadsheet shows it as text.
 Prints the row and error counts to standard error. Exit code 1 if any file failed.
 
 ## xml

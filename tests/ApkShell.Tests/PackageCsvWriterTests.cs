@@ -89,6 +89,17 @@ namespace ApkShell.Tests
             return path;
         }
 
+        [TestCase("=1+1.apk", "'=1+1.apk")]
+        [TestCase("+1.apk", "'+1.apk")]
+        [TestCase("-1.apk", "'-1.apk")]
+        [TestCase("@SUM(1,1).apk", "\"'@SUM(1,1).apk\"")]
+        [TestCase("a=1.apk", "a=1.apk")]
+        public void ACellThatStartsLikeAFormulaIsWrittenAsText(string name, string expected)
+        {
+            string row = Lines(Text(Write(new[] { File(name) })))[1];
+            Assert.That(row, Does.StartWith(expected + ","));
+        }
+
         private static MemoryStream Write(
             IEnumerable<string> paths,
             Func<string, IPackageReader> openReader = null,
