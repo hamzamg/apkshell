@@ -882,26 +882,16 @@ the tests (and the packaged handler) break.
 
 ## 11. Releasing
 
-Releases are published **only** by `.github/workflows/release.yml`; a local build is a
-development artifact and must never be attached to a GitHub release by hand. The
-workflow builds the FullFramework route (§6 Route B), runs both gates and the unit
-tests, and publishes an existing annotated tag.
+Releases are published by hand with `gh release create`. There is no release workflow: the old one built only the
+4.x package and needed a strong-name key secret that this repository does not have.
 
-```bash
-git tag -a v4.0.0 -m "ApkShell 4.0.0"   # annotated, never lightweight
-git push origin v4.0.0                      # the lead pushes; contributors do not
-```
+1. Set the version in `version.txt` and `ApkShell.App/Package.appxmanifest`, and add a section to `CHANGELOG.md`.
+2. Merge to `main` after the local checks pass ([docs/testing.md](docs/testing.md#local-checks-lefthook)).
+3. Build the packages: see [docs/building.md](docs/building.md).
+4. Zip each `.msix` with `eng/install-release.ps1` saved as `install.ps1`, and zip the CLI with its `libwebp_x64.dll`.
+5. Publish: `gh release create v<version> <zip files> --target <commit on main> --notes-file <notes>`.
 
-The tag must be `v` + `version.txt` without its trailing `.0`, the same rule
-`eng/package-name.ps1` uses for the package name. Every release is signed: the
-workflow restores `ApkShell\apkshell_hy.snk` from the
-`APKSHELL_SNK_B64` secret and fails when the secret is missing.
-
-To rehearse a release without publishing anything, dispatch the workflow with the
-tag and `dry_run: true` (the default for dispatches). The job prints version, dll and
-7z sizes with their SHA-256, the previous tag and the test count to the job summary,
-but creates no GitHub release. The checks live in `eng/release-checks.ps1`, so the
-same verdict can be reproduced locally:
+For a 4.x package, `eng/release-checks.ps1` still checks a tag against the checkout and the built 7z:
 
 ```powershell
 pwsh -File eng\release-checks.ps1 -Tag v4.0.0
@@ -910,19 +900,6 @@ pwsh -File eng\release-checks.ps1 -Tag v4.0.0
 The script rejects a tag whose numeric part disagrees with `version.txt`, a tag that
 is not newer than the latest published tag, a lightweight tag, a tag commit that is
 not an ancestor of `origin/main`, and a missing package or language directory.
-
-A dry run builds the tag's tree, because that tree is the release content. To
-rehearse a tag that is still being prepared against the current `main`, add
-`source_ref=main` (only allowed together with `dry_run: true`): the tag stays the
-release target and every check still runs against it, only the build input changes.
-
-A real run creates the release with `gh release create <tag>`: the title is the
-version without `v`, notes come from `release-notes/<tag>.md` when that file exists
-and are generated from the commits otherwise, and a tag containing `-` is marked as
-a prerelease. The asset name and size are asserted afterwards, so a failed upload
-fails the job instead of leaving a broken release behind; re-run the dispatch after
-fixing the cause (the version and ordering checks refuse to republish an already
-published version from a tag push).
 
 ## Appendix A — one-shot reference script (Route A)
 
