@@ -19,6 +19,7 @@ line and adds a desktop app and a command line tool. It runs on Windows 11 x64 o
 | [installing.md](installing.md) | Install for testing, the per-user icons option, repair, 4.x scripts |
 | [cli.md](cli.md) | Every `apkshellext` command and option |
 | [testing.md](testing.md) | Unit tests, AOT parity, fuzzing, native harness, Windows Sandbox |
+| [legal.md](legal.md) | Privacy Policy and Terms of Service: where the texts are and how to change them |
 | [decisions/README.md](decisions/README.md) | Architecture decision records |
 | [decisions/hosting-spike.md](decisions/hosting-spike.md) | Measurements behind the NativeAOT choice |
 

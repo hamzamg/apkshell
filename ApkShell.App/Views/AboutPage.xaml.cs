@@ -9,6 +9,8 @@ public sealed partial class AboutPage : Page {
     public AboutPage() {
         InitializeComponent();
         VersionText.Text = Localization.Format("VersionLine", UpdateChecker.Current.ToString(3));
+        PrivacyButton.Content = Localization.Get("PrivacyTitle");
+        TermsButton.Content = Localization.Get("TermsTitle");
         Credits.ItemsSource = new Credit[] {
             new("Copyright (c) Jingang Guo, KK", "2015"),
             new("Copyright (c) 1595901624", "2023"),
@@ -26,6 +28,8 @@ public sealed partial class AboutPage : Page {
             new("Readex Pro (Google Fonts)", "OFL-1.1"),
         };
     }
+
+    private void OnLegal(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) => App.Main?.Navigate((string)((Button)sender).Tag);
 
     private async void OnCheckUpdates(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) {
         UpdateButton.IsEnabled = false;

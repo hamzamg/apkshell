@@ -3,6 +3,9 @@ using Microsoft.UI.Xaml;
 namespace ApkShell.App;
 
 public partial class App : Application {
+    private static readonly Lock Gate = new();
+    private static readonly List<string> Waiting = [];
+    private static bool _reopen;
     private Window? _window;
 
     public App() {
@@ -23,11 +26,30 @@ public partial class App : Application {
     public static MainWindow? Main { get; private set; }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args) {
-        Main = new MainWindow(Environment.GetCommandLineArgs().Skip(1).Where(File.Exists).ToArray());
-        _window = Main;
-        _window.Activate();
+        var window = new MainWindow(Environment.GetCommandLineArgs().Skip(1).Where(File.Exists).ToArray());
+        _window = window;
+        window.Closed += (_, _) => Program.Release();
+        window.Activate();
+        bool reopen;
+        lock (Gate) {
+            Main = window;
+            reopen = _reopen;
+        }
+        if (reopen) window.Reopen([.. Waiting]);
         Task.Run(SharedSettings.RemoveSharedLogs);
         Task.Run(RefreshPerFileHandlers);
+    }
+
+    // Called on another thread, and perhaps before the window exists, when the app is started again.
+    internal static void Reopen(string[] files) {
+        lock (Gate) {
+            if (Main == null) {
+                Waiting.AddRange(files);
+                _reopen = true;
+                return;
+            }
+        }
+        Main.DispatcherQueue.TryEnqueue(() => Main.Reopen(files));
     }
 
     // A package update moves the install folder, so the per-user registration follows the DLL.
