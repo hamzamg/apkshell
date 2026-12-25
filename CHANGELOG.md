@@ -14,6 +14,7 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 - The documentation starts from one index, `docs/README.md`. The 4.x guide moved to `docs/legacy/`, and the pages
   match the current program again.
 - The pictures of the app show the current look.
+- The tests write to a scratch error log, so a test run no longer fills the log on the Diagnostics page.
 
 ### Removed
 
