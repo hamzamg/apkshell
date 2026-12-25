@@ -5,7 +5,7 @@ The 4.x edition is legacy: new work goes into the modern edition, see [../buildi
 The source layout, the COM layer and the menu model are in [architecture.md](architecture.md).
 
 `version.txt` is shared by both editions, so a build from this repository carries the modern version number.
-In this guide `<version>` is that number without the trailing `.0`, for example `5.1.1`.
+In this guide `<version>` is that number without the trailing `.0`, for example `5.3.3`.
 Example paths such as `E:\src\apkshell` are placeholders; adjust them to your machine.
 
 ## 0. Summary

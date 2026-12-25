@@ -7,6 +7,32 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.3.3] - 2026-12-25 (modern edition)
+
+### Changed
+
+- The documentation starts from one index, `docs/README.md`. The 4.x guide moved to `docs/legacy/`, and the pages
+  match the current program again.
+- The pictures of the app show the current look.
+
+### Removed
+
+- Code that nothing used, 15 interface strings that no part of the program showed (in 20 languages),
+  three files of the SVG library that were never compiled, and two old scripts from the 4.x guide.
+
+## [5.3.2] - 2026-12-25 (modern edition)
+
+### Fixed
+
+- Screen readers now read the name of the "Back to About" link on the legal pages.
+
+### Changed
+
+- Every pull request now also compares the JIT and NativeAOT output of the readers and fuzzes them.
+  The fuzzer also makes files whose parts refer to each other many times.
+- Code scanning covers the whole solution, not only the 4.x library.
+- The tests use a scratch registry key, so a test run no longer touches the settings of the installed app.
+
 ## [5.3.1] - 2026-12-25 (modern edition)
 
 ### Fixed
@@ -341,6 +367,8 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.3.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.3
+[5.3.2]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.2
 [5.3.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.1
 [5.3.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.0
 [5.2.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.2.0

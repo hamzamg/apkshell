@@ -24,7 +24,7 @@ concurrency:
 jobs:
   analyze:
     name: Analyze C#
-    runs-on: windows-2022
+    runs-on: windows-2025
     permissions:
       # upload-sarif writes the results; the other three are what init/analyze
       # read (workflow run metadata, the repo and the CodeQL packs).
@@ -42,7 +42,7 @@ jobs:
           submodules: recursive
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: csharp
 
@@ -51,11 +51,7 @@ jobs:
         with:
           global-json-file: global.json
 
-      # Same pin as the dotnet job in ci.yml (CodeQL extracts with the dotnet CLI,
-      # not with the VS-route MSBuild): the committed global.json targets developer
-      # machines (Visual Studio 18 resolves SDK 11), while this runner must extract
-      # with the SDK setup-dotnet installed - the same compiler the acceptance
-      # builds used.
+      # Same pin as the dotnet job in ci.yml: extract with the SDK setup-dotnet installed.
       - name: Pin the .NET SDK for CI
         shell: pwsh
         run: |
@@ -66,16 +62,14 @@ jobs:
           "resolved SDK: $version"
           if ($version -notlike '10.0.*') { throw "expected SDK 10.0.x, got $version" }
 
-      # The snk is gitignored: the analysis build stays unsigned on purpose, and
-      # a missing key must never fail code scanning. The built dll is the only
-      # thing the extractor needs.
+      # The whole solution: the 4.x library, the shell DLL, the app, the CLI and their tests. Unsigned on purpose.
       - name: Build Release for extraction
         shell: pwsh
         run: |
-          dotnet build ApkShell\ApkShell.csproj -c Release --nologo -warnaserror "-p:SignAssembly=false"
+          dotnet build ApkShell.sln -c Release -p:Platform=x64 -p:SignAssembly=false -nologo -v:m
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Perform CodeQL analysis
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           category: /language:csharp

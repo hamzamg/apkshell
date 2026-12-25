@@ -53,6 +53,35 @@ jobs:
           path: artifacts/msix/**/*.msix
           if-no-files-found: error
 
+  readers:
+    name: Readers (AOT parity, fuzzing)
+    runs-on: windows-2025
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Set up .NET SDK (global.json)
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # The script draws the sample icons with Pillow; another version could encode them differently.
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check pillow==13.0.0
+
+      # The next step also makes the samples that the fuzzer starts from.
+      - name: Compare JIT and NativeAOT output
+        shell: pwsh
+        run: .\tests\ApkShell.Core.AotSmoke\run-parity.ps1
+
+      - name: Fuzz the readers
+        shell: pwsh
+        run: .\tests\ApkShell.Fuzz\run-fuzz.ps1 -Seconds 60 -Rounds 2 -Seed ${{ github.run_number }}
+
+      # A finding can be a working attack file, so it is named in the log but never uploaded.
+
   dotnet-build:
     name: dotnet SDK build
     runs-on: windows-2022

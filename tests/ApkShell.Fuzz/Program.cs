@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO.Compression;
 using ApkShell;
+using ApkShell.Core.Tests;
 
 // Usage: fuzz <seconds> <seed> <workdir> <sample>...; reads every mutated file like Explorer would.
 int seconds = int.Parse(args[0]);
@@ -19,8 +20,9 @@ string current = Path.Combine(work, "current");
 long runs = 0, slow = 0;
 var errors = new Dictionary<string, int>();
 while (stopwatch.Elapsed.TotalSeconds < seconds) {
-    var sample = samples[random.Next(samples.Count)];
-    byte[] input = random.Next(3) == 0 ? MutateBytes(sample.Bytes, random) : MutateEntry(sample.Bytes, random);
+    bool fanOut = random.Next(8) == 0;
+    var sample = fanOut ? FanOut(random) : samples[random.Next(samples.Count)];
+    byte[] input = fanOut ? sample.Bytes : random.Next(3) == 0 ? MutateBytes(sample.Bytes, random) : MutateEntry(sample.Bytes, random);
     string path = current + sample.Ext;
     if (!TryWrite(path, input)) continue;
     var timer = Stopwatch.StartNew();
@@ -44,6 +46,16 @@ while (stopwatch.Elapsed.TotalSeconds < seconds) {
 Console.WriteLine($"runs={runs} slow={slow} seconds={seconds} seed={seed} workingSetMB={Environment.WorkingSet >> 20}");
 foreach (var (key, count) in errors.OrderByDescending(e => e.Value)) Console.WriteLine($"  {count,7} {key}");
 return slow == 0 && !errors.Keys.Any(k => k.StartsWith("LEAK", StringComparison.Ordinal)) ? 0 : 1;
+
+// Valid containers whose parts name each other many times: small files that ask for much work.
+static (string Ext, byte[] Bytes) FanOut(Random random) => random.Next(6) switch {
+    0 => (".apk", FanOutPackages.ResourcePackage(random.Next(1, 9), random.Next(1, 40))),
+    1 => (".apk", FanOutPackages.LayerPackage(".apk", random.Next(1, 9), random.Next(1, 9))),
+    2 => (".aab", FanOutPackages.LayerPackage(".aab", random.Next(1, 9), random.Next(1, 9))),
+    3 => (".aab", FanOutPackages.BundlePackage(random.Next(1, 17), (uint)random.Next(1, 12))),
+    4 => (".ipa", FanOutPackages.PlistPackage(random.Next(1, 40))),
+    _ => (".hap", FanOutPackages.PermissionPackage(random.Next(1, 40000))),
+};
 
 // antivirus can hold a fresh file for a moment; such a run is skipped, not counted
 static bool TryWrite(string path, byte[] data) {

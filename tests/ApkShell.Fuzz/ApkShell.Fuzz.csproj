@@ -12,6 +12,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- The builders of the unit tests also make the fan-out inputs. -->
+    <Compile Include="..\ApkShell.Core.Tests\FanOutPackages.cs;..\ApkShell.Core.Tests\ProtoWriter.cs" Link="Shared\%(Filename)%(Extension)" />
+    <Compile Include="..\ApkShell.Tests\TestSupport\AxmlBuilder.cs;..\ApkShell.Tests\TestSupport\BinaryPlistBuilder.cs" Link="Shared\%(Filename)%(Extension)" />
+    <Compile Include="..\ApkShell.Tests\TestSupport\ZipBuilder.cs;..\ApkShell.Tests\TestSupport\Crc32.cs" Link="Shared\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\ApkShell.Core\ApkShell.Core.csproj" />
     <TrimmerRootAssembly Include="ApkShell.Core" />
   </ItemGroup>
