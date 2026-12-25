@@ -3,13 +3,12 @@
 # ApkShell\Formats (the package readers and the arsc/axml parsers) and
 # ApkShell\Imaging (the safe archive and the icon chain) are the testable core: a plain
 # console process or NUnit run must be able to load and drive them without explorer, COM
-# registration, WinForms or WPF. Everything shell-shaped lives in Shell\, Registration\ and
-# Preferences\ and is allowed to reference these layers, never the other way around.
+# registration, WinForms or WPF. Everything shell-shaped lives in Shell\
+# and is allowed to reference these layers, never the other way around.
 #
 # The scan is textual and deliberately conservative: it flags a forbidden namespace or type
 # token anywhere in the code (comments excluded), so a future `using System.Windows.Forms;`
-# fails the gate even when no type from it is used yet. The exact allow list and the
-# negative-test recipe are documented in docs/legacy/building.md section 9.
+# fails the gate even when no type from it is used yet.
 param(
     [string]$SourceRoot = 'ApkShell'
 )

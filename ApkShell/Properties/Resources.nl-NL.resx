@@ -117,21 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="btnOK" xml:space="preserve">
-    <value>Ok</value>
-  </data>
-  <data name="btnGitHub" xml:space="preserve">
-    <value>Officiële pagina op GitHub</value>
-  </data>
-  <data name="btnUpdate" xml:space="preserve">
-    <value>Updaten</value>
-  </data>
-  <data name="btnUpdateToolTip" xml:space="preserve">
-    <value>Ga naar de projectsite om te updaten</value>
-  </data>
-  <data name="lblRenamePattern" xml:space="preserve">
-    <value>HernoemPatroon</value>
-  </data>
   <data name="menuGotoAmazonAppStore" xml:space="preserve">
     <value>Bekijk {0} in de Amazon Appstore</value>
   </data>
@@ -153,117 +138,15 @@
   <data name="menuRenameAs" xml:space="preserve">
     <value>Hernoemen naar {0}</value>
   </data>
-  <data name="strAlwaysShowGooglePlay" xml:space="preserve">
-    <value>Toon app store menu's als meerdere bestanden geselecteerd zijn</value>
-  </data>
-  <data name="strAlwaysShowGooglePlayToolTip" xml:space="preserve">
-    <value>Indien aangevinkt zullen app store menu's getoond worden zelfs wanneer meerdere apk-bestanden geselecteerd zijn.
-Let op, dit kan veel browservensters openen en de prestaties aanzienlijk beïnvloeden.
-Standaard, toon het menu alleen met één geselecteerd bestand</value>
-  </data>
-  <data name="strCurrVersion" xml:space="preserve">
-    <value>Huidige versie: {0}</value>
-  </data>
-  <data name="strGotLatest" xml:space="preserve">
-    <value>Top! Je hebt de laatste versie.</value>
-  </data>
-  <data name="strGotoProjectSite" xml:space="preserve">
-    <value>Ga naar de ApkShell projectsite</value>
-  </data>
-  <data name="strLanguages" xml:space="preserve">
-    <value>Gebruik taal:</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Nieuwe versie {0} is beschikbaar</value>
-  </data>
-  <data name="strPreferencesCaption" xml:space="preserve">
-    <value>ApkShell voorkeuren</value>
   </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>Kon bestand niet lezen</value>
   </data>
-  <data name="strReferToWiki" xml:space="preserve">
-    <value>Bekijk voor het gebruik van variabelen de projectwiki</value>
-  </data>
-  <data name="strShowAppxIcon" xml:space="preserve">
-    <value>Toon pictogram voor WindowsPhone apps (appx, appxbundle).</value>
-  </data>
-  <data name="strShowIpaIcon" xml:space="preserve">
-    <value>Toon pictogram voor iOS apps (ipa).</value>
-  </data>
-  <data name="strShowOverlayIcon" xml:space="preserve">
-    <value>Toon overlappend icoon voor verschillende besturingssystemen</value>
-  </data>
-  <data name="strShowOverlayIconToolTip" xml:space="preserve">
-    <value>Toon overlappend icoon voor verschillende besturingssystemen</value>
-  </data>
-  <data name="strShowContextMenuIcon" xml:space="preserve">
-    <value>Toon icoon voor contextmenu</value>
-  </data>
-  <data name="btnCancel" xml:space="preserve">
-    <value>Annuleren</value>
-  </data>
-  <data name="strRenamePattern" xml:space="preserve">
-    <value>Hernoem patroon: (zonder extensie)</value>
-  </data>
-  <data name="twContextMenu" xml:space="preserve">
-    <value>Contextmenu</value>
-  </data>
-  <data name="twGeneral" xml:space="preserve">
-    <value>Algemeen</value>
-  </data>
-  <data name="twIcon" xml:space="preserve">
-    <value>Icoon</value>
-  </data>
-  <data name="twRename" xml:space="preserve">
-    <value>Hernoemen</value>
-  </data>
-  <data name="twInfotip" xml:space="preserve">
-    <value>Tooltip</value>
-  </data>
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>Bekijk {0} op ApkMirror.com</value>
   </data>
-  <data name="btnResetPattern" xml:space="preserve">
-    <value>Gebruik laatst opgeslagen patroon</value>
-  </data>
-  <data name="strShowAmazonStore" xml:space="preserve">
-    <value>Toon Amazon app store link in contextmenu</value>
-  </data>
-  <data name="strShowApkMirror" xml:space="preserve">
-    <value>Toon ApkMirror link in contextmenu</value>
-  </data>
-  <data name="strShowAppleStore" xml:space="preserve">
-    <value>Toon Apple Store link (voor ipa) in contextmenu</value>
-  </data>
-  <data name="strShowGooglePlay" xml:space="preserve">
-    <value>Toon Google Play link</value>
-  </data>
-  <data name="strShowMSStore" xml:space="preserve">
-    <value>Toon Microsoft Store link (voor appx/appxbundle)</value>
-  </data>
-  <data name="strInfoTipPattern" xml:space="preserve">
-    <value>Tooltip patroon:</value>
-  </data>
-  
-  <data name="strShowNewVerInfo" xml:space="preserve">
-    <value>Herinnering voor nieuwe versies</value>
-  </data>
-  <data name="strStretchThumbnail" xml:space="preserve">
-    <value>Thumbnail oprekken als Windows een grotere maat vraagt</value>
-  </data>
-  <data name="strClearCache" xml:space="preserve">
-    <value>Icoon en thumbnail cache leegmaken</value>
-  </data>
-  <data name="dialogClearCache" xml:space="preserve">
-    <value>Alle geopende verkennerschermen worden gesloten. Doorgaan?</value>
-  </data>
-  <data name="strEnableThumbnail" xml:space="preserve">
-    <value>Toon thumbnail in plaats van icoon.</value>
-  </data>
-  <data name="dialogNeedClearCache" xml:space="preserve">
-    <value>Om de iconen en thumbnails goed weer te geven moet het cache geleegd worden. Nu legen?</value>
-  </data>
   
   
   
@@ -274,17 +157,12 @@ Standaard, toon het menu alleen met één geselecteerd bestand</value>
   
   
   
-  <data name="strReplaceSpaceWith_" xml:space="preserve">
-    <value>Spatie vervangen door:</value>
-  </data>
+  
   <data name="strSearchStore" xml:space="preserve">
     <value>Zoeken in stores</value>
   </data>
   <data name="menuDump" xml:space="preserve">
     <value>Exporteren</value>
-  </data>
-  <data name="strSupportAdaptiveIcon" xml:space="preserve">
-    <value>Ondersteuning voor Adaptive Icon</value>
   </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>androidmanifest.xml exporteren</value>
@@ -295,84 +173,12 @@ Standaard, toon het menu alleen met één geselecteerd bestand</value>
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>Pad naar XML, bv.: res\drawable\icon.xml</value>
   </data>
-  <data name="strUseAppNameLang" xml:space="preserve">
-    <value>Taal app-naam:</value>
-  </data>
-  <data name="strFollowUiLanguage" xml:space="preserve">
-    <value>(taal van interface volgen)</value>
-  </data>
-  <data name="strDebugLog" xml:space="preserve">
-    <value>Foutlogboek schrijven (Verkenner opnieuw opstarten)</value>
-  </data>
   <data name="menuExportCsv" xml:space="preserve">
     <value>Informatie exporteren (CSV)…</value>
   </data>
-  <data name="strExportCsvTitle" xml:space="preserve">
-    <value>Pakketinformatie exporteren</value>
-  </data>
-  <data name="strExportCsvProgress" xml:space="preserve">
-    <value>{0} van {1} exporteren</value>
-  </data>
-  <data name="strExportCsvFailed" xml:space="preserve">
-    <value>Het CSV-bestand kon niet worden geschreven. Zie apkshellext-error.log voor details.</value>
-  </data>
 
-  <data name="strPatternVariableInsertHint" xml:space="preserve">
-    <value>Variabele in het patroon invoegen</value>
-  </data>
-  <data name="strPatternVariableListHint" xml:space="preserve">
-    <value>De hele variabelenlijst selecteren en kopiëren</value>
-  </data>
-  <data name="strPatternVariablesMoreInfo" xml:space="preserve">
-    <value>Meer over de variabelen</value>
-  </data>
-  <data name="strVarAppNameDescription" xml:space="preserve">
-    <value>App-naam van het pakket</value>
-  </data>
-  <data name="strVarPackageDescription" xml:space="preserve">
-    <value>Pakketnaam, bijv. com.company.app</value>
-  </data>
-  <data name="strVarPublisherDescription" xml:space="preserve">
-    <value>Uitgever van het pakket</value>
-  </data>
-  <data name="strVarVersionDescription" xml:space="preserve">
-    <value>Versienaam van het pakket</value>
-  </data>
-  <data name="strVarRevisionDescription" xml:space="preserve">
-    <value>Versiecode van het pakket</value>
-  </data>
-  <data name="strVarFileSizeDescription" xml:space="preserve">
-    <value>Bestandsgrootte van het pakket</value>
-  </data>
-  <data name="strVarMinSdkDescription" xml:space="preserve">
-    <value>Minimale Android SDK-versie van het pakket</value>
-  </data>
-  <data name="strVarTargetSdkDescription" xml:space="preserve">
-    <value>Doel-Android SDK-versie van het pakket</value>
-  </data>
-  <data name="strVarPackerDescription" xml:space="preserve">
-    <value>Hulpprogramma dat het pakket heeft ondertekend, bijv. Walle</value>
-  </data>
-  <data name="strVarOSDescription" xml:space="preserve">
-    <value>Android, iOS of Windows</value>
-  </data>
-  <data name="strVarLastModifyDescription" xml:space="preserve">
-    <value>Tijdstip van laatste wijziging van het bestand</value>
-  </data>
-  <data name="strVarDebuggableDescription" xml:space="preserve">
-    <value>Debug of Release</value>
-  </data>
-  <data name="strVarAttributeDescription" xml:space="preserve">
-    <value>Manifest-kenmerk, bijv. %Attr(minSdkVersion,sdkVersion)%</value>
-  </data>
   <data name="menuCheckVirusTotal" xml:space="preserve">
     <value>Hash controleren op VirusTotal</value>
-  </data>
-  <data name="strPickFolderTitle" xml:space="preserve">
-    <value>Map selecteren voor de geëxtraheerde XML</value>
-  </data>
-  <data name="strXmlEntryTitle" xml:space="preserve">
-    <value>XML-item extraheren</value>
   </data>
   <data name="menuCopyInfo" xml:space="preserve">
     <value>Informatie kopiëren</value>

@@ -24,7 +24,7 @@ namespace ApkShell.Tests
             while (dir != null)
             {
                 if (File.Exists(System.IO.Path.Combine(dir.FullName, "version.txt")) &&
-                    File.Exists(System.IO.Path.Combine(dir.FullName, "ApkShell", "ApkShell.csproj")))
+                    File.Exists(System.IO.Path.Combine(dir.FullName, "ApkShell.sln")))
                 {
                     return dir.FullName;
                 }
@@ -32,7 +32,7 @@ namespace ApkShell.Tests
             }
 
             throw new DirectoryNotFoundException(
-                "repository root (version.txt + ApkShell\\ApkShell.csproj) not found above " +
+                "repository root (version.txt + ApkShell.sln) not found above " +
                 AppDomain.CurrentDomain.BaseDirectory +
                 "; run the tests from a normal build under tests\\ApkShell.Tests\\bin.");
         }

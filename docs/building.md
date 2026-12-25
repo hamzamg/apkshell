@@ -1,7 +1,6 @@
 # Building the modern edition
 
-This page covers the .NET 10 edition. To build the 4.x edition (.NET Framework 4.8, 7z package), follow
-[legacy/building.md](legacy/building.md).
+This page covers 5.x. The 4.x edition is built from its [own branch](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/legacy/building.md).
 
 ## Requirements
 
@@ -103,8 +102,4 @@ This draws the app icon and writes every MSIX asset size.
 | `install-release.ps1` | Shipped as `install.ps1` in the release zip. Installs the unsigned package. |
 | `build-solution.ps1` | Build the solution for the pre-push hook. |
 | `native/*.ps1` | Register the DLL in Windows Sandbox. See [testing.md](testing.md#windows-sandbox). |
-| `check-layers.ps1` | 4.x: fail when the parsing layer reaches into the shell layer. |
-| `check-layout.ps1` | 4.x: check the publish layout of a Release build. |
-| `check-size.ps1` | 4.x: size report of the publish artifacts (advisory). |
-| `package-name.ps1` | 4.x: the release archive name from `version.txt`. |
-| `release-checks.ps1` | 4.x: check a release tag against the checkout and the built package. |
+| `check-layers.ps1` | Fail when the parsing layer reaches into the shell layer. |

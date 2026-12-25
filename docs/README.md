@@ -1,36 +1,29 @@
 # ApkShell documentation
 
-ApkShell has two editions in this repository. New work goes into the modern edition.
+This branch holds 5.x. The 4.x edition has its own branch and gets fixes only.
 
 | Edition | Runs on | Status |
 |---------|---------|--------|
 | Modern (5.x) | Windows 11 build 22000 or later, x64 or ARM64, .NET 10 | Current |
-| 4.x | Windows 10 and 11, .NET Framework 4.8 | Legacy |
+| 4.x | Windows 10 and 11, .NET Framework 4.8 | Fixes only, on [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/legacy) |
 
 ## Use
 
 | Page | Content |
 |------|---------|
-| [installing.md](installing.md) | Install, remove and repair both editions |
+| [installing.md](installing.md) | Install, remove and repair |
 | [cli.md](cli.md) | Every `apkshellext` command and option |
 
-## Develop the modern edition
+## Develop
 
 | Page | Content |
 |------|---------|
 | [architecture.md](architecture.md) | Projects, layering, hosting model, COM handlers, registration, settings |
 | [building.md](building.md) | Requirements, MSIX package, DLL and CLI builds |
 | [testing.md](testing.md) | Unit tests, AOT parity, fuzzing, native harness, Windows Sandbox, CI |
+| [../build/libwebp/README.md](../build/libwebp/README.md) | Rebuild the native libwebp DLLs |
 | [decisions/README.md](decisions/README.md) | Architecture decision records |
 | [decisions/hosting-spike.md](decisions/hosting-spike.md) | Measurements behind the NativeAOT choice |
-
-## Maintain the 4.x edition
-
-| Page | Content |
-|------|---------|
-| [legacy/building.md](legacy/building.md) | Build, test, package and release |
-| [legacy/architecture.md](legacy/architecture.md) | Source layout, COM interop, registration, context menu |
-| [../build/libwebp/README.md](../build/libwebp/README.md) | Rebuild the native libwebp DLLs (used by both editions) |
 
 ## Repository pages
 

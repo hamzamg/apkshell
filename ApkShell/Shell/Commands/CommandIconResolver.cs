@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using ApkQuickReader;
 using ApkShell.Diagnostics;
-using ApkShell.Properties;
 
 namespace ApkShell.Shell.Commands {
     /// <summary>Resolves a CommandIcon to a bitmap, shared by both menu layers.</summary>
@@ -12,26 +11,30 @@ namespace ApkShell.Shell.Commands {
         public static Bitmap Resolve(CommandIcon icon, int size, IReadOnlyList<string> selectedPaths) {
             switch (icon) {
                 case CommandIcon.Rename:
-                    return Utility.ResizeBitmap(Properties.NonLocalizeResources.iconRename, size);
+                    return Load("Rename.png", size);
                 case CommandIcon.DumpOutput:
-                    return Utility.ResizeBitmap(Properties.NonLocalizeResources.output, size);
+                    return Load("Output.png", size);
                 case CommandIcon.Logo:
-                    return Utility.ResizeBitmap(Properties.NonLocalizeResources.logo, size);
+                    return Load("Logo.png", size);
                 case CommandIcon.GooglePlay:
-                    return Utility.ResizeBitmap(Properties.NonLocalizeResources.iconGooglePlay, size);
+                    return Load("GooglePlay.png", size);
                 case CommandIcon.AmazonStore:
-                    return Utility.ResizeBitmap(Properties.NonLocalizeResources.iconAmazonStore, size);
+                    return Load("AmazonStore.png", size);
                 case CommandIcon.ApkMirror:
-                    return Utility.ResizeBitmap(Properties.NonLocalizeResources.iconApkMirror, size);
+                    return Load("ApkMirror.png", size);
                 case CommandIcon.AppleStore:
-                    return Utility.ResizeBitmap(Properties.NonLocalizeResources.iconAppStore, size);
+                    return Load("AppleStore.png", size);
                 case CommandIcon.MicrosoftStore:
-                    return Utility.ResizeBitmap(Properties.NonLocalizeResources.iconMSStore, size);
+                    return Load("MicrosoftStore.png", size);
                 case CommandIcon.PackageThumbnails:
                     return ComposePackageIcons(size, selectedPaths);
                 default:
                     return null;
             }
+        }
+
+        private static Bitmap Load(string name, int size) {
+            using (Bitmap icon = Utility.LoadIcon(name)) return Utility.ResizeBitmap(icon, size);
         }
 
         /// <summary>Up to three package icons stacked diagonally, else the logo.</summary>
@@ -52,7 +55,7 @@ namespace ApkShell.Shell.Commands {
                 return b;
             } catch (Exception ex) {
                 ErrorLog.Warn("ApkContextMenu", "Error happens during extracting icon", ex);
-                return Utility.ResizeBitmap(Properties.NonLocalizeResources.logo, size);
+                return Load("Logo.png", size);
             }
         }
     }

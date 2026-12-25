@@ -117,21 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="btnOK" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="btnGitHub" xml:space="preserve">
-    <value>Page officielle sur GitHub</value>
-  </data>
-  <data name="btnUpdate" xml:space="preserve">
-    <value>Mettre à jour</value>
-  </data>
-  <data name="btnUpdateToolTip" xml:space="preserve">
-    <value>Consulter le site du projet pour les mises à jour</value>
-  </data>
-  <data name="lblRenamePattern" xml:space="preserve">
-    <value>Modèle de renommage</value>
-  </data>
   <data name="menuGotoAmazonAppStore" xml:space="preserve">
     <value>Trouver {0} sur le Amazon Appstore</value>
   </data>
@@ -153,125 +138,21 @@
   <data name="menuRenameAs" xml:space="preserve">
     <value>Renommer en {0}</value>
   </data>
-  <data name="strAlwaysShowGooglePlay" xml:space="preserve">
-    <value>Afficher les liens des magasins d'applications lors de la sélection de plusieurs applications</value>
-  </data>
-  <data name="strAlwaysShowGooglePlayToolTip" xml:space="preserve">
-    <value>Si cette case est cochée, les liens pour ouvrir les magasins d'applications seront affichées même si plusieurs fichiers sont sélectionnés.
-Veuillez noter que le fait d'ouvrir plusieurs onglets en même temps peut impacter de manière significative les performances de l'ordinateur.
-Par défaut, APK Shell Extension n'affiche les liens que lors de la sélection d'un fichier.</value>
-  </data>
-  <data name="strCurrVersion" xml:space="preserve">
-    <value>Version actuelle: {0}</value>
-  </data>
-  <data name="strGotLatest" xml:space="preserve">
-    <value>Félicitations! Vous disposez de la dernière version.</value>
-  </data>
-  <data name="strGotoProjectSite" xml:space="preserve">
-    <value>Aller sur le site du projet ApkShell</value>
-  </data>
-  <data name="strLanguages" xml:space="preserve">
-    <value>Langue:</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Une nouvelle version ({0}) est disponible!</value>
-  </data>
-  <data name="strPreferencesCaption" xml:space="preserve">
-    <value>Préférences de ApkShell</value>
   </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>Erreur lors de la lecture du fichier</value>
   </data>
-  <data name="strReferToWiki" xml:space="preserve">
-    <value>Pour l'utilisation des variables, veuillez vous référer au wiki du projet</value>
-  </data>
-  <data name="strShowAppxIcon" xml:space="preserve">
-    <value>Afficher les icônes des applications Windows (.appx/.appxbundle)</value>
-  </data>
-  <data name="strShowIpaIcon" xml:space="preserve">
-    <value>Afficher les icônes des applications iOS (.ipa)</value>
-  </data>
-  <data name="strShowOverlayIcon" xml:space="preserve">
-    <value>Afficher une icône du système d'exploitation en superposition</value>
-  </data>
-  <data name="strShowOverlayIconToolTip" xml:space="preserve">
-    <value>Particulièrement utile pour différencier les applications Android, iOS et Windows entre-elles</value>
-  </data>
-  <data name="strShowContextMenuIcon" xml:space="preserve">
-    <value>Afficher des icônes dans le menu contextuel</value>
-  </data>
-  <data name="btnCancel" xml:space="preserve">
-    <value>Annuler</value>
-  </data>
-  <data name="strRenamePattern" xml:space="preserve">
-    <value>Modèle de renommage (sans extension de fichier) :</value>
-  </data>
-  <data name="twContextMenu" xml:space="preserve">
-    <value>Menu contextuel</value>
-  </data>
-  <data name="twGeneral" xml:space="preserve">
-    <value>Général</value>
-  </data>
-  <data name="twIcon" xml:space="preserve">
-    <value>Icône</value>
-  </data>
-  <data name="twRename" xml:space="preserve">
-    <value>Renommage</value>
-  </data>
-  <data name="twInfotip" xml:space="preserve">
-    <value>Info-bulle</value>
-  </data>
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>Trouver {0} sur ApkMirror.com</value>
   </data>
-  <data name="btnResetPattern" xml:space="preserve">
-    <value>Utiliser le dernier modèle de renommage enregistré</value>
-  </data>
-  <data name="strShowAmazonStore" xml:space="preserve">
-    <value>Afficher le lien vers l'Amazon Appstore dans le menu contextuel</value>
-  </data>
-  <data name="strShowApkMirror" xml:space="preserve">
-    <value>Afficher le lien vers ApkMirror.com dans le menu contextuel</value>
-  </data>
-  <data name="strShowAppleStore" xml:space="preserve">
-    <value>Afficher le lien vers le Apple App Store dans le menu contextuel</value>
-  </data>
-  <data name="strShowGooglePlay" xml:space="preserve">
-    <value>Afficher le lien vers le Google Play Store dans le menu contextuel</value>
-  </data>
-  <data name="strShowMSStore" xml:space="preserve">
-    <value>Afficher le lien vers le Windows Store dans le menu contextuel</value>
-  </data>
-  <data name="strInfoTipPattern" xml:space="preserve">
-    <value>Modèle d'info-bulle :</value>
-  </data>
   
-  <data name="strShowNewVerInfo" xml:space="preserve">
-    <value>Notifier lors de la disponibilité d'une nouvelle version</value>
-  </data>
-  <data name="strStretchThumbnail" xml:space="preserve">
-    <value>Étirer la miniature si Windows demande une version plus grande</value>
-  </data>
-  <data name="strClearCache" xml:space="preserve">
-    <value>Nettoyer le cache</value>
-  </data>
-  <data name="dialogClearCache" xml:space="preserve">
-    <value>Toutes les fenêtres de l'explorateur de fichiers seront fermées. Continuer?</value>
-  </data>
-  <data name="strEnableThumbnail" xml:space="preserve">
-    <value>Afficher des miniatures à la place des icônes</value>
-  </data>
-  <data name="dialogNeedClearCache" xml:space="preserve">
-    <value>Afin d'afficher les miniatures et icônes correctement, le cache doit être nettoyé. Le faire maintenant?</value>
-  </data>
   <data name="strSearchStore" xml:space="preserve">
     <value>Rechercher dans les stores</value>
   </data>
   <data name="menuDump" xml:space="preserve">
     <value>Extraire</value>
-  </data>
-  <data name="strSupportAdaptiveIcon" xml:space="preserve">
-    <value>Support des icônes adaptatives</value>
   </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>Extraire androidmanifest.xml</value>
@@ -284,87 +165,12 @@ Par défaut, APK Shell Extension n'affiche les liens que lors de la sélection d
   </data>
   
   
-  <data name="strReplaceSpaceWith_" xml:space="preserve">
-    <value>Remplacer les espaces par :</value>
-  </data>
-  <data name="strUseAppNameLang" xml:space="preserve">
-    <value>Langue du nom de l'application :</value>
-  </data>
-  <data name="strFollowUiLanguage" xml:space="preserve">
-    <value>(suivre la langue de l'interface)</value>
-  </data>
-  <data name="strDebugLog" xml:space="preserve">
-    <value>Écrire le journal de débogage (redémarrer l'Explorateur)</value>
-  </data>
   <data name="menuExportCsv" xml:space="preserve">
     <value>Exporter les informations (CSV)…</value>
   </data>
-  <data name="strExportCsvTitle" xml:space="preserve">
-    <value>Exporter les informations du paquet</value>
-  </data>
-  <data name="strExportCsvProgress" xml:space="preserve">
-    <value>Export de {0} sur {1}</value>
-  </data>
-  <data name="strExportCsvFailed" xml:space="preserve">
-    <value>Le fichier CSV n'a pas pu être écrit. Consultez apkshellext-error.log pour plus de détails.</value>
-  </data>
 
-  <data name="strPatternVariableInsertHint" xml:space="preserve">
-    <value>Insérer la variable dans le modèle</value>
-  </data>
-  <data name="strPatternVariableListHint" xml:space="preserve">
-    <value>Sélectionner et copier toute la liste des variables</value>
-  </data>
-  <data name="strPatternVariablesMoreInfo" xml:space="preserve">
-    <value>En savoir plus sur les variables</value>
-  </data>
-  <data name="strVarAppNameDescription" xml:space="preserve">
-    <value>Nom de l'application du paquet</value>
-  </data>
-  <data name="strVarPackageDescription" xml:space="preserve">
-    <value>Nom du paquet, par ex. com.company.app</value>
-  </data>
-  <data name="strVarPublisherDescription" xml:space="preserve">
-    <value>Éditeur du paquet</value>
-  </data>
-  <data name="strVarVersionDescription" xml:space="preserve">
-    <value>Nom de version du paquet</value>
-  </data>
-  <data name="strVarRevisionDescription" xml:space="preserve">
-    <value>Code de version du paquet</value>
-  </data>
-  <data name="strVarFileSizeDescription" xml:space="preserve">
-    <value>Taille du fichier du paquet</value>
-  </data>
-  <data name="strVarMinSdkDescription" xml:space="preserve">
-    <value>Version minimale du SDK Android du paquet</value>
-  </data>
-  <data name="strVarTargetSdkDescription" xml:space="preserve">
-    <value>Version cible du SDK Android du paquet</value>
-  </data>
-  <data name="strVarPackerDescription" xml:space="preserve">
-    <value>Outil ayant signé le paquet, par ex. Walle</value>
-  </data>
-  <data name="strVarOSDescription" xml:space="preserve">
-    <value>Android, iOS ou Windows</value>
-  </data>
-  <data name="strVarLastModifyDescription" xml:space="preserve">
-    <value>Date de dernière modification du fichier</value>
-  </data>
-  <data name="strVarDebuggableDescription" xml:space="preserve">
-    <value>Debug ou Release</value>
-  </data>
-  <data name="strVarAttributeDescription" xml:space="preserve">
-    <value>Attribut du manifeste, par ex. %Attr(minSdkVersion,sdkVersion)%</value>
-  </data>
   <data name="menuCheckVirusTotal" xml:space="preserve">
     <value>Vérifier le hachage sur VirusTotal</value>
-  </data>
-  <data name="strPickFolderTitle" xml:space="preserve">
-    <value>Sélectionner un dossier pour le fichier XML extrait</value>
-  </data>
-  <data name="strXmlEntryTitle" xml:space="preserve">
-    <value>Extraire une entrée XML</value>
   </data>
   <data name="menuCopyInfo" xml:space="preserve">
     <value>Copier les informations</value>

@@ -1,7 +1,5 @@
-# Dependency updates. Every generated PR runs the full CI workflow - both
-# toolchains with warnings as errors, the layout gate and the test suite - so an
-# update that breaks the net48 build or drops the satellite resources cannot
-# merge unnoticed. Package size is reported, not gated.
+# Dependency updates. Every generated PR runs the full CI workflow, so an
+# update that breaks the build or a test cannot merge unnoticed.
 version: 2
 updates:
   - package-ecosystem: nuget

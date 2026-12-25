@@ -7,7 +7,7 @@ Each component keeps its own license.
 
 | Component | Version | License | Used by | Link |
 |-----------|---------|---------|---------|------|
-| libwebp | 1.6.0, built from source, in `ApkShell/LibWebP` | BSD-3-Clause | 4.x DLL, shell DLL, CLI, app | [chromium.googlesource.com/webm/libwebp](https://chromium.googlesource.com/webm/libwebp) |
+| libwebp | 1.6.0, built from source, in `ApkShell/LibWebP` | BSD-3-Clause | shell DLL, CLI, app | [chromium.googlesource.com/webm/libwebp](https://chromium.googlesource.com/webm/libwebp) |
 | WebP-wrapper | upstream `79e4234`, vendored in `ApkShell/WebP-wrapper` | MIT | all editions | [JosePineiro/WebP-wrapper](https://github.com/JosePineiro/WebP-wrapper) |
 | SVG (SVG.NET) | 3.5.0 sources, trimmed, vendored in `ApkShell/SVG` | Ms-PL | all editions (vector drawables) | [vvvv/SVG](https://github.com/vvvv/SVG) |
 | PlistCS | upstream `0fc69e7` with local hardening, vendored in `ApkShell/PlistCS` | MIT | all editions (iOS plist) | [animetrics/PlistCS](https://github.com/animetrics/PlistCS) |
@@ -33,7 +33,7 @@ These are used by the test projects and are not shipped.
 
 | Component | Version | License |
 |-----------|---------|---------|
-| NUnit | 5.0.0 (net10 tests); 3.14.0 (net48 tests) | MIT |
+| NUnit | 5.0.0 (tests) | MIT |
 | NUnit3TestAdapter | 6.4.0; 4.6.0 | MIT |
 | NUnit.Analyzers | 4.16.0 | MIT |
 | Microsoft.NET.Test.Sdk | 18.13.0; 17.12.0 | MIT |

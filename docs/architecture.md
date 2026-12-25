@@ -1,13 +1,13 @@
-# Architecture (modern edition)
+# Architecture
 
-This page describes the .NET 10 edition. The 4.x edition is described in
-[legacy/architecture.md](legacy/architecture.md).
+This page describes 5.x. The 4.x edition is described on its
+[own branch](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/legacy/architecture.md).
 
 ## Projects
 
 | Project | Output | Role |
 |---------|--------|------|
-| `ApkShell/` | `ApkShell.dll` (net48) | The 4.x shell extension. Its parsers, imaging code and vendored libraries are also the shared sources of the modern edition. |
+| `ApkShell/` | none | Shared sources: parsers, imaging code, menu commands and vendored libraries. |
 | `ApkShell.Core` | class library (net10) | Links the shared sources and adds settings, the menu model, preview rendering and the per-user handler registration. |
 | `ApkShell.Native` | `ApkShell.Native.dll` (NativeAOT) | COM server loaded by Explorer: icon, thumbnail, info tip, preview, property, classic menu and Windows 11 menu. |
 | `ApkShell.Cli` | `apkshellext.exe` (NativeAOT) | Command line tool. See [cli.md](cli.md). |
@@ -16,7 +16,7 @@ This page describes the .NET 10 edition. The 4.x edition is described in
 
 All net10 projects import `eng/Modern.props`: target `net10.0-windows`, platform x64 or ARM64, central package versions
 from `Directory.Packages.props`, and AOT/trimming warnings treated as errors. `version.txt` is the single version
-source for both editions.
+source.
 
 ## Layering
 
@@ -46,11 +46,9 @@ flowchart TD
 
 Rules:
 
-- `ApkShell.Core` compiles the files of `ApkShell/` by link. They are not moved, so the net48 build
-  stays available for comparison (ADR-011).
-- Differences between net48 and net10 stay inside `#if NETFULL` blocks.
+- `ApkShell.Core` compiles the files of `ApkShell/` by link.
 - The parsing layer (`Formats`, `Imaging`) must not reach into the shell or COM layer.
-  `eng/check-layers.ps1` checks this for the 4.x build.
+  `eng/check-layers.ps1` checks this in CI.
 - Nothing that runs inside Explorer may use the network or show a window (ADR-001, ADR-012).
   Commands that need a window run in the app or the CLI.
 

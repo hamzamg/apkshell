@@ -23,7 +23,7 @@
     <Compile Include="$(Src)Utility.Core.cs" Link="Inherited\Utility.Core.cs" />
     <Compile Include="$(Src)Shell\Commands\*.cs" Link="Inherited\Shell\Commands\%(Filename)%(Extension)" />
     <Compile Include="$(Src)Shell\InfoTipRenderer.cs" Link="Inherited\Shell\InfoTipRenderer.cs" />
-    <Compile Include="$(Src)Properties\Resources1.Designer.cs;$(Src)Properties\NonLocalizeResources.Designer.cs" Link="Inherited\Properties\%(Filename)%(Extension)" />
+    <Compile Include="$(Src)Properties\Resources1.Designer.cs;$(Src)Properties\NonLocalizeResources.cs" Link="Inherited\Properties\%(Filename)%(Extension)" />
     <Compile Include="$(Src)PlistCS\PlistCS\Src\Plist.cs" Link="Vendored\Plist.cs" />
     <Compile Include="$(Src)PNGDecrush\PNGDecrush\*.cs" Link="Vendored\PNGDecrush\%(Filename)%(Extension)" />
     <Compile Include="$(Src)WebP-wrapper\WebPWrapper.cs" Link="Vendored\WebPWrapper.cs" />
@@ -35,9 +35,7 @@
     <!-- Localized UI strings; satellites are found by their culture suffix. -->
     <EmbeddedResource Include="$(Src)Properties\Resources.resx;$(Src)Properties\Resources.*.resx" Link="Properties\%(Filename)%(Extension)" />
     <EmbeddedResource Include="$(Src)SVG\Source\Resources\svg11.dtd" LogicalName="Svg.Resources.svg11.dtd" />
-    <EmbeddedResource Include="$(Src)Resources\Android.png" LogicalName="ApkShell.TypeIcons.Android.png" />
-    <EmbeddedResource Include="$(Src)Resources\Apple.png" LogicalName="ApkShell.TypeIcons.Apple.png" />
-    <EmbeddedResource Include="$(Src)Resources\Windows.png" LogicalName="ApkShell.TypeIcons.Windows.png" />
+    <EmbeddedResource Include="$(Src)Resources\*.png" LogicalName="ApkShell.Icons.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
@@ -49,16 +47,6 @@
     <!-- libwebp 1.6.0 built by build/libwebp; loaded from the module folder at runtime. -->
     <!-- libwebp_x64.dll is the 64-bit slot the P/Invokes name; ARM64 builds put the ARM64 DLL there. -->
     <None Include="$(Src)LibWebP\libwebp_$(ApkShellArch).dll" Link="libwebp_x64.dll" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
-
-  <!-- NonLocalizeResources keeps only its strings; its bitmaps come from the raw PNGs above. -->
-  <Target Name="StringsOnlyNonLocalizeResources" BeforeTargets="PrepareForBuild" Inputs="$(Src)Properties\NonLocalizeResources.resx;..\eng\build\strings-only.xslt" Outputs="$(IntermediateOutputPath)NonLocalizeResources.resx">
-    <MakeDir Directories="$(IntermediateOutputPath)" />
-    <XslTransformation XmlInputPaths="$(Src)Properties\NonLocalizeResources.resx" XslInputPath="..\eng\build\strings-only.xslt" OutputPaths="$(IntermediateOutputPath)NonLocalizeResources.resx" />
-  </Target>
-
-  <ItemGroup>
-    <EmbeddedResource Include="$(IntermediateOutputPath)NonLocalizeResources.resx" LogicalName="ApkShell.Properties.NonLocalizeResources.resources" />
   </ItemGroup>
 
   <ItemGroup>

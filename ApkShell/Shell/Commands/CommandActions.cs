@@ -9,7 +9,7 @@ using ApkShell.Diagnostics;
 using ApkShell.Properties;
 
 namespace ApkShell.Shell.Commands {
-    /// <summary>Runs a command action; windowed actions are handed to StaUiHost.</summary>
+    /// <summary>Runs a command action; windowed actions are handed to the app.</summary>
     public static partial class CommandActions {
         // Log marker so the menu keeps the existing <ApkContextMenu> log label.
         private sealed class ApkContextMenu { }
@@ -28,14 +28,6 @@ namespace ApkShell.Shell.Commands {
         private const string DefaultXmlEntry = "AndroidManifest.xml";
         private const int MaxVirusTotalFiles = 10;
 
-#if NETFULL
-        private static readonly Action<IReadOnlyList<string>> DefaultPreferences = StaUiHost.ShowPreferences;
-        private static readonly Action<IReadOnlyList<string>> DefaultExport = StaUiHost.ExportCsv;
-        private static readonly Func<string, string, string> DefaultPrompt = StaUiHost.Prompt;
-        private static readonly Func<string> DefaultFolder = StaUiHost.PickFolder;
-        private static readonly Action<string> DefaultClipboard = StaUiHost.SetClipboardText;
-        private static readonly Action<string> DefaultOpenUrl = url => Process.Start(url);
-#else
         // The NativeAOT DLL shows no windows inside Explorer; those commands move to the app (ADR-012).
         private static readonly Action<IReadOnlyList<string>> DefaultPreferences = _ => throw new NotSupportedException("preferences live in the app");
         private static readonly Action<IReadOnlyList<string>> DefaultExport = _ => throw new NotSupportedException("export lives in the app");
@@ -43,7 +35,6 @@ namespace ApkShell.Shell.Commands {
         private static readonly Func<string> DefaultFolder = () => null;
         private static readonly Action<string> DefaultClipboard = Win32Clipboard.SetText;
         private static readonly Action<string> DefaultOpenUrl = url => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true })?.Dispose();
-#endif
 
         /// <summary>Opens the Preferences form; replaceable so tests can observe the routing.</summary>
         public static Action<IReadOnlyList<string>> PreferencesHandler {

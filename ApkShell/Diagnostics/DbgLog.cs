@@ -44,32 +44,14 @@ namespace ApkShell {
                     W("ENV svgasm=" + an.FullName + " loc=" + SafeLoc(an) + " clr=" + Environment.Version +
                       " cu=" + System.Globalization.CultureInfo.CurrentCulture.Name +
                       " cui=" + System.Globalization.CultureInfo.CurrentUICulture.Name);
-#if NETFULL
-                    LogConv("SvgTransformCollection", st.Assembly.GetType("Svg.SvgTransformCollection"));
-                    LogConv("SvgUnit", st.Assembly.GetType("Svg.SvgUnit"));
-                    LogConv("SvgViewBox", st.Assembly.GetType("Svg.DataTypes.SvgViewBox"));
-#endif
                 } catch (Exception ex) { W("ENV FAIL " + ex); }
             }
         }
 
         private static string SafeLoc(System.Reflection.Assembly a) {
-#if NETFULL
-            try { return a.IsDynamic ? "(dynamic)" : a.Location; } catch { return "(n/a)"; }
-#else
             try { return a.IsDynamic ? "(dynamic)" : a.GetName().Name; } catch { return "(n/a)"; }
-#endif
         }
 
-#if NETFULL
-        private static void LogConv(string label, Type t) {
-            if (t == null) { W("ENV conv " + label + ": TYPE NOT FOUND"); return; }
-            try {
-                var c = System.ComponentModel.TypeDescriptor.GetConverter(t);
-                W("ENV conv " + label + " -> " + c.GetType().FullName + " canFromStr=" + c.CanConvertFrom(typeof(string)));
-            } catch (Exception ex) { W("ENV conv " + label + " EX " + ex.GetType().Name + ": " + ex.Message); }
-        }
-#endif
 
         private static bool? Init() {
             try {

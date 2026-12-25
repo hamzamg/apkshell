@@ -102,34 +102,24 @@ namespace ApkShell {
             switch (type) {
                 case AppPackageReader.AppType.AndroidApp:
                 case AppPackageReader.AppType.AndroidAab:
-                    return LoadTypeIcon("Android.png");
+                    return LoadIcon("Android.png");
                 case AppPackageReader.AppType.iOSApp:
-                    return LoadTypeIcon("Apple.png");
+                    return LoadIcon("Apple.png");
                 case AppPackageReader.AppType.WindowsPhoneApp:
                 case AppPackageReader.AppType.WindowsPhoneAppBundle:
-                    return LoadTypeIcon("Windows.png");
+                    return LoadIcon("Windows.png");
                 default:
                     return null;
             }
         }
 
-#if NETFULL
-        private static Bitmap LoadTypeIcon(string name) {
-            switch (name) {
-                case "Android.png": return Properties.NonLocalizeResources.iconAndroid;
-                case "Apple.png": return Properties.NonLocalizeResources.iconApple;
-                default: return Properties.NonLocalizeResources.windows;
-            }
-        }
-#else
         // Resx bitmaps need BinaryFormatter-era readers, so the PNGs are embedded raw.
-        private static Bitmap LoadTypeIcon(string name) {
-            using (var s = typeof(Utility).Assembly.GetManifestResourceStream("ApkShell.TypeIcons." + name)) {
+        internal static Bitmap LoadIcon(string name) {
+            using (var s = typeof(Utility).Assembly.GetManifestResourceStream("ApkShell.Icons." + name)) {
                 if (s == null) return null;
                 using (var decoded = new Bitmap(s)) return new Bitmap(decoded);
             }
         }
-#endif
 
         public static Bitmap CombineBitmap(Bitmap background, Bitmap foreground, Rectangle backgroundPos, Rectangle foregroundPos, Size outputSize) {
             Bitmap b = new Bitmap(outputSize.Width, outputSize.Height);
@@ -152,7 +142,6 @@ namespace ApkShell {
             }
         }
 
-#if !NETFULL
         // The shell DLL never checks for updates (plan rule 2), so the menu shows no version hint.
         public static bool NewVersionAvailible() => false;
 
@@ -165,7 +154,6 @@ namespace ApkShell {
                 Properties.Resources.Culture = CultureInfo.GetCultureInfo("en-US");
             }
         }
-#endif
 
         // Informational lines go to the opt-in verbose log only.
         public static void Log(object caller, string title, string message) {

@@ -51,7 +51,7 @@ jobs:
         with:
           global-json-file: global.json
 
-      # Same pin as the dotnet job in ci.yml: extract with the SDK setup-dotnet installed.
+      # Extract with the SDK setup-dotnet installed.
       - name: Pin the .NET SDK for CI
         shell: pwsh
         run: |
@@ -62,11 +62,11 @@ jobs:
           "resolved SDK: $version"
           if ($version -notlike '10.0.*') { throw "expected SDK 10.0.x, got $version" }
 
-      # The whole solution: the 4.x library, the shell DLL, the app, the CLI and their tests. Unsigned on purpose.
+      # The whole solution: the shell DLL, the app, the CLI and their tests.
       - name: Build Release for extraction
         shell: pwsh
         run: |
-          dotnet build ApkShell.sln -c Release -p:Platform=x64 -p:SignAssembly=false -nologo -v:m
+          dotnet build ApkShell.sln -c Release -p:Platform=x64 -nologo -v:m
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Perform CodeQL analysis

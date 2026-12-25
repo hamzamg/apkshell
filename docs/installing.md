@@ -92,41 +92,4 @@ See [cli.md](cli.md#repair).
 
 ## 4.x edition
 
-The 4.x release is a 7z archive. All scripts are in the archive root.
-
-### Install
-
-1. Extract the archive to a permanent folder, such as `C:\Program Files\ApkShell\`.
-2. Run `install.bat` **as administrator**. It registers the extension for 64-bit and 32-bit Explorer hosts and
-   generates NGEN native images for faster first icons.
-   - `install.bat` refuses folders that ordinary users can write to. Move the folder to `%ProgramFiles%`, or
-     use `install_user.bat`.
-3. If icons do not refresh, run `restart_explorer.bat`.
-
-No admin rights: run `install_user.bat`. It registers under `HKCU`, with no UAC prompt and no NGEN.
-Remove it with `uninstall_user.bat`. A machine-wide registration always takes precedence over the per-user one.
-
-### Upgrade
-
-Extract the new archive anywhere and run `update.bat` from it.
-
-| Option | Effect |
-|--------|--------|
-| `/quiet` | No prompts, for scripts |
-| `/ngen` | Also refresh the native images |
-| `/rollback` | Restore the previous file set (run from the install folder) |
-
-`update.bat` reuses the folder recorded in the COM `CodeBase` and backs up the old files first.
-
-### Uninstall
-
-Run `uninstall.bat` as administrator. It unregisters the 64-bit and 32-bit views, sweeps the registration even
-if the DLL is already gone, and removes legacy COM entries from builds before 3.4.2.
-
-If icons stay after uninstalling, the cause is the Windows icon cache (`IconCache.db`, `thumbcache_*.db`).
-Delete it and restart Explorer.
-
-### Settings
-
-Right-click a package, then **ApkShell > Preferences**. Settings live in `HKCU\SOFTWARE\ApkShell`.
-`CheckForUpdates` set to `False` stops the daily version check of the 4.x DLL.
+The 4.x scripts and their guide are on the [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/installing.md#4x-edition) branch.
