@@ -68,6 +68,7 @@
   <data name="ReadFailed" xml:space="preserve"><value>Impossible de lire {0} : {1}</value></data>
   <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
   <data name="NoDevices" xml:space="preserve"><value>Aucun appareil connecté.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Une erreur inattendue s'est produite. Les détails sont dans le journal.</value></data>
   <data name="Installing" xml:space="preserve"><value>Installation de {0}…</value></data>
   <data name="Done" xml:space="preserve"><value>Terminé.</value></data>
   <data name="Failed" xml:space="preserve"><value>Échec.</value></data>

@@ -336,9 +336,7 @@ namespace PlistCS
                 case "string":
                     return node.InnerText;
                 case "integer":
-                  //  int result;
-                    //int.TryParse(node.InnerText, System.Globalization.NumberFormatInfo.InvariantInfo, out result);
-                    return Convert.ToInt32(node.InnerText, System.Globalization.NumberFormatInfo.InvariantInfo);
+                    return Integer(long.Parse(node.InnerText, System.Globalization.NumberFormatInfo.InvariantInfo));
                 case "real":
                     return Convert.ToDouble(node.InnerText,System.Globalization.NumberFormatInfo.InvariantInfo);
                 case "false":
@@ -356,6 +354,13 @@ namespace PlistCS
             throw new ApplicationException(String.Format("Plist Node `{0}' is not supported", node.Name));
         }
 
+        // Values stay int where they fit; App Store ids passed that range, so larger ones are long.
+        private static object Integer(long value)
+        {
+            if (value >= int.MinValue && value <= int.MaxValue) return (int)value;
+            return value;
+        }
+
         private static void compose(object value, XmlWriter writer)
         {
 
@@ -365,7 +370,7 @@ namespace PlistCS
             }
             else if (value is int || value is long)
             {
-                writer.WriteElementString("integer", ((int)value).ToString(System.Globalization.NumberFormatInfo.InvariantInfo));
+                writer.WriteElementString("integer", Convert.ToInt64(value).ToString(System.Globalization.NumberFormatInfo.InvariantInfo));
             }
             else if (value is System.Collections.Generic.Dictionary<string, object> ||
               value.GetType().ToString().StartsWith("System.Collections.Generic.Dictionary`2[System.String"))
@@ -901,7 +906,12 @@ namespace PlistCS
                     newBytePosition = bytePosition + 1;
                 }
                 else
-                    count = (int)parseBinaryInt(bytePosition + 1, out newBytePosition);
+                {
+                    object declared = parseBinaryInt(bytePosition + 1, out newBytePosition);
+                    if (!(declared is int) || (int)declared < 0)
+                        throw new PlistFormatException("object count " + declared + " is out of range");
+                    count = (int)declared;
+                }
                 return count;
             }
 
@@ -987,7 +997,10 @@ namespace PlistCS
                 Array.Reverse(buffer);
                 //Add one to account for the header byte
                 newHeaderPosition = headerPosition + byteCount + 1;
-                return BitConverter.ToInt32(RegulateNullBytes(buffer, 4), 0);
+                // One, two and four byte integers are unsigned; wider ones keep their low eight bytes.
+                byte[] wide = new byte[8];
+                Array.Copy(buffer, wide, Math.Min(buffer.Length, wide.Length));
+                return Integer(BitConverter.ToInt64(wide, 0));
             }
 
             private object parseBinaryReal(int headerPosition)

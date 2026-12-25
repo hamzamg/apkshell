@@ -142,7 +142,8 @@ namespace ApkShell.Tests
                     "  [2] id=107 fType=0x0 fState=0x0 submenu=1 bitmap=1 text=\"提取信息\"",
                     "    [0] id=108 fType=0x0 fState=0x0 submenu=0 bitmap=0 text=\"导出信息 (CSV)…\"",
                     "  [3] id=0 fType=0x800 fState=0x3 submenu=0 bitmap=0 text=\"\"",
-                    "  [4] id=110 fType=0x0 fState=0x0 submenu=0 bitmap=1 text=\"在Appstore上查看 My App\"",
+                    // no App Store id in the sample, so there is no page to open
+                    "  [4] id=110 fType=0x0 fState=0x3 submenu=0 bitmap=1 text=\"在Appstore上查看 My App\"",
                     "  [5] id=0 fType=0x800 fState=0x3 submenu=0 bitmap=0 text=\"\"",
                     "  [6] id=112 fType=0x0 fState=0x0 submenu=0 bitmap=1 text=\"选项和更新\""
                 }));

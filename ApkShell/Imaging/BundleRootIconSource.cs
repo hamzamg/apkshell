@@ -58,7 +58,7 @@ namespace ApkShell
             }
 
             byte[] raw = archive.ReadEntryBounded(best, SafeArchive.MAX_ICON, "root icon " + best.FullName);
-            IconDecodeLimits.ValidatePng(raw, "root icon " + best.FullName);
+            IconDecodeLimits.ValidateImage(raw, "root icon " + best.FullName);
             using (MemoryStream ms = new MemoryStream(raw, 0, raw.Length, false, false))
             {
                 // full buffer before FromStream: GDI+ lazy decode + non-seekable zip stream

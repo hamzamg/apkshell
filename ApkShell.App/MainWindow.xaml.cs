@@ -31,6 +31,12 @@ public sealed partial class MainWindow : Window {
         return true;
     }
 
+    public void ShowError(string message) {
+        ErrorBar.Title = Localization.Get("UnexpectedError");
+        ErrorBar.Message = message;
+        ErrorBar.IsOpen = true;
+    }
+
     public void Navigate(string tag, object? parameter = null) {
         foreach (object item in Nav.MenuItems.Concat(Nav.FooterMenuItems)) {
             if (item is NavigationViewItem nav && (string)nav.Tag == tag) Nav.SelectedItem = nav;

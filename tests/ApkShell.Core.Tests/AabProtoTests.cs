@@ -185,6 +185,18 @@ namespace ApkShell.Core.Tests {
         }
 
         [Test]
+        public void ExplorerGetsTheBundlesOwnIcon() {
+            string path = WriteAab(false);
+            try {
+                using (IPackageReader reader = PackageReaderFactory.Create(path))
+                using (Bitmap icon = reader.getIcon(new Size(48, 48)))
+                    Assert.That(icon.GetPixel(icon.Width / 2, icon.Height / 2).ToArgb(), Is.EqualTo(System.Drawing.Color.Blue.ToArgb()));
+            } finally {
+                System.IO.File.Delete(path);
+            }
+        }
+
+        [Test]
         public void AdaptiveIconComposesColorBackground() {
             string path = WriteAab(true);
             try {

@@ -25,7 +25,7 @@ namespace ApkShell
         private const string iTunesMetadataPath = @"iTunesMetadata.plist";
         // Built once; the timeout stops a crafted entry name stalling Explorer (no GeneratedRegex: net48).
         private static readonly Regex InfoPlistPath = new Regex(
-            @"(Payload/.*\.app/)Info\.plist",
+            @"^((?:\./|/)?Payload/[^/]+\.app/)Info\.plist$",
             RegexOptions.CultureInvariant,
             TimeSpan.FromSeconds(1));
         private const string CFBundleIcons = @"CFBundleIcons";
@@ -86,12 +86,9 @@ namespace ApkShell
                 if (dic[keys[keys.Length - 1]] is string) {
                     return new string[] { dic[keys[keys.Length - 1]] as string };
                 }
-                if (dic[keys[keys.Length - 1]] is int) {
-                    return new string[] { dic[keys[keys.Length - 1]].ToString() };
-                } else { // is list
-                    object[] arr = ((List<object>)dic[keys[keys.Length - 1]]).ToArray();
-                    return Array.ConvertAll<object, string>(arr, x => x.ToString());
-                }
+                List<object> list = dic[keys[keys.Length - 1]] as List<object>;
+                if (list == null) return new string[] { Convert.ToString(dic[keys[keys.Length - 1]], System.Globalization.CultureInfo.InvariantCulture) };
+                return Array.ConvertAll<object, string>(list.ToArray(), x => x.ToString());
             } else {
                 return new string[] { };
             }

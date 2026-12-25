@@ -109,20 +109,20 @@ namespace ApkShell {
             #region ContextMenu Panel
             ckAlwaysShowStore.Text = Resources.strAlwaysShowGooglePlay;
             toolTip1.SetToolTip(ckAlwaysShowStore, Resources.strAlwaysShowGooglePlayToolTip);
-            ckAlwaysShowStore.Checked = Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", false);
-            ckShowMenuIcon.Checked = Utility.GetSettingBool("ShowMenuIcon", false);
+            ckAlwaysShowStore.Checked = Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true);
+            ckShowMenuIcon.Checked = Utility.GetSettingBool("ShowMenuIcon", true);
             ckShowMenuIcon.Text = Resources.strShowContextMenuIcon;
-            ckShowNewVersionInfo.Checked = Utility.GetSettingBool("ShowNewVersion", false);
+            ckShowNewVersionInfo.Checked = Utility.GetSettingBool("ShowNewVersion", true);
             ckShowNewVersionInfo.Text = Resources.strShowNewVerInfo;
-            ckShowGoogle.Checked = Utility.GetSettingBool("ShowGooglePlay", false);
+            ckShowGoogle.Checked = Utility.GetSettingBool("ShowGooglePlay", true);
             ckShowGoogle.Text = Resources.strShowGooglePlay;
             ckShowAM.Checked = Utility.GetSettingBool("ShowApkMirror", false);
             ckShowAM.Text = Resources.strShowApkMirror;
-            ckShowAmazon.Checked = Utility.GetSettingBool("ShowAmazonStore", false);
+            ckShowAmazon.Checked = Utility.GetSettingBool("ShowAmazonStore", true);
             ckShowAmazon.Text = Resources.strShowAmazonStore;
-            ckShowApple.Checked = Utility.GetSettingBool("ShowAppleStore", false);
+            ckShowApple.Checked = Utility.GetSettingBool("ShowAppleStore", true);
             ckShowApple.Text = Resources.strShowAppleStore;
-            ckShowMS.Checked = Utility.GetSettingBool("ShowMSStore", false);
+            ckShowMS.Checked = Utility.GetSettingBool("ShowMSStore", true);
             ckShowMS.Text = Resources.strShowMSStore;
             ckShowAM.Checked = Utility.GetSettingBool("ShowApkMirror", false);
             ckShowAM.Text = Resources.strShowApkMirror;
@@ -220,7 +220,7 @@ namespace ApkShell {
             Utility.SaveSetting("ShowOverLayIcon", ckShowOverlay.Checked);
             if (formLoaded) {
                 NativeMethods.NotifyAssociationsChanged();
-                if (Utility.GetSettingBool("EnableThumbnail"))
+                if (Utility.GetSettingBool("EnableThumbnail", true))
                     needClearThumbnailCache = true;
             }
         }

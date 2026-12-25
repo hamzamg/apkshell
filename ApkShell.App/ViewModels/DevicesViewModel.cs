@@ -50,6 +50,8 @@ public sealed partial class DevicesViewModel : ObservableObject {
             }
             SelectedIndex = _devices.FindIndex(d => d.State == "device");
             if (_devices.Count == 0) Append(Localization.Get("NoDevices"));
+        } catch (Exception ex) {
+            Append(ex.Message);
         } finally {
             IsBusy = false;
         }
@@ -102,6 +104,8 @@ public sealed partial class DevicesViewModel : ObservableObject {
             var (exit, output, error) = await Task.Run(() => runner.Run(AdbPlan.Uninstall(serial, package), echo: false));
             Append(output + error);
             Append(Localization.Get(exit == 0 ? "Done" : "Failed"));
+        } catch (Exception ex) {
+            Append(ex.Message);
         } finally {
             IsBusy = false;
         }

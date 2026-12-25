@@ -9,6 +9,15 @@ public partial class App : Application {
         LegacySettings.Migrate();
         Localization.ApplyLanguageSetting();
         InitializeComponent();
+        UnhandledException += OnUnhandled;
+    }
+
+    // One failed click must not close the app: log it and show the reason.
+    private static void OnUnhandled(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e) {
+        SharedSettings.LogError("App", "Unhandled error", e.Exception);
+        if (Main == null) return;
+        e.Handled = true;
+        Main.ShowError(e.Message);
     }
 
     public static MainWindow? Main { get; private set; }
@@ -17,6 +26,7 @@ public partial class App : Application {
         Main = new MainWindow(Environment.GetCommandLineArgs().Skip(1).Where(File.Exists).ToArray());
         _window = Main;
         _window.Activate();
+        Task.Run(SharedSettings.RemoveSharedLogs);
         Task.Run(RefreshPerFileHandlers);
     }
 

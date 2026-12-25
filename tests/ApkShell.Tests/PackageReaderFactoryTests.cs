@@ -17,6 +17,8 @@ namespace ApkShell.Tests
         [TestCase("g.ipa", AppPackageReader.AppType.iOSApp)]
         [TestCase("h.appx", AppPackageReader.AppType.WindowsPhoneApp)]
         [TestCase("i.appxbundle", AppPackageReader.AppType.WindowsPhoneAppBundle)]
+        [TestCase("k.msix", AppPackageReader.AppType.WindowsPhoneApp)]
+        [TestCase("l.MSIXBUNDLE", AppPackageReader.AppType.WindowsPhoneAppBundle)]
         [TestCase(@"C:\some dir\j.APPXBUNDLE", AppPackageReader.AppType.WindowsPhoneAppBundle)]
         public void GetAppType_MapsKnownExtensions(string fileName, AppPackageReader.AppType expected)
         {

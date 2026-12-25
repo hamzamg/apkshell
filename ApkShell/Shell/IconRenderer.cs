@@ -13,7 +13,7 @@ namespace ApkShell {
         private static readonly Dictionary<string, Bitmap> iconCache = new Dictionary<string, Bitmap>();
         private static readonly Queue<string> iconCacheOrder = new Queue<string>();
 
-        /// <summary>Icon at the requested size, or null when none exists (e.g. .aab).</summary>
+        /// <summary>Icon at the requested size, or null when none exists.</summary>
         internal static Icon Render(string path, uint iconSize, string module) {
             Bitmap baseIcon = ResolveBaseIcon(path, iconSize, module);
             if (baseIcon == null) return null;
@@ -48,6 +48,8 @@ namespace ApkShell {
                 DbgLog.W("ICON default for " + Path.GetFileName(path) + " : " + ex.Message.Split('\n')[0]);
                 // read error, draw the default icon for the platform the package belongs to
                 icon = Utility.AppTypeIcon(PackageReaderFactory.GetAppType(path));
+                // The key changes with the file, so a damaged one is not parsed again on every refresh.
+                if (IsLastingFailure(ex)) StoreIcon(key, icon);
             }
             return ApplyOverlay(icon, path, module);
         }
@@ -65,6 +67,11 @@ namespace ApkShell {
                 ErrorLog.Warn(module, "Overlay failed for " + Path.GetFileName(path) + ", keeping base icon", ex);
                 return icon;
             }
+        }
+
+        // A file in use or a short memory shortage may pass; a malformed package stays malformed.
+        internal static bool IsLastingFailure(Exception ex) {
+            return !(ex is IOException) && !(ex is UnauthorizedAccessException) && !(ex is OutOfMemoryException);
         }
 
         // Key: write time, length, size and drawing settings, so stale icons are never served.

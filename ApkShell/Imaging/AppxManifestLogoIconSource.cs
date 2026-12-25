@@ -34,14 +34,10 @@ namespace ApkShell
                 return false;
             }
             iconPath = logo.FullName;
-            string extension = iconPath.Substring(iconPath.LastIndexOf('.') + 1);
 
             // Buffer fully: a Bitmap over the live zip stream turns blank once it is disposed.
             byte[] imageBytes = archive.ReadEntryBounded(logo, SafeArchive.MAX_ICON, "logo " + iconPath);
-            if (string.Equals(extension, "png", StringComparison.OrdinalIgnoreCase))
-            {
-                IconDecodeLimits.ValidatePng(imageBytes, "logo " + iconPath);
-            }
+            IconDecodeLimits.ValidateImage(imageBytes, "logo " + iconPath);
             icon = new Bitmap(new MemoryStream(imageBytes, 0, imageBytes.Length, false, false));
             return icon != null;
         }

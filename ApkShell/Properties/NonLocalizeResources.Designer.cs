@@ -282,7 +282,7 @@ namespace ApkShell.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to https://www.windowsphone.com/s?appid={0}.
+        ///   Looks up a localized string similar to https://apps.microsoft.com/search?query={0}.
         /// </summary>
         internal static string urlMicrosoftStore {
             get {

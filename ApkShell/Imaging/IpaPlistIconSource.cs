@@ -88,6 +88,7 @@ namespace ApkShell
             catch (InvalidDataException)
             {
                 // image is not crushed
+                IconDecodeLimits.ValidateImage(imageBytes, "icon " + name);
                 icon = new Bitmap(new MemoryStream(imageBytes));
                 return icon != null;
             }
