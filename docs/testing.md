@@ -116,7 +116,7 @@ Results are written to the mapped results folder and to `ApkShell-result.txt` on
 
 ## Local checks (lefthook)
 
-GitHub Actions is off for this repository. Checks run on your machine through [lefthook](https://lefthook.dev),
+The main checks run on your machine through [lefthook](https://lefthook.dev),
 configured in `lefthook.yml`.
 
 ```powershell
@@ -133,5 +133,6 @@ Run a hook by hand with `lefthook run pre-push`. Skip one in an emergency with `
 
 ## Continuous integration
 
-The workflows are in `.github/workflows/` (`ci.yml` has a job for each edition). They are kept for when
-Actions is turned on again; until then lefthook is the gate.
+`.github/workflows/` has two workflows: `ci.yml` (a job for each edition) and `codeql.yml` (code scanning).
+Both use standard GitHub-hosted runners, which are free for public repositories. Do not switch them to larger
+runners, and review the cost first if the repository becomes private.
