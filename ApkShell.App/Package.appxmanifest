@@ -11,18 +11,20 @@
   IgnorableNamespaces="uap rescap com desktop2 desktop4 desktop5 virtualization">
 
   <!-- Publisher must match the signing certificate chosen in phase 8. -->
-  <Identity Name="ApkShell" Publisher="CN=ApkShell Development" Version="5.1.3.0" />
+  <Identity Name="ApkShell" Publisher="CN=ApkShell Development" Version="5.1.4.0" />
 
   <Properties>
     <DisplayName>ApkShell</DisplayName>
     <PublisherDisplayName>ApkShell</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
-    <!-- settings and the per-user icon and info tip handlers must reach the real HKCU (ADR-020) -->
+    <!-- settings and the per-user shell handlers must reach the real HKCU (ADR-020) -->
     <virtualization:RegistryWriteVirtualization>
       <virtualization:ExcludedKeys>
         <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\ApkShell</virtualization:ExcludedKey>
         <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\CLSID\{1F869CEE-4FDA-35D9-896F-43975A87D1F6}</virtualization:ExcludedKey>
         <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\CLSID\{946435A5-FE96-416D-99DB-E94EE9FB46C8}</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\CLSID\{D747C5A7-2F66-4B7D-8301-8531838E4ED3}</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\CLSID\{CED1AC15-700D-4B8A-8489-A241284D6D9B}</virtualization:ExcludedKey>
         <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.apk</virtualization:ExcludedKey>
         <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.ipa</virtualization:ExcludedKey>
         <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.aab</virtualization:ExcludedKey>
@@ -31,6 +33,9 @@
         <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.apks</virtualization:ExcludedKey>
         <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.apkm</virtualization:ExcludedKey>
         <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.xapk</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.hap</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.msix</virtualization:ExcludedKey>
+        <virtualization:ExcludedKey>HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.msixbundle</virtualization:ExcludedKey>
       </virtualization:ExcludedKeys>
     </virtualization:RegistryWriteVirtualization>
   </Properties>

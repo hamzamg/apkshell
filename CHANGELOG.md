@@ -7,6 +7,16 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.1.4] - 2026-12-25 (modern edition)
+
+### Fixed
+
+- Columns and thumbnails were missing for `.appx`, `.msix`, `.appxbundle` and `.msixbundle` when another app, such as
+  App Installer, is the default for them. Both options in Settings now also register the handlers for your account (ADR-022).
+  If they are already on, open the app once after the update.
+- The per-user option did not register the `.hap` icon and tooltip outside the app's private registry view.
+- `install.ps1` stopped after removing the old version when Explorer still had the shell DLL loaded.
+
 ## [5.1.3] - 2026-12-25 (modern edition)
 
 ### Security
@@ -249,6 +259,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.1.4]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.4
 [5.1.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.3
 [5.1.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.1
 [5.1.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.0

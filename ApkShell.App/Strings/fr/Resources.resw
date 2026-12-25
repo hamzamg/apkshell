@@ -110,9 +110,9 @@
   <data name="VerdictTampered" xml:space="preserve"><value>Modifié :</value></data>
   <data name="VersionLine" xml:space="preserve"><value>Version {0}</value></data>
   <data name="PerFileToggle.Header" xml:space="preserve"><value>Icônes et info-bulles dans toutes les vues de l'Explorateur</value></data>
-  <data name="PerFileHint.Text" xml:space="preserve"><value>Les paquets Windows ne peuvent pas afficher d'icône par fichier dans les vues Détails et Liste, ni d'info-bulle. Cette option ajoute les deux pour votre compte uniquement. Désactivez-la avant de désinstaller l'application.</value></data>
+  <data name="PerFileHint.Text" xml:space="preserve"><value>Les paquets Windows ne peuvent pas afficher d'icône par fichier dans les vues Détails et Liste, ni d'info-bulle. Cette option ajoute les deux pour votre compte uniquement, ainsi que les miniatures des types ouverts par une autre application. Désactivez-la avant de désinstaller l'application.</value></data>
   <data name="PerFileTitle" xml:space="preserve"><value>Ajouter les icônes et info-bulles à l'Explorateur ?</value></data>
-  <data name="PerFileText" xml:space="preserve"><value>Deux gestionnaires seront enregistrés pour votre compte uniquement (HKCU). Vous pouvez désactiver l'option ici à tout moment.</value></data>
+  <data name="PerFileText" xml:space="preserve"><value>Trois gestionnaires seront enregistrés pour votre compte uniquement (HKCU). Vous pouvez désactiver l'option ici à tout moment.</value></data>
   <data name="PerFileAction" xml:space="preserve"><value>Ajouter</value></data>
   <data name="PerFileMissing" xml:space="preserve"><value>La DLL n'est pas dans cette version ; l'option n'est pas disponible.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>La modification a échoué : {0}</value></data>

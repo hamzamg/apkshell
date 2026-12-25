@@ -75,7 +75,8 @@ values, so an upgrade can find and remove the old registration (ADR-006).
 |---------|-------|------------|------------|---------------|
 | Icon | `{1F869CEE-4FDA-35D9-896F-43975A87D1F6}` | `IPersistFile`, `IExtractIconW` | all 8 | app option (HKCU) |
 | Info tip | `{946435A5-FE96-416D-99DB-E94EE9FB46C8}` | `IPersistFile`, `IQueryInfo` | all but `.aab` | app option (HKCU) |
-| Thumbnail | `{D747C5A7-2F66-4B7D-8301-8531838E4ED3}` | `IInitializeWithStream`, `IThumbnailProvider` | `.apk` | MSIX manifest |
+| Thumbnail | `{D747C5A7-2F66-4B7D-8301-8531838E4ED3}` | `IInitializeWithStream`, `IThumbnailProvider` | `.apk`, `.ipa`, `.appx`, `.msix`, `.appxbundle`, `.msixbundle`, `.hap` | MSIX manifest and app option (HKCU) |
+| Columns | `{CED1AC15-700D-4B8A-8489-A241284D6D9B}` | `IInitializeWithStream`, `IPropertyStore` | same as thumbnail | MSIX manifest and app option (HKLM list, HKCU class) |
 | Preview | `{3E468362-BB85-4A2C-8045-B7FE66954FDB}` | `IInitializeWithFile`, `IObjectWithSite`, `IOleWindow`, `IPreviewHandler`, `IPreviewHandlerVisuals` | all 8 | MSIX manifest |
 | Classic menu | `{DCB629FC-F86F-456F-8E24-98B9B2643A9B}` | `IShellExtInit`, `IContextMenu` | all 8 | Sandbox test scripts only |
 | Windows 11 menu | `{0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071}` | `IExplorerCommand` | all 8 | MSIX manifest |
