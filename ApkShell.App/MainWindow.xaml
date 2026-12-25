@@ -14,8 +14,8 @@
         </Grid.RowDefinitions>
         <Grid x:Name="TitleBarArea" Height="36" Padding="16,0" FlowDirection="LeftToRight">
             <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                <Image Source="ms-appx:///Assets/Square44x44Logo.targetsize-32.png" Width="16" Height="16" />
-                <TextBlock x:Name="TitleText" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" />
+                <Image Source="ms-appx:///Assets/Square44x44Logo.targetsize-32.png" Width="18" Height="18" />
+                <TextBlock x:Name="TitleText" VerticalAlignment="Center" Style="{StaticResource AppCaptionTextStyle}" />
             </StackPanel>
         </Grid>
         <InfoBar x:Name="UpdateBar" Grid.Row="1" Severity="Informational" IsOpen="False" Margin="12,0,12,6">
@@ -26,21 +26,51 @@
         <InfoBar x:Name="ErrorBar" Grid.Row="1" Severity="Error" IsOpen="False" Margin="12,0,12,6" />
         <NavigationView
             x:Name="Nav"
+            FontFamily="{StaticResource AppFontFamily}"
             Grid.Row="2"
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="False"
             PaneDisplayMode="Left"
+            OpenPaneLength="210"
             SelectionChanged="OnNavigationChanged">
             <NavigationView.MenuItems>
-                <NavigationViewItem x:Uid="NavInspector" Tag="Inspector" Icon="Zoom" />
-                <NavigationViewItem x:Uid="NavCompare" Tag="Compare" Icon="Switch" />
-                <NavigationViewItem x:Uid="NavDevices" Tag="Devices" Icon="CellPhone" />
-                <NavigationViewItem x:Uid="NavShare" Tag="Share" Icon="Share" />
+                <NavigationViewItem x:Uid="NavInspector" Tag="Inspector">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE721;" Foreground="{ThemeResource TintTealBrush}" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavCompare" Tag="Compare">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8AB;" Foreground="{ThemeResource TintPurpleBrush}" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavDevices" Tag="Devices">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8EA;" Foreground="{ThemeResource TintGreenBrush}" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavShare" Tag="Share">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE72D;" Foreground="{ThemeResource TintBlueBrush}" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem x:Uid="NavDiagnostics" Tag="Diagnostics" Icon="Repair" />
-                <NavigationViewItem x:Uid="NavSettings" Tag="Settings" Icon="Setting" />
-                <NavigationViewItem x:Uid="NavAbout" Tag="About" Icon="Help" />
+                <NavigationViewItem x:Uid="NavDiagnostics" Tag="Diagnostics">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE90F;" Foreground="{ThemeResource TintOrangeBrush}" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavSettings" Tag="Settings">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;" Foreground="{ThemeResource TintGrayBrush}" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavAbout" Tag="About">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE946;" Foreground="{ThemeResource TintBlueBrush}" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
             </NavigationView.FooterMenuItems>
             <Frame x:Name="ContentFrame" />
         </NavigationView>

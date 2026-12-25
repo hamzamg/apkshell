@@ -16,6 +16,7 @@ Each component keeps its own license.
 | Windows App SDK (WinUI, Foundation) | 2.7.2 | Microsoft Software License Terms; the files the package places with the app may be redistributed | app | [microsoft/WindowsAppSDK](https://github.com/microsoft/WindowsAppSDK) |
 | CommunityToolkit.Mvvm | 8.4.2 | MIT | app | [CommunityToolkit/dotnet](https://github.com/CommunityToolkit/dotnet) |
 | System.CommandLine | 3.0.1 | MIT | CLI | [dotnet/command-line-api](https://github.com/dotnet/command-line-api) |
+| Readex Pro font | 1.205, variable font in `ApkShell.App/Assets/Fonts` | SIL OFL 1.1 ([text](ApkShell.App/Assets/Fonts/ReadexPro-OFL.txt), also in the package) | app | [googlefonts/readexpro](https://github.com/googlefonts/readexpro) |
 | QRCoder | 1.10.0 | MIT | CLI, app | [codebude/QRCoder](https://github.com/codebude/QRCoder) |
 | System.Drawing.Common | 10.0.16 | MIT | shell DLL, CLI, app | [dotnet/winforms](https://github.com/dotnet/winforms) |
 

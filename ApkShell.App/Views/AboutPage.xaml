@@ -2,35 +2,64 @@
 <Page
     x:Class="ApkShell.App.Views.AboutPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <ScrollViewer Padding="24">
-        <StackPanel Spacing="12" MaxWidth="900">
-            <TextBlock x:Uid="AboutHeader" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock x:Name="VersionText" IsTextSelectionEnabled="True" />
-            <TextBlock x:Uid="AboutText" TextWrapping="Wrap" />
-            <TextBlock x:Uid="CreditsHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
-            <TextBlock TextWrapping="Wrap" IsTextSelectionEnabled="True" FlowDirection="LeftToRight">
-                Copyright (c) 2015 Jingang Guo, KK<LineBreak />
-                Copyright (c) 2023 1595901624<LineBreak />
-                Copyright (c) 2026 nkh0472<LineBreak />
-                Copyright (c) 2026 hamzamg<LineBreak />
-                MIT License
-            </TextBlock>
-            <TextBlock x:Uid="LibrariesHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
-            <TextBlock TextWrapping="Wrap" IsTextSelectionEnabled="True" FlowDirection="LeftToRight">
-                Windows App SDK (Microsoft)<LineBreak />
-                CommunityToolkit.Mvvm (MIT)<LineBreak />
-                QRCoder (MIT)<LineBreak />
-                System.CommandLine (MIT)<LineBreak />
-                Svg.NET (MS-PL)<LineBreak />
-                WebP-wrapper (MIT), libwebp (BSD-3-Clause)
-            </TextBlock>
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button x:Uid="CheckUpdatesButton" Click="OnCheckUpdates" />
-                <TextBlock x:Name="UpdateStatus" VerticalAlignment="Center" />
-            </StackPanel>
-            <HyperlinkButton x:Uid="SourceLink" NavigateUri="https://github.com/hamzamg/apkshell" />
-            <HyperlinkButton x:Uid="IssuesLink" NavigateUri="https://github.com/hamzamg/apkshell/issues" />
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:ApkShell.App.Controls"
+    xmlns:views="using:ApkShell.App.Views">
+    <Page.Resources>
+        <DataTemplate x:Key="CreditTemplate" x:DataType="views:Credit">
+            <Grid ColumnSpacing="12" Padding="0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind Name}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                <Grid Grid.Column="1" VerticalAlignment="Center">
+                    <Border CornerRadius="4" Background="{ThemeResource TintTealBrush}" Opacity="0.16" />
+                    <TextBlock Text="{x:Bind Note}" Margin="8,2" Style="{StaticResource AppCaptionTextStyle}" Foreground="{ThemeResource TintTealBrush}" />
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+    <ScrollViewer>
+        <StackPanel Spacing="12" MaxWidth="1000" Margin="24,20,24,24">
+            <Border Background="{ThemeResource BannerBrush}" CornerRadius="10" Padding="24">
+                <Grid ColumnSpacing="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="88" Height="88" CornerRadius="16" Background="{ThemeResource BannerTileBrush}">
+                        <Image Source="ms-appx:///Assets/Square44x44Logo.targetsize-256.png" Width="72" Height="72" AutomationProperties.AccessibilityView="Raw" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                        <TextBlock Text="ApkShell" Style="{StaticResource AppTitleTextStyle}" Foreground="{ThemeResource BannerTextBrush}" AutomationProperties.HeadingLevel="Level1" />
+                        <TextBlock x:Name="VersionText" Foreground="{ThemeResource BannerTextBrush}" />
+                        <TextBlock x:Uid="AboutText" TextWrapping="Wrap" Foreground="{ThemeResource BannerTextBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <c:Card x:Uid="UpdatesCard" Glyph="&#xE895;" Tint="{ThemeResource TintGreenBrush}">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button x:Name="UpdateButton" x:Uid="CheckUpdatesButton" Style="{StaticResource AccentButtonStyle}" Click="OnCheckUpdates" />
+                        <ProgressRing x:Name="UpdateRing" IsActive="False" Width="20" Height="20" />
+                    </StackPanel>
+                    <InfoBar x:Name="UpdateStatus" IsOpen="False" IsClosable="False" Visibility="{x:Bind UpdateStatus.IsOpen, Mode=OneWay}" />
+                </StackPanel>
+            </c:Card>
+            <c:Card x:Uid="LinksCard" Glyph="&#xE71B;" Tint="{ThemeResource TintBlueBrush}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <HyperlinkButton x:Uid="SourceLink" NavigateUri="https://github.com/hamzamg/apkshell" />
+                    <HyperlinkButton x:Uid="NotesLink" NavigateUri="https://github.com/hamzamg/apkshell/releases" />
+                    <HyperlinkButton x:Uid="IssuesLink" NavigateUri="https://github.com/hamzamg/apkshell/issues" />
+                </StackPanel>
+            </c:Card>
+            <c:Card x:Uid="CreditsCard" Glyph="&#xE716;" Tint="{ThemeResource TintPurpleBrush}">
+                <ItemsControl x:Name="Credits" ItemTemplate="{StaticResource CreditTemplate}" FlowDirection="LeftToRight" />
+            </c:Card>
+            <c:Card x:Uid="LibrariesCard" Glyph="&#xE8F1;" Tint="{ThemeResource TintOrangeBrush}">
+                <ItemsControl x:Name="Libraries" ItemTemplate="{StaticResource CreditTemplate}" FlowDirection="LeftToRight" />
+            </c:Card>
         </StackPanel>
     </ScrollViewer>
 </Page>

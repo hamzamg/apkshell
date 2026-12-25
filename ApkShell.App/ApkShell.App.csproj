@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <Content Include="Assets\*.png" />
+    <Content Include="Assets\Fonts\*" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />
     <Manifest Include="$(ApplicationManifest)" />
   </ItemGroup>
@@ -45,6 +46,7 @@
     <PackageReference Include="QRCoder" />
     <ProjectReference Include="..\ApkShell.Core\ApkShell.Core.csproj" />
     <Compile Include="..\ApkShell.Cli\Adb.cs" Link="Shared\Adb.cs" />
+    <Compile Include="..\ApkShell.Cli\AdbApps.cs" Link="Shared\AdbApps.cs" />
     <Compile Include="..\ApkShell.Cli\ShareServer.cs" Link="Shared\ShareServer.cs" />
   </ItemGroup>
 </Project>

@@ -27,13 +27,14 @@ public sealed partial class SettingsPage : Page {
         InfoTipBox.Text = SharedSettings.InfoTipPattern;
         RenameBox.Text = SharedSettings.RenamePattern;
         foreach (var (key, fallback) in Toggles) {
-            var toggle = new ToggleSwitch { Header = Localization.Get("Setting" + key), IsOn = SharedSettings.Get(key, fallback), Tag = key };
-            toggle.Toggled += (s, _) => SharedSettings.Set((string)((ToggleSwitch)s).Tag, ((ToggleSwitch)s).IsOn);
-            Switches.Children.Add(toggle);
+            // Each switch on the page is named after the setting it changes.
+            var toggle = (ToggleSwitch)FindName(key);
+            toggle.IsOn = SharedSettings.Get(key, fallback);
+            toggle.Toggled += (_, _) => SharedSettings.Set(key, toggle.IsOn);
         }
         PerFileToggle.IsOn = new PerFileHandlers().IsRegistered;
         PerFileToggle.IsEnabled = File.Exists(ShellDll);
-        if (!PerFileToggle.IsEnabled) PerFileHint.Text = Localization.Get("PerFileMissing");
+        if (!PerFileToggle.IsEnabled) PerFileRow.Description = Localization.Get("PerFileMissing");
         ColumnsToggle.IsOn = new ColumnHandlers().IsRegistered;
         ColumnsToggle.IsEnabled = PerFileToggle.IsEnabled;
         _loading = false;
@@ -58,9 +59,17 @@ public sealed partial class SettingsPage : Page {
             }
             ShellNotify.AssociationsChanged();
         } catch (Exception ex) {
-            ToolStatus.Text = Localization.Format("PerFileFailed", ex.Message);
+            Show(Localization.Format("PerFileFailed", ex.Message), InfoBarSeverity.Error);
         }
         SetToggle(handlers.IsRegistered);
+    }
+
+    // The message is at the top of the page, which may be scrolled out of view.
+    private void Show(string text, InfoBarSeverity severity) {
+        ToolStatus.Message = text;
+        ToolStatus.Severity = severity;
+        ToolStatus.IsOpen = true;
+        ToolStatus.StartBringIntoView();
     }
 
     // The list is under HKLM, so Windows asks for administrator approval once per change.
@@ -79,7 +88,7 @@ public sealed partial class SettingsPage : Page {
         } catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == ErrorCancelled) {
             // The user declined the administrator prompt; the switch goes back below.
         } catch (Exception ex) {
-            ToolStatus.Text = Localization.Format("PerFileFailed", ex.Message);
+            Show(Localization.Format("PerFileFailed", ex.Message), InfoBarSeverity.Error);
         }
         _loading = true;
         ColumnsToggle.IsOn = handlers.IsRegistered;
@@ -104,7 +113,7 @@ public sealed partial class SettingsPage : Page {
     private void OnLanguage(object sender, SelectionChangedEventArgs e) {
         if (_loading) return;
         SharedSettings.Set("Language", LanguageBox.SelectedIndex <= 0 ? "" : Localization.Supported[LanguageBox.SelectedIndex - 1]);
-        RestartHint.Visibility = Visibility.Visible;
+        RestartHint.IsOpen = true;
     }
 
     private void OnMask(object sender, SelectionChangedEventArgs e) {
@@ -129,6 +138,6 @@ public sealed partial class SettingsPage : Page {
             using FileStream stream = File.Create(target);
             return PackageCsvWriter.Write(stream, files);
         });
-        ToolStatus.Text = Localization.Format("CsvDone", result.Rows, result.Errors);
+        Show(Localization.Format("CsvDone", result.Rows, result.Errors), result.Errors == 0 ? InfoBarSeverity.Success : InfoBarSeverity.Warning);
     }
 }

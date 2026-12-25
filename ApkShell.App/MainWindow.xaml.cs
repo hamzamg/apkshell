@@ -6,6 +6,7 @@ namespace ApkShell.App;
 
 public sealed partial class MainWindow : Window {
     private readonly string[] _startFiles;
+    private readonly WindowPlacement _placement;
 
     public MainWindow(string[] startFiles) {
         _startFiles = startFiles;
@@ -15,7 +16,7 @@ public sealed partial class MainWindow : Window {
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBarArea);
         Root.FlowDirection = Localization.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-        AppWindow.Resize(new Windows.Graphics.SizeInt32(1100, 760));
+        _placement = new WindowPlacement(AppWindow, WinRT.Interop.WindowNative.GetWindowHandle(this));
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "AppIcon.ico"));
         Nav.SelectedItem = Nav.MenuItems[0];
         _ = ShowUpdateAsync(force: false);

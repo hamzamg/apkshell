@@ -7,6 +7,29 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.2.0] - 2026-12-25 (modern edition)
+
+### Added
+
+- **Devices** lists the apps installed on the connected device, with a search box and a choice between your apps and
+  the system apps. The three-dot menu next to an app opens it, shows its details, saves it to the PC (`.apk`, or
+  `.apks` for an app with splits), copies its package name, opens its Google Play page or its settings on the device,
+  stops it, clears its data or uninstalls it. Clearing data and uninstalling ask first.
+- The app remembers its window size. The first start uses a new default size, 1015 x 608 at 100% scale.
+- The log in **Diagnostics** has a colour for each level, a filter, a search box, and buttons to copy or clear it.
+
+### Changed
+
+- A new look with colours that follow the logo, in the light and dark themes. High contrast keeps the system colours.
+- The app uses the open source font Readex Pro from Google Fonts for Arabic and Latin text. It ships with the app.
+- The device list on **Devices** is smaller and shows the model name instead of the raw `adb` line.
+- **Settings** is grouped by subject: general, File Explorer, icons, text patterns, store links and tools.
+- **About** and the other pages use the same cards and headings.
+
+### Fixed
+
+- **Diagnostics** showed the preview pane and the context menu as not registered although the package provides them.
+
 ## [5.1.6] - 2026-12-25 (modern edition)
 
 ### Changed
@@ -295,6 +318,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.2.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.2.0
 [5.1.6]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.6
 [5.1.5]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.5
 [5.1.4]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.4

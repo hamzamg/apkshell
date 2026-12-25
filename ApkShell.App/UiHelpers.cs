@@ -53,8 +53,17 @@ internal static class UiHelpers {
             PrimaryButtonText = action,
             CloseButtonText = Localization.Get("Cancel"),
             DefaultButton = ContentDialogButton.Close,
-            FlowDirection = Localization.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
+            FlowDirection = Direction,
         };
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
+
+    public static async Task ShowDialog(XamlRoot root, string title, UIElement content) {
+        var dialog = new ContentDialog {
+            XamlRoot = root, Title = title, Content = content, CloseButtonText = Localization.Get("Close"), FlowDirection = Direction,
+        };
+        await dialog.ShowAsync();
+    }
+
+    private static FlowDirection Direction => Localization.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 }
