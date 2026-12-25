@@ -10,6 +10,7 @@ internal sealed record PackageInspection(
     string Path,
     IReadOnlyList<KeyValuePair<string, string>> Facts,
     IReadOnlyList<PackagePermission> Permissions,
+    PackageVerdict Level,
     string Verdict,
     string? Manifest,
     byte[]? IconPng) {
@@ -44,7 +45,7 @@ internal sealed record PackageInspection(
                 png = stream.ToArray();
             }
         }
-        return new PackageInspection(path, facts, permissions, verdict, manifest == null ? null : Pretty(manifest), png);
+        return new PackageInspection(path, facts, permissions, reader.Verdict, verdict, manifest == null ? null : Pretty(manifest), png);
     }
 
     private static string Pretty(XmlDocument doc) {

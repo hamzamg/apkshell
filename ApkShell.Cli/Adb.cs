@@ -133,6 +133,33 @@ internal sealed class AdbRunner(string adbPath) {
         return (process.ExitCode, output.Result, error.Result);
     }
 
+    // Returns what adb wrote as bytes, or null when it failed, sent too much or took too long.
+    public async Task<byte[]?> RunBinaryAsync(IEnumerable<string> args, int maxBytes, CancellationToken cancel) {
+        using Process process = Process.Start(StartInfo(args, echo: false)) ?? throw new InvalidOperationException("adb did not start");
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+        limit.CancelAfter(TimeSpan.FromMinutes(1));
+        try {
+            Task<string> error = process.StandardError.ReadToEndAsync(limit.Token);
+            using var data = new MemoryStream();
+            byte[] buffer = new byte[81920];
+            int read;
+            while ((read = await process.StandardOutput.BaseStream.ReadAsync(buffer, limit.Token)) > 0) {
+                if (data.Length + read > maxBytes) {
+                    limit.Cancel();
+                    return null;
+                }
+                data.Write(buffer, 0, read);
+            }
+            await error;
+            await process.WaitForExitAsync(limit.Token);
+            return process.ExitCode == 0 ? data.ToArray() : null;
+        } catch (OperationCanceledException) {
+            return null;
+        } finally {
+            if (!process.HasExited) process.Kill();
+        }
+    }
+
     // Without CreateNoWindow, Windows opens a terminal for adb when the app has no console of its own.
     internal ProcessStartInfo StartInfo(IEnumerable<string> args, bool echo) {
         var info = new ProcessStartInfo(adbPath) {

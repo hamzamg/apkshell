@@ -152,12 +152,14 @@ Some values: `EnableThumbnail`, `SupportAdaptiveIcon`, `AdaptiveIconMask`, `Show
 `ShowAppxIcon`, `ShowMenuIcon`, `ShowGooglePlay`, `ShowAmazonStore`, `ShowApkMirror`, `ShowAppleStore`,
 `ShowMSStore`, `DebugLog`, `RenamePattern`, `ToolTipPattern` and `Language`.
 Feature switches accept `True`/`False`, `1`/`0` and `yes`/`on`.
+`WindowWidth`, `WindowHeight` and `WindowMaximized` hold the app's last window size, in units of 1/96 inch.
 
 ## Out-of-process features
 
 | Feature | Where | Notes |
 |---------|-------|-------|
 | ADB install, uninstall, pull | CLI and app | Runs the local `adb.exe` with an argument list; never downloads it (ADR-017). |
+| Installed apps on a device | App | Reads each app's name from its manifest and string table over `adb`. The names are kept in `%LOCALAPPDATA%\ApkShell\app-names.json`. |
 | LAN sharing with QR | CLI and app | One file on a random 128-bit path, private LAN address, stops after the first download or a timeout. |
 | CSV export, XML extraction | CLI and app | Not in the Explorer menu. |
 | Cache repair | CLI | `apkshellext repair`. |

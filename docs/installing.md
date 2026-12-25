@@ -2,8 +2,8 @@
 
 ## Modern edition (5.0)
 
-5.1.6 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
-extract `ApkShell-5.1.6-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
+5.2.0 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
+extract `ApkShell-5.2.0-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
 The steps below install a local build instead. Build it first: see [building.md](building.md).
 
 ### Install for testing
@@ -69,14 +69,13 @@ apkshellext repair --clear-caches  # restarts Explorer and deletes its icon and 
 
 `repair` reads `HKCU\Software\Classes\CLSID\{clsid}\InprocServer32` for each handler and prints
 `registered`, `not registered` or `broken: missing <path>`. Handlers declared by the package do not appear
-there. The app's **Diagnostics** page shows the registration state and the end of the log,
+there. The app's **Diagnostics** page shows the registration state, including the package's handlers, and the log,
 which is kept in `%LOCALAPPDATA%\ApkShell\Logs`.
 See [cli.md](cli.md#repair).
 
 ### Known limitations
 
-- Not tested yet: the per-user option on a normal (non-Sandbox) Windows, release signing, ADB with a real
-  device, and drag and drop into the app.
+- Not tested yet: release signing, and drag and drop into the app.
 - Windows Sandbox runs elevated with UAC off, so COM ignores HKCU classes there. The per-user option cannot be
   checked in Sandbox.
 

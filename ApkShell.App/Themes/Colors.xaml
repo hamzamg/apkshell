@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The colours follow the logo: teal and blue, with one tint for each area of the app. -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="SystemAccentColor">#0F9488</Color>
+    <Color x:Key="SystemAccentColorLight1">#2BB5A6</Color>
+    <Color x:Key="SystemAccentColorLight2">#4FD1C2</Color>
+    <Color x:Key="SystemAccentColorLight3">#8BE8DC</Color>
+    <Color x:Key="SystemAccentColorDark1">#0B766D</Color>
+    <Color x:Key="SystemAccentColorDark2">#085E57</Color>
+    <Color x:Key="SystemAccentColorDark3">#064640</Color>
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="TintTealBrush" Color="#0B766D" />
+            <SolidColorBrush x:Key="TintBlueBrush" Color="#1D5FC4" />
+            <SolidColorBrush x:Key="TintGreenBrush" Color="#19743B" />
+            <SolidColorBrush x:Key="TintOrangeBrush" Color="#A84B00" />
+            <SolidColorBrush x:Key="TintRedBrush" Color="#C02626" />
+            <SolidColorBrush x:Key="TintPurpleBrush" Color="#7238C8" />
+            <SolidColorBrush x:Key="TintGrayBrush" Color="#5A6472" />
+            <LinearGradientBrush x:Key="BannerBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#0B7A6B" Offset="0" />
+                <GradientStop Color="#1C5DBB" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="BannerTextBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="BannerTileBrush" Color="#33FFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="TintTealBrush" Color="#4FD1C2" />
+            <SolidColorBrush x:Key="TintBlueBrush" Color="#7DB2FF" />
+            <SolidColorBrush x:Key="TintGreenBrush" Color="#6CD98A" />
+            <SolidColorBrush x:Key="TintOrangeBrush" Color="#FFB068" />
+            <SolidColorBrush x:Key="TintRedBrush" Color="#FF8F8F" />
+            <SolidColorBrush x:Key="TintPurpleBrush" Color="#C6A3FF" />
+            <SolidColorBrush x:Key="TintGrayBrush" Color="#AEB8C4" />
+            <LinearGradientBrush x:Key="BannerBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#0A5F54" Offset="0" />
+                <GradientStop Color="#17488F" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="BannerTextBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="BannerTileBrush" Color="#33FFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="TintTealBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TintBlueBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TintGreenBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TintOrangeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TintRedBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TintPurpleBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TintGrayBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="BannerBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="BannerTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="BannerTileBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

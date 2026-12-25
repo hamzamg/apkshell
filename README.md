@@ -2,7 +2,7 @@
 
 **English** | [العربية](README.ar.md)
 
-[![release](https://img.shields.io/badge/release-5.1.6-blue)](https://github.com/hamzamg/apkshell/releases/latest)
+[![release](https://img.shields.io/badge/release-5.2.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/modern-edition.md)
 [![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](compile_guidance.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -21,7 +21,7 @@ Website: <https://hamzamg.github.io/apkshell/> (replaces the old apkshellext.com
 | Edition | Runs on | Ships as | Status |
 |---------|---------|----------|--------|
 | **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | Legacy, [releases on nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
-| **5.0 (modern)** | Windows 11 x64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (5.1.6)](https://github.com/hamzamg/apkshell/releases/latest) |
+| **5.0 (modern)** | Windows 11 x64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (5.2.0)](https://github.com/hamzamg/apkshell/releases/latest) |
 
 Both editions share the package parsers in `ApkShell/`.
 
@@ -48,7 +48,7 @@ In 5.0, the per-file icon and the info tip need an option in the app; see [Insta
 | **Preview pane (5.0)** | Icon, name and package facts in Explorer's preview pane. Right-to-left languages are mirrored. |
 | **Context menu** | Rename from a pattern, copy information, store pages (Google Play, Amazon, APKMirror, App Store, Microsoft Store) and a VirusTotal hash lookup. 4.x also exports CSV and extracts XML from the menu. |
 | **Windows 11 menu** | 4.x and 5.0 both add a top-level entry to the Windows 11 menu. The classic menu stays under *Show more options*. |
-| **Desktop app (5.0)** | Package inspector with permissions (dangerous ones highlighted), side-by-side comparison of two packages, ADB devices with drag-and-drop install on a chosen device, LAN sharing with a QR code, settings, diagnostics and an update check. English, Arabic and French. |
+| **Desktop app (5.0)** | Package inspector with permissions (dangerous ones highlighted), side-by-side comparison of two packages, ADB devices with drag-and-drop install and a list of the installed apps (details, save to the PC, uninstall), LAN sharing with a QR code, settings, diagnostics and an update check. English, Arabic and French. |
 | **CLI (5.0)** | `apkshellext info` (with `--permissions`), `compare`, `icon`, `csv`, `xml`, `rename`, `adb`, `share` and `repair`. See [docs/cli.md](docs/cli.md). |
 | **Hardened parsing** | Every read has size and compression-ratio limits. Readers are fuzzed. WebP icons use libwebp 1.6.0. |
 | **Languages** | The 4.x shell strings ship in 19 languages. |
@@ -112,7 +112,7 @@ flowchart TD
 
 ## Install
 
-**5.0 (modern):** download `ApkShell-5.1.6-x64.zip` from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
+**5.0 (modern):** download `ApkShell-5.2.0-x64.zip` from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
 The package is not signed yet: turn on Developer Mode, then run `.\install.ps1 -WithShellHandlers` in that folder.
 To test a local build instead, run `.\eng\build-package.ps1` and `.\eng\dev-install.ps1 -WithShellHandlers`.
 In the app, open Settings and turn on **Icons and tooltips in every Explorer view** for icons in every view and the info tip.

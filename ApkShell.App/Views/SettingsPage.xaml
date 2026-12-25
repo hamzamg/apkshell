@@ -2,26 +2,106 @@
 <Page
     x:Class="ApkShell.App.Views.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <ScrollViewer Padding="24">
-        <StackPanel Spacing="14" MaxWidth="900">
-            <TextBlock x:Uid="SettingsHeader" Style="{StaticResource TitleTextBlockStyle}" />
-            <ComboBox x:Name="LanguageBox" x:Uid="LanguageBox" MinWidth="260" SelectionChanged="OnLanguage" />
-            <TextBlock x:Name="RestartHint" x:Uid="RestartHint" Visibility="Collapsed" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
-            <ComboBox x:Name="MaskBox" x:Uid="MaskBox" MinWidth="260" SelectionChanged="OnMask" />
-            <TextBox x:Name="InfoTipBox" x:Uid="InfoTipBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="90" FlowDirection="LeftToRight" LostFocus="OnPatterns" />
-            <TextBox x:Name="RenameBox" x:Uid="RenameBox" FlowDirection="LeftToRight" LostFocus="OnPatterns" />
-            <TextBlock x:Uid="ProvidersHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
-            <ToggleSwitch x:Name="PerFileToggle" x:Uid="PerFileToggle" Toggled="OnPerFile" />
-            <TextBlock x:Name="PerFileHint" x:Uid="PerFileHint" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-            <ToggleSwitch x:Name="ColumnsToggle" x:Uid="ColumnsToggle" Toggled="OnColumns" />
-            <TextBlock x:Uid="ColumnsHint" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-            <StackPanel x:Name="Switches" Spacing="2" />
-            <TextBlock x:Uid="ToolsHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button x:Uid="ExportCsvButton" Click="OnExportCsv" />
-            </StackPanel>
-            <TextBlock x:Name="ToolStatus" TextWrapping="Wrap" />
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:ApkShell.App.Controls">
+    <Page.Resources>
+        <Style x:Key="RowSwitch" TargetType="ToggleSwitch" BasedOn="{StaticResource DefaultToggleSwitchStyle}">
+            <Setter Property="OnContent" Value="" />
+            <Setter Property="OffContent" Value="" />
+            <Setter Property="MinWidth" Value="0" />
+        </Style>
+    </Page.Resources>
+    <ScrollViewer>
+        <StackPanel Spacing="12" MaxWidth="1000" Margin="24,20,24,24">
+            <c:PageHeader x:Uid="SettingsHeader" Glyph="&#xE713;" />
+            <InfoBar x:Name="ToolStatus" IsOpen="False" Visibility="{x:Bind ToolStatus.IsOpen, Mode=OneWay}" />
+
+            <c:Card x:Uid="GeneralCard" Glyph="&#xE774;" Tint="{ThemeResource TintBlueBrush}">
+                <StackPanel>
+                    <c:SettingRow x:Uid="LanguageRow" Glyph="&#xF2B7;">
+                        <ComboBox x:Name="LanguageBox" Width="230" SelectionChanged="OnLanguage" />
+                    </c:SettingRow>
+                    <InfoBar x:Name="RestartHint" x:Uid="RestartHint" Severity="Warning" IsClosable="False" Margin="0,0,0,10" Visibility="{x:Bind RestartHint.IsOpen, Mode=OneWay}" />
+                    <c:SettingRow x:Uid="UpdatesRow" Glyph="&#xE895;">
+                        <ToggleSwitch x:Name="CheckForUpdates" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                </StackPanel>
+            </c:Card>
+
+            <c:Card x:Uid="ExplorerCard" Glyph="&#xEC50;" Tint="{ThemeResource TintTealBrush}">
+                <StackPanel>
+                    <c:SettingRow x:Name="PerFileRow" x:Uid="PerFileRow" Glyph="&#xE8B9;">
+                        <ToggleSwitch x:Name="PerFileToggle" Toggled="OnPerFile" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow x:Uid="ColumnsRow" Glyph="&#xE8A9;">
+                        <ToggleSwitch x:Name="ColumnsToggle" Toggled="OnColumns" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow x:Uid="ThumbnailRow" Glyph="&#xE91B;">
+                        <ToggleSwitch x:Name="EnableThumbnail" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow x:Uid="MenuIconRow" Glyph="&#xE700;">
+                        <ToggleSwitch x:Name="ShowMenuIcon" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                </StackPanel>
+            </c:Card>
+
+            <c:Card x:Uid="IconsCard" Glyph="&#xE790;" Tint="{ThemeResource TintPurpleBrush}">
+                <StackPanel>
+                    <c:SettingRow x:Uid="AdaptiveRow" Glyph="&#xF158;">
+                        <ToggleSwitch x:Name="SupportAdaptiveIcon" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow x:Uid="MaskRow" Glyph="&#xF16B;">
+                        <ComboBox x:Name="MaskBox" Width="230" SelectionChanged="OnMask" />
+                    </c:SettingRow>
+                    <c:SettingRow x:Uid="BadgeRow" Glyph="&#xE8EC;">
+                        <ToggleSwitch x:Name="ShowOverLayIcon" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow x:Uid="IpaIconRow" Glyph="&#xE8EA;">
+                        <ToggleSwitch x:Name="ShowIpaIcon" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow x:Uid="AppxIconRow" Glyph="&#xE7F8;">
+                        <ToggleSwitch x:Name="ShowAppxIcon" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                </StackPanel>
+            </c:Card>
+
+            <c:Card x:Uid="PatternsCard" Glyph="&#xE8D2;" Tint="{ThemeResource TintOrangeBrush}">
+                <StackPanel Spacing="12">
+                    <TextBox x:Name="InfoTipBox" x:Uid="InfoTipBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="90" FlowDirection="LeftToRight" LostFocus="OnPatterns" />
+                    <TextBox x:Name="RenameBox" x:Uid="RenameBox" FlowDirection="LeftToRight" LostFocus="OnPatterns" />
+                </StackPanel>
+            </c:Card>
+
+            <c:Card x:Uid="StoresCard" Glyph="&#xE719;" Tint="{ThemeResource TintGreenBrush}">
+                <StackPanel>
+                    <c:SettingRow Title="Google Play" Glyph="&#xE768;">
+                        <ToggleSwitch x:Name="ShowGooglePlay" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow Title="App Store" Glyph="&#xE8EA;">
+                        <ToggleSwitch x:Name="ShowAppleStore" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow Title="Microsoft Store" Glyph="&#xE719;">
+                        <ToggleSwitch x:Name="ShowMSStore" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow Title="Amazon Appstore" Glyph="&#xE7BF;">
+                        <ToggleSwitch x:Name="ShowAmazonStore" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow Title="APKMirror" Glyph="&#xE896;">
+                        <ToggleSwitch x:Name="ShowApkMirror" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                </StackPanel>
+            </c:Card>
+
+            <c:Card x:Uid="ToolsCard" Glyph="&#xE90F;" Tint="{ThemeResource TintGrayBrush}">
+                <StackPanel>
+                    <c:SettingRow x:Uid="CsvRow" Glyph="&#xE9F9;">
+                        <Button x:Uid="ExportCsvButton" Click="OnExportCsv" />
+                    </c:SettingRow>
+                    <c:SettingRow x:Uid="DebugLogRow" Glyph="&#xE9D9;">
+                        <ToggleSwitch x:Name="DebugLog" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                </StackPanel>
+            </c:Card>
         </StackPanel>
     </ScrollViewer>
 </Page>

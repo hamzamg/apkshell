@@ -3,62 +3,137 @@
     x:Class="ApkShell.App.Views.DevicesPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:ApkShell.App.Controls"
     xmlns:vm="using:ApkShell.App.ViewModels">
-    <ScrollViewer Padding="24">
-        <StackPanel Spacing="16" MaxWidth="1000">
-            <TextBlock x:Uid="DevicesHeader" Style="{StaticResource TitleTextBlockStyle}" />
-            <InfoBar x:Uid="AdbMissingBar" Severity="Warning" IsOpen="{x:Bind Model.AdbMissing, Mode=OneWay}" IsClosable="False" />
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <ComboBox ItemsSource="{x:Bind Model.Devices}" SelectedIndex="{x:Bind Model.SelectedIndex, Mode=TwoWay}" MinWidth="420" FlowDirection="LeftToRight" />
-                <Button x:Uid="RefreshButton" Click="OnRefresh" />
-                <ProgressRing IsActive="{x:Bind Model.IsBusy, Mode=OneWay}" Width="24" Height="24" />
-            </StackPanel>
-            <TextBlock x:Uid="DropOnDevice" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="{x:Bind HasTargets(Model.Targets.Count), Mode=OneWay}" />
-            <ItemsControl ItemsSource="{x:Bind Model.Targets}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="12" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="vm:DeviceTarget">
-                        <Border AllowDrop="True" DragOver="OnDragOver" Drop="OnDeviceDrop" Tag="{x:Bind Serial}" Width="220" Padding="16" CornerRadius="8" BorderThickness="1"
-                                BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
-                            <StackPanel Spacing="6">
-                                <FontIcon Glyph="&#xE8EA;" FontSize="24" HorizontalAlignment="Left" />
-                                <TextBlock Text="{x:Bind Label}" TextWrapping="Wrap" FlowDirection="LeftToRight" />
-                                <TextBlock Text="{x:Bind Serial}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
+    <!-- The page is one list, so hundreds of apps scroll with it and only the visible rows are created. -->
+    <ListView ItemsSource="{x:Bind Rows(Model.Apps, Model.Tab), Mode=OneWay}" SelectionMode="None" Padding="24,20,24,24">
+        <ListView.ItemContainerStyle>
+            <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="MaxWidth" Value="1000" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0,0,0,4" />
+            </Style>
+        </ListView.ItemContainerStyle>
+        <ListView.Header>
+            <StackPanel Spacing="12" MaxWidth="1000" Margin="0,0,0,8">
+                <c:PageHeader x:Uid="DevicesHeader" Glyph="&#xE8EA;" />
+                <InfoBar x:Name="Bar1" x:Uid="AdbMissingBar" Severity="Warning" IsOpen="{x:Bind Model.AdbMissing, Mode=OneWay}" IsClosable="False" Visibility="{x:Bind Bar1.IsOpen, Mode=OneWay}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ComboBox x:Uid="DeviceBox" ItemsSource="{x:Bind Model.Devices}" SelectedIndex="{x:Bind Model.SelectedIndex, Mode=TwoWay}" Width="230">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DeviceItem">
+                                <StackPanel Orientation="Horizontal" Spacing="8" ToolTipService.ToolTip="{x:Bind Detail}">
+                                    <Ellipse Width="8" Height="8" Fill="{x:Bind Tint}" VerticalAlignment="Center" />
+                                    <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button x:Uid="RefreshIconButton" Click="OnRefresh">
+                        <FontIcon Glyph="&#xE72C;" FontSize="16" />
+                    </Button>
+                    <ProgressRing IsActive="{x:Bind Model.IsBusy, Mode=OneWay}" Width="20" Height="20" />
+                </StackPanel>
+                <InfoBar x:Name="Bar2" IsOpen="{x:Bind Model.HasStatus, Mode=TwoWay}" Severity="{x:Bind Model.StatusSeverity, Mode=OneWay}" Message="{x:Bind Model.Status, Mode=OneWay}" Visibility="{x:Bind Bar2.IsOpen, Mode=OneWay}" />
+                <SelectorBar x:Name="Tabs" SelectionChanged="OnTab">
+                    <SelectorBarItem x:Uid="TabApps" IsSelected="True">
+                        <SelectorBarItem.Icon>
+                            <FontIcon Glyph="&#xE71D;" Foreground="{ThemeResource TintBlueBrush}" />
+                        </SelectorBarItem.Icon>
+                    </SelectorBarItem>
+                    <SelectorBarItem x:Uid="TabInstall">
+                        <SelectorBarItem.Icon>
+                            <FontIcon Glyph="&#xE896;" Foreground="{ThemeResource TintGreenBrush}" />
+                        </SelectorBarItem.Icon>
+                    </SelectorBarItem>
+                    <SelectorBarItem x:Uid="TabOutput">
+                        <SelectorBarItem.Icon>
+                            <FontIcon Glyph="&#xE756;" Foreground="{ThemeResource TintGrayBrush}" />
+                        </SelectorBarItem.Icon>
+                    </SelectorBarItem>
+                </SelectorBar>
+                <c:Card x:Uid="AppsCard" Glyph="&#xE71D;" Tint="{ThemeResource TintBlueBrush}" Visibility="{x:Bind IsTab(Model.Tab, 0), Mode=OneWay}">
+                    <Grid ColumnSpacing="8" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="360" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Uid="AppSearch" Text="{x:Bind Model.Search, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <ComboBox x:Uid="AppKind" Grid.Column="1" SelectedIndex="{x:Bind Model.Kind, Mode=TwoWay}" Width="160">
+                            <ComboBoxItem x:Uid="KindUser" />
+                            <ComboBoxItem x:Uid="KindSystem" />
+                        </ComboBox>
+                        <TextBlock Grid.Column="2" Text="{x:Bind Model.AppsSummary, Mode=OneWay}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                </c:Card>
+                <StackPanel Spacing="12" Visibility="{x:Bind IsTab(Model.Tab, 1), Mode=OneWay}">
+                    <c:Card x:Uid="InstallCard" Glyph="&#xE896;" Tint="{ThemeResource TintGreenBrush}" AllowDrop="True" DragOver="OnDragOver" Drop="OnInstallDrop">
+                        <StackPanel Spacing="12">
+                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                <Button x:Uid="BrowseButton" Style="{StaticResource AccentButtonStyle}" Click="OnInstallBrowse" />
+                                <CheckBox x:Uid="ReplaceCheck" IsChecked="{x:Bind Model.Replace, Mode=TwoWay}" />
                             </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-            <Grid ColumnSpacing="16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Border AllowDrop="True" DragOver="OnDragOver" Drop="OnInstallDrop" Padding="20" CornerRadius="8" BorderThickness="1"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
-                    <StackPanel Spacing="10">
-                        <FontIcon Glyph="&#xE896;" FontSize="28" HorizontalAlignment="Left" />
-                        <TextBlock x:Uid="InstallDrop" TextWrapping="Wrap" />
-                        <CheckBox x:Uid="ReplaceCheck" IsChecked="{x:Bind Model.Replace, Mode=TwoWay}" />
-                        <Button x:Uid="BrowseButton" Click="OnInstallBrowse" />
+                            <StackPanel Spacing="8" Visibility="{x:Bind HasTargets(Model.Targets.Count), Mode=OneWay}">
+                                <TextBlock x:Uid="DropOnDevice" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <ItemsControl ItemsSource="{x:Bind Model.Targets}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" Spacing="12" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:DeviceItem">
+                                            <Border AllowDrop="True" DragOver="OnDragOver" Drop="OnDeviceDrop" Tag="{x:Bind Serial}" Width="190" Padding="12" CornerRadius="8" BorderThickness="1"
+                                                    BorderBrush="{ThemeResource TintGreenBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                                <StackPanel Spacing="4">
+                                                    <TextBlock Text="{x:Bind Name}" TextWrapping="Wrap" FlowDirection="LeftToRight" />
+                                                    <TextBlock Text="{x:Bind Serial}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                    </c:Card>
+                    <c:Card x:Uid="UninstallCard" Glyph="&#xE74D;" Tint="{ThemeResource TintRedBrush}" AllowDrop="True" DragOver="OnDragOver" Drop="OnUninstallDrop">
+                        <StackPanel Spacing="10">
+                            <TextBox x:Uid="PackageBox" Text="{x:Bind Model.PackageName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                            <Button x:Uid="UninstallButton" Click="OnUninstall" />
+                        </StackPanel>
+                    </c:Card>
+                </StackPanel>
+                <c:Card x:Uid="OutputCard" Glyph="&#xE756;" Tint="{ThemeResource TintGrayBrush}" Visibility="{x:Bind IsTab(Model.Tab, 2), Mode=OneWay}">
+                    <TextBox Text="{x:Bind Model.Log, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                             MinHeight="180" MaxHeight="420" FontFamily="Cascadia Mono, Consolas" FlowDirection="LeftToRight" />
+                </c:Card>
+            </StackPanel>
+        </ListView.Header>
+        <ListView.ItemTemplate>
+            <DataTemplate x:DataType="vm:DeviceApp">
+                <Grid Padding="12,8" ColumnSpacing="12" CornerRadius="8" BorderThickness="1"
+                      BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Width="36" Height="36">
+                        <Border CornerRadius="10" Background="{x:Bind Tint}" Opacity="0.18" />
+                        <TextBlock Text="{x:Bind Initial, Mode=OneWay}" Foreground="{x:Bind Tint}" FontWeight="SemiBold" FontSize="16"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                    </Grid>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{x:Bind Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{x:Bind Package}" TextTrimming="CharacterEllipsis" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
-                </Border>
-                <Border Grid.Column="1" AllowDrop="True" DragOver="OnDragOver" Drop="OnUninstallDrop" Padding="20" CornerRadius="8" BorderThickness="1"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
-                    <StackPanel Spacing="10">
-                        <FontIcon Glyph="&#xE74D;" FontSize="28" HorizontalAlignment="Left" />
-                        <TextBlock x:Uid="UninstallDrop" TextWrapping="Wrap" />
-                        <TextBox x:Uid="PackageBox" Text="{x:Bind Model.PackageName, Mode=TwoWay}" FlowDirection="LeftToRight" />
-                        <Button x:Uid="UninstallButton" Click="OnUninstall" />
-                    </StackPanel>
-                </Border>
-            </Grid>
-            <TextBox x:Uid="LogBox" Text="{x:Bind Model.Log, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
-                     MinHeight="160" FontFamily="Cascadia Mono, Consolas" FlowDirection="LeftToRight" />
-        </StackPanel>
-    </ScrollViewer>
+                    <Button x:Uid="AppMenuButton" Grid.Column="2" Tag="{x:Bind}" Click="OnAppMenu" Style="{ThemeResource SubtleButtonStyle}" Padding="8">
+                        <FontIcon Glyph="&#xE712;" FontSize="16" />
+                    </Button>
+                </Grid>
+            </DataTemplate>
+        </ListView.ItemTemplate>
+    </ListView>
 </Page>
