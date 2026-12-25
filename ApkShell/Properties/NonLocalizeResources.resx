@@ -149,7 +149,7 @@
     <value>https://play.google.com/store/search?q={0}&amp;c=apps</value>
   </data>
   <data name="urlMicrosoftStore" xml:space="preserve">
-    <value>https://www.windowsphone.com/s?appid={0}</value>
+    <value>https://apps.microsoft.com/search?query={0}</value>
   </data>
   <data name="urlVirusTotal" xml:space="preserve">
     <value>https://www.virustotal.com/gui/file/{0}</value>

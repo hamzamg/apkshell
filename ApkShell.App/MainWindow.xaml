@@ -23,6 +23,7 @@
                 <HyperlinkButton x:Name="UpdateLink" x:Uid="UpdateLink" />
             </InfoBar.ActionButton>
         </InfoBar>
+        <InfoBar x:Name="ErrorBar" Grid.Row="1" Severity="Error" IsOpen="False" Margin="12,0,12,6" />
         <NavigationView
             x:Name="Nav"
             Grid.Row="2"

@@ -23,7 +23,7 @@ namespace ApkShell.Core.Tests {
             Assert.That(shown, Has.Count.GreaterThan(10));
 
             var problems = new List<string>();
-            foreach (string folder in new[] { "Shell", "Formats", "Imaging", "Diagnostics" }) {
+            foreach (string folder in new[] { "Shell", "Formats", "Imaging", "Diagnostics", "Preferences" }) {
                 foreach (string file in Directory.GetFiles(RepoLayout.PathOf("ApkShell/" + folder), "*.cs", SearchOption.AllDirectories)) {
                     foreach (Match m in Read().Matches(File.ReadAllText(file))) {
                         bool used = m.Groups[2].Value == "true";

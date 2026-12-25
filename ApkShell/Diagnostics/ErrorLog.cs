@@ -8,7 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 
 namespace ApkShell.Diagnostics {
-    /// <summary>Always-on failure log in %PUBLIC%; rotates at 1 MiB and never throws.</summary>
+    /// <summary>Always-on failure log of the current user; rotates at 1 MiB and never throws.</summary>
     internal static class ErrorLog {
         private const int MaxLogBytes = 1024 * 1024;
         private const int MaxLineBytes = 4096;
@@ -35,15 +35,29 @@ namespace ApkShell.Diagnostics {
             EnsureHooks();
         }
 
-        /// <summary>%PUBLIC%, or ProgramData when PUBLIC is unset (non-interactive hosts).</summary>
+        /// <summary>A folder only this user reads: the logs name the user's files (ADR-023).</summary>
+        internal static string Folder {
+            get {
+                string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                return string.IsNullOrEmpty(local) ? "" : Path.Combine(local, "ApkShell", "Logs");
+            }
+        }
+
         private static string BuildPath(string fileName) {
             try {
-                string dir = Environment.GetEnvironmentVariable("PUBLIC");
-                if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir))
-                    dir = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
-                if (string.IsNullOrEmpty(dir)) return "";
+                string dir = Folder;
+                if (dir.Length == 0) return "";
+                Directory.CreateDirectory(dir);
                 return Path.Combine(dir, fileName);
             } catch { return ""; }
+        }
+
+        /// <summary>Deletes the logs that 5.1.5 and older kept where every user can read them.</summary>
+        internal static void RemoveSharedLogs(string dir) {
+            if (string.IsNullOrEmpty(dir)) return;
+            foreach (string name in new[] { "apkshellext-error.log", "apkshellext-error.1.log" }) {
+                try { File.Delete(Path.Combine(dir, name)); } catch { }
+            }
         }
 
         /// <summary>Full path of the live log file ("" when no writable directory was found).</summary>

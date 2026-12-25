@@ -51,7 +51,7 @@ namespace ApkShell.Native {
                 _model = model;
                 return model.Count;
             } catch (Exception ex) {
-                // an unreadable package simply gets no menu
+                // a menu that cannot be built is left out; Explorer keeps its own items
                 ErrorLog.Warn(ModuleName, "Building the context menu failed", ex);
                 return HResults.S_OK;
             }

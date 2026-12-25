@@ -15,8 +15,7 @@ namespace ApkShell {
     internal static class DbgLog {
         private static readonly object _lock = new object();
         private static readonly string _path =
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
-                         "apkshellext-dbg.log");
+            Path.Combine(Diagnostics.ErrorLog.Folder, "apkshellext-dbg.log");
         private static readonly bool? _enabled = Init();
         private static readonly string _proc;
 
@@ -100,7 +99,7 @@ namespace ApkShell {
         public static void DumpText(string text, string tag) {
             if (_enabled != true || string.IsNullOrEmpty(text)) return;
             try {
-                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "apkshellext-dbg");
+                string dir = Path.Combine(Diagnostics.ErrorLog.Folder, "apkshellext-dbg");
                 if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
                 int n = Interlocked.Increment(ref _seq);
                 string safe = tag.Replace('\\', '_').Replace('/', '_');
@@ -114,7 +113,7 @@ namespace ApkShell {
         public static void Dump(System.Drawing.Bitmap b, string tag) {
             if (_enabled != true || b == null) return;
             try {
-                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "apkshellext-dbg");
+                string dir = Path.Combine(Diagnostics.ErrorLog.Folder, "apkshellext-dbg");
                 if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
                 string safe = tag.Replace('\\', '_').Replace('/', '_');
                 if (safe.Length > 40) safe = safe.Substring(safe.Length - 40);

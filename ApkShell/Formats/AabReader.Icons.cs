@@ -21,9 +21,18 @@ namespace ApkShell
         // get an icon with size
         public override Bitmap getIcon(Size size)
         {
-            Bitmap icon = Utility.AppTypeIcon(AppPackageReader.AppType.AndroidApp);
-            return icon;
+            try
+            {
+                Bitmap own = getImage(TagApplication, AttrIcon, size);
+                if (own != null) return own;
+            }
+            catch (Exception ex)
+            {
+                Log("bundle icon unreadable: " + ex.Message);
+            }
+            return Utility.AppTypeIcon(AppPackageReader.AppType.AndroidApp);
         }
+
         /// <summary>Gets an icon bitmap referenced by a manifest tag attribute.</summary>
         public Bitmap getImage(string tag, string attr, Size size)
         {

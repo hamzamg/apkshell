@@ -20,6 +20,12 @@ namespace ApkShell {
 
         public static string LogPath => Diagnostics.ErrorLog.LogPath;
 
+        public static void RemoveSharedLogs() =>
+            Diagnostics.ErrorLog.RemoveSharedLogs(System.Environment.GetEnvironmentVariable("PUBLIC") ?? "");
+
+        public static void LogError(string module, string message, System.Exception ex) =>
+            Diagnostics.ErrorLog.Error(module, message, ex);
+
         public static bool Get(string key, bool fallback) => Utility.GetSettingBool(key, fallback);
 
         public static void Set(string key, bool value) => Utility.SaveSetting(key, value);

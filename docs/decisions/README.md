@@ -27,6 +27,7 @@ Each line is a short English summary. "Owner" marks a decision the project owner
 | ADR-020 | Where Explorer handlers are registered | Accepted (owner) | The package declares thumbnail, preview and the Windows 11 menu. The app offers a per-user option for the icon and info tip handlers, which a package cannot declare. |
 | ADR-021 | Explorer columns | Accepted | Windows ignores the packaged property handler unless `HKLM\...\PropertySystem\PropertyHandlers\<ext>` names its CLSID. An app option writes those values after an administrator prompt. The packaged COM class still loads the DLL, so package updates need no change. |
 | ADR-022 | Handlers when another app is the default | Accepted | On Windows build 26300, Explorer ignores the packaged thumbnail and property handlers of a type whose default app is another package. The app options also register both classes under HKCU, which works for any default app. |
+| ADR-023 | Logs in the user's own folder | Accepted | Log lines name the user's files, so they are kept in `%LOCALAPPDATA%\ApkShell\Logs` and not in the shared Public folder. The package excludes `%LOCALAPPDATA%\ApkShell` from file virtualization, so the app and Explorer use the same file. |
 
 ## Related
 

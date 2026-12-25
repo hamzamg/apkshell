@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ApkQuickReader;
+using ApkShell.Diagnostics;
 using ApkShell.Properties;
 
 namespace ApkShell.Shell.Commands {
@@ -24,25 +25,37 @@ namespace ApkShell.Shell.Commands {
             bool hasapk = false, hasipa = false, hasappx = false, hasappxbundle = false;
             bool canExport = false;
             foreach (var p in paths) {
-                if (p.EndsWith(AppPackageReader.extAPK)) hasapk = true;
-                if (p.EndsWith(AppPackageReader.extIPA)) hasipa = true;
-                if (p.EndsWith(AppPackageReader.extAPPX)) hasappx = true;
-                if (p.EndsWith(AppPackageReader.extAPPXBUNDLE)) hasappxbundle = true;
+                if (HasExtension(p, AppPackageReader.extAPK)) hasapk = true;
+                if (HasExtension(p, AppPackageReader.extIPA)) hasipa = true;
+                if (HasExtension(p, AppPackageReader.extAPPX, AppPackageReader.extMSIX)) hasappx = true;
+                if (HasExtension(p, AppPackageReader.extAPPXBUNDLE, AppPackageReader.extMSIXBUNDLE)) hasappxbundle = true;
                 if (!canExport && IsSupportedPackage(p)) canExport = true;
             }
 
             bool singleSelected = paths.Length == 1;
             string appname = "";
             string singleNewName = "";
+            // Store searches need the app's name or id, so an unreadable package gets them greyed out.
+            bool readable = true, hasStoreId = true;
             PackageClipboardTextSet copyValues;
             if (singleSelected) {
-                // one parse feeds the app name, the rename preview and the copy values
-                using (IPackageReader reader = PackageReaderFactory.Create(paths[0])) {
-                    appname = reader.AppName;
-                    singleNewName = CommandRename.GetNewFileName(paths[0], paths, reader);
-                    copyValues = PackageClipboardText.Join(new[] {
-                        PackageClipboardText.ReadEntry(paths[0], reader)
-                    });
+                PackageReaderFactory.GetAppType(paths[0]);
+                try {
+                    // one parse feeds the app name, the rename preview and the copy values
+                    using (IPackageReader reader = PackageReaderFactory.Create(paths[0])) {
+                        appname = reader.AppName;
+                        singleNewName = CommandRename.GetNewFileName(paths[0], paths, reader);
+                        hasStoreId = !hasipa || !string.IsNullOrEmpty(reader.AppID);
+                        copyValues = PackageClipboardText.Join(new[] {
+                            PackageClipboardText.ReadEntry(paths[0], reader)
+                        });
+                    }
+                } catch (Exception ex) {
+                    ErrorLog.Warn("CommandCatalog", "Only part of the menu fits " + Path.GetFileName(paths[0]), ex);
+                    readable = false;
+                    appname = Path.GetFileName(paths[0]);
+                    singleNewName = "";
+                    copyValues = PackageClipboardText.Join(new[] { PackageClipboardText.ReadEntry(paths[0], null) });
                 }
             } else {
                 // Values are not read here so the menu stays instant; the command reads files after a pick.
@@ -90,7 +103,7 @@ namespace ApkShell.Shell.Commands {
             if (hasapk) {
                 var store = new CommandItem(Resources.strSearchStore) { Icon = CommandIcon.GooglePlay };
                 var storeChildren = new List<CommandItem>();
-                bool storeEnabled = singleSelected || (Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true));
+                bool storeEnabled = singleSelected ? readable : Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true);
                 if (Utility.GetSettingBool("ShowGooglePlay", true)) {
                     storeChildren.Add(Leaf(string.Format(Resources.menuGotoGooglePlay, storeAppName),
                         CommandAction.GooglePlay, CommandIcon.GooglePlay, storeEnabled));
@@ -118,7 +131,7 @@ namespace ApkShell.Shell.Commands {
                 string appleAppName = singleSelected ? appname : AppPackageReader.extIPA;
                 middle.Add(Leaf(string.Format(Resources.menuGotoAppleAppStore, appleAppName),
                     CommandAction.AppleAppStore, CommandIcon.AppleStore,
-                    singleSelected || Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true)));
+                    singleSelected ? readable && hasStoreId : Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true)));
             }
 
             if ((hasappx || hasappxbundle) && Utility.GetSettingBool("ShowMSStore", true)) {
@@ -126,7 +139,7 @@ namespace ApkShell.Shell.Commands {
                     (AppPackageReader.extAPPX + @"/" + AppPackageReader.extAPPXBUNDLE);
                 middle.Add(Leaf(string.Format(Resources.menuGotoMicrosoftStore, msAppName),
                     CommandAction.MicrosoftStore, CommandIcon.MicrosoftStore,
-                    singleSelected || Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true)));
+                    singleSelected ? readable : Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true)));
             }
 
             if (middle.Count > 0) {
@@ -200,6 +213,10 @@ namespace ApkShell.Shell.Commands {
 
         private static CommandItem Leaf(string text, CommandAction action) {
             return Leaf(text, action, CommandIcon.None, true);
+        }
+
+        internal static bool HasExtension(string path, params string[] extensions) {
+            return extensions.Any(e => path.EndsWith(e, StringComparison.OrdinalIgnoreCase));
         }
 
         internal static bool IsSupportedPackage(string path) {

@@ -25,6 +25,15 @@ public class AdbPlanTests {
     }
 
     [Test]
+    public void AdbOpensNoWindowUnlessItSharesTheConsoleOfTheCommandLineTool() {
+        var hidden = new AdbRunner("adb.exe").StartInfo(["devices"], echo: false);
+        Assert.That(hidden.CreateNoWindow, Is.True);
+        Assert.That(hidden.UseShellExecute, Is.False);
+        Assert.That(hidden.RedirectStandardOutput && hidden.RedirectStandardError, Is.True);
+        Assert.That(new AdbRunner("adb.exe").StartInfo(["devices"], echo: true).CreateNoWindow, Is.False);
+    }
+
+    [Test]
     public void UninstallRefusesAnythingButAPackageName() {
         Assert.Throws<ArgumentException>(() => AdbPlan.Uninstall(null, "x; rm -rf /"));
         Assert.That(AdbPlan.Uninstall(null, "com.example.app"), Is.EqualTo(new[] { "uninstall", "com.example.app" }));

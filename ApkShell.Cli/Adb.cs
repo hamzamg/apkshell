@@ -122,9 +122,7 @@ internal sealed class AdbRunner(string adbPath) {
     private static readonly TimeSpan Timeout = TimeSpan.FromMinutes(10);
 
     public (int Exit, string Output, string Error) Run(IEnumerable<string> args, bool echo) {
-        var info = new ProcessStartInfo(adbPath) { RedirectStandardOutput = !echo, RedirectStandardError = !echo, UseShellExecute = false };
-        foreach (string arg in args) info.ArgumentList.Add(arg);
-        using Process process = Process.Start(info) ?? throw new InvalidOperationException("adb did not start");
+        using Process process = Process.Start(StartInfo(args, echo)) ?? throw new InvalidOperationException("adb did not start");
         // Both pipes drain at once, so a full stderr cannot block adb.
         Task<string> output = echo ? Task.FromResult("") : process.StandardOutput.ReadToEndAsync();
         Task<string> error = echo ? Task.FromResult("") : process.StandardError.ReadToEndAsync();
@@ -133,5 +131,14 @@ internal sealed class AdbRunner(string adbPath) {
             throw new TimeoutException("adb did not finish within " + Timeout.TotalMinutes + " minutes");
         }
         return (process.ExitCode, output.Result, error.Result);
+    }
+
+    // Without CreateNoWindow, Windows opens a terminal for adb when the app has no console of its own.
+    internal ProcessStartInfo StartInfo(IEnumerable<string> args, bool echo) {
+        var info = new ProcessStartInfo(adbPath) {
+            RedirectStandardOutput = !echo, RedirectStandardError = !echo, UseShellExecute = false, CreateNoWindow = !echo,
+        };
+        foreach (string arg in args) info.ArgumentList.Add(arg);
+        return info;
     }
 }

@@ -7,6 +7,28 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.1.6] - 2026-12-25 (modern edition)
+
+### Changed
+
+- The logs moved from the shared folder `C:\Users\Public` to `%LOCALAPPDATA%\ApkShell\Logs`, which other users cannot
+  read. The app deletes the old shared log (ADR-023).
+- **Microsoft Store** searches the store for the app's name. The old address no longer exists.
+- An error the app does not expect is logged and shown at the top of the window. It no longer closes the app.
+
+### Fixed
+
+- A terminal window opened every time you went to the **Devices** page, and during install and uninstall there.
+- `.msix` and `.msixbundle` files had no icon, details or menu.
+- An `.ipa` with an App Store id above 2147483647 failed or linked to the wrong app. An `.ipa` with a watch app could
+  show the watch app's details.
+- `.aab` files now show the app's own icon.
+- A damaged package had no menu at all. The commands that do not need its contents now stay available.
+- Store links on a mixed selection stopped at the first file of another type.
+- JPEG, GIF and TIFF icons that declare a huge size are refused before they are decoded, as PNG icons already were.
+- Large split packages need less memory, and looking up files inside a package is faster.
+- 4.x: the settings window showed several options as off while they were on.
+
 ## [5.1.5] - 2026-12-25 (modern edition)
 
 ### Changed
@@ -273,6 +295,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.1.6]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.6
 [5.1.5]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.5
 [5.1.4]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.4
 [5.1.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.3
