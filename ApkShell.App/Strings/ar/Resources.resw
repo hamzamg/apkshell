@@ -110,9 +110,9 @@
   <data name="VerdictTampered" xml:space="preserve"><value>معدَّل:</value></data>
   <data name="VersionLine" xml:space="preserve"><value>الإصدار {0}</value></data>
   <data name="PerFileToggle.Header" xml:space="preserve"><value>الأيقونات والتلميحات في كل عروض Explorer</value></data>
-  <data name="PerFileHint.Text" xml:space="preserve"><value>حزم Windows لا تستطيع عرض أيقونة لكل ملف في عرضَي "التفاصيل" و"القائمة"، ولا تلميحاً عند المرور بالفأرة. هذا الخيار يضيفهما لحسابك فقط. أوقفه قبل إلغاء تثبيت التطبيق.</value></data>
+  <data name="PerFileHint.Text" xml:space="preserve"><value>حزم Windows لا تستطيع عرض أيقونة لكل ملف في عرضَي "التفاصيل" و"القائمة"، ولا تلميحاً عند المرور بالفأرة. هذا الخيار يضيفهما لحسابك فقط، مع الصور المصغّرة للأنواع التي يفتحها تطبيق آخر. أوقفه قبل إلغاء تثبيت التطبيق.</value></data>
   <data name="PerFileTitle" xml:space="preserve"><value>إضافة الأيقونات والتلميحات إلى Explorer؟</value></data>
-  <data name="PerFileText" xml:space="preserve"><value>سيسجّل هذا معالجَين في Explorer لحسابك فقط (HKCU). يمكنك إيقافه من هنا في أي وقت.</value></data>
+  <data name="PerFileText" xml:space="preserve"><value>سيسجّل هذا ثلاثة معالجات في Explorer لحسابك فقط (HKCU). يمكنك إيقافه من هنا في أي وقت.</value></data>
   <data name="PerFileAction" xml:space="preserve"><value>إضافة</value></data>
   <data name="PerFileMissing" xml:space="preserve"><value>الـ DLL غير موجود في هذا البناء، فالخيار غير متاح.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>فشل التغيير: {0}</value></data>

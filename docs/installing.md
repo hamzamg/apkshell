@@ -2,8 +2,8 @@
 
 ## Modern edition (5.0)
 
-5.1.3 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
-extract `ApkShell-5.1.3-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
+5.1.4 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
+extract `ApkShell-5.1.4-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
 The steps below install a local build instead. Build it first: see [building.md](building.md).
 
 ### Install for testing
@@ -37,7 +37,7 @@ The package registers the thumbnail, the preview pane and the Windows 11 menu.
 It cannot register the per-file icon handler or the info tip handler.
 
 In the app, open **Settings** and turn on **Icons and tooltips in every Explorer view**.
-The app asks first, then writes the two handlers to `HKCU\Software\Classes` for your account only.
+The app asks first, then writes the icon, info tip and thumbnail handlers to `HKCU\Software\Classes` for your account only.
 Turning the option off removes only the keys the app wrote.
 
 | Without the option | With the option |
@@ -45,6 +45,7 @@ Turning the option off removes only the keys the app wrote.
 | Real icon for `.apk` only, from the Medium icons view up (thumbnail) | Real icon for all types in every view |
 | Generic icon in Details and List views | Real icon in Details and List views |
 | No info tip | Info tip on hover |
+| Thumbnails only for types whose default app is ApkShell | Thumbnails whatever the default app is |
 
 See [architecture.md](architecture.md#per-user-option-adr-020) for the keys.
 
@@ -54,7 +55,8 @@ The app name, version and publisher columns need one entry per file type under
 `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\PropertySystem\PropertyHandlers`. A package cannot write there.
 
 In the app, open **Settings** and turn on **App name, version and publisher columns in Explorer**, then approve the
-administrator prompt. The app never replaces a handler that another program registered.
+administrator prompt. The app never replaces a handler that another program registered. It also registers the column
+class under `HKCU\Software\Classes\CLSID`, so the columns work when another app opens the file type.
 In File Explorer, use the Details view, right-click a column header, choose **More** and add Title, Subject,
 Company or File version. Turn the option off before you uninstall the app.
 

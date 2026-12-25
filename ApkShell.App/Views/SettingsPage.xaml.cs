@@ -73,6 +73,8 @@ public sealed partial class SettingsPage : Page {
         try {
             string command = handlers.Command(on);
             if (command.Length > 0) await RunElevated(command);
+            if (handlers.IsRegistered) PerFileHandlers.ForColumns().Register(ShellDll);
+            else PerFileHandlers.ForColumns().Unregister();
             ShellNotify.AssociationsChanged();
         } catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == ErrorCancelled) {
             // The user declined the administrator prompt; the switch goes back below.

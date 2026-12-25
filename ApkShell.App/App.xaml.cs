@@ -23,7 +23,17 @@ public partial class App : Application {
     // A package update moves the install folder, so the per-user registration follows the DLL.
     private static void RefreshPerFileHandlers() {
         try {
-            if (new PerFileHandlers().Refresh(Views.SettingsPage.ShellDll)) ShellNotify.AssociationsChanged();
+            string dll = Views.SettingsPage.ShellDll;
+            bool changed = new PerFileHandlers().Refresh(dll);
+            var columns = PerFileHandlers.ForColumns();
+            if (columns.IsRegistered) {
+                changed |= columns.Refresh(dll);
+            } else if (new ColumnHandlers().IsRegistered) {
+                // 5.1.3 and older turned the columns on without the per-user class
+                columns.Register(dll);
+                changed = true;
+            }
+            if (changed) ShellNotify.AssociationsChanged();
         } catch (Exception) {
             // Settings shows the real state and lets the user turn the option off and on again.
         }

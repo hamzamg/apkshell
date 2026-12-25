@@ -110,9 +110,9 @@
   <data name="VerdictTampered" xml:space="preserve"><value>Tampered:</value></data>
   <data name="VersionLine" xml:space="preserve"><value>Version {0}</value></data>
   <data name="PerFileToggle.Header" xml:space="preserve"><value>Icons and tooltips in every Explorer view</value></data>
-  <data name="PerFileHint.Text" xml:space="preserve"><value>Windows packages cannot show a per-file icon in the Details and List views, or a hover tooltip. This option adds both for your account only. Turn it off before you uninstall the app.</value></data>
+  <data name="PerFileHint.Text" xml:space="preserve"><value>Windows packages cannot show a per-file icon in the Details and List views, or a hover tooltip. This option adds both for your account only, and thumbnails for types that another app opens. Turn it off before you uninstall the app.</value></data>
   <data name="PerFileTitle" xml:space="preserve"><value>Add icons and tooltips to Explorer?</value></data>
-  <data name="PerFileText" xml:space="preserve"><value>This registers two shell handlers for your account (HKCU) only. You can turn it off here at any time.</value></data>
+  <data name="PerFileText" xml:space="preserve"><value>This registers three shell handlers for your account (HKCU) only. You can turn it off here at any time.</value></data>
   <data name="PerFileAction" xml:space="preserve"><value>Add</value></data>
   <data name="PerFileMissing" xml:space="preserve"><value>The shell DLL is not in this build, so this option is not available.</value></data>
   <data name="PerFileFailed" xml:space="preserve"><value>The change failed: {0}</value></data>
