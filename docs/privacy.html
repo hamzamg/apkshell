@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy - ApkShell</title>
+  <meta name="description" content="What ApkShell does with your data, and what it never does.">
+  <link rel="icon" type="image/png" href="assets/favicon-32.png">
+  <link rel="alternate" hreflang="ar" href="privacy-ar.html">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body dir="ltr">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/icon-256.png" alt=""><span dir="ltr">ApkShell</span></a>
+      <nav class="links always">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy-ar.html" lang="ar">العربية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal wrap">
+    <h1>Privacy Policy</h1>
+    <p class="lead">What ApkShell does with your data, and what it never does.</p>
+    <p class="updated">Last updated: December 25, 2026. Covers the app, its part in File Explorer and the command line tool, from version 5.3.</p>
+    <div class="stack">
+      <section class="card">
+        <h2>In short</h2>
+        <ul>
+          <li>ApkShell has no accounts, no ads and no tracking.</li>
+          <li>Your files stay on your PC. ApkShell sends one only when you share it yourself.</li>
+          <li>The project runs no server, so its maintainers receive nothing about you or how you use the app.</li>
+          <li>The app goes online by itself for one thing only: to look for a new version. You can turn that off.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>What is kept on your PC</h2>
+        <p>These stay in your Windows account and are never sent anywhere.</p>
+        <ul>
+          <li><b>Settings</b>, such as the language, the window size and the date of the last update check: <code dir="ltr">HKCU\Software\ApkShell</code>.</li>
+          <li><b>Error log</b>, about 1 MB plus one older file: <code dir="ltr">%LOCALAPPDATA%\ApkShell\Logs</code>. It can contain the names and paths of your files.</li>
+          <li><b>Detailed log</b>, off unless you turn it on. It is in the same folder, also saves pictures of icons, and has no size limit.</li>
+          <li><b>App names</b> read from a connected phone, with the package name and version, so the list opens faster: <code dir="ltr">%LOCALAPPDATA%\ApkShell\app-names.json</code>.</li>
+          <li><b>Temporary copies</b> made while installing, saving or drawing a thumbnail. They are deleted when the work ends; a crash can leave one in the Windows temporary folder.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>When the app goes online</h2>
+        <ul>
+          <li><b>Update check.</b> When the app starts, it asks <code dir="ltr">api.github.com</code> for the number of the latest version. After a successful check it does not ask again that day.</li>
+          <li><b>What GitHub sees:</b> your IP address and the program name <code dir="ltr">ApkShell-App</code>, like any site you visit. ApkShell adds no identifier and nothing about your files.</li>
+          <li><b>To turn it off:</b> open Settings, then General. After that, only the button on the About page checks.</li>
+          <li>The part that works inside File Explorer opens no connection of its own, and the command line tool never looks for updates.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Links you open</h2>
+        <ul>
+          <li>Store pages, VirusTotal and GitHub open in your browser, and only when you choose them.</li>
+          <li>The address of a store page contains the app's name, package name, publisher or App Store number, so the site can find the app.</li>
+          <li>VirusTotal receives the file's SHA-256 fingerprint, not the file.</li>
+          <li>From there, the privacy policy of that site applies.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Sharing with a QR code</h2>
+        <ul>
+          <li>The Share page offers the one file you picked to devices on your local network. It does not pass through the internet or a server of ours.</li>
+          <li>The link is random. It stops after the first full download, after 10 minutes, or when you press Stop or leave the page. The command line tool lets you choose other limits.</li>
+          <li>The transfer is not encrypted, and anyone on the same network who has the link can download the file. Share only on a network you trust.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Your phone</h2>
+        <ul>
+          <li>The Devices page talks to your phone through <code dir="ltr">adb</code>, a separate Google tool that you install yourself.</li>
+          <li>It reads the phone's model and serial number, and the names, versions and details of its apps, to show them to you. Only the app names described above are kept.</li>
+          <li>It installs, saves, stops, clears or removes an app only when you ask.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Your choices</h2>
+        <ul>
+          <li><b>Clear the log</b> on the Diagnostics page. To remove the older file and the detailed log too, delete the <code dir="ltr">Logs</code> folder.</li>
+          <li><b>Before you uninstall</b>, turn off the two File Explorer options in Settings, so their registry entries are removed.</li>
+          <li><b>After you uninstall</b>, settings and logs remain. To erase everything, delete <code dir="ltr">HKCU\Software\ApkShell</code> and the folder <code dir="ltr">%LOCALAPPDATA%\ApkShell</code>.</li>
+          <li>We hold no copy of your data, so there is nothing to request from us or for us to delete.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>GitHub and Microsoft</h2>
+        <ul>
+          <li>GitHub hosts the downloads, the source code, the website and the problem reports. Its own privacy statement applies there.</li>
+          <li>Problem reports are public. Read the log text before you paste it, and remove names you do not want to show.</li>
+          <li>Windows may send diagnostic data to Microsoft, depending on your Windows privacy settings. ApkShell does not receive it.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Changes and questions</h2>
+        <ul>
+          <li>If a new version handles your data differently, this page changes with it. Earlier texts stay visible in the project's history on GitHub.</li>
+          <li>For a question, open an issue on GitHub. Issues are public, so leave out private details.</li>
+        </ul>
+      </section>
+    </div>
+    <p><a href="https://github.com/hamzamg/apkshell/issues">Ask a question</a> · <a href="terms.html">Terms of Service</a></p>
+  </main>
+</body>
+</html>

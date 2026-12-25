@@ -7,6 +7,19 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.3.0] - 2026-12-25 (modern edition)
+
+### Added
+
+- **Privacy Policy** and **Terms of Service** pages in English, Arabic and French. Open them from **About**. They are
+  also on the project site, in English and Arabic.
+
+### Changed
+
+- Only one ApkShell window opens. Starting the app again, or opening a package from File Explorer while it runs,
+  shows the open window, and shows the package in it.
+- The Arabic interface uses the digits 0 to 9 everywhere.
+
 ## [5.2.0] - 2026-12-25 (modern edition)
 
 ### Added
@@ -318,6 +331,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.3.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.0
 [5.2.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.2.0
 [5.1.6]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.6
 [5.1.5]: https://github.com/hamzamg/apkshell/releases/tag/v5.1.5

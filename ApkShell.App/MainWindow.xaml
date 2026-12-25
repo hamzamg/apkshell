@@ -32,6 +32,7 @@
             IsSettingsVisible="False"
             PaneDisplayMode="Left"
             OpenPaneLength="210"
+            ItemInvoked="OnItemInvoked"
             SelectionChanged="OnNavigationChanged">
             <NavigationView.MenuItems>
                 <NavigationViewItem x:Uid="NavInspector" Tag="Inspector">

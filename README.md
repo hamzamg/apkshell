@@ -2,7 +2,7 @@
 
 **English** | [العربية](README.ar.md)
 
-[![release](https://img.shields.io/badge/release-5.2.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
+[![release](https://img.shields.io/badge/release-5.3.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/modern-edition.md)
 [![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4)](compile_guidance.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -21,7 +21,7 @@ Website: <https://hamzamg.github.io/apkshell/> (replaces the old apkshellext.com
 | Edition | Runs on | Ships as | Status |
 |---------|---------|----------|--------|
 | **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | Legacy, [releases on nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
-| **5.0 (modern)** | Windows 11 x64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (5.2.0)](https://github.com/hamzamg/apkshell/releases/latest) |
+| **5.0 (modern)** | Windows 11 x64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (5.3.0)](https://github.com/hamzamg/apkshell/releases/latest) |
 
 Both editions share the package parsers in `ApkShell/`.
 
@@ -112,7 +112,7 @@ flowchart TD
 
 ## Install
 
-**5.0 (modern):** download `ApkShell-5.2.0-x64.zip` from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
+**5.0 (modern):** download `ApkShell-5.3.0-x64.zip` from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
 The package is not signed yet: turn on Developer Mode, then run `.\install.ps1 -WithShellHandlers` in that folder.
 To test a local build instead, run `.\eng\build-package.ps1` and `.\eng\dev-install.ps1 -WithShellHandlers`.
 In the app, open Settings and turn on **Icons and tooltips in every Explorer view** for icons in every view and the info tip.
@@ -144,6 +144,7 @@ Details: [docs/building.md](docs/building.md). The 4.x build guide is [compile_g
 | [docs/installing.md](docs/installing.md) | Install, remove and repair both editions |
 | [docs/cli.md](docs/cli.md) | Every `apkshellext` command and option |
 | [docs/testing.md](docs/testing.md) | Test projects, fuzzing, harness and Windows Sandbox |
+| [Privacy Policy](https://hamzamg.github.io/apkshell/privacy.html), [Terms of Service](https://hamzamg.github.io/apkshell/terms.html) | Also in the app, under **About**. [docs/legal.md](docs/legal.md) says how to change them |
 | [docs/decisions/README.md](docs/decisions/README.md) | Architecture decision records |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party components and licenses |

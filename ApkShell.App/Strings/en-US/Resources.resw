@@ -231,4 +231,92 @@
   <data name="OutputCard.Title" xml:space="preserve"><value>What adb answered</value></data>
   <data name="UninstallCard.Title" xml:space="preserve"><value>Uninstall with a package file or name</value></data>
   <data name="UninstallCard.Description" xml:space="preserve"><value>Drop a package or type its package name to uninstall it.</value></data>
+  <data name="PrivacyTitle" xml:space="preserve"><value>Privacy Policy</value></data>
+  <data name="PrivacySubtitle" xml:space="preserve"><value>What ApkShell does with your data, and what it never does.</value></data>
+  <data name="TermsTitle" xml:space="preserve"><value>Terms of Service</value></data>
+  <data name="TermsSubtitle" xml:space="preserve"><value>What you may do with ApkShell, and what to expect from it.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>Last updated: December 25, 2026. Covers the app, its part in File Explorer and the command line tool, from version 5.3.</value></data>
+  <data name="LegalWeb" xml:space="preserve"><value>Read on the web</value></data>
+  <data name="LegalAsk" xml:space="preserve"><value>Ask a question</value></data>
+  <data name="LegalBack.Text" xml:space="preserve"><value>Back to About</value></data>
+  <data name="LegalCard.Title" xml:space="preserve"><value>Privacy and terms</value></data>
+  <data name="LegalCard.Description" xml:space="preserve"><value>No accounts, no ads, no tracking. Read the details in plain words.</value></data>
+  <data name="PrivacyShortTitle" xml:space="preserve"><value>In short</value></data>
+  <data name="PrivacyShortText" xml:space="preserve"><value>- ApkShell has no accounts, no ads and no tracking.
+- Your files stay on your PC. ApkShell sends one only when you share it yourself.
+- The project runs no server, so its maintainers receive nothing about you or how you use the app.
+- The app goes online by itself for one thing only: to look for a new version. You can turn that off.</value></data>
+  <data name="PrivacyLocalTitle" xml:space="preserve"><value>What is kept on your PC</value></data>
+  <data name="PrivacyLocalText" xml:space="preserve"><value>These stay in your Windows account and are never sent anywhere.
+- **Settings**, such as the language, the window size and the date of the last update check: `HKCU\Software\ApkShell`.
+- **Error log**, about 1 MB plus one older file: `%LOCALAPPDATA%\ApkShell\Logs`. It can contain the names and paths of your files.
+- **Detailed log**, off unless you turn it on. It is in the same folder, also saves pictures of icons, and has no size limit.
+- **App names** read from a connected phone, with the package name and version, so the list opens faster: `%LOCALAPPDATA%\ApkShell\app-names.json`.
+- **Temporary copies** made while installing, saving or drawing a thumbnail. They are deleted when the work ends; a crash can leave one in the Windows temporary folder.</value></data>
+  <data name="PrivacyOnlineTitle" xml:space="preserve"><value>When the app goes online</value></data>
+  <data name="PrivacyOnlineText" xml:space="preserve"><value>- **Update check.** When the app starts, it asks `api.github.com` for the number of the latest version. After a successful check it does not ask again that day.
+- **What GitHub sees:** your IP address and the program name `ApkShell-App`, like any site you visit. ApkShell adds no identifier and nothing about your files.
+- **To turn it off:** open Settings, then General. After that, only the button on the About page checks.
+- The part that works inside File Explorer opens no connection of its own, and the command line tool never looks for updates.</value></data>
+  <data name="PrivacyLinksTitle" xml:space="preserve"><value>Links you open</value></data>
+  <data name="PrivacyLinksText" xml:space="preserve"><value>- Store pages, VirusTotal and GitHub open in your browser, and only when you choose them.
+- The address of a store page contains the app's name, package name, publisher or App Store number, so the site can find the app.
+- VirusTotal receives the file's SHA-256 fingerprint, not the file.
+- From there, the privacy policy of that site applies.</value></data>
+  <data name="PrivacyShareTitle" xml:space="preserve"><value>Sharing with a QR code</value></data>
+  <data name="PrivacyShareText" xml:space="preserve"><value>- The Share page offers the one file you picked to devices on your local network. It does not pass through the internet or a server of ours.
+- The link is random. It stops after the first full download, after 10 minutes, or when you press Stop or leave the page. The command line tool lets you choose other limits.
+- The transfer is not encrypted, and anyone on the same network who has the link can download the file. Share only on a network you trust.</value></data>
+  <data name="PrivacyDevicesTitle" xml:space="preserve"><value>Your phone</value></data>
+  <data name="PrivacyDevicesText" xml:space="preserve"><value>- The Devices page talks to your phone through `adb`, a separate Google tool that you install yourself.
+- It reads the phone's model and serial number, and the names, versions and details of its apps, to show them to you. Only the app names described above are kept.
+- It installs, saves, stops, clears or removes an app only when you ask.</value></data>
+  <data name="PrivacyControlTitle" xml:space="preserve"><value>Your choices</value></data>
+  <data name="PrivacyControlText" xml:space="preserve"><value>- **Clear the log** on the Diagnostics page. To remove the older file and the detailed log too, delete the `Logs` folder.
+- **Before you uninstall**, turn off the two File Explorer options in Settings, so their registry entries are removed.
+- **After you uninstall**, settings and logs remain. To erase everything, delete `HKCU\Software\ApkShell` and the folder `%LOCALAPPDATA%\ApkShell`.
+- We hold no copy of your data, so there is nothing to request from us or for us to delete.</value></data>
+  <data name="PrivacyOthersTitle" xml:space="preserve"><value>GitHub and Microsoft</value></data>
+  <data name="PrivacyOthersText" xml:space="preserve"><value>- GitHub hosts the downloads, the source code, the website and the problem reports. Its own privacy statement applies there.
+- Problem reports are public. Read the log text before you paste it, and remove names you do not want to show.
+- Windows may send diagnostic data to Microsoft, depending on your Windows privacy settings. ApkShell does not receive it.</value></data>
+  <data name="PrivacyChangesTitle" xml:space="preserve"><value>Changes and questions</value></data>
+  <data name="PrivacyChangesText" xml:space="preserve"><value>- If a new version handles your data differently, this page changes with it. Earlier texts stay visible in the project's history on GitHub.
+- For a question, open an issue on GitHub. Issues are public, so leave out private details.</value></data>
+  <data name="TermsShortTitle" xml:space="preserve"><value>In short</value></data>
+  <data name="TermsShortText" xml:space="preserve"><value>- ApkShell is free and open source, under the MIT License.
+- Use it with files and devices that are yours, or that you have permission to use.
+- It comes as it is, without a warranty.
+- This page explains the terms in plain words. If it differs from the MIT License, the license applies.</value></data>
+  <data name="TermsLicenseTitle" xml:space="preserve"><value>What you may do</value></data>
+  <data name="TermsLicenseText" xml:space="preserve"><value>- You may use, copy, change, share and sell ApkShell, at home or at work.
+- Keep the copyright notice and the license text with every copy.
+- There is nothing to pay and no account to create.
+- The libraries inside ApkShell have their own licenses. The About page lists them.</value></data>
+  <data name="TermsUseTitle" xml:space="preserve"><value>Your responsibility</value></data>
+  <data name="TermsUseText" xml:space="preserve"><value>- Follow the law where you live, and the rights of the people who made the apps you open.
+- Saving an app from a phone does not give you the right to publish it or pass it on.
+- Share only files you are allowed to share. Anyone on the same network who has the link can download the file.</value></data>
+  <data name="TermsDevicesTitle" xml:space="preserve"><value>Actions on your phone</value></data>
+  <data name="TermsDevicesText" xml:space="preserve"><value>- The Devices page changes a real phone. Uninstalling an app or clearing its data cannot be undone, so ApkShell asks first.
+- Back up what matters before you replace, clear or remove an app.
+- Install only apps you trust. ApkShell does not check that an app is safe before it installs it.</value></data>
+  <data name="TermsResultsTitle" xml:space="preserve"><value>Results are hints</value></data>
+  <data name="TermsResultsText" xml:space="preserve"><value>- ApkShell reads details, permissions and signs of tampering automatically, and it can be wrong.
+- It is not an antivirus. A clean result does not prove that an app is safe, and a warning does not prove that it is harmful.</value></data>
+  <data name="TermsOthersTitle" xml:space="preserve"><value>Other services and names</value></data>
+  <data name="TermsOthersText" xml:space="preserve"><value>- App stores, VirusTotal, GitHub and `adb` have their own terms, which apply when you use them.
+- ApkShell is an independent project. Google, Apple, Microsoft, Amazon and the other companies named in it do not make it, sponsor it or endorse it.
+- Product names, logos and app icons belong to their owners.</value></data>
+  <data name="TermsUpdatesTitle" xml:space="preserve"><value>Updates and support</value></data>
+  <data name="TermsUpdatesText" xml:space="preserve"><value>- The app tells you about a new version but never installs it by itself.
+- Features can change or end, and help is given when time allows, without a promise.
+- You may keep using any version you have, under its license.</value></data>
+  <data name="TermsWarrantyTitle" xml:space="preserve"><value>No warranty</value></data>
+  <data name="TermsWarrantyText" xml:space="preserve"><value>- ApkShell is provided "as is", without warranty of any kind, as the MIT License says.
+- As far as the law allows, its authors are not liable for damage or lost data that comes from using it.
+- Nothing here removes rights that the law gives you and that cannot be waived.</value></data>
+  <data name="TermsChangesTitle" xml:space="preserve"><value>Changes and questions</value></data>
+  <data name="TermsChangesText" xml:space="preserve"><value>- These terms can change with a new version. The date at the top shows the last change, and earlier texts stay visible in the project's history on GitHub.
+- For a question, open an issue on GitHub. Issues are public, so leave out private details.</value></data>
 </root>

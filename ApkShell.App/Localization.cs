@@ -15,18 +15,23 @@ internal static class Localization {
 
     public static bool RightToLeft => Culture.TextInfo.IsRightToLeft;
 
+    // Windows draws Eastern Arabic digits for plain "ar"; Algerian Arabic uses 0 to 9.
+    public static string LayoutLanguage => Culture.TwoLetterISOLanguageName == "ar" ? "ar-DZ" : Culture.Name;
+
     public static void ApplyLanguageSetting() {
         string tag = Utility.getRegistrySettingString("Language", "");
         if (!string.IsNullOrEmpty(tag)) {
             try {
                 Culture = CultureInfo.GetCultureInfo(tag);
-                Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = tag;
                 _context = Manager.CreateResourceContext();
                 _context.QualifierValues["Language"] = tag;
             } catch (CultureNotFoundException) {
                 Culture = CultureInfo.CurrentUICulture;
             }
         }
+        // Popups and dialogs take their digits from here, not from the window.
+        if (!string.IsNullOrEmpty(tag) || LayoutLanguage != Culture.Name)
+            Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = LayoutLanguage;
         CultureInfo.CurrentUICulture = Culture;
     }
 
