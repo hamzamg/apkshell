@@ -1,5 +1,5 @@
-using System;
 using System.Globalization;
+using ApkQuickReader;
 
 namespace ApkShell.Aapt2 {
     // One aapt.pb.Item reduced to what the readers need.
@@ -62,7 +62,7 @@ namespace ApkShell.Aapt2 {
                     case 3:
                     case 4:
                     case 5:
-                        text = BitConverter.ToSingle(BitConverter.GetBytes(data), 0).ToString(CultureInfo.InvariantCulture);
+                        text = ResourceValueText.Float(data);
                         break;
                     case 6: text = ((int)data).ToString(CultureInfo.InvariantCulture); break;
                     case 7: text = data.ToString(CultureInfo.InvariantCulture); break;
@@ -70,24 +70,12 @@ namespace ApkShell.Aapt2 {
                     case 9:
                     case 10:
                     case 11:
-                    case 12: text = "#" + data.ToString("X8", CultureInfo.InvariantCulture); break;
-                    case 13: text = (data >> 8).ToString(CultureInfo.InvariantCulture) + DimensionUnit(data & 0xF); break;
-                    case 14: text = (data >> 8).ToString(CultureInfo.InvariantCulture); break;
+                    case 12: text = ResourceValueText.Color(data); break;
+                    case 13: text = ResourceValueText.Dimension(data); break;
+                    case 14: text = ResourceValueText.Complex(data); break;
                 }
             }
             return text;
-        }
-
-        private static string DimensionUnit(uint unit) {
-            switch (unit) {
-                case 0: return "px";
-                case 1: return "dp";
-                case 2: return "sp";
-                case 3: return "pt";
-                case 4: return "in";
-                case 5: return "mm";
-                default: return "";
-            }
         }
     }
 }

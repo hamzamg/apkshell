@@ -103,7 +103,7 @@ namespace ApkShell.Tests
             object parser = ApkParser();
             byte[] patched = Fixture("spectroid-axml-attr-oob.bin");
             Assert.That(ProductApi.AxmlAttribute(parser, patched, "manifest/application", "icon"), Is.EqualTo("res/u3.png"));
-            Exception error = Assert.Throws<Exception>(
+            InvalidDataException error = Assert.Throws<InvalidDataException>(
                 () => ProductApi.AxmlAttribute(parser, patched, "manifest/application", "theme"));
             Assert.That(error.Message, Is.EqualTo("Out of Chunk when processing tag application"));
         }
