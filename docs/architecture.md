@@ -11,7 +11,7 @@ This page describes 6.x. The 4.x edition, no longer supported, is described in t
 | `ApkShell.Native` | `ApkShell.Native.dll` (NativeAOT) | COM server loaded by Explorer: icon, thumbnail, info tip, preview, property, classic menu and Windows 11 menu. |
 | `ApkShell.Cli` | `apkshellext.exe` (NativeAOT) | Command line tool. See [cli.md](cli.md). |
 | `ApkShell.App` | MSIX package (WinUI 3) | Desktop app. It also carries the shell DLL and declares its handlers. |
-| `third_party/` | none | SVG.NET and PNGDecrush sources, compiled into `ApkShell.Core`, and the native libwebp DLLs. |
+| `third_party/` | none | SVG.NET sources, compiled into `ApkShell.Core`, and the native libwebp DLLs. |
 | `tests/*` | test projects and tools | See [testing.md](testing.md). |
 
 All net10 projects import `eng/Modern.props`: target `net10.0-windows`, platform x64 or ARM64, central package versions
@@ -27,7 +27,7 @@ flowchart TD
         Imaging["Imaging<br/>safe archive, package images, XML drawables"]
         Menu["Shell<br/>command catalog, info tip"]
     end
-    Vendored["third_party<br/>SVG, PNGDecrush, libwebp"]
+    Vendored["third_party<br/>SVG, libwebp"]
     Native["ApkShell.Native"]
     Cli["ApkShell.Cli"]
     App["ApkShell.App"]
@@ -176,9 +176,8 @@ Code comments are one line, so the reasoning behind the parser limits lives here
 - `TocPb` reads the path below in the `toc.pb` of `.apks` bundles:
   `BuildApksResult.variant(1)` down to `Int32Value.value(1)`, after apk-info's `toc.rs`.
   Split `.apks` files report MinSdk 21 because Android supports split APKs from API 21.
-- `SharpZipLibShim` holds only the zlib framing (RFC 1950), Adler-32 and CRC-32 that the
-  pinned PNGDecrush source calls. They are written from the specifications, with no
-  third-party source.
+- `ApplePng` turns the PNG form that Xcode writes into standard PNG and corrects its colours. It stops when the
+  data unpacks to more pixels than the header declares.
 - `Plist` checks the depth of an XML plist before it builds the document, because `XmlNode.InnerText` recurses.
 - `ResStringPool` decodes each string once and stops after 64 MiB. `AxmlParser` limits the depth, the attributes
   of one element and the total length of the names in the document it builds.

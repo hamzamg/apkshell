@@ -79,7 +79,7 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 
 ```mermaid
 flowchart LR
-    Src["third_party/<br/>SVG, PNGDecrush and libwebp"]
+    Src["third_party/<br/>SVG and libwebp"]
     Core["ApkShell.Core<br/>readers, imaging, menu model"]
     Native["ApkShell.Native<br/>NativeAOT shell DLL"]
     Cli["ApkShell.Cli<br/>apkshellext.exe"]

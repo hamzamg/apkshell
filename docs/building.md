@@ -13,8 +13,6 @@ This page covers 6.x. The 4.x edition, no longer supported, is built from the ta
 | MSVC ARM64 build tools (ARM64 only) | NativeAOT links ARM64 code with them. In Visual Studio Installer, add `Microsoft.VisualStudio.Component.VC.Tools.ARM64`. |
 | Python 3 | Only for the test sample generator and `eng/icons/make_icons.py`. |
 
-Clone with submodules (`git clone --recursive`), because `third_party/PNGDecrush` is a submodule.
-
 ### Linker not found
 
 The NativeAOT compiler finds MSVC through `vswhere.exe`. That tool is often not on `PATH`.

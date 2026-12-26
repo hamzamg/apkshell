@@ -14,7 +14,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="$(ThirdParty)PNGDecrush\PNGDecrush\*.cs" Link="Vendored\PNGDecrush\%(Filename)%(Extension)" />
     <Compile Include="$(ThirdParty)SVG\Source\**\*.cs" Link="Vendored\Svg\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
