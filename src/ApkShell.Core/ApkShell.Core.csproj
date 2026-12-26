@@ -14,9 +14,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="$(ThirdParty)PlistCS\PlistCS\Src\Plist.cs" Link="Vendored\Plist.cs" />
     <Compile Include="$(ThirdParty)PNGDecrush\PNGDecrush\*.cs" Link="Vendored\PNGDecrush\%(Filename)%(Extension)" />
-    <Compile Include="$(ThirdParty)WebP-wrapper\WebPWrapper.cs" Link="Vendored\WebPWrapper.cs" />
     <Compile Include="$(ThirdParty)SVG\Source\**\*.cs" Link="Vendored\Svg\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Remove="$(ThirdParty)SVG\Source\Generated\**\*.cs" />
   </ItemGroup>

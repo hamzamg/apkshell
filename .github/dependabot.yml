@@ -48,7 +48,7 @@ updates:
   # against, so an automatic bump is exactly the change we do not want: adopting
   # a new upstream commit is a deliberate port with a 87-sample pixel baseline,
   # not a dependency refresh. Review upstream manually instead. The block stays
-  # for any future submodule (SharpZipLib, SVG and WebP-wrapper were absorbed
+  # for any future submodule (SharpZipLib and SVG were absorbed
   # into the repository in phase 2).
   - package-ecosystem: gitsubmodule
     directory: "/"

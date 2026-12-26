@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using NUnit.Framework;
-using PlistCS;
 
 namespace ApkShell.Tests
 {
@@ -13,7 +12,7 @@ namespace ApkShell.Tests
         [Test]
         public void Parses32NestedArrays()
         {
-            object parsed = Plist.readPlist(BuildNestedArrays(32));
+            object parsed = Plist.Read(BuildNestedArrays(32));
 
             object cursor = parsed;
             for (int level = 0; level < 32; level++)
@@ -30,7 +29,7 @@ namespace ApkShell.Tests
         [Test]
         public void Rejects33NestedArrays()
         {
-            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.readPlist(BuildNestedArrays(33)));
+            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.Read(BuildNestedArrays(33)));
             Assert.That(ex.Message, Does.Contain("nesting exceeds 32"),
                 "the guard must name its limit; the message was: " + ex.Message);
         }
@@ -39,7 +38,7 @@ namespace ApkShell.Tests
         public void Parses32NestedArraysFromAnXmlPlist()
         {
             // The XML reader has its own depth budget; both formats must accept 32 levels.
-            object parsed = Plist.readPlist(BuildXmlNestedArrays(32));
+            object parsed = Plist.Read(BuildXmlNestedArrays(32));
             object cursor = parsed;
             for (int level = 0; level < 32; level++)
             {
@@ -54,7 +53,7 @@ namespace ApkShell.Tests
         [Test]
         public void Rejects33NestedArraysFromAnXmlPlist()
         {
-            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.readPlist(BuildXmlNestedArrays(33)));
+            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.Read(BuildXmlNestedArrays(33)));
             Assert.That(ex.Message, Does.Contain("nesting exceeds 32"),
                 "the XML guard must name its limit; the message was: " + ex.Message);
         }
@@ -80,7 +79,7 @@ namespace ApkShell.Tests
             // A self-containing array would overflow the stack and kill explorer.exe without the guard.
             byte[] plist = BinaryPlistBuilder.Build(new List<byte[]> { BinaryPlistBuilder.ArrayObject(0) });
 
-            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.readPlist(plist));
+            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.Read(plist));
             Assert.That(ex.Message, Does.Contain("nesting exceeds 32"));
         }
 
@@ -89,7 +88,7 @@ namespace ApkShell.Tests
         {
             byte[] plist = BinaryPlistBuilder.Build(new List<byte[]> { BinaryPlistBuilder.ArrayObject(5) });
 
-            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.readPlist(plist));
+            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.Read(plist));
             Assert.That(ex.Message, Does.Contain("object reference").And.Contain("offset table"));
         }
 
@@ -113,7 +112,7 @@ namespace ApkShell.Tests
                 plist[index + i] = (byte)(offsetTableOffset >> (8 * (offsetByteSize - 1 - i)));
             }
 
-            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.readPlist(plist));
+            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.Read(plist));
             Assert.That(ex.Message, Does.Contain("object offset").And.Contain("object table"),
                 "the guard must report the offset it could not back with bytes; message was: " + ex.Message);
         }
@@ -131,7 +130,7 @@ namespace ApkShell.Tests
             byte[] truncated = new byte[complete.Length - 10];
             Array.Copy(complete, truncated, truncated.Length);
 
-            Assert.Throws<PlistFormatException>(() => Plist.readPlist(truncated));
+            Assert.Throws<PlistFormatException>(() => Plist.Read(truncated));
         }
 
         [Test]
@@ -140,7 +139,7 @@ namespace ApkShell.Tests
             byte[] plist = BuildNestedArrays(4);
             WriteBigEndian64(plist, plist.Length - 8, plist.Length + 64);
 
-            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.readPlist(plist));
+            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.Read(plist));
             Assert.That(ex.Message, Does.Contain("offset table offset"));
         }
 
@@ -149,7 +148,7 @@ namespace ApkShell.Tests
         {
             // Binary magic but too short for the 32-byte trailer.
             byte[] plist = Encoding.ASCII.GetBytes("bplist00");
-            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.readPlist(plist));
+            PlistFormatException ex = Assert.Throws<PlistFormatException>(() => Plist.Read(plist));
             Assert.That(ex.Message, Does.Contain("shorter than its header and trailer"));
         }
 

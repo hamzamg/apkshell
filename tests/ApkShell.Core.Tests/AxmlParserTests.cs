@@ -89,7 +89,7 @@ namespace ApkShell.Tests
         [Test]
         public void ResourceMap_RejectsACorruptChunk()
         {
-            // First map id patched to one with no R_attr name, so the name reads as "no name".
+            // First map id patched to one with no known name, so the name reads as "no name".
             object parser = ApkParser();
             byte[] corrupt = Fixture("spectroid-axml-resmap-oob.bin");
             Assert.That(ProductApi.AxmlResourceMap(parser, corrupt, 0), Is.Empty);

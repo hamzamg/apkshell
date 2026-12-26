@@ -33,7 +33,7 @@ output.AppendLine("== webp");
 try
 {
     byte[] webp = File.ReadAllBytes(args.First(a => a.EndsWith(".webp", StringComparison.OrdinalIgnoreCase)));
-    using Bitmap decoded = new WebPWrapper.WebP().Decode(webp);
+    using Bitmap decoded = ApkShell.WebPImage.Decode(webp);
     output.AppendLine("webp=" + decoded.Width + "x" + decoded.Height + " " + PixelHash(decoded));
 }
 catch (Exception ex) { output.AppendLine("error=" + ex.GetType().Name + ": " + ex.Message); }

@@ -5,7 +5,6 @@ using System.IO;
 using System.Text.RegularExpressions;
 using ApkQuickReader;
 using PNGDecrush;
-using WebPWrapper;
 
 namespace ApkShell
 {
@@ -44,16 +43,15 @@ namespace ApkShell
             // bounded read: attacker-declared size must never drive allocation or casts
             byte[] raw = archive.ReadEntryBounded(entry, SafeArchive.MAX_ICON, (ext == ".webp" ? "webp " : "image ") + request.Path);
 
-            if (unnamed && !IsWebP(raw) && !IsBitmap(raw))
+            if (unnamed && !WebPImage.IsWebP(raw) && !IsBitmap(raw))
             {
                 return false;
             }
 
             // Build tools store WebP under a .png name and PNG under a .webp name, so only the header counts.
-            if (IsWebP(raw))
+            if (WebPImage.IsWebP(raw))
             {
-                WebP webp = new WebP();
-                icon = Utility.ResizeBitmap(webp.Decode(raw), request.Size);
+                using (Bitmap decoded = WebPImage.Decode(raw)) icon = Utility.ResizeBitmap(decoded, request.Size);
                 return icon != null;
             }
 
@@ -74,14 +72,6 @@ namespace ApkShell
                 ((data[0] == 0x89 && data[1] == (byte)'P' && data[2] == (byte)'N' && data[3] == (byte)'G') ||
                  (data[0] == 0xFF && data[1] == 0xD8 && data[2] == 0xFF) ||
                  (data[0] == (byte)'G' && data[1] == (byte)'I' && data[2] == (byte)'F' && data[3] == (byte)'8'));
-        }
-
-        // RIFF container with the WEBP form type.
-        internal static bool IsWebP(byte[] data)
-        {
-            return data != null && data.Length >= 12 &&
-                data[0] == (byte)'R' && data[1] == (byte)'I' && data[2] == (byte)'F' && data[3] == (byte)'F' &&
-                data[8] == (byte)'W' && data[9] == (byte)'E' && data[10] == (byte)'B' && data[11] == (byte)'P';
         }
     }
 }
