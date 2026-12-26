@@ -38,7 +38,11 @@ without re-reading that log first. Current local modifications:
     (every SvgFe* primitive), Extensibility\ (foreignObject) and the raster
     <image> element (Document Structure\SvgImage*). VectorDrawableToSvg emits
     paths, groups, gradients and clips only, so rendered output is unchanged.
-    The ExternalType switches stay because ApkShell sets them to None.
+  - removed the elements that VectorDrawableToSvg never writes (circle, line,
+    polygon, polyline, marker, mask, pattern, style, switch, symbol, title,
+    use and others), CSS variables, writing, copying, mouse events, DTDs,
+    every way to load another file, and the project files and pictures;
+  - resolved the #if switches for .NET 10 on Windows.
   - added Rendering\SvgWork.cs and Clipping and Masking\ClipLimits.cs, which
     refuse drawings that would keep GDI+ busy for too long, and a step limit
     in SvgRadialGradientServer.CalcScale.

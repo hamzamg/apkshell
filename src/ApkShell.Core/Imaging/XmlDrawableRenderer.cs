@@ -55,9 +55,11 @@ namespace ApkShell {
             throw new NotSupportedException("unsupported drawable <" + root.Name + ">");
         }
 
+        // One render at a time: PointsPerInch is shared by the whole process.
+        private static readonly object SvgLock = new object();
+
         private Bitmap Svg(string svg, Size size) {
-            SvgSafety.Ensure();
-            lock (SvgSafety.RenderLock) {
+            lock (SvgLock) {
                 // Svg.NET caches the system DPI, which differs per host process.
                 int before = global::Svg.SvgDocument.PointsPerInch;
                 global::Svg.SvgDocument.PointsPerInch = 96;

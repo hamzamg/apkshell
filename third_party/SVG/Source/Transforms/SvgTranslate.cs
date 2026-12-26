@@ -22,9 +22,5 @@ namespace Svg.Transforms
         {
         }
 
-        public override object Clone()
-        {
-            return new SvgTranslate(X, Y);
-        }
     }
 }

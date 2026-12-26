@@ -4,13 +4,9 @@ namespace Svg
     /// An element used to group SVG shapes.
     /// </summary>
     [SvgElement("g")]
-    public partial class SvgGroup : SvgMarkerElement
+    public partial class SvgGroup : SvgPathBasedElement
     {
         protected override bool Renderable { get { return false; } }
 
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgGroup>();
-        }
     }
 }

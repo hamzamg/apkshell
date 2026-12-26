@@ -1,11 +1,10 @@
-﻿#if !NO_SDC
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 
 namespace Svg
 {
-    public abstract partial class SvgElement : ISvgElement, ISvgTransformable, ICloneable, ISvgNode
+    public abstract partial class SvgElement : ISvgElement, ISvgTransformable, ISvgNode
     {
         private Matrix _graphicsTransform;
         private Region _graphicsClip;
@@ -93,15 +92,6 @@ namespace Svg
         }
 
         /// <summary>
-        /// Renders this element to the <see cref="ISvgRenderer"/>.
-        /// </summary>
-        /// <param name="renderer">The <see cref="ISvgRenderer"/> that the element should use to render itself.</param>
-        public void RenderElement(ISvgRenderer renderer)
-        {
-            Render(renderer);
-        }
-
-        /// <summary>
         /// Renders the <see cref="SvgElement"/> and contents to the specified <see cref="ISvgRenderer"/> object.
         /// </summary>
         /// <param name="renderer">The <see cref="ISvgRenderer"/> object to render to.</param>
@@ -146,12 +136,6 @@ namespace Svg
         {
             foreach (var child in elem.Children)
             {
-                // Skip to avoid double calculate Symbol element
-                // symbol element is only referenced by use element
-                // So here we need to skip when it is directly considered
-                if (child is SvgSymbol)
-                    continue;
-
                 if (child is SvgVisualElement)
                 {
                     if (!(child is SvgGroup))
@@ -228,4 +212,3 @@ namespace Svg
         }
     }
 }
-#endif

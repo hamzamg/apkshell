@@ -1,4 +1,3 @@
-#if !NO_SDC
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -39,4 +38,3 @@ namespace Svg.Pathing
         public abstract void AddToPath(GraphicsPath graphicsPath);
     }
 }
-#endif

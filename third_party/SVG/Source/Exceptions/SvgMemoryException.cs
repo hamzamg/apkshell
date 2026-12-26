@@ -1,7 +1,4 @@
-﻿using System;
-#if !NET8_0_OR_GREATER
-using System.Runtime.Serialization;
-#endif
+using System;
 
 namespace Svg.Exceptions
 {
@@ -12,9 +9,5 @@ namespace Svg.Exceptions
         public SvgMemoryException(string message) : base(message) { }
         public SvgMemoryException(string message, Exception inner) : base(message, inner) { }
 
-#if !NET8_0_OR_GREATER
-        protected SvgMemoryException(SerializationInfo info, StreamingContext context)
-            : base(info, context) { }
-#endif
     }
 }

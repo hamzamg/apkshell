@@ -1,4 +1,3 @@
-﻿#if !NO_SDC
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -152,21 +151,5 @@ namespace Svg
             return new SvgRenderer(g) { _height = image.Height };
         }
 
-        /// <summary>
-        /// Creates a new <see cref="ISvgRenderer"/> from the specified <see cref="Graphics"/>.
-        /// </summary>
-        /// <param name="graphics">The <see cref="Graphics"/> to create the renderer from.</param>
-        public static ISvgRenderer FromGraphics(Graphics graphics)
-        {
-            return new SvgRenderer(graphics, false);
-        }
-
-        public static ISvgRenderer FromNull()
-        {
-            var img = new Bitmap(1, 1);
-            var g = CreateGraphics(img);
-            return new SvgRenderer(g, img);
-        }
     }
 }
-#endif

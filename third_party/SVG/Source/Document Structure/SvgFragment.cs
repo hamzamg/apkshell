@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace Svg
 {
@@ -123,18 +123,5 @@ namespace Svg
             set { base.SpaceHandling = value; IsPathDirty = true; }
         }
 
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgFragment>();
-        }
-
-        public override SvgElement DeepCopy<T>()
-        {
-            var newObj = base.DeepCopy<T>() as SvgFragment;
-
-            newObj._x = _x;
-            newObj._y = _y;
-            return newObj;
-        }
     }
 }

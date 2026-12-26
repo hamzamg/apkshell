@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -7,7 +7,7 @@ using System.Linq;
 namespace Svg.Pathing
 {
     [TypeConverter(typeof(SvgPathBuilder))]
-    public sealed class SvgPathSegmentList : IList<SvgPathSegment>, ICloneable
+    public sealed class SvgPathSegmentList : IList<SvgPathSegment>
     {
         private readonly List<SvgPathSegment> _segments = new List<SvgPathSegment>();
 
@@ -99,14 +99,6 @@ namespace Svg.Pathing
         IEnumerator IEnumerable.GetEnumerator()
         {
             return _segments.GetEnumerator();
-        }
-
-        public object Clone()
-        {
-            var segments = new SvgPathSegmentList();
-            foreach (var segment in this)
-                segments.Add(segment.Clone());
-            return segments;
         }
 
         public override string ToString()

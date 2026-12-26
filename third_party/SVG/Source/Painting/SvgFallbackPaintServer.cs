@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace Svg
@@ -19,24 +19,5 @@ namespace Svg
             _primary = primary;
         }
 
-        public override SvgElement DeepCopy()
-        {
-            return base.DeepCopy<SvgFallbackPaintServer>();
-        }
-
-        public override SvgElement DeepCopy<T>()
-        {
-            var newObj = base.DeepCopy<T>() as SvgFallbackPaintServer;
-
-            newObj._primary = _primary?.DeepCopy() as SvgPaintServer;
-            if (_fallbacks != null)
-            {
-                var fallbacks = new List<SvgPaintServer>();
-                foreach (var server in _fallbacks)
-                    fallbacks.Add(server.DeepCopy() as SvgPaintServer);
-                newObj._fallbacks = fallbacks;
-            }
-            return newObj;
-        }
     }
 }

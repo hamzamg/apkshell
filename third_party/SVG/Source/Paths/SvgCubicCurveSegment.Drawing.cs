@@ -1,4 +1,3 @@
-#if !NO_SDC
 using System.Drawing;
 using System.Drawing.Drawing2D;
 
@@ -35,4 +34,3 @@ namespace Svg.Pathing
         }
     }
 }
-#endif

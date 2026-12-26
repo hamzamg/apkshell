@@ -1,11 +1,10 @@
-﻿#if !NO_SDC
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using Svg.Pathing;
 
 namespace Svg
 {
-    public partial class SvgPath : SvgMarkerElement
+    public partial class SvgPath : SvgPathBasedElement
     {
         private GraphicsPath _path;
 
@@ -59,4 +58,3 @@ namespace Svg
         }
     }
 }
-#endif

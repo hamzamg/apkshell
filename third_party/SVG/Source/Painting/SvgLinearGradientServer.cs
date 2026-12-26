@@ -1,4 +1,4 @@
-﻿namespace Svg
+namespace Svg
 {
     [SvgElement("linearGradient")]
     public partial class SvgLinearGradientServer : SvgGradientServer
@@ -31,9 +31,5 @@
             set { Attributes["y2"] = value; }
         }
 
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgLinearGradientServer>();
-        }
     }
 }

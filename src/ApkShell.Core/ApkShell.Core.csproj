@@ -16,13 +16,11 @@
   <ItemGroup>
     <Compile Include="$(ThirdParty)PNGDecrush\PNGDecrush\*.cs" Link="Vendored\PNGDecrush\%(Filename)%(Extension)" />
     <Compile Include="$(ThirdParty)SVG\Source\**\*.cs" Link="Vendored\Svg\%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Remove="$(ThirdParty)SVG\Source\Generated\**\*.cs" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- Localized UI strings; satellites are found by their culture suffix. -->
     <EmbeddedResource Include="Properties\Resources.resx;Properties\Resources.*.resx" />
-    <EmbeddedResource Include="$(ThirdParty)SVG\Source\Resources\svg11.dtd" LogicalName="Svg.Resources.svg11.dtd" />
     <EmbeddedResource Include="Resources\*.png" LogicalName="ApkShell.Icons.%(Filename)%(Extension)" />
   </ItemGroup>
 

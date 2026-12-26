@@ -24,9 +24,5 @@ namespace Svg.Transforms
             Y = y;
         }
 
-        public override object Clone()
-        {
-            return new SvgScale(X, Y);
-        }
     }
 }

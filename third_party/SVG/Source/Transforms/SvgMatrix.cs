@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace Svg.Transforms
 {
@@ -19,9 +19,5 @@ namespace Svg.Transforms
             Points = m;
         }
 
-        public override object Clone()
-        {
-            return new SvgMatrix(Points);
-        }
     }
 }

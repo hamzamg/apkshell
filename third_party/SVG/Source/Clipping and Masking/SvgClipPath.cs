@@ -39,9 +39,5 @@ namespace Svg
             IsPathDirty = true;
         }
 
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgClipPath>();
-        }
     }
 }

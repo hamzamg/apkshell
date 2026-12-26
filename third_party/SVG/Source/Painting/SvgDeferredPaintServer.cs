@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Text;
@@ -79,20 +79,6 @@ namespace Svg
                 }
                 _serverLoaded = true;
             }
-        }
-
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgDeferredPaintServer>();
-        }
-
-        public override SvgElement DeepCopy<T>()
-        {
-            var newObj = base.DeepCopy<T>() as SvgDeferredPaintServer;
-
-            newObj.DeferredId = DeferredId;
-            newObj.FallbackServer = FallbackServer?.DeepCopy() as SvgPaintServer;
-            return newObj;
         }
 
         public override bool Equals(object obj)

@@ -1,10 +1,9 @@
-#if !NO_SDC
 using System.Drawing;
 using System.Drawing.Drawing2D;
 
 namespace Svg
 {
-    public partial class SvgGroup : SvgMarkerElement
+    public partial class SvgGroup : SvgPathBasedElement
     {
         /// <summary>
         /// Gets the <see cref="GraphicsPath"/> for this element.
@@ -49,4 +48,3 @@ namespace Svg
         }
     }
 }
-#endif

@@ -89,22 +89,5 @@ namespace Svg
             set { _cornerRadiusY = value; Attributes["ry"] = value; IsPathDirty = true; }
         }
 
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgRectangle>();
-        }
-
-        public override SvgElement DeepCopy<T>()
-        {
-            var newObj = base.DeepCopy<T>() as SvgRectangle;
-
-            newObj._x = _x;
-            newObj._y = _y;
-            newObj._width = _width;
-            newObj._height = _height;
-            newObj._cornerRadiusX = _cornerRadiusX;
-            newObj._cornerRadiusY = _cornerRadiusY;
-            return newObj;
-        }
     }
 }

@@ -1,4 +1,4 @@
-﻿﻿using System;
+﻿using System;
 using System.ComponentModel;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -94,17 +94,9 @@ namespace Svg
 
     public sealed class SvgStrokeLineJoinConverter : EnumBaseConverter<SvgStrokeLineJoin> { }
 
-    public sealed class SvgMarkerUnitsConverter : EnumBaseConverter<SvgMarkerUnits> { }
-
     public sealed class SvgFontStyleConverter : EnumBaseConverter<SvgFontStyle> { }
 
     public sealed class SvgOverflowConverter : EnumBaseConverter<SvgOverflow> { }
-
-    public sealed class SvgTextLengthAdjustConverter : EnumBaseConverter<SvgTextLengthAdjust> { }
-
-    public sealed class SvgTextPathMethodConverter : EnumBaseConverter<SvgTextPathMethod> { }
-
-    public sealed class SvgTextPathSpacingConverter : EnumBaseConverter<SvgTextPathSpacing> { }
 
     public sealed class SvgShapeRenderingConverter : EnumBaseConverter<SvgShapeRendering> { }
 
@@ -120,29 +112,6 @@ namespace Svg
     public sealed class SvgCoordinateUnitsConverter : EnumBaseConverter<SvgCoordinateUnits> { }
 
     public sealed class SvgGradientSpreadMethodConverter : EnumBaseConverter<SvgGradientSpreadMethod> { }
-
-    public sealed class SvgTextDecorationConverter : EnumBaseConverter<SvgTextDecoration>
-    {
-        public SvgTextDecorationConverter() : base(CaseHandling.KebabCase) { }
-
-        public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
-        {
-            if (value is string)
-                value = ((string)value).Replace(" ", ", ");
-
-            return base.ConvertFrom(context, culture, value);
-        }
-
-        public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
-        {
-            var destination = base.ConvertTo(context, culture, value, destinationType);
-
-            if (destination is string && value is SvgTextDecoration)
-                destination = ((string)destination).Replace(",", string.Empty);
-
-            return destination;
-        }
-    }
 
     public sealed class SvgFontStretchConverter : EnumBaseConverter<SvgFontStretch>
     {

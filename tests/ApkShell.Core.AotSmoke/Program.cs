@@ -47,7 +47,6 @@ try
         "<path fill='url(#g)' d='M0,0h108v108h-108z'/>" +
         "<g transform='translate(54,54) scale(0.6) rotate(15)'><path fill='#FFFFFF' fill-opacity='0.85' stroke='#000' stroke-width='2' " +
         "d='M-30,-20 C-30,-40 30,-40 30,-20 L30,20 A10,10 0 0 1 20,30 L-20,30 Q-30,30 -30,20 Z'/></g></svg>";
-    Svg.SvgDocument.DisableDtdProcessing = true;
     Svg.SvgDocument doc = Svg.SvgDocument.FromSvg<Svg.SvgDocument>(svg);
     using Bitmap rendered = doc.Draw(256, 256);
     output.AppendLine("svg=" + rendered.Width + "x" + rendered.Height + " " + PixelHash(rendered));

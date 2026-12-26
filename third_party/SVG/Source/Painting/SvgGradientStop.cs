@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Drawing;
 
@@ -79,17 +79,5 @@ namespace Svg
             return core.Colour;
         }
 
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgGradientStop>();
-        }
-
-        public override SvgElement DeepCopy<T>()
-        {
-            var newObj = base.DeepCopy<T>() as SvgGradientStop;
-
-            newObj._offset = _offset;
-            return newObj;
-        }
     }
 }

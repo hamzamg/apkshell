@@ -1,4 +1,4 @@
-﻿namespace Svg.Transforms
+namespace Svg.Transforms
 {
     /// <summary>
     /// The class which applies the specified skew vector to this Matrix.
@@ -22,9 +22,5 @@
             AngleY = y;
         }
 
-        public override object Clone()
-        {
-            return new SvgSkew(AngleX, AngleY);
-        }
     }
 }
