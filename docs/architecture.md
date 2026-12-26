@@ -11,7 +11,7 @@ This page describes 6.x. The 4.x edition, no longer supported, is described in t
 | `ApkShell.Native` | `ApkShell.Native.dll` (NativeAOT) | COM server loaded by Explorer: icon, thumbnail, info tip, preview, property, classic menu and Windows 11 menu. |
 | `ApkShell.Cli` | `apkshellext.exe` (NativeAOT) | Command line tool. See [cli.md](cli.md). |
 | `ApkShell.App` | MSIX package (WinUI 3) | Desktop app. It also carries the shell DLL and declares its handlers. |
-| `third_party/` | none | Vendored SVG, WebP, PNG and plist code, compiled into `ApkShell.Core`. |
+| `third_party/` | none | SVG.NET and PNGDecrush sources, compiled into `ApkShell.Core`, and the native libwebp DLLs. |
 | `tests/*` | test projects and tools | See [testing.md](testing.md). |
 
 All net10 projects import `eng/Modern.props`: target `net10.0-windows`, platform x64 or ARM64, central package versions
@@ -49,8 +49,8 @@ Rules:
 
 ## Hosting model
 
-The shell DLL is built with NativeAOT (`PublishAot`, `NativeLib=Shared`). This is ADR-004, based on the
-[hosting spike](decisions/hosting-spike.md).
+The shell DLL is built with NativeAOT (`PublishAot`, `NativeLib=Shared`). This is ADR-004 in the
+[decision records](decisions/README.md).
 
 - No CLR is loaded into Explorer or any other host process, so no conflict with other .NET extensions.
 - The DLL depends only on Windows system libraries.
@@ -177,6 +177,9 @@ Code comments are one line, so the reasoning behind the parser limits lives here
 - `SharpZipLibShim` holds only the zlib framing (RFC 1950), Adler-32 and CRC-32 that the
   pinned PNGDecrush source calls. They are written from the specifications, with no
   third-party source.
+- `Plist` checks the depth of an XML plist before it builds the document, because `XmlNode.InnerText` recurses.
+- `ResStringPool` decodes each string once and stops after 64 MiB. `AxmlParser` limits the depth, the attributes
+  of one element and the total length of the names in the document it builds.
 - Svg.NET is global state. `SvgSafety` turns off DTDs and external images and elements once,
   and every render takes `SvgSafety.RenderLock`.
 - `<shape><size>` canvases are clamped before a `Bitmap` is created, and `adb` runs with a

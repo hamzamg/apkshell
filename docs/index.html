@@ -49,17 +49,17 @@
         <p class="sub">The DLL that runs inside Explorer never uses the network.</p>
         <div class="grid">
           <div class="card"><h3>Real app icons</h3><p>The package's own icon at every Explorer size.
-            Android adaptive icons use Android's 1.5x center crop; 5.0 can also mask them.</p></div>
+            Android adaptive icons use Android's 1.5x center crop; they can also be masked.</p></div>
           <div class="card"><h3>Thumbnails</h3><p>Preview of <code>.apk</code> files in the folder view.</p></div>
           <div class="card"><h3>Info tip</h3><p>Version, package, size, min/target SDK and packer.
             The pattern is configurable.</p></div>
-          <div class="card"><span class="tag">5.0</span><h3>Preview pane</h3><p>Icon, name and package
+          <div class="card"><span class="tag">6.x</span><h3>Preview pane</h3><p>Icon, name and package
             facts in Explorer's preview pane, mirrored for right-to-left languages.</p></div>
           <div class="card"><h3>Context menu</h3><p>Rename from a pattern, copy information, open store
             pages and look up the hash on VirusTotal. Also in the Windows 11 top-level menu.</p></div>
-          <div class="card"><span class="tag">5.0</span><h3>Desktop app</h3><p>Package inspector, ADB
+          <div class="card"><span class="tag">6.x</span><h3>Desktop app</h3><p>Package inspector, ADB
             devices, LAN sharing with a QR code, settings and diagnostics. English, Arabic and French.</p></div>
-          <div class="card"><span class="tag">5.0</span><h3>Command line</h3><p><code>apkshellext</code>
+          <div class="card"><span class="tag">6.x</span><h3>Command line</h3><p><code>apkshellext</code>
             with <code>info</code>, <code>icon</code>, <code>csv</code>, <code>xml</code>,
             <code>rename</code>, <code>adb</code>, <code>share</code> and <code>repair</code>.</p></div>
           <div class="card"><h3>Hardened parsing</h3><p>Size and compression-ratio limits on every read,
@@ -71,15 +71,15 @@
     <section id="formats">
       <div class="wrap">
         <h2>Supported file types</h2>
-        <p class="sub">In 6.0, the per-file icon and the info tip need an option in the app.</p>
+        <p class="sub">The per-file icon and the info tip need an option in the app.</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Extension</th><th class="c">Icon</th><th class="c">Info tip</th>
-              <th class="c">Thumbnail</th><th class="c">Preview pane (5.0)</th><th class="c">Context menu</th></tr></thead>
+              <th class="c">Thumbnail</th><th class="c">Preview pane</th><th class="c">Context menu</th></tr></thead>
             <tbody>
               <tr><td><code>.apk</code></td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td></tr>
               <tr><td><code>.apks</code> <code>.apkm</code> <code>.xapk</code></td><td class="c">✔</td><td class="c">✔</td><td class="c">—</td><td class="c">✔</td><td class="c">✔</td></tr>
-              <tr><td><code>.aab</code></td><td class="c">✔</td><td class="c">—</td><td class="c">—</td><td class="c">✔</td><td class="c">5.0 only</td></tr>
+              <tr><td><code>.aab</code></td><td class="c">✔</td><td class="c">—</td><td class="c">—</td><td class="c">✔</td><td class="c">✔</td></tr>
               <tr><td><code>.ipa</code></td><td class="c">✔</td><td class="c">✔</td><td class="c">—</td><td class="c">✔</td><td class="c">✔</td></tr>
               <tr><td><code>.appx</code> <code>.appxbundle</code></td><td class="c">✔</td><td class="c">✔</td><td class="c">—</td><td class="c">✔</td><td class="c">✔</td></tr>
             </tbody>
@@ -91,7 +91,7 @@
     <section id="screenshots">
       <div class="wrap">
         <h2>Screenshots</h2>
-        <p class="sub">The desktop app in 6.0.</p>
+        <p class="sub">The desktop app.</p>
         <div class="gallery">
           <figure><img src="images/app-inspector-en.png" alt="Package inspector in English" loading="lazy"><figcaption>Inspector</figcaption></figure>
           <figure><img src="images/app-inspector-ar.png" alt="Package inspector in Arabic" loading="lazy"><figcaption>Inspector in Arabic</figcaption></figure>
@@ -149,7 +149,7 @@
           <div class="card"><span class="tag">2009 –</span><h3><a href="https://github.com/kkguo">kkguo</a></h3><p>Original author of ApkShell.</p></div>
           <div class="card"><span class="tag">– 2023</span><h3><a href="https://github.com/1595901624">1595901624</a></h3><p>Maintained v3.x and added <code>.aab</code> support.</p></div>
           <div class="card"><span class="tag">2026 –</span><h3><a href="https://github.com/nkh0472">nkh0472</a></h3><p>Maintainer of 4.x: libwebp 1.6.0, Windows 11 icon fixes, split-APK bundles, archive hardening.</p></div>
-          <div class="card"><span class="tag">2026 –</span><h3><a href="https://github.com/hamzamg">hamzamg</a></h3><p>Maintainer of the 5.0 modern edition: .NET 10 NativeAOT shell DLL, WinUI 3 app, CLI and MSIX.</p></div>
+          <div class="card"><span class="tag">2026 –</span><h3><a href="https://github.com/hamzamg">hamzamg</a></h3><p>Maintainer of 5.0 and later: .NET 10 NativeAOT shell DLL, WinUI 3 app, CLI and MSIX.</p></div>
         </div>
       </div>
     </section>

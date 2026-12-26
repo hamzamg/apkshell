@@ -1,4 +1,4 @@
-# Local checks in place of hosted CI. Install: winget install evilmartians.lefthook, then: lefthook install
+# Local checks before CI. Install: winget install evilmartians.lefthook, then: lefthook install
 min_version: 1.10.10
 
 pre-commit:

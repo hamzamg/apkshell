@@ -1,4 +1,4 @@
-# Building the modern edition
+# Building
 
 This page covers 6.x. The 4.x edition, no longer supported, is built from the tag [`v5.4.0`](https://github.com/hamzamg/apkshell/blob/v5.4.0/docs/legacy/building.md).
 
@@ -111,6 +111,8 @@ This draws the app icon and writes every MSIX asset size.
 | `build-package.ps1` | Build the MSIX (above). |
 | `dev-install.ps1` | Install the built MSIX for testing. See [installing.md](installing.md). |
 | `install-release.ps1` | Shipped as `install.ps1` in the release zip. Installs the unsigned package. |
+| `build-release.ps1` | Build the release zips and notes (above). |
+| `build-legal-pages.ps1` | Write the privacy and terms pages from the app strings. See [legal.md](legal.md). |
 | `build-solution.ps1` | Build the solution for the pre-push hook. |
 | `native/*.ps1` | Register the DLL in Windows Sandbox. See [testing.md](testing.md#windows-sandbox). |
 | `check-layers.ps1` | Fail when the parsing layer reaches into the shell layer. |

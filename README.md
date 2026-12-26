@@ -9,7 +9,7 @@
 
 ApkShell is a Windows shell extension for mobile and Windows app packages.
 File Explorer shows the real app icon, a tooltip with the package facts, a preview and a context menu.
-It reads Android (`.apk`, `.aab`, split bundles), iOS (`.ipa`), Windows (`.appx`, `.appxbundle`) and HarmonyOS (`.hap`) packages.
+It reads Android (`.apk`, `.aab`, split bundles), iOS (`.ipa`), Windows (`.appx`, `.msix` and their bundles) and HarmonyOS (`.hap`) packages.
 The DLL that runs inside Explorer never uses the network.
 It also comes with a desktop app and a command line tool.
 
@@ -26,31 +26,31 @@ Only 6.x is supported. It needs Windows 11, so Windows 10 has no supported editi
 
 ## Supported file types
 
-| Extension | Icon | Info tip | Thumbnail | Preview pane (5.0) | Context menu |
+| Extension | Icon | Info tip | Thumbnail | Preview pane | Context menu |
 |-----------|:----:|:--------:|:---------:|:------------------:|:------------:|
 | `.apk` | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `.apks` `.apkm` `.xapk` (split bundles) | ✔ | ✔ | — | ✔ | ✔ |
-| `.aab` | ✔ | — | — | ✔ | 5.0 only |
+| `.aab` | ✔ | — | — | ✔ | ✔ |
 | `.ipa` | ✔ | ✔ | ✔ | ✔ | ✔ |
-| `.appx` `.appxbundle` | ✔ | ✔ | ✔ | ✔ | ✔ |
-| `.hap` (HarmonyOS, not in 4.x) | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `.appx` `.msix` `.appxbundle` `.msixbundle` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `.hap` (HarmonyOS) | ✔ | ✔ | ✔ | ✔ | ✔ |
 
 `.xap` is not supported.
-In 6.0, the per-file icon and the info tip need an option in the app; see [Install](#install).
+The per-file icon and the info tip need an option in the app; see [Install](#install).
 
 ## Features
 
 | Area | What it does |
 |------|--------------|
-| **Icons** | Real app icon at every Explorer size. Android adaptive icons use Android's 1.5x center crop. 5.0 can also mask them (circle, rounded square, squircle). |
-| **Thumbnails** | Preview of `.apk` files in the folder view. 5.0 also draws `.ipa`, `.appx` and `.hap`. |
+| **Icons** | Real app icon at every Explorer size. Android adaptive icons use Android's 1.5x center crop. They can also be masked (circle, rounded square, squircle). |
+| **Thumbnails** | Preview of `.apk`, `.ipa`, `.appx`, `.msix`, their bundles and `.hap` in the folder view. |
 | **Explorer columns** | App name, package id, version and publisher as sortable columns. Turn them on in the app settings; Windows asks for administrator approval. |
 | **Info tip** | Version, package, size, min/target SDK and packer. The pattern is configurable. |
-| **Preview pane (5.0)** | Icon, name and package facts in Explorer's preview pane. Right-to-left languages are mirrored. |
+| **Preview pane** | Icon, name and package facts in Explorer's preview pane. Right-to-left languages are mirrored. |
 | **Context menu** | Rename from a pattern, copy information, store pages (Google Play, Amazon, APKMirror, App Store, Microsoft Store) and a VirusTotal hash lookup. |
 | **Windows 11 menu** | A top-level entry in the Windows 11 menu. The classic menu stays under *Show more options*. |
-| **Desktop app (5.0)** | Package inspector with permissions (dangerous ones highlighted), side-by-side comparison of two packages, ADB devices with drag-and-drop install and a list of the installed apps with their icons (details, save to the PC, uninstall), LAN sharing with a QR code, settings, diagnostics and updates that install from the app. English, Arabic and French. |
-| **CLI (5.0)** | `apkshellext info` (with `--permissions`), `compare`, `icon`, `csv`, `xml`, `rename`, `adb`, `share` and `repair`. See [docs/cli.md](docs/cli.md). |
+| **Desktop app** | Package inspector with permissions (dangerous ones highlighted), side-by-side comparison of two packages, ADB devices with drag-and-drop install and a list of the installed apps with their icons (details, save to the PC, uninstall), LAN sharing with a QR code, settings, diagnostics and updates that install from the app. English, Arabic and French. |
+| **CLI** | `apkshellext info` (with `--permissions`), `compare`, `icon`, `csv`, `xml`, `rename`, `adb`, `share` and `repair`. See [docs/cli.md](docs/cli.md). |
 | **Hardened parsing** | Every read has size and compression-ratio limits. Readers are fuzzed. WebP icons use libwebp 1.6.0. |
 | **Languages** | The Explorer strings ship in 19 languages. |
 
@@ -75,7 +75,7 @@ Details: [docs/architecture.md](docs/architecture.md).
 
 ```mermaid
 flowchart LR
-    Src["third_party/<br/>SVG, WebP, PNG and plist code"]
+    Src["third_party/<br/>SVG, PNGDecrush and libwebp"]
     Core["ApkShell.Core<br/>readers, imaging, menu model"]
     Native["ApkShell.Native<br/>NativeAOT shell DLL"]
     Cli["ApkShell.Cli<br/>apkshellext.exe"]
@@ -100,7 +100,7 @@ flowchart TD
     Load["COM loads ApkShell.Native.dll<br/>and calls DllGetClassObject"]
     Handler["IconHandler or ThumbnailHandler<br/>no CLR is loaded"]
     Cache{"Icon in cache?"}
-    Reader["PackageReaderFactory picks the reader<br/>APK, AAB, split bundle, IPA, APPX"]
+    Reader["PackageReaderFactory picks the reader<br/>APK, AAB, split bundle, IPA, APPX, HAP"]
     Chain["Icon source chain<br/>manifest reference, archive image, vector drawable"]
     Bitmap["Resize, optional overlay<br/>HICON or HBITMAP to Explorer"]
     Generic["Generic platform icon"]
@@ -113,20 +113,17 @@ flowchart TD
 
 ## Install
 
-**6.0 (modern):** download the `ApkShell` zip for x64 or ARM64 from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
+Download the `ApkShell` zip for x64 or ARM64 from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
 The package is not signed yet: turn on Developer Mode, then run `.\install.ps1 -WithShellHandlers` in that folder.
 To test a local build instead, run `.\eng\build-package.ps1` and `.\eng\dev-install.ps1 -WithShellHandlers`.
 In the app, open Settings and turn on **Icons and tooltips in every Explorer view** for icons in every view and the info tip.
 Details: [docs/installing.md](docs/installing.md).
 
-**4.x (legacy, no longer supported):** extract the release archive to a permanent folder, such as `C:\Program Files\ApkShell\`.
-Run `install.bat` as administrator, or `install_user.bat` without admin rights.
-`update.bat` upgrades in place and `uninstall.bat` removes it.
-Details: [installing 4.x](https://github.com/hamzamg/apkshell/blob/v5.4.0/docs/installing.md#4x-edition).
+4.x is no longer supported. Its guide, with the steps to remove it: [installing 4.x](https://github.com/hamzamg/apkshell/blob/v5.4.0/docs/installing.md#4x-edition).
 
 ## Build
 
-6.0 needs the .NET 10 SDK, Visual Studio with the *Desktop development with C++* workload and the Windows SDK 10.0.26100.
+The build needs the .NET 10 SDK, Visual Studio with the *Desktop development with C++* workload and the Windows SDK 10.0.26100.
 
 ```powershell
 dotnet build ApkShell.sln -c Release -p:Platform=x64
@@ -141,7 +138,7 @@ Details: [docs/building.md](docs/building.md).
 |----------|---------|
 | [docs/README.md](docs/README.md) | Index of all documentation |
 | [docs/architecture.md](docs/architecture.md) | Projects, hosting model, COM handlers, registration |
-| [docs/building.md](docs/building.md) | Build the modern edition |
+| [docs/building.md](docs/building.md) | Build the DLL, the app, the CLI and the package |
 | [docs/installing.md](docs/installing.md) | Install, remove and repair |
 | [docs/cli.md](docs/cli.md) | Every `apkshellext` command and option |
 | [docs/testing.md](docs/testing.md) | Test projects, fuzzing, harness and Windows Sandbox |
@@ -150,14 +147,14 @@ Details: [docs/building.md](docs/building.md).
 | [4.x guide](https://github.com/hamzamg/apkshell/tree/v5.4.0/docs/legacy) | Build guide and architecture of the 4.x edition, no longer supported |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party components and licenses |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Language and comment rules |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Language, comment, version and pull request rules |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability |
 
 ## Project history
 
 | Period | Maintainer | Contribution |
 |--------|-----------|--------------|
-| 2009 – | [kkguo](https://github.com/kkguo) | Original author of ApkShell |
+| 2009 – | [kkguo](https://github.com/kkguo) | Original author of ApkShellext2 |
 | – 2023 | [1595901624](https://github.com/1595901624) | Maintained v3.x, created the `ApkShellext2_hy` branch (.aab support and more) |
 | 2026 – | [nkh0472](https://github.com/nkh0472) | Maintainer of 4.x: dependency modernization (libwebp 1.6.0), Windows 11 icon fixes, localized labels, split-APK bundles, archive hardening |
 | 2026 – | [hamzamg](https://github.com/hamzamg) | Maintainer of the modern edition (5.0 and later): .NET 10 NativeAOT shell DLL, WinUI 3 app, CLI, MSIX, docs and the [project website](https://hamzamg.github.io/apkshell/) |
