@@ -45,7 +45,6 @@ namespace ApkShell.Shell.Commands {
                 for (int i = 0; i < totalIconToDraw; i++) {
                     using (IPackageReader reader = PackageReaderFactory.Create(selectedPaths[totalIconToDraw - i - 1]))
                     using (Graphics g = Graphics.FromImage((Image)b)) {
-                        reader.setFlag("ImageSize", size);
                         g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
                         g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
                         g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;

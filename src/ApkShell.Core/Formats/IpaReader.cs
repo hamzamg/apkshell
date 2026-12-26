@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using ApkQuickReader;
 
 namespace ApkShell {
     /// <summary>Reader for iOS .ipa packages.</summary>
-    public class IpaReader : AppPackageReader, IPlistIconLookup {
+    public class IpaReader : AppPackageReader {
         // The timeout stops a crafted entry name stalling Explorer.
         private static readonly Regex InfoPlistPath = new Regex(
             @"^((?:\./|/)?Payload/[^/]+\.app/)Info\.plist$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
@@ -78,30 +79,13 @@ namespace ApkShell {
             }
         }
 
-        string IPlistIconLookup.FindIconName(string[] keys) => Text(info, keys) ?? "";
-
         private Bitmap FindIcon() {
-            IconSourceChain chain = new IconSourceChain(Log).Add(new IpaPlistIconSource());
-            foreach (string[] keys in IconKeys) {
-                IconRequest request = Request(IconLookupKind.PListKeys);
-                request.Keys = keys;
-                if (chain.TryGetIcon(request, out Bitmap icon)) return icon;
-            }
-            foreach (string name in DefaultIconNames) {
-                IconRequest request = Request(IconLookupKind.ArchivePath);
-                request.Path = name;
-                if (chain.TryGetIcon(request, out Bitmap icon)) return icon;
+            foreach (string name in IconKeys.Select(keys => Text(info, keys) ?? "").Concat(DefaultIconNames)) {
+                Bitmap icon = PackageImages.Try(() => PackageImages.Ipa(zip, appRoot, name), Log);
+                if (icon != null) return icon;
             }
             return null;
         }
-
-        private IconRequest Request(IconLookupKind lookup) => new IconRequest(new Size(64, 64), zip) {
-            Reader = IconReaderKind.Ipa,
-            Lookup = lookup,
-            RootPrefix = appRoot,
-            PlistLookup = this,
-            Log = Log
-        };
 
         // Store IPAs carry iTunesArtwork (512 or 1024 px) at the root; Assets.car is not parsed (ADR-013).
         private Bitmap PreferLargerArtwork(Bitmap icon) {

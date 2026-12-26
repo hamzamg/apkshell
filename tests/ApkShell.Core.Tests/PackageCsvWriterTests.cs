@@ -236,8 +236,6 @@ namespace ApkShell.Tests
                 Type = AppPackageReader.AppType.AndroidApp;
             }
 
-            public void setFlag(string name, object value) { }
-            public object getFlag(string name) { return null; }
             public System.Drawing.Bitmap getIcon(System.Drawing.Size size) { return null; }
 
             public void Dispose()

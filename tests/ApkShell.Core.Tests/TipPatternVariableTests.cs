@@ -157,10 +157,6 @@ namespace ApkShell.Tests
                 Packer = "";
             }
 
-            public void setFlag(string flag, object value) { }
-
-            public object getFlag(string flag) { return null; }
-
             public Bitmap getIcon(Size size) { return null; }
 
             public void Dispose() { }

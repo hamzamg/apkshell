@@ -14,7 +14,7 @@ namespace ApkQuickReader {
     public class SplitApkBundleReader : AppPackageReader {
         private Stream outerStream;
         private IArchive outer;
-        private AppPackageReader inner;
+        private ApkReader inner;
         private string baseEntryName;
 
         // bundletool mode paths, splits/ before instant/ on purpose
@@ -49,9 +49,9 @@ namespace ApkQuickReader {
         private void EnsureInner() {
             if (inner != null) return;
             IArchiveEntry baseEntry = outer.GetEntry(baseEntryName);
-            AppPackageReader candidate = new ApkReader(SafeArchive.OpenNested(outer, baseEntry, "base apk " + baseEntryName));
+            ApkReader candidate = new ApkReader(SafeArchive.OpenNested(outer, baseEntry, "base apk " + baseEntryName));
             // wrong-base guard: a split has android:split in its manifest
-            if (!string.IsNullOrEmpty(((ApkReader)candidate).getAttribute("manifest", "split"))) {
+            if (!string.IsNullOrEmpty(candidate.ManifestText("manifest", "split"))) {
                 candidate.Dispose();
                 Log("selected base " + baseEntryName + " looks like a split, rejecting");
                 throw new NotSupportedException("base candidate " + baseEntryName + " is a split apk");
@@ -62,7 +62,7 @@ namespace ApkQuickReader {
         // Decoded AndroidManifest.xml of the base apk; inflates the base on first use.
         public System.Xml.XmlDocument BaseManifest() {
             EnsureInner();
-            return ((ApkReader)inner).ExtractCompressedXml("AndroidManifest.xml");
+            return inner.ExtractCompressedXml("AndroidManifest.xml");
         }
 
         private string selectBaseEntry() {
@@ -202,24 +202,22 @@ namespace ApkQuickReader {
         // Root icon.png from APKMirror/APKPure is the cheap path; the base apk covers the rest.
         public override Bitmap Icon {
             get {
-                Bitmap b;
-                if (TryGetRootIcon(out b)) return b;
+                Bitmap root = RootIcon();
+                if (root != null) return root;
                 EnsureInner();
                 return inner.Icon;
             }
         }
 
         public override Bitmap getIcon(Size size) {
-            Bitmap b;
-            if (TryGetRootIcon(out b)) {
-                using (b) return Utility.ResizeBitmap(b, size);
+            using (Bitmap root = RootIcon()) {
+                if (root != null) return Utility.ResizeBitmap(root, size);
             }
             EnsureInner();
             Bitmap fromBase = inner.getIcon(size);
             if (fromBase != null) return fromBase;
             // The base apk names an icon it lacks: on a device it comes from a config split, so look there.
-            return ConfigSplitIconSource.TryRead(outer, inner.IconEntryPath, size,
-                inner as IVectorIconRenderer, Log);
+            return ConfigSplitIconSource.TryRead(outer, inner.IconEntryPath, size, inner.DrawXml, Log);
         }
 
         // The icon reference is the base apk's: splits carry no manifest, only resources.
@@ -227,23 +225,7 @@ namespace ApkQuickReader {
             get { EnsureInner(); return inner.IconEntryPath; }
         }
 
-        private bool TryGetRootIcon(out Bitmap icon) {
-            IconRequest request = new IconRequest(new Size(0, 0), outer) {
-                Reader = IconReaderKind.SplitApk,
-                Lookup = IconLookupKind.BundleRootIcon,
-                Log = Log
-            };
-            return RootIconChain().TryGetIcon(request, out icon);
-        }
-
-        private IconSourceChain rootIconChain;
-
-        private IconSourceChain RootIconChain() {
-            if (rootIconChain == null) {
-                rootIconChain = new IconSourceChain(Log).Add(new BundleRootIconSource());
-            }
-            return rootIconChain;
-        }
+        private Bitmap RootIcon() => PackageImages.Try(() => PackageImages.BundleRoot(outer), Log);
 
         protected override void Dispose(bool disposing) {
             if (disposing) {

@@ -102,13 +102,8 @@ namespace ApkQuickReader {
         public override Bitmap getIcon(Size size) {
             string path = FindMedia(IconReference());
             if (path == null) throw new EntryPointNotFoundException("cannot find the HAP icon");
-            IconRequest request = new IconRequest(size, zip) {
-                Lookup = IconLookupKind.ArchivePath,
-                Path = path,
-                Log = Log
-            };
-            Bitmap icon;
-            if (new ArchiveImageIconSource().TryGetIcon(request, out icon)) return icon;
+            Bitmap icon = PackageImages.Decode(zip, path, size);
+            if (icon != null) return icon;
             throw new EntryPointNotFoundException("cannot decode the HAP icon " + path);
         }
 

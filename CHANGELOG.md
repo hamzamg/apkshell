@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.1.6] - 2026-12-26 (modern edition)
+
+### Changed
+
+- The readers of `.apk` and `.aab`, and the code that finds and decodes icons, are rewritten in about half the lines, with
+  the same results.
+- Icons of iOS apps are converted faster.
+
 ## [6.1.5] - 2026-12-26 (modern edition)
 
 ### Changed

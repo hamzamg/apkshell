@@ -36,7 +36,7 @@ namespace ApkShell
 
         /// <summary>Finds the icon in config splits by density; null, never throws.</summary>
         internal static Bitmap TryRead(IArchive outer, string iconPath, Size size,
-            IVectorIconRenderer renderer, Action<string> log)
+            Func<string, Size, Bitmap> drawXml, Action<string> log)
         {
             if (outer == null || string.IsNullOrEmpty(iconPath)) return null;
 
@@ -55,7 +55,7 @@ namespace ApkShell
             foreach (KeyValuePair<int, string> candidate in candidates) {
                 if (opened >= MaxSplits) break;
                 opened++;
-                Bitmap icon = ReadFromSplit(outer, candidate.Value, iconPath, size, renderer, log);
+                Bitmap icon = ReadFromSplit(outer, candidate.Value, iconPath, size, drawXml, log);
                 if (icon != null) return icon;
             }
             return null;
@@ -76,7 +76,7 @@ namespace ApkShell
         }
 
         private static Bitmap ReadFromSplit(IArchive outer, string splitName, string iconPath,
-            Size size, IVectorIconRenderer renderer, Action<string> log)
+            Size size, Func<string, Size, Bitmap> drawXml, Action<string> log)
         {
             IArchiveEntry entry = outer.GetEntry(splitName);
             if (entry == null) return null;
@@ -92,13 +92,7 @@ namespace ApkShell
                 IArchive split = SafeArchive.Open(stream);
                 try {
                     if (!split.Contains(iconPath)) return null;
-                    IconRequest request = new IconRequest(size, split) {
-                        Reader = IconReaderKind.SplitApk,
-                        Renderer = renderer,
-                        Log = log
-                    };
-                    Bitmap icon;
-                    return IconSourceChain.ForImages(log).TryDecode(request, iconPath, out icon) ? icon : null;
+                    return PackageImages.Draw(split, iconPath, size, drawXml, log);
                 } finally {
                     split.Dispose();
                 }
