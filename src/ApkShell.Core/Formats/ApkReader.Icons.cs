@@ -123,12 +123,12 @@ namespace ApkQuickReader
         }
 
         private bool _ignoreXmlDensity = false;
-        private IconSourceChain imageDecodeChain;
+        private IconSourceChain decodeChain;
 
         /// <summary>Bitmap of a png, adaptive-icon or vector drawable path inside the apk.</summary>
         public Bitmap getImage(string path, Size size) {
             Drawables.Take(path);
-            IconSourceChain chain = ImageDecodeChain();
+            IconSourceChain chain = decodeChain ??= IconSourceChain.ForImages(Log);
             IconRequest request = new IconRequest(size, zip) {
                 Reader = IconReaderKind.Apk,
                 Lookup = IconLookupKind.ArchivePath,
@@ -138,16 +138,6 @@ namespace ApkQuickReader
             };
             Bitmap icon;
             return chain.TryGetIcon(request, out icon) ? icon : null;
-        }
-
-        /// <summary>Decode half of the icon chain; nested drawable refs re-enter it.</summary>
-        private IconSourceChain ImageDecodeChain() {
-            if (imageDecodeChain == null) {
-                imageDecodeChain = new IconSourceChain(Log)
-                    .Add(new ArchiveImageIconSource())
-                    .Add(new VectorDrawableIconSource());
-            }
-            return imageDecodeChain;
         }
 
         Bitmap IVectorIconRenderer.RenderXmlDrawable(IconRequest request, string path) {

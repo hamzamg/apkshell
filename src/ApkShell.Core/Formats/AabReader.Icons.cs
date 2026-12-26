@@ -46,7 +46,7 @@ namespace ApkShell
                 if (protoIcon != null) return protoIcon;
             }
             // An aab icon is the fixed name "ic_launcher.png": no resource table exists to resolve against.
-            IconSourceChain chain = ImageDecodeChain();
+            IconSourceChain chain = DecodeChain;
             IconRequest request = new IconRequest(size, zip)
             {
                 Reader = IconReaderKind.Aab,
@@ -69,7 +69,7 @@ namespace ApkShell
         public Bitmap getImage(string path, Size size)
         {
             Drawables.Take(path);
-            IconSourceChain chain = ImageDecodeChain();
+            IconSourceChain chain = DecodeChain;
             IconRequest request = new IconRequest(size, zip)
             {
                 Reader = IconReaderKind.Aab,
@@ -84,18 +84,7 @@ namespace ApkShell
 
         Bitmap IVectorIconRenderer.RenderXmlDrawable(IconRequest request, string path) => Drawables.Render(path, request.Size);
 
-        private IconSourceChain imageDecodeChain;
-
-        /// <summary>Decode half of the icon chain; no resources.arsc, so xml is walked.</summary>
-        private IconSourceChain ImageDecodeChain()
-        {
-            if (imageDecodeChain == null)
-            {
-                imageDecodeChain = new IconSourceChain(Log)
-                    .Add(new ArchiveImageIconSource())
-                    .Add(new VectorDrawableIconSource());
-            }
-            return imageDecodeChain;
-        }
+        private IconSourceChain decodeChain;
+        private IconSourceChain DecodeChain => decodeChain ??= IconSourceChain.ForImages(Log);
     }
 }

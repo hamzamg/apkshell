@@ -221,6 +221,7 @@ namespace ApkShell.Core.Tests {
         public void StreamReadersAreChosenFromTheZipLayout() {
             string json = "{\"app\":{\"bundleName\":\"com.example.s\"}}";
             AssertStreamReader<HapReader>(Hap("module.json", json, ResourceIndex()));
+            AssertStreamReader<HapReader>(Hap("module.json", json));
             AssertStreamReader<IpaReader>(MenuFixtures.Ipa());
             AssertStreamReader<ApkReader>(MenuFixtures.PlainApk());
             using var notPackage = new MemoryStream(ZipBuilder.Build(new ZipBuilder.EntrySpec { Name = "readme.txt", Data = new byte[] { 1 } }));
@@ -233,11 +234,11 @@ namespace ApkShell.Core.Tests {
             Assert.That(reader, Is.InstanceOf<T>());
         }
 
-        private static byte[] Hap(string manifestName, string json, byte[] index) {
-            return ZipBuilder.Build(
+        private static byte[] Hap(string manifestName, string json, byte[] index = null) {
+            return ZipBuilder.Build(new[] {
                 new ZipBuilder.EntrySpec { Name = manifestName, Data = Encoding.UTF8.GetBytes(json) },
-                new ZipBuilder.EntrySpec { Name = "resources.index", Data = index },
-                new ZipBuilder.EntrySpec { Name = "resources/base/media/app_icon.png", Data = Png() });
+                index == null ? null : new ZipBuilder.EntrySpec { Name = "resources.index", Data = index },
+                new ZipBuilder.EntrySpec { Name = "resources/base/media/app_icon.png", Data = Png() } }.Where(e => e != null).ToArray());
         }
 
         private static byte[] Png() {

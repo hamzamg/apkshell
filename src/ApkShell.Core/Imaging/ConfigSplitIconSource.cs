@@ -97,11 +97,8 @@ namespace ApkShell
                         Renderer = renderer,
                         Log = log
                     };
-                    IconSourceChain chain = new IconSourceChain(log)
-                        .Add(new ArchiveImageIconSource())
-                        .Add(new VectorDrawableIconSource());
                     Bitmap icon;
-                    return chain.TryDecode(request, iconPath, out icon) ? icon : null;
+                    return IconSourceChain.ForImages(log).TryDecode(request, iconPath, out icon) ? icon : null;
                 } finally {
                     split.Dispose();
                 }

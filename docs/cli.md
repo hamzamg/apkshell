@@ -198,8 +198,8 @@ apkshellext share <file> [--address <ip>] [--port <n>] [--minutes <n>] [--keep] 
 
 The tool prints a QR code in the terminal and the link.
 The server offers one file on a random 128-bit path. Any other request gets 404.
-It stops after the first complete download (unless `--keep`), after the time limit, after 50 rejected
-requests, or on Ctrl+C. Windows may ask to allow `apkshellext` through the firewall.
+It stops after the first complete download (unless `--keep`), after the time limit, or on
+Ctrl+C. Up to 16 devices are served at the same time. Windows may ask to allow `apkshellext` through the firewall.
 Exit code 3 if no local network address was found.
 
 ## repair

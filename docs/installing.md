@@ -2,8 +2,8 @@
 
 ## Modern edition (5.x)
 
-5.4.6 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
-extract `ApkShell-5.4.6-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
+5.4.7 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
+extract `ApkShell-5.4.7-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
 The steps below install a local build instead. Build it first: see [building.md](building.md).
 
 ### Install for testing
