@@ -78,7 +78,8 @@ namespace ApkShell {
 
             XmlDocument xml = new XmlDocument();
             xml.XmlResolver = null;
-            xml.Load(new MemoryStream(xmlbytes, 0, xmlbytes.Length, false, false));
+            // The default settings refuse a DTD, so entities cannot expand.
+            using (XmlReader reader = XmlReader.Create(new MemoryStream(xmlbytes, 0, xmlbytes.Length, false, false))) xml.Load(reader);
 
             XmlElement packageNode = xml.DocumentElement;
             XmlElement Identity = packageNode[elemIdentity];

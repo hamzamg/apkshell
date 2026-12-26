@@ -7,6 +7,19 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [6.1.2] - 2026-12-26 (modern edition)
+
+### Security
+
+- A damaged or hostile `.ipa` could close the program that showed its icon, and a hostile `.apk` could freeze it.
+  Explorer can be that program. Both are now refused or read within limits. Please update.
+- An `AppxManifest.xml` with a document type definition is refused.
+
+### Changed
+
+- Support for the 4.x edition ended with 6.1.1, which had no release of its own.
+- The pages link to the latest release instead of naming a version.
+
 ## [6.1.1] - 2026-12-26 (modern edition)
 
 Documentation only. It has no release of its own and ships with the next one.
@@ -522,6 +535,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[6.1.2]: https://github.com/hamzamg/apkshell/releases/tag/v6.1.2
 [6.1.0]: https://github.com/hamzamg/apkshell/releases/tag/v6.1.0
 [6.0.0]: https://github.com/hamzamg/apkshell/releases/tag/v6.0.0
 [5.4.8]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.8

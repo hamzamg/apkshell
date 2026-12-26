@@ -162,6 +162,11 @@ namespace ApkShell {
         private static object ReadXml(byte[] data) {
             var xml = new XmlDocument { XmlResolver = null };
             var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null, IgnoreComments = true, IgnoreWhitespace = true };
+            // XmlNode.InnerText recurses and could overflow the stack, so the depth is checked first.
+            using (XmlReader reader = XmlReader.Create(new MemoryStream(data, false), settings)) {
+                while (reader.Read())
+                    if (reader.Depth > MaxDepth + 2) throw new PlistFormatException("plist nesting exceeds " + MaxDepth + " levels");
+            }
             using (XmlReader reader = XmlReader.Create(new MemoryStream(data, false), settings)) xml.Load(reader);
             if (xml.DocumentElement.FirstChild is not XmlNode top) throw new PlistFormatException("the plist element is empty");
             return ReadNode(top, 0);

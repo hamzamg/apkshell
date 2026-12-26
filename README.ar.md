@@ -4,7 +4,7 @@
 
 [English](README.md) | **العربية**
 
-[![release](https://img.shields.io/badge/release-6.1.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
+[![release](https://img.shields.io/github/v/release/hamzamg/apkshell?label=release)](https://github.com/hamzamg/apkshell/releases/latest)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/README.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshell/)
@@ -22,7 +22,7 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 | النسخة | تعمل على | تُوزَّع بصيغة | الحالة |
 |--------|----------|---------------|--------|
 | **4.x (القديمة)** | Windows 10 و11، .NET Framework 4.8 | أرشيف 7z مع `install.bat` | انتهى دعمها هنا. آخر مصدر لها في الوسم [`v5.4.0`](https://github.com/hamzamg/apkshell/tree/v5.4.0)، و[إصداراتها في nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
-| **6.x (الحديثة)** | Windows 11 x64 أو ARM64 (build 22000 فأحدث)، .NET 10 | MSIX: DLL للواجهة مبني بـ NativeAOT، وتطبيق WinUI 3، وأداة `apkshellext` | [الإصدار الحالي (6.1.0)](https://github.com/hamzamg/apkshell/releases/latest) |
+| **6.x (الحديثة)** | Windows 11 x64 أو ARM64 (build 22000 فأحدث)، .NET 10 | MSIX: DLL للواجهة مبني بـ NativeAOT، وتطبيق WinUI 3، وأداة `apkshellext` | [آخر إصدار](https://github.com/hamzamg/apkshell/releases/latest) |
 
 النسخة المدعومة هي 6.x فقط، وتحتاج إلى Windows 11، فلا توجد نسخة مدعومة لـ Windows 10 في هذا المشروع.
 
@@ -123,7 +123,7 @@ flowchart TD
 
 ## التثبيت
 
-**النسخة 6.0 (الحديثة):** نزّل `ApkShell-6.1.0-x64.zip` من [آخر إصدار](https://github.com/hamzamg/apkshell/releases/latest) وفك ضغطه.
+**النسخة 6.0 (الحديثة):** نزّل ملف `ApkShell` المضغوط لمعالج x64 أو ARM64 من [آخر إصدار](https://github.com/hamzamg/apkshell/releases/latest) وفك ضغطه.
 الحزمة غير موقّعة بعد: فعّل Developer Mode، ثم شغّل `.\install.ps1 -WithShellHandlers` في ذلك المجلد.
 ولتجربة نسخة مبنية محلياً بدلاً من ذلك، شغّل `.\eng\build-package.ps1` و`.\eng\dev-install.ps1 -WithShellHandlers`.
 في التطبيق، افتح Settings وفعّل الخيار **Icons and tooltips in every Explorer view** لتظهر الأيقونات في كل العروض ويظهر التلميح.

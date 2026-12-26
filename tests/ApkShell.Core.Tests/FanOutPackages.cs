@@ -150,6 +150,65 @@ namespace ApkShell.Core.Tests {
             return stream.ToArray();
         }
 
+        // One long string names many elements below the root of the manifest.
+        public static byte[] RepeatedNameManifest(int chars, int elements) {
+            string[] pool = { "manifest", "package", "a.b", new string('A', chars) };
+            var stream = new MemoryStream();
+            var w = new BinaryWriter(stream);
+            int strings = pool.Sum(s => 6 + 2 * s.Length), padding = -strings & 3, poolSize = 28 + 4 * pool.Length + strings + padding;
+            Header(w, 3, 8, 8 + poolSize + (36 + 20 + 24) + elements * (36 + 24));
+            Header(w, 1, 28, poolSize);
+            w.Write(pool.Length);
+            w.Write(0L);
+            w.Write(28 + 4 * pool.Length);
+            w.Write(0);
+            for (int i = 0, at = 0; i < pool.Length; at += 6 + 2 * pool[i++].Length) w.Write(at);
+            foreach (string s in pool) {
+                w.Write((ushort)(0x8000 | s.Length >> 16));
+                w.Write((ushort)s.Length);
+                w.Write(Encoding.Unicode.GetBytes(s + "\0"));
+            }
+            w.Write(new byte[padding]);
+            StartElement(w, 0, 1);
+            w.Write(-1);
+            w.Write(1);
+            w.Write(2);
+            w.Write(0x03000008);
+            w.Write(2);
+            for (int i = 0; i < elements; i++) {
+                StartElement(w, 3, 0);
+                EndElement(w, 3);
+            }
+            EndElement(w, 0);
+            return stream.ToArray();
+        }
+
+        public static byte[] RepeatedNamePackage(int chars, int elements) =>
+            Zip(("AndroidManifest.xml", RepeatedNameManifest(chars, elements)));
+
+        // A plist whose bundle name is text inside many nested elements.
+        public static byte[] NestedTextPackage(int depth) => Zip(("Payload/A.app/Info.plist", Encoding.UTF8.GetBytes(
+            "<plist><dict><key>CFBundleDisplayName</key><string>" + string.Concat(Enumerable.Repeat("<a>", depth)) + "x"
+            + string.Concat(Enumerable.Repeat("</a>", depth)) + "</string></dict></plist>")));
+
+        private static void StartElement(BinaryWriter w, int name, short attributes) {
+            Header(w, 0x102, 16, 36 + 20 * attributes);
+            w.Write(1);
+            w.Write(-1L);
+            w.Write(name);
+            w.Write((short)20);
+            w.Write((short)20);
+            w.Write(attributes);
+            w.Write(new byte[6]);
+        }
+
+        private static void EndElement(BinaryWriter w, int name) {
+            Header(w, 0x103, 16, 24);
+            w.Write(1);
+            w.Write(-1L);
+            w.Write(name);
+        }
+
         private static void Header(BinaryWriter w, short type, short header, int size) {
             w.Write(type);
             w.Write(header);
