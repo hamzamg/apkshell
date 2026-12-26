@@ -15,6 +15,7 @@
   <data name="BrowseButton.Content" xml:space="preserve"><value>Parcourir…</value></data>
   <data name="PermissionsHeader.Header" xml:space="preserve"><value>Autorisations</value></data>
   <data name="ManifestHeader.Header" xml:space="preserve"><value>Manifeste</value></data>
+  <data name="ManifestBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Texte du manifeste</value></data>
   <data name="AdbMissingBar.Title" xml:space="preserve"><value>adb est introuvable</value></data>
   <data name="AdbMissingBar.Message" xml:space="preserve"><value>Installez les platform-tools du SDK Android ou définissez ANDROID_HOME.</value></data>
   <data name="ReplaceCheck.Content" xml:space="preserve"><value>Conserver les données et remplacer l'application installée</value></data>
@@ -53,6 +54,12 @@
   <data name="Sharing" xml:space="preserve"><value>Partage de {0}. Scannez le code avec l'appareil photo du téléphone.</value></data>
   <data name="ShareDone" xml:space="preserve"><value>Téléchargé. Partage arrêté.</value></data>
   <data name="ShareStopped" xml:space="preserve"><value>Partage arrêté.</value></data>
+  <data name="ShareNotPackage" xml:space="preserve"><value>Seuls les paquets d'applications peuvent être partagés : {0}</value></data>
+  <data name="NetworkBox.Header" xml:space="preserve"><value>Réseau</value></data>
+  <data name="ShareCertificateBar.Message" xml:space="preserve"><value>Le lien est chiffré avec un certificat créé sur ce PC. Le téléphone affichera un avertissement : touchez Paramètres avancés, puis Continuer.</value></data>
+  <data name="ShareUrlBox.Header" xml:space="preserve"><value>Lien</value></data>
+  <data name="NoPhoneBar.Title" xml:space="preserve"><value>Aucun téléphone ne s'est encore connecté</value></data>
+  <data name="NoPhoneBar.Message" xml:space="preserve"><value>Si le téléphone indique que le site est inaccessible, désactivez puis réactivez le Wi-Fi sur ce PC et partagez à nouveau. Vérifiez que les deux utilisent le même réseau, et non un réseau invité, et que le pare-feu Windows autorise ApkShell.</value></data>
   <data name="LanguageSystem" xml:space="preserve"><value>Langue de Windows</value></data>
   <data name="MaskNone" xml:space="preserve"><value>Telle quelle</value></data>
   <data name="MaskCircle" xml:space="preserve"><value>Cercle</value></data>
@@ -240,7 +247,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>Ce qu'ApkShell fait de vos données, et ce qu'il ne fait jamais.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>Conditions d'utilisation</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>Ce que vous pouvez faire avec ApkShell, et ce que vous pouvez en attendre.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>Dernière mise à jour : 26 décembre 2026. Concerne l'application, sa partie dans l'Explorateur de fichiers et l'outil en ligne de commande, à partir de la version 6.0.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>Dernière mise à jour : 26 décembre 2026. Concerne l'application, sa partie dans l'Explorateur de fichiers et l'outil en ligne de commande, à partir de la version 6.1.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>Lire sur le web</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>Poser une question</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>Retour à À propos</value></data>
@@ -274,7 +281,9 @@
   <data name="PrivacyShareTitle" xml:space="preserve"><value>Le partage par code QR</value></data>
   <data name="PrivacyShareText" xml:space="preserve"><value>- La page Partage propose le seul fichier choisi aux appareils de votre réseau local. Il ne passe ni par Internet ni par un serveur à nous.
 - Le lien est aléatoire. Il s'arrête après le premier téléchargement complet, après 10 minutes, ou quand vous appuyez sur Arrêter ou quittez la page. L'outil en ligne de commande permet de choisir d'autres limites.
-- Le transfert n'est pas chiffré, et toute personne du même réseau qui a le lien peut télécharger le fichier. Partagez seulement sur un réseau de confiance.</value></data>
+- Le transfert est chiffré avec un certificat créé sur votre PC pour ce seul partage. Le téléphone ne peut pas vérifier qui l'a créé, donc son navigateur affiche un avertissement. L'outil en ligne de commande peut aussi partager sans chiffrement, si vous le demandez.
+- Toute personne du même réseau qui a le lien peut télécharger le fichier. Partagez seulement sur un réseau de confiance.
+- Tant qu'aucun appareil n'est connecté, votre PC envoie un très petit message, sans rien sur vous ni sur le fichier, aux adresses de votre réseau local, pour que le téléphone puisse le trouver.</value></data>
   <data name="PrivacyDevicesTitle" xml:space="preserve"><value>Votre téléphone</value></data>
   <data name="PrivacyDevicesText" xml:space="preserve"><value>- La page Appareils communique avec votre téléphone par `adb`, un outil séparé de Google que vous installez vous-même.
 - Elle lit le modèle et le numéro de série du téléphone, ainsi que les noms, versions et détails de ses applications, pour vous les montrer. Seuls les noms et les icônes décrits plus haut sont conservés.

@@ -134,7 +134,7 @@ public sealed partial class SettingsPage : Page {
         string? target = await UiHelpers.PickSaveFile(folder.Name, "CSV", ".csv");
         if (target == null) return;
         PackageCsvResult result = await Task.Run(() => {
-            var files = Directory.EnumerateFiles(folder.Path).Where(f => PackageTypes.All.Contains(Path.GetExtension(f).ToLowerInvariant()));
+            var files = Directory.EnumerateFiles(folder.Path).Where(PackageTypes.IsPackage);
             using FileStream stream = File.Create(target);
             return PackageCsvWriter.Write(stream, files);
         });

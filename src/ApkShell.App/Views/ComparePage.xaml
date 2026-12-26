@@ -17,8 +17,8 @@
             </Grid>
         </DataTemplate>
     </Page.Resources>
-    <ScrollViewer>
-        <StackPanel Spacing="12" MaxWidth="1000" Margin="24,20,24,24">
+    <ScrollViewer c:PageColumn.IsEnabled="True">
+        <StackPanel Spacing="12">
             <c:PageHeader x:Uid="CompareHeader" Glyph="&#xE8AB;" />
             <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>

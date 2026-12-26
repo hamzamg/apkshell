@@ -19,6 +19,7 @@
             <SolidColorBrush x:Key="TintRedBrush" Color="#C02626" />
             <SolidColorBrush x:Key="TintPurpleBrush" Color="#7238C8" />
             <SolidColorBrush x:Key="TintGrayBrush" Color="#5A6472" />
+            <SolidColorBrush x:Key="CodeTextBrush" Color="#1F2328" />
             <LinearGradientBrush x:Key="BannerBrush" StartPoint="0,0" EndPoint="1,1">
                 <GradientStop Color="#0B7A6B" Offset="0" />
                 <GradientStop Color="#1C5DBB" Offset="1" />
@@ -34,6 +35,7 @@
             <SolidColorBrush x:Key="TintRedBrush" Color="#FF8F8F" />
             <SolidColorBrush x:Key="TintPurpleBrush" Color="#C6A3FF" />
             <SolidColorBrush x:Key="TintGrayBrush" Color="#AEB8C4" />
+            <SolidColorBrush x:Key="CodeTextBrush" Color="#E6EDF3" />
             <LinearGradientBrush x:Key="BannerBrush" StartPoint="0,0" EndPoint="1,1">
                 <GradientStop Color="#0A5F54" Offset="0" />
                 <GradientStop Color="#17488F" Offset="1" />
@@ -49,6 +51,7 @@
             <SolidColorBrush x:Key="TintRedBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="TintPurpleBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="TintGrayBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="CodeTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="BannerBrush" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="BannerTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="BannerTileBrush" Color="{ThemeResource SystemColorWindowColor}" />

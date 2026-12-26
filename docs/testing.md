@@ -33,7 +33,7 @@ Two tests enforce the repository rules from [CONTRIBUTING.md](../CONTRIBUTING.md
 
 ### ApkShell.Cli.Tests (NUnit 5, net10)
 
-ADB argument planning (`AdbPlanTests`), the share server (`ShareTests`) and the cache file filter and
+ADB argument planning (`AdbPlanTests`), the share server (`ShareTests`), the choice of the network address (`LanAddressTests`) and the cache file filter and
 registration state of `repair` (`RepairTests`).
 
 `TestRunScope` points `HKCU` at a scratch key while Core.Tests runs, so the tests do not touch

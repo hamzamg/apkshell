@@ -2,7 +2,7 @@
 
 **English** | [العربية](README.ar.md)
 
-[![release](https://img.shields.io/badge/release-6.0.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
+[![release](https://img.shields.io/badge/release-6.1.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/README.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshell/)
@@ -20,7 +20,7 @@ Website: <https://hamzamg.github.io/apkshell/> (replaces the old apkshellext.com
 | Edition | Runs on | Ships as | Status |
 |---------|---------|----------|--------|
 | **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | Fixes only, source on the [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x) branch, [releases on nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
-| **6.x (modern)** | Windows 11 x64 or ARM64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (6.0.0)](https://github.com/hamzamg/apkshell/releases/latest) |
+| **6.x (modern)** | Windows 11 x64 or ARM64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (6.1.0)](https://github.com/hamzamg/apkshell/releases/latest) |
 
 This branch holds 6.x only.
 
@@ -113,7 +113,7 @@ flowchart TD
 
 ## Install
 
-**6.0 (modern):** download `ApkShell-6.0.0-x64.zip` from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
+**6.0 (modern):** download `ApkShell-6.1.0-x64.zip` from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
 The package is not signed yet: turn on Developer Mode, then run `.\install.ps1 -WithShellHandlers` in that folder.
 To test a local build instead, run `.\eng\build-package.ps1` and `.\eng\dev-install.ps1 -WithShellHandlers`.
 In the app, open Settings and turn on **Icons and tooltips in every Explorer view** for icons in every view and the info tip.

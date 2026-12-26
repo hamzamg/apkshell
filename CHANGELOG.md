@@ -7,6 +7,30 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [6.1.0] - 2026-12-26 (modern edition)
+
+### Added
+
+- The link of a shared file uses https, with a certificate made for that share only. The phone shows a certificate
+  warning once: tap Advanced, then Proceed. A link typed with http is sent to the https one. `apkshellext share --http`
+  keeps the old plain link.
+- The Share page lets you choose the network when the PC has more than one, with the best one chosen first. It shows what
+  to check when no phone has connected after 30 seconds.
+- The Inspector shows the manifest in colours, like a code editor: elements, attributes, values and comments.
+
+### Changed
+
+- Every page starts beside the menu, on the left (on the right in Arabic), instead of moving to the middle or the far
+  side of a wide window.
+- The Share page offers app packages only, in the file window, for dropped files and for files sent by other pages.
+
+### Fixed
+
+- A phone on the same network could say that the address of a shared file is unreachable, when the network lost the
+  request it sends to find the PC. While it waits for a phone, ApkShell now sends a tiny message to the addresses of the
+  local network, so that the phone learns where the PC is.
+- The address of a VPN or a virtual network adapter is no longer preferred to the one of the real network.
+
 ## [6.0.0] - 2026-12-26 (modern edition)
 
 Version 6 completes the reorganization that began with 5.3.2. Settings and commands stay as they were.
@@ -489,6 +513,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[6.1.0]: https://github.com/hamzamg/apkshell/releases/tag/v6.1.0
 [6.0.0]: https://github.com/hamzamg/apkshell/releases/tag/v6.0.0
 [5.4.8]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.8
 [5.4.7]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.7

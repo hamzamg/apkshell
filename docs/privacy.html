@@ -23,7 +23,7 @@
   <main class="legal wrap">
     <h1>Privacy Policy</h1>
     <p class="lead">What ApkShell does with your data, and what it never does.</p>
-    <p class="updated">Last updated: December 26, 2026. Covers the app, its part in File Explorer and the command line tool, from version 6.0.</p>
+    <p class="updated">Last updated: December 26, 2026. Covers the app, its part in File Explorer and the command line tool, from version 6.1.</p>
     <div class="stack">
       <section class="card">
         <h2>In short</h2>
@@ -70,7 +70,9 @@
         <ul>
           <li>The Share page offers the one file you picked to devices on your local network. It does not pass through the internet or a server of ours.</li>
           <li>The link is random. It stops after the first full download, after 10 minutes, or when you press Stop or leave the page. The command line tool lets you choose other limits.</li>
-          <li>The transfer is not encrypted, and anyone on the same network who has the link can download the file. Share only on a network you trust.</li>
+          <li>The transfer is encrypted with a certificate made on your PC for that share only. The phone cannot check who made it, so its browser shows a warning. The command line tool can also share without encryption, if you ask for it.</li>
+          <li>Anyone on the same network who has the link can download the file. Share only on a network you trust.</li>
+          <li>Until a device connects, your PC sends a tiny message, with nothing about you or the file in it, to the addresses of your local network, so that the phone can find it.</li>
         </ul>
       </section>
       <section class="card">

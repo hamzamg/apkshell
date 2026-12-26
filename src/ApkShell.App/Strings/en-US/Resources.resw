@@ -15,6 +15,7 @@
   <data name="BrowseButton.Content" xml:space="preserve"><value>Browse…</value></data>
   <data name="PermissionsHeader.Header" xml:space="preserve"><value>Permissions</value></data>
   <data name="ManifestHeader.Header" xml:space="preserve"><value>Manifest</value></data>
+  <data name="ManifestBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Manifest text</value></data>
   <data name="AdbMissingBar.Title" xml:space="preserve"><value>adb was not found</value></data>
   <data name="AdbMissingBar.Message" xml:space="preserve"><value>Install the Android SDK platform-tools, or set ANDROID_HOME.</value></data>
   <data name="ReplaceCheck.Content" xml:space="preserve"><value>Keep data and replace an installed app</value></data>
@@ -53,6 +54,12 @@
   <data name="Sharing" xml:space="preserve"><value>Sharing {0}. Scan the code with the phone's camera.</value></data>
   <data name="ShareDone" xml:space="preserve"><value>Downloaded. Sharing stopped.</value></data>
   <data name="ShareStopped" xml:space="preserve"><value>Sharing stopped.</value></data>
+  <data name="ShareNotPackage" xml:space="preserve"><value>Only app packages can be shared: {0}</value></data>
+  <data name="NetworkBox.Header" xml:space="preserve"><value>Network</value></data>
+  <data name="ShareCertificateBar.Message" xml:space="preserve"><value>The link is encrypted with a certificate made on this PC. The phone will show a warning: tap Advanced, then Proceed.</value></data>
+  <data name="ShareUrlBox.Header" xml:space="preserve"><value>Link</value></data>
+  <data name="NoPhoneBar.Title" xml:space="preserve"><value>No phone has connected yet</value></data>
+  <data name="NoPhoneBar.Message" xml:space="preserve"><value>If the phone says the site can't be reached, turn Wi-Fi off and on again on this PC, then share again. Check that both use the same network and not a guest one, and that Windows Firewall allows ApkShell.</value></data>
   <data name="LanguageSystem" xml:space="preserve"><value>Windows language</value></data>
   <data name="MaskNone" xml:space="preserve"><value>As drawn</value></data>
   <data name="MaskCircle" xml:space="preserve"><value>Circle</value></data>
@@ -240,7 +247,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>What ApkShell does with your data, and what it never does.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>Terms of Service</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>What you may do with ApkShell, and what to expect from it.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>Last updated: December 26, 2026. Covers the app, its part in File Explorer and the command line tool, from version 6.0.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>Last updated: December 26, 2026. Covers the app, its part in File Explorer and the command line tool, from version 6.1.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>Read on the web</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>Ask a question</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>Back to About</value></data>
@@ -274,7 +281,9 @@
   <data name="PrivacyShareTitle" xml:space="preserve"><value>Sharing with a QR code</value></data>
   <data name="PrivacyShareText" xml:space="preserve"><value>- The Share page offers the one file you picked to devices on your local network. It does not pass through the internet or a server of ours.
 - The link is random. It stops after the first full download, after 10 minutes, or when you press Stop or leave the page. The command line tool lets you choose other limits.
-- The transfer is not encrypted, and anyone on the same network who has the link can download the file. Share only on a network you trust.</value></data>
+- The transfer is encrypted with a certificate made on your PC for that share only. The phone cannot check who made it, so its browser shows a warning. The command line tool can also share without encryption, if you ask for it.
+- Anyone on the same network who has the link can download the file. Share only on a network you trust.
+- Until a device connects, your PC sends a tiny message, with nothing about you or the file in it, to the addresses of your local network, so that the phone can find it.</value></data>
   <data name="PrivacyDevicesTitle" xml:space="preserve"><value>Your phone</value></data>
   <data name="PrivacyDevicesText" xml:space="preserve"><value>- The Devices page talks to your phone through `adb`, a separate Google tool that you install yourself.
 - It reads the phone's model and serial number, and the names, versions and details of its apps, to show them to you. Only the app names and icons described above are kept.

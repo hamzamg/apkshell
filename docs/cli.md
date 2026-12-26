@@ -184,20 +184,25 @@ One APK is saved as `<package>.apk`. Several splits go into a `<package>` subfol
 ## share
 
 ```
-apkshellext share <file> [--address <ip>] [--port <n>] [--minutes <n>] [--keep] [--png <file>]
+apkshellext share <file> [--address <ip>] [--port <n>] [--minutes <n>] [--keep] [--png <file>] [--http]
 ```
 
 | Argument / option | Meaning |
 |-------------------|---------|
 | `file` | File to offer, usually an APK |
-| `--address` | Local IPv4 address to listen on; the first private LAN address when left out |
+| `--address` | Local IPv4 address to listen on; the best private LAN address when left out: one with a gateway first, virtual adapters last |
 | `--port` | Port; a free one when 0 (default) |
 | `--minutes` | Stop after this many minutes, default 10, clamped to 1 to 120 |
 | `--keep` | Keep serving after the first complete download |
 | `--png` | Also save the QR code as PNG |
+| `--http` | Use plain http, without encryption and without a certificate warning |
 
 The tool prints a QR code in the terminal and the link.
 The server offers one file on a random 128-bit path. Any other request gets 404.
+The link uses https with a self-signed certificate made for this share and valid for one day. The phone cannot check it, so
+its browser shows a warning: tap **Advanced**, then **Proceed**. The same link typed with http redirects to https.
+Until a device connects, the tool sends one byte to port 9 (discard) of up to 254 addresses of the local network every
+15 seconds. Some networks lose the broadcast that a phone uses to find the PC; this message tells the phone where it is.
 It stops after the first complete download (unless `--keep`), after the time limit, or on
 Ctrl+C. Up to 16 devices are served at the same time. Windows may ask to allow `apkshellext` through the firewall.
 Exit code 3 if no local network address was found.

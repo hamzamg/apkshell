@@ -6,8 +6,8 @@
     xmlns:vm="using:ApkShell.App.ViewModels"
     xmlns:c="using:ApkShell.App.Controls"
     AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
-    <ScrollViewer>
-        <StackPanel Spacing="12" MaxWidth="1000" Margin="24,20,24,24" HorizontalAlignment="Stretch">
+    <ScrollViewer c:PageColumn.IsEnabled="True">
+        <StackPanel Spacing="12">
             <c:PageHeader x:Uid="InspectorHeader" Glyph="&#xE721;" />
             <c:Card x:Uid="OpenCard" Glyph="&#xE8E5;" Tint="{ThemeResource TintTealBrush}">
                 <StackPanel Orientation="Horizontal" Spacing="12">
@@ -89,9 +89,12 @@
                 </StackPanel>
             </Expander>
             <Expander x:Uid="ManifestHeader" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Visibility="{x:Bind Model.HasPackage, Mode=OneWay}">
-                <TextBox Text="{x:Bind Model.Manifest, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
-                         FontFamily="Cascadia Mono, Consolas" MaxHeight="420" FlowDirection="LeftToRight"
-                         ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                <c:CodeBox x:Uid="ManifestBox" Code="{x:Bind Model.Manifest, Mode=OneWay}" MaxHeight="420" FlowDirection="LeftToRight"
+                           FontFamily="Cascadia Mono, Consolas"
+                           TextBrush="{ThemeResource CodeTextBrush}" PunctuationBrush="{ThemeResource TintGrayBrush}"
+                           ElementBrush="{ThemeResource TintBlueBrush}" AttributeBrush="{ThemeResource TintPurpleBrush}"
+                           ValueBrush="{ThemeResource TintOrangeBrush}" CommentBrush="{ThemeResource TintGreenBrush}"
+                           ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" />
             </Expander>
         </StackPanel>
     </ScrollViewer>
