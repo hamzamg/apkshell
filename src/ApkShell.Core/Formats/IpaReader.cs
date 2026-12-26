@@ -1,158 +1,118 @@
-using PNGDecrush;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO.Compression;
-using Microsoft.Win32;
 using System.Text.RegularExpressions;
 using ApkQuickReader;
 
-namespace ApkShell
-{
-    public class IpaReader : AppPackageReader, IPlistIconLookup
-    {
-        private string strAppRoot;
-        private Dictionary<string, object> infoPlistDic;
-        private Dictionary<string, object> itunesMetadataDic;
-        private IArchive zip;
-
-        private const string iTunesMetadataPath = @"iTunesMetadata.plist";
-        // Built once; the timeout stops a crafted entry name stalling Explorer.
+namespace ApkShell {
+    /// <summary>Reader for iOS .ipa packages.</summary>
+    public class IpaReader : AppPackageReader, IPlistIconLookup {
+        // The timeout stops a crafted entry name stalling Explorer.
         private static readonly Regex InfoPlistPath = new Regex(
-            @"^((?:\./|/)?Payload/[^/]+\.app/)Info\.plist$",
-            RegexOptions.CultureInvariant,
-            TimeSpan.FromSeconds(1));
-        private const string CFBundleIcons = @"CFBundleIcons";
-        private const string CFBundlePrimaryIcon = @"CFBundlePrimaryIcon";
-        private const string CFBundleIconFile = @"CFBundleIconFile";
-        private const string CFBundleIconFiles = @"CFBundleIconFiles";
-        private const string CFBundleDisplayName = @"CFBundleDisplayName";
-        private const string FacebookDisplayName = @"FacebookDisplayName";
-        private const string CFBundleIdentifier = @"CFBundleIdentifier";
-        private const string CFBundleShortVersionString = @"CFBundleShortVersionString";
-        private const string CFBundleVersion = @"CFBundleVersion";
-        private const string CFBundleResourceSpecification = @"CFBundleResourceSpecification";
+            @"^((?:\./|/)?Payload/[^/]+\.app/)Info\.plist$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
-        public const string flagAppId = @"itemId";
-        public const string flagCopyright = @"copyright";
+        // Info.plist key chains that can name the icon, best first.
+        private static readonly string[][] IconKeys = {
+            new[] { "CFBundleIcons", "CFBundlePrimaryIcon", "CFBundleIconFiles" },
+            new[] { "CFBundleIcons", "CFBundlePrimaryIcon", "CFBundleIconFile" },
+            new[] { "CFBundleIconFiles" },
+            new[] { "CFBundleIconFile" }
+        };
+        private static readonly string[] DefaultIconNames = { "AppIcon", "Icon" };
+        private static readonly string[] ArtworkNames = { "iTunesArtwork@2x", "iTunesArtwork" };
 
-        public IpaReader(string path) {
+        private readonly Lazy<Dictionary<string, object>> storeInfo;
+        private IArchive zip;
+        private string appRoot;
+        private Dictionary<string, object> info;
+
+        public IpaReader(string path) : this() {
             FileName = path;
-            SafeArchive.ReadFile(path, openStream);
+            SafeArchive.ReadFile(path, Open);
         }
 
-        public IpaReader(Stream stream) {
-            openStream(stream);
+        public IpaReader(Stream stream) : this() {
+            Open(stream);
         }
 
-        private void openStream(Stream stream) {
+        private IpaReader() {
+            storeInfo = new Lazy<Dictionary<string, object>>(ReadStoreInfo);
+        }
+
+        private void Open(Stream stream) {
             zip = SafeArchive.Open(stream);
-            IArchiveEntry infoPlist = null;
-            foreach (IArchiveEntry en in zip.Entries) {
-                Match m = InfoPlistPath.Match(en.FullName);
-                if (m.Success) {
-                    strAppRoot = m.Groups[1].Value;
-                    infoPlist = en;
-                    break;
+            foreach (IArchiveEntry entry in zip.Entries) {
+                Match match = InfoPlistPath.Match(entry.FullName);
+                if (!match.Success) continue;
+                appRoot = match.Groups[1].Value;
+                info = ReadPlist(entry, "info.plist");
+                return;
+            }
+            throw new EntryPointNotFoundException("cannot find info.plist");
+        }
+
+        public override AppType Type => AppType.iOSApp;
+
+        public override string AppName => Text(info, "CFBundleDisplayName") ?? Text(info, "FacebookDisplayName") ?? "";
+
+        public override string PackageName => Text(info, "CFBundleIdentifier") ?? "";
+
+        public override string Version => Text(info, "CFBundleShortVersionString") ?? "";
+
+        public override string Revision => Text(info, "CFBundleVersion") ?? "";
+
+        public override string Publisher => Text(storeInfo.Value, "copyright") ?? "";
+
+        public override string AppID => Text(storeInfo.Value, "itemId") ?? "";
+
+        public override Bitmap Icon {
+            get {
+                try {
+                    return PreferLargerArtwork(FindIcon());
+                } catch (Exception ex) {
+                    Log("icon unreadable: " + ex.Message);
+                    return null;
                 }
             }
+        }
 
-            if (infoPlist == null) {
-                throw new EntryPointNotFoundException("cannot find info.plist");
+        string IPlistIconLookup.FindIconName(string[] keys) => Text(info, keys) ?? "";
+
+        private Bitmap FindIcon() {
+            IconSourceChain chain = new IconSourceChain(Log).Add(new IpaPlistIconSource());
+            foreach (string[] keys in IconKeys) {
+                IconRequest request = Request(IconLookupKind.PListKeys);
+                request.Keys = keys;
+                if (chain.TryGetIcon(request, out Bitmap icon)) return icon;
             }
-
-            // bounded read (also fixes silent partial Stream.Read truncation)
-            byte[] infoBytes = zip.ReadEntryBounded(infoPlist, SafeArchive.MAX_METADATA, "info.plist");
-
-            infoPlistDic = (Dictionary<string, object>)Plist.Read(infoBytes);
-        }
-
-        public string[] getStrings(Dictionary<string, object> dic, string[] keys) {
-            for (int i = 0; i < keys.Length - 1; i++) {
-                if (dic.ContainsKey(keys[i])) {
-                    dic = (Dictionary<string, object>)dic[keys[i]];
-                } else {
-                    return new string[] { };
-                    //throw new Exception("Given ID is not valid");
-                }
+            foreach (string name in DefaultIconNames) {
+                IconRequest request = Request(IconLookupKind.ArchivePath);
+                request.Path = name;
+                if (chain.TryGetIcon(request, out Bitmap icon)) return icon;
             }
-            if (dic.ContainsKey(keys[keys.Length - 1])) {
-                if (dic[keys[keys.Length - 1]] is string) {
-                    return new string[] { dic[keys[keys.Length - 1]] as string };
-                }
-                List<object> list = dic[keys[keys.Length - 1]] as List<object>;
-                if (list == null) return new string[] { Convert.ToString(dic[keys[keys.Length - 1]], System.Globalization.CultureInfo.InvariantCulture) };
-                return Array.ConvertAll<object, string>(list.ToArray(), x => x.ToString());
-            } else {
-                return new string[] { };
-            }
+            return null;
         }
 
-        public Bitmap getImage(string[] keys) {
-            IconRequest request = new IconRequest(new Size(64, 64), zip) {
-                Reader = IconReaderKind.Ipa,
-                Lookup = IconLookupKind.PListKeys,
-                Keys = keys,
-                RootPrefix = strAppRoot,
-                PlistLookup = this,
-                Log = Log
-            };
-            Bitmap icon;
-            return IconChain().TryGetIcon(request, out icon) ? icon : null;
-        }
-
-        public Bitmap getImage(string name) {
-            IconRequest request = new IconRequest(new Size(64, 64), zip) {
-                Reader = IconReaderKind.Ipa,
-                Lookup = IconLookupKind.ArchivePath,
-                Path = name,
-                RootPrefix = strAppRoot,
-                Log = Log
-            };
-            Bitmap icon;
-            return IconChain().TryGetIcon(request, out icon) ? icon : null;
-        }
-
-        /// <summary>The one source this reader needs: iOS Info.plist icons (crushed PNG).</summary>
-        private IconSourceChain IconChain() {
-            if (iconChain == null) {
-                iconChain = new IconSourceChain(Log).Add(new IpaPlistIconSource());
-            }
-            return iconChain;
-        }
-
-        private IconSourceChain iconChain;
-
-        string IPlistIconLookup.FindIconName(string[] keys) {
-            string[] images = getStrings(infoPlistDic, keys);
-            if (images.Count() > 0) {
-                return images[0];
-            }
-            return "";
-        }
+        private IconRequest Request(IconLookupKind lookup) => new IconRequest(new Size(64, 64), zip) {
+            Reader = IconReaderKind.Ipa,
+            Lookup = lookup,
+            RootPrefix = appRoot,
+            PlistLookup = this,
+            Log = Log
+        };
 
         // Store IPAs carry iTunesArtwork (512 or 1024 px) at the root; Assets.car is not parsed (ADR-013).
         private Bitmap PreferLargerArtwork(Bitmap icon) {
             if (icon != null && icon.Width >= 256) return icon;
-            foreach (string name in new[] { "iTunesArtwork@2x", "iTunesArtwork" }) {
-                IArchiveEntry art = zip.GetEntryExact(name);
-                if (art == null || !zip.IsFile(art)) continue;
+            foreach (string name in ArtworkNames) {
+                IArchiveEntry entry = zip.GetEntryExact(name);
+                if (entry == null || !zip.IsFile(entry)) continue;
                 try {
-                    byte[] bytes = zip.ReadEntryBounded(art, SafeArchive.MAX_ICON, name);
-                    IconDecodeLimits.ValidatePng(bytes, name);
-                    Bitmap artwork;
-                    using (MemoryStream ms = new MemoryStream(bytes, 0, bytes.Length, false, false))
-                    using (Image image = Image.FromStream(ms, false, false)) {
-                        IconDecodeLimits.ValidateDeclaredSize(image.Width, image.Height, name);
-                        artwork = new Bitmap(image);
-                    }
+                    Bitmap artwork = ReadArtwork(entry, name);
                     if (icon == null || artwork.Width > icon.Width) {
-                        if (icon != null) icon.Dispose();
+                        icon?.Dispose();
                         return artwork;
                     }
                     artwork.Dispose();
@@ -163,144 +123,47 @@ namespace ApkShell
             return icon;
         }
 
-        public override AppPackageReader.AppType Type {
-            get {
-                return AppType.iOSApp;
+        private Bitmap ReadArtwork(IArchiveEntry entry, string name) {
+            byte[] bytes = zip.ReadEntryBounded(entry, SafeArchive.MAX_ICON, name);
+            IconDecodeLimits.ValidatePng(bytes, name);
+            using (var stream = new MemoryStream(bytes, false))
+            using (Image image = Image.FromStream(stream, false, false)) {
+                IconDecodeLimits.ValidateDeclaredSize(image.Width, image.Height, name);
+                return new Bitmap(image);
             }
         }
 
-        // an ipa declares no android platform facts and carries no apk signing block
-        public override string MinSdk { get { return ""; } }
-        public override string TargetSdk { get { return ""; } }
-        public override bool? Debuggable { get { return null; } }
-        public override string Packer { get { return ""; } }
+        private Dictionary<string, object> ReadPlist(IArchiveEntry entry, string what) =>
+            (Dictionary<string, object>)Plist.Read(zip.ReadEntryBounded(entry, SafeArchive.MAX_METADATA, what));
 
-        public override string AppName {
-            get {
-                try {
-                    string[] n = getStrings(infoPlistDic, new string[] {
-                    CFBundleDisplayName});
-                    if (n.Count() == 0) {
-                        n = getStrings(infoPlistDic, new string[] {
-                        FacebookDisplayName });
-                    }
-                    return n[0];
-                } catch {
-                    return "";
-                }
+        // Only store packages have this file, and a damaged one must not hide the app itself.
+        private Dictionary<string, object> ReadStoreInfo() {
+            const string Name = "iTunesMetadata.plist";
+            try {
+                IArchiveEntry entry = zip.GetEntry(Name);
+                return entry == null ? null : ReadPlist(entry, Name);
+            } catch (Exception ex) {
+                Log(Name + " unreadable: " + ex.Message);
+                return null;
             }
         }
 
-        public override string Version {
-            get {
-                try {
-                    return getStrings(infoPlistDic, new string[] {
-                    CFBundleShortVersionString})[0];
-                } catch {
-                    return "";
-                }
+        // The text at the end of a key chain (the first item of a list), or null when there is none.
+        private static string Text(Dictionary<string, object> values, params string[] keys) {
+            object value = values;
+            foreach (string key in keys) {
+                if (!(value is Dictionary<string, object> level) || !level.TryGetValue(key, out value)) return null;
             }
+            if (value is List<object> list) {
+                if (list.Count == 0) return null;
+                value = list[0];
+            }
+            return Convert.ToString(value, CultureInfo.InvariantCulture);
         }
 
-        public override string Revision {
-            get {
-                try {
-                    return getStrings(infoPlistDic, new string[] {
-                    CFBundleVersion})[0];
-                } catch {
-                    return "";
-                }
-            }
-        }
-
-        public override string PackageName {
-            get {
-                try {
-                    return getStrings(infoPlistDic, new string[] {
-                    CFBundleIdentifier})[0];
-                } catch {
-                    return "";
-                }
-            }
-        }
-        public override Bitmap Icon {
-            get {
-                try {
-                    Bitmap icon = getImage(new string[] {
-                        CFBundleIcons,
-                        CFBundlePrimaryIcon,
-                        CFBundleIconFiles }); ;
-                    if (icon == null) {
-                        icon = getImage(new string[] {
-                        CFBundleIcons,
-                        CFBundlePrimaryIcon,
-                        CFBundleIconFile }); ;
-                    }
-                    if (icon == null) {
-                        icon = getImage(new string[] {
-                        CFBundleIconFiles });
-                    }
-                    if (icon == null) {
-                        icon = getImage(new string[] {
-                        CFBundleIconFile});
-                    }
-                    if (icon == null) {
-                        icon = getImage("AppIcon");
-                    }
-                    if (icon == null) {
-                        icon = getImage("Icon");
-                    }
-                    return PreferLargerArtwork(icon);
-                } catch {
-                    return null;
-                }
-            }
-        }
-
-        public override string Publisher {
-            get {
-                try {
-                    IArchiveEntry itunesMetadata = zip.GetEntry(iTunesMetadataPath);
-                    if (itunesMetadata == null)
-                        return "";
-                    byte[] itunesMetadataBytes = zip.ReadEntryBounded(itunesMetadata, SafeArchive.MAX_METADATA, "iTunesMetadata.plist");
-                    itunesMetadataDic = (Dictionary<string, object>)Plist.Read(itunesMetadataBytes);
-                    return getStrings(itunesMetadataDic, new string[] { flagCopyright })[0];
-                } catch {
-                    return "";
-                }
-            }
-        }
-
-        public override string AppID {
-            get {
-                try {
-                    IArchiveEntry itunesMetadata = zip.GetEntry(iTunesMetadataPath);
-                    if (itunesMetadata == null)
-                        return "";
-                    byte[] itunesMetadataBytes = zip.ReadEntryBounded(itunesMetadata, SafeArchive.MAX_METADATA, "iTunesMetadata.plist");
-                    itunesMetadataDic = (Dictionary<string, object>)Plist.Read(itunesMetadataBytes);
-                    return getStrings(itunesMetadataDic, new string[] { flagAppId })[0];
-                } catch {
-                    return "";
-                }
-            }
-        }
-
-
-        private bool disposed = false;
         protected override void Dispose(bool disposing) {
-            if (disposed) return;
-            if (disposing) {
-                if (zip != null)
-                    zip.Dispose();
-            }
-            disposed = true;
+            if (disposing) zip?.Dispose();
             base.Dispose(disposing);
-        }
-
-        public void Close() {
-            Dispose();
         }
     }
 }
