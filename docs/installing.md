@@ -1,9 +1,9 @@
 # Installing
 
-## Modern edition (5.x)
+## Modern edition (6.x)
 
-5.4.8 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
-extract `ApkShell-5.4.8-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
+6.0.0 is on the [Releases page](https://github.com/hamzamg/apkshell/releases/latest). The package is not signed yet, so it installs through Developer Mode:
+extract `ApkShell-6.0.0-x64.zip` and run `.\install.ps1 -WithShellHandlers` (`eng/install-release.ps1`).
 The steps below install a local build instead. Build it first: see [building.md](building.md).
 
 ### Install for testing

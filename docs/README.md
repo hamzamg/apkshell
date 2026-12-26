@@ -1,10 +1,10 @@
 # ApkShell documentation
 
-This branch holds 5.x. The 4.x edition has its own branch and gets fixes only.
+This branch holds 6.x. The 4.x edition has its own branch and gets fixes only.
 
 | Edition | Runs on | Status |
 |---------|---------|--------|
-| Modern (5.x) | Windows 11 build 22000 or later, x64 or ARM64, .NET 10 | Current |
+| Modern (6.x) | Windows 11 build 22000 or later, x64 or ARM64, .NET 10 | Current |
 | 4.x | Windows 10 and 11, .NET Framework 4.8 | Fixes only, on [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/legacy) |
 
 ## Use

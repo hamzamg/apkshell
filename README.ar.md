@@ -4,7 +4,7 @@
 
 [English](README.md) | **العربية**
 
-[![release](https://img.shields.io/badge/release-5.4.8-blue)](https://github.com/hamzamg/apkshell/releases/latest)
+[![release](https://img.shields.io/badge/release-6.0.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/README.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshell/)
@@ -22,9 +22,9 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 | النسخة | تعمل على | تُوزَّع بصيغة | الحالة |
 |--------|----------|---------------|--------|
 | **4.x (القديمة)** | Windows 10 و11، .NET Framework 4.8 | أرشيف 7z مع `install.bat` | إصلاحات فقط، والمصدر في الفرع [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x)، و[إصداراتها في nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
-| **5.x (الحديثة)** | Windows 11 x64 أو ARM64 (build 22000 فأحدث)، .NET 10 | MSIX: DLL للواجهة مبني بـ NativeAOT، وتطبيق WinUI 3، وأداة `apkshellext` | [الإصدار الحالي (5.4.8)](https://github.com/hamzamg/apkshell/releases/latest) |
+| **6.x (الحديثة)** | Windows 11 x64 أو ARM64 (build 22000 فأحدث)، .NET 10 | MSIX: DLL للواجهة مبني بـ NativeAOT، وتطبيق WinUI 3، وأداة `apkshellext` | [الإصدار الحالي (6.0.0)](https://github.com/hamzamg/apkshell/releases/latest) |
 
-هذا الفرع فيه 5.x فقط.
+هذا الفرع فيه 6.x فقط.
 
 ## أنواع الملفات المدعومة
 
@@ -35,10 +35,10 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 | `.aab` | ✔ | — | — | ✔ | في 5.0 فقط |
 | `.ipa` | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `.appx` `.appxbundle` | ✔ | ✔ | ✔ | ✔ | ✔ |
-| `.hap` (HarmonyOS، في 5.x فقط) | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `.hap` (HarmonyOS، ليس في 4.x) | ✔ | ✔ | ✔ | ✔ | ✔ |
 
 صيغة `.xap` غير مدعومة.
-في النسخة 5.0 تحتاج أيقونة كل ملف والتلميح إلى خيار في التطبيق؛ انظر [التثبيت](#التثبيت).
+في النسخة 6.0 تحتاج أيقونة كل ملف والتلميح إلى خيار في التطبيق؛ انظر [التثبيت](#التثبيت).
 
 ## الميزات
 
@@ -46,7 +46,7 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 |--------|-----------|
 | **الأيقونات** | أيقونة التطبيق الحقيقية بكل أحجام Explorer. الأيقونات التكيّفية في Android تُقص من المركز بنسبة 1.5x كما يفعل Android. ويمكن للنسخة 5.0 أن تضيف لها قناعاً (دائرة، أو مربع بزوايا مستديرة، أو squircle). |
 | **الصور المصغّرة** | معاينة ملفات `.apk` في عرض المجلد. وترسم النسخة 5.0 أيضاً ملفات `.ipa` و`.appx` و`.hap`. |
-| **أعمدة المستكشف (5.x)** | اسم التطبيق (Title)، ومعرّف الحزمة (Subject)، والإصدار (File version)، والناشر (Company) كأعمدة قابلة للترتيب. فعّلها من إعدادات التطبيق، ويطلب Windows موافقة المدير. |
+| **أعمدة المستكشف** | اسم التطبيق (Title)، ومعرّف الحزمة (Subject)، والإصدار (File version)، والناشر (Company) كأعمدة قابلة للترتيب. فعّلها من إعدادات التطبيق، ويطلب Windows موافقة المدير. |
 | **التلميح** | الإصدار، واسم الحزمة، والحجم، وأدنى SDK والمستهدف، وأداة التغليف (packer). ويمكن تعديل نمطه. |
 | **لوحة المعاينة (5.0)** | الأيقونة والاسم ومعلومات الحزمة في لوحة المعاينة. وتنعكس الواجهة للغات التي تُكتب من اليمين إلى اليسار. |
 | **قائمة السياق** | إعادة التسمية بنمط، ونسخ المعلومات، وصفحات المتاجر (Google Play وAmazon وAPKMirror وApp Store وMicrosoft Store)، والبحث عن البصمة في VirusTotal. |
@@ -123,7 +123,7 @@ flowchart TD
 
 ## التثبيت
 
-**النسخة 5.0 (الحديثة):** نزّل `ApkShell-5.4.8-x64.zip` من [آخر إصدار](https://github.com/hamzamg/apkshell/releases/latest) وفك ضغطه.
+**النسخة 6.0 (الحديثة):** نزّل `ApkShell-6.0.0-x64.zip` من [آخر إصدار](https://github.com/hamzamg/apkshell/releases/latest) وفك ضغطه.
 الحزمة غير موقّعة بعد: فعّل Developer Mode، ثم شغّل `.\install.ps1 -WithShellHandlers` في ذلك المجلد.
 ولتجربة نسخة مبنية محلياً بدلاً من ذلك، شغّل `.\eng\build-package.ps1` و`.\eng\dev-install.ps1 -WithShellHandlers`.
 في التطبيق، افتح Settings وفعّل الخيار **Icons and tooltips in every Explorer view** لتظهر الأيقونات في كل العروض ويظهر التلميح.
@@ -136,7 +136,7 @@ flowchart TD
 
 ## البناء
 
-تحتاج النسخة 5.0 إلى .NET 10 SDK، وVisual Studio مع حزمة *Desktop development with C++*، وWindows SDK 10.0.26100.
+تحتاج النسخة 6.0 إلى .NET 10 SDK، وVisual Studio مع حزمة *Desktop development with C++*، وWindows SDK 10.0.26100.
 
 </div>
 
@@ -176,7 +176,7 @@ dotnet build ApkShell.sln -c Release -p:Platform=x64
 | 2009 – | [kkguo](https://github.com/kkguo) | المؤلف الأصلي لـ ApkShell |
 | – 2023 | [1595901624](https://github.com/1595901624) | صيانة الإصدارات 3.x، وإنشاء الفرع `ApkShellext2_hy` (دعم .aab وغيره) |
 | 2026 – | [nkh0472](https://github.com/nkh0472) | مشرف 4.x: تحديث الاعتماديات (libwebp 1.6.0)، وإصلاح أيقونات Windows 11، والتسميات المترجمة، والحزم المقسّمة، وتحصين قراءة الأرشيفات |
-| 2026 – | [hamzamg](https://github.com/hamzamg) | مشرف النسخة الحديثة 5.x: مكتبة الواجهة NativeAOT على .NET 10، وتطبيق WinUI 3، وسطر الأوامر، وحزمة MSIX، والوثائق و[موقع المشروع](https://hamzamg.github.io/apkshell/) |
+| 2026 – | [hamzamg](https://github.com/hamzamg) | مشرف النسخة الحديثة (5.0 فأحدث): مكتبة الواجهة NativeAOT على .NET 10، وتطبيق WinUI 3، وسطر الأوامر، وحزمة MSIX، والوثائق و[موقع المشروع](https://hamzamg.github.io/apkshell/) |
 
 ## الترخيص
 

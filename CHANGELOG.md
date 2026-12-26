@@ -7,6 +7,23 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-26 (modern edition)
+
+Version 6 completes the reorganization that began with 5.3.2. Settings and commands stay as they were.
+
+### Added
+
+- The detailed log is limited to about 30 MB: two files of 5 MB and 20 MB of icon pictures. A larger log from an
+  earlier version is deleted at the next write.
+
+### Changed since 5.3
+
+- Updates are installed from inside the app, after their hash is checked.
+- This branch holds the modern edition only. The 4.x edition has its own branch, `maintenance/4.x`.
+- The projects are in `src/` and vendored code is in `third_party/`.
+- The readers of Android, iOS and WebP data are rewritten in fewer lines, with one bounds-checked core.
+- GitHub builds and publishes the releases. The package is still not signed, so it installs through Developer Mode.
+
 ## [5.4.8] - 2026-12-26 (modern edition)
 
 ### Added
@@ -472,6 +489,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[6.0.0]: https://github.com/hamzamg/apkshell/releases/tag/v6.0.0
 [5.4.8]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.8
 [5.4.7]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.7
 [5.4.6]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.6

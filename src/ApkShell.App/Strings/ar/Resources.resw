@@ -240,7 +240,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>ما يفعله ApkShell ببياناتك، وما لا يفعله أبداً.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>شروط الخدمة</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>ما يحق لك فعله بـ ApkShell، وما يمكنك توقعه منه.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>آخر تحديث: 26 ديسمبر 2026. تشمل التطبيق والجزء الذي يعمل في مستكشف الملفات وأداة سطر الأوامر، بدءاً من الإصدار 5.4.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>آخر تحديث: 26 ديسمبر 2026. تشمل التطبيق والجزء الذي يعمل في مستكشف الملفات وأداة سطر الأوامر، بدءاً من الإصدار 6.0.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>اقرأها على الويب</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>اطرح سؤالاً</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>العودة إلى حول</value></data>
@@ -256,7 +256,7 @@
   <data name="PrivacyLocalText" xml:space="preserve"><value>تبقى هذه البيانات في حسابك على Windows ولا تُرسل إلى أي مكان.
 - **الإعدادات**، مثل اللغة وحجم النافذة وتاريخ آخر تحقق من التحديثات: `HKCU\Software\ApkShell`.
 - **سجل الأخطاء**، وحجمه نحو 1 ميغابايت مع ملف أقدم واحد: `%LOCALAPPDATA%\ApkShell\Logs`. قد يحتوي على أسماء ملفاتك ومساراتها.
-- **السجل المفصّل**، وهو متوقف ما لم تشغّله. يُحفظ في المجلد نفسه مع صور للأيقونات، وليس لحجمه حد.
+- **السجل المفصّل**، وهو متوقف ما لم تشغّله. يُحفظ في المجلد نفسه مع صور للأيقونات، ولا يتجاوز مجموعها نحو 30 ميغابايت.
 - **أسماء التطبيقات وأيقوناتها** المقروءة من هاتف متصل، مع اسم الحزمة والإصدار، لتُفتح القائمة أسرع: `app-names.json` و`app-icons` في `%LOCALAPPDATA%\ApkShell`.
 - **تحديث** طلبته، إلى أن يُثبَّت: `%LOCALAPPDATA%\ApkShell\update`.
 - **نسخ مؤقتة** تُنشأ أثناء التثبيت أو الحفظ أو رسم صورة مصغّرة. تُحذف عند انتهاء العمل، وقد يترك توقف مفاجئ إحداها في مجلد Windows المؤقت.</value></data>

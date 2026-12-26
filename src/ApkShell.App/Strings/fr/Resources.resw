@@ -240,7 +240,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>Ce qu'ApkShell fait de vos données, et ce qu'il ne fait jamais.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>Conditions d'utilisation</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>Ce que vous pouvez faire avec ApkShell, et ce que vous pouvez en attendre.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>Dernière mise à jour : 26 décembre 2026. Concerne l'application, sa partie dans l'Explorateur de fichiers et l'outil en ligne de commande, à partir de la version 5.4.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>Dernière mise à jour : 26 décembre 2026. Concerne l'application, sa partie dans l'Explorateur de fichiers et l'outil en ligne de commande, à partir de la version 6.0.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>Lire sur le web</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>Poser une question</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>Retour à À propos</value></data>
@@ -256,7 +256,7 @@
   <data name="PrivacyLocalText" xml:space="preserve"><value>Ces données restent dans votre compte Windows et ne sont envoyées nulle part.
 - **Paramètres**, comme la langue, la taille de la fenêtre et la date de la dernière recherche de mise à jour : `HKCU\Software\ApkShell`.
 - **Journal des erreurs**, environ 1 Mo plus un fichier plus ancien : `%LOCALAPPDATA%\ApkShell\Logs`. Il peut contenir les noms et les chemins de vos fichiers.
-- **Journal détaillé**, désactivé sauf si vous l'activez. Il est dans le même dossier, enregistre aussi des images d'icônes et n'a pas de limite de taille.
+- **Journal détaillé**, désactivé sauf si vous l'activez. Il est dans le même dossier, enregistre aussi des images d'icônes et se limite à environ 30 Mo en tout.
 - **Noms et icônes des applications** lus sur un téléphone connecté, avec le nom du paquet et la version, pour ouvrir la liste plus vite : `app-names.json` et `app-icons` dans `%LOCALAPPDATA%\ApkShell`.
 - **Une mise à jour** que vous avez demandée, jusqu'à son installation : `%LOCALAPPDATA%\ApkShell\update`.
 - **Copies temporaires** créées pendant une installation, un enregistrement ou le dessin d'une miniature. Elles sont supprimées à la fin ; un arrêt brutal peut en laisser une dans le dossier temporaire de Windows.</value></data>
