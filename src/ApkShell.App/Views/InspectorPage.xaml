@@ -89,9 +89,12 @@
                 </StackPanel>
             </Expander>
             <Expander x:Uid="ManifestHeader" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Visibility="{x:Bind Model.HasPackage, Mode=OneWay}">
-                <TextBox Text="{x:Bind Model.Manifest, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
-                         FontFamily="Cascadia Mono, Consolas" MaxHeight="420" FlowDirection="LeftToRight"
-                         ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                <c:CodeBox x:Uid="ManifestBox" Code="{x:Bind Model.Manifest, Mode=OneWay}" MaxHeight="420" FlowDirection="LeftToRight"
+                           FontFamily="Cascadia Mono, Consolas"
+                           TextBrush="{ThemeResource CodeTextBrush}" PunctuationBrush="{ThemeResource TintGrayBrush}"
+                           ElementBrush="{ThemeResource TintBlueBrush}" AttributeBrush="{ThemeResource TintPurpleBrush}"
+                           ValueBrush="{ThemeResource TintOrangeBrush}" CommentBrush="{ThemeResource TintGreenBrush}"
+                           ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" />
             </Expander>
         </StackPanel>
     </ScrollViewer>

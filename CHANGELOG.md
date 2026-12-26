@@ -16,6 +16,7 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
   keeps the old plain link.
 - The Share page lets you choose the network when the PC has more than one, with the best one chosen first. It shows what
   to check when no phone has connected after 30 seconds.
+- The Inspector shows the manifest in colours, like a code editor: elements, attributes, values and comments.
 
 ### Changed
 

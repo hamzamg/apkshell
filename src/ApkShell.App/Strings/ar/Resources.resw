@@ -15,6 +15,7 @@
   <data name="BrowseButton.Content" xml:space="preserve"><value>استعراض…</value></data>
   <data name="PermissionsHeader.Header" xml:space="preserve"><value>الصلاحيات</value></data>
   <data name="ManifestHeader.Header" xml:space="preserve"><value>المانيفست</value></data>
+  <data name="ManifestBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>نص المانيفست</value></data>
   <data name="AdbMissingBar.Title" xml:space="preserve"><value>لم يُعثر على adb</value></data>
   <data name="AdbMissingBar.Message" xml:space="preserve"><value>ثبّت platform-tools من Android SDK، أو اضبط ANDROID_HOME.</value></data>
   <data name="ReplaceCheck.Content" xml:space="preserve"><value>احتفظ بالبيانات واستبدل التطبيق المثبّت</value></data>
