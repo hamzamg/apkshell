@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.1.11] - 2026-12-26 (modern edition)
+
+This release also holds the changes of 6.1.9 and 6.1.10, which had none of their own.
+
+### Security
+
+- A hostile `.ipa` could keep the program that showed its icon busy for many seconds. Explorer can be that program.
+  An iOS icon that unpacks to more pixels than it declares is now refused. Please update.
+
+### Fixed
+
+- An icon without transparency in an `.ipa` could show red and blue swapped.
+- The About page names every library that ships with the app: System.Drawing.Common was missing.
+
+### Changed
+
+- Our own reader of iOS icons replaces PNGDecrush. It gives the same pixels in about half the time, and the
+  repository has no submodule left.
+- The SVG library that draws vector icons is cut to half its size, and has no code left that opens another file.
+
 ## [6.1.10] - 2026-12-26 (modern edition)
 
 It has no release of its own and ships with the next one.

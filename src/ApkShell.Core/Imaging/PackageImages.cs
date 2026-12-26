@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using PNGDecrush;
 
 namespace ApkShell {
     /// <summary>Finds and decodes the icon files of every package type.</summary>
@@ -59,13 +58,7 @@ namespace ApkShell {
             if (entry == null) return null;
             byte[] data = archive.ReadEntryBounded(entry, SafeArchive.MAX_ICON, "icon " + name);
             IconDecodeLimits.ValidatePng(data, "icon " + name);
-            try {
-                var plain = new MemoryStream();
-                PNGDecrusher.Decrush(new MemoryStream(data), plain);
-                return new Bitmap(plain);
-            } catch (InvalidDataException) {
-                return Load(data, "icon " + name); // an ordinary PNG
-            }
+            return ApplePng.TryDecode(data) ?? Load(data, "icon " + name);
         }
 
         /// <summary>The largest variant of the logos an appx manifest names, or null.</summary>

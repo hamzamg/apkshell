@@ -33,14 +33,3 @@ updates:
       minor-patch:
         applies-to: version-updates
         update-types: [minor, patch]
-
-  # PNGDecrush stays at the commit the icons were checked against; port a newer one by hand.
-  - package-ecosystem: gitsubmodule
-    directory: "/"
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 3
-    commit-message:
-      prefix: deps(submodule)
-    ignore:
-      - dependency-name: "third_party/PNGDecrush"
