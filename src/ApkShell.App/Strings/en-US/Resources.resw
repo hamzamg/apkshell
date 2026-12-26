@@ -240,7 +240,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>What ApkShell does with your data, and what it never does.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>Terms of Service</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>What you may do with ApkShell, and what to expect from it.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>Last updated: December 26, 2026. Covers the app, its part in File Explorer and the command line tool, from version 5.4.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>Last updated: December 26, 2026. Covers the app, its part in File Explorer and the command line tool, from version 6.0.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>Read on the web</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>Ask a question</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>Back to About</value></data>
@@ -256,7 +256,7 @@
   <data name="PrivacyLocalText" xml:space="preserve"><value>These stay in your Windows account and are never sent anywhere.
 - **Settings**, such as the language, the window size and the date of the last update check: `HKCU\Software\ApkShell`.
 - **Error log**, about 1 MB plus one older file: `%LOCALAPPDATA%\ApkShell\Logs`. It can contain the names and paths of your files.
-- **Detailed log**, off unless you turn it on. It is in the same folder, also saves pictures of icons, and has no size limit.
+- **Detailed log**, off unless you turn it on. It is in the same folder, also saves pictures of icons, and is limited to about 30 MB in all.
 - **App names and icons** read from a connected phone, with the package name and version, so the list opens faster: `app-names.json` and `app-icons` in `%LOCALAPPDATA%\ApkShell`.
 - **An update** you asked for, until it is installed: `%LOCALAPPDATA%\ApkShell\update`.
 - **Temporary copies** made while installing, saving or drawing a thumbnail. They are deleted when the work ends; a crash can leave one in the Windows temporary folder.</value></data>

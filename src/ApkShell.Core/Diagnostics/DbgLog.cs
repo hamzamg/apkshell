@@ -11,11 +11,16 @@ namespace ApkShell {
         public override void Write(string message) { DbgLog.W("TRACE " + message); }
     }
 
-    /// <summary>File debug log for host processes; enabled by HKCU DebugLog=True.</summary>
+    /// <summary>Size-limited debug log for host processes; enabled by HKCU DebugLog=True.</summary>
     internal static class DbgLog {
         private static readonly object _lock = new object();
         private static readonly string _path =
             Path.Combine(Diagnostics.ErrorLog.Folder, "apkshellext-dbg.log");
+        private static readonly string _olderPath = Path.Combine(Diagnostics.ErrorLog.Folder, "apkshellext-dbg.1.log");
+        private static readonly string _dumpFolder = Path.Combine(Diagnostics.ErrorLog.Folder, "apkshellext-dbg");
+        private const long MaxLogBytes = 5 * 1024 * 1024;
+        private const long MaxDumpBytes = 20 * 1024 * 1024;
+        private const int DumpsPerTrim = 25;
         private static readonly bool? _enabled = Init();
         private static readonly string _proc;
 
@@ -71,18 +76,27 @@ namespace ApkShell {
             try {
                 string line = DateTime.Now.ToString("HH:mm:ss.fff") + " [" + _proc + "/" +
                     Thread.CurrentThread.ManagedThreadId + " clr" + Environment.Version + "] " + msg + "\n";
-                lock (_lock) File.AppendAllText(_path, line);
+                lock (_lock) {
+                    Diagnostics.LogSpace.Rotate(_path, _olderPath, MaxLogBytes);
+                    File.AppendAllText(_path, line);
+                }
             } catch { }
         }
 
         private static int _seq;
+        private static int _dumps;
+
+        private static string DumpFolder() {
+            Directory.CreateDirectory(_dumpFolder);
+            if (Interlocked.Increment(ref _dumps) % DumpsPerTrim == 1) Diagnostics.LogSpace.Trim(_dumpFolder, MaxDumpBytes);
+            return _dumpFolder;
+        }
 
         /// <summary>Saves an intermediate text artifact (translated SVG) for diffing.</summary>
         public static void DumpText(string text, string tag) {
             if (_enabled != true || string.IsNullOrEmpty(text)) return;
             try {
-                string dir = Path.Combine(Diagnostics.ErrorLog.Folder, "apkshellext-dbg");
-                if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+                string dir = DumpFolder();
                 int n = Interlocked.Increment(ref _seq);
                 string safe = tag.Replace('\\', '_').Replace('/', '_');
                 string p = Path.Combine(dir, DateTime.Now.ToString("HHmmss") + "_" + n.ToString("D3") + "_" + _proc + "_" + safe);
@@ -95,8 +109,7 @@ namespace ApkShell {
         public static void Dump(System.Drawing.Bitmap b, string tag) {
             if (_enabled != true || b == null) return;
             try {
-                string dir = Path.Combine(Diagnostics.ErrorLog.Folder, "apkshellext-dbg");
-                if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+                string dir = DumpFolder();
                 string safe = tag.Replace('\\', '_').Replace('/', '_');
                 if (safe.Length > 40) safe = safe.Substring(safe.Length - 40);
                 string p = Path.Combine(dir, DateTime.Now.ToString("HHmmss_fff") + "_" + _proc + "_" + safe + "_" + b.Width + ".png");
