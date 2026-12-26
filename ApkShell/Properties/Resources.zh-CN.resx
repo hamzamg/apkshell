@@ -117,21 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="btnOK" xml:space="preserve">
-    <value>确定</value>
-  </data>
-  <data name="btnGitHub" xml:space="preserve">
-    <value>GitHub官方项目首页</value>
-  </data>
-  <data name="btnUpdate" xml:space="preserve">
-    <value>更新</value>
-  </data>
-  <data name="btnUpdateToolTip" xml:space="preserve">
-    <value>到项目主页上更新</value>
-  </data>
-  <data name="lblRenamePattern" xml:space="preserve">
-    <value>重命名方式</value>
-  </data>
   <data name="menuGotoAmazonAppStore" xml:space="preserve">
     <value>在Amazon Appstore上查看{0}</value>
   </data>
@@ -153,118 +138,14 @@
   <data name="menuRenameAs" xml:space="preserve">
     <value>更名为 {0}</value>
   </data>
-  <data name="strAlwaysShowGooglePlay" xml:space="preserve">
-    <value>当选定多个文件时显示应用商店菜单</value>
-  </data>
-  <data name="strAlwaysShowGooglePlayToolTip" xml:space="preserve">
-    <value>选中时始终显示应用商店菜单, 默认只在选中一个文件时显示,
-请注意, 当多个文件被选中时, 多个浏览器页面会占用很多资源,
-可能会使你的电脑响应变很慢</value>
-  </data>
-  <data name="strCurrVersion" xml:space="preserve">
-    <value>当前版本:{0}</value>
-  </data>
-  <data name="strGotLatest" xml:space="preserve">
-    <value>你现在用的是最新的版本哦!</value>
-  </data>
-  <data name="strGotoProjectSite" xml:space="preserve">
-    <value>转到ApkShell项目首页</value>
-  </data>
-  <data name="strLanguages" xml:space="preserve">
-    <value>更改显示语言:</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>已有更新版本可用: {0}</value>
-  </data>
-  <data name="strPreferencesCaption" xml:space="preserve">
-    <value>ApkShell首选项</value>
   </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>无法读取文件</value>
   </data>
-  <data name="strReferToWiki" xml:space="preserve">
-    <value>变量的使用请参考Wiki页面</value>
-  </data>
-  <data name="strShowAppxIcon" xml:space="preserve">
-    <value>显示Windows Phone程序(appx, appxbundle)图标</value>
-  </data>
-  <data name="strShowIpaIcon" xml:space="preserve">
-    <value>显示 iOS app (ipa) 图标。</value>
-  </data>
-  <data name="strShowOverlayIcon" xml:space="preserve">
-    <value>显示叠加图标</value>
-  </data>
-  <data name="strShowOverlayIconToolTip" xml:space="preserve">
-    <value>使用叠加图标显示不同的文件类型</value>
-  </data>
-  <data name="strShowContextMenuIcon" xml:space="preserve">
-    <value>为右键菜单显示图标</value>
-  </data>
-  <data name="btnCancel" xml:space="preserve">
-    <value>取消</value>
-  </data>
-  <data name="strRenamePattern" xml:space="preserve">
-    <value>以此模式重命名: (不包括扩展名)</value>
-  </data>
-  <data name="twContextMenu" xml:space="preserve">
-    <value>菜单</value>
-  </data>
-  <data name="twGeneral" xml:space="preserve">
-    <value>通用设置</value>
-  </data>
-  <data name="twIcon" xml:space="preserve">
-    <value>图标</value>
-  </data>
-  <data name="twRename" xml:space="preserve">
-    <value>重命名</value>
-  </data>
-  <data name="twInfotip" xml:space="preserve">
-    <value>提示气球</value>
-  </data>
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>在ApkMirror.com查找{0}</value>
-  </data>
-  <data name="btnResetPattern" xml:space="preserve">
-    <value>使用上次保存的模式</value>
-  </data>
-  <data name="strShowAmazonStore" xml:space="preserve">
-    <value>在菜单中显示亚马逊应用商店链接</value>
-  </data>
-  <data name="strShowApkMirror" xml:space="preserve">
-    <value>在菜单中显示 ApkMirror 链接</value>
-  </data>
-  <data name="strShowAppleStore" xml:space="preserve">
-    <value>在菜单中显示苹果商店的链接(仅对ipa文件有效)</value>
-  </data>
-  <data name="strShowGooglePlay" xml:space="preserve">
-    <value>在菜单中显示GooglePlay链接</value>
-  </data>
-  <data name="strShowMSStore" xml:space="preserve">
-    <value>在菜单中显示 Microsoft 商店链接 (仅对appx/appxbundle文件有效)</value>
-  </data>
-  <data name="strInfoTipPattern" xml:space="preserve">
-    <value>以此模式显示提示:</value>
-  </data>
-  <data name="strReplaceSpaceWith_" xml:space="preserve">
-    <value>把空格替代为:</value>
-  </data>
-  <data name="strShowNewVerInfo" xml:space="preserve">
-    <value>有新版本时,在右键菜单显示提醒</value>
-  </data>
-  <data name="strStretchThumbnail" xml:space="preserve">
-    <value>当图标较小时,拉伸缩略图到需要的大小</value>
-  </data>
-  <data name="strClearCache" xml:space="preserve">
-    <value>清除图标和缩略图缓存</value>
-  </data>
-  <data name="dialogClearCache" xml:space="preserve">
-    <value>所有打开的文件窗口都会被关闭,继续吗?</value>
-  </data>
-  <data name="strEnableThumbnail" xml:space="preserve">
-    <value>需要的时候显示缩略图</value>
-  </data>
-  <data name="dialogNeedClearCache" xml:space="preserve">
-    <value>正确显示图标和缩略图需要清除缓存,现在就清除吗?</value>
   </data>
   <data name="strSearchStore" xml:space="preserve">
     <value>搜索商店</value>
@@ -275,9 +156,6 @@
   <data name="menuDump" xml:space="preserve">
     <value>提取信息</value>
   </data>
-  <data name="strSupportAdaptiveIcon" xml:space="preserve">
-    <value>支持自适应图标</value>
-  </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>提取 AndroidManifest.xml…</value>
   </data>
@@ -287,83 +165,11 @@
   <data name="strDumpXMLPrompt" xml:space="preserve">
     <value>XML 条目，例如：res/drawable/icon.xml</value>
   </data>
-  <data name="strPickFolderTitle" xml:space="preserve">
-    <value>选择 XML 保存文件夹</value>
-  </data>
-  <data name="strXmlEntryTitle" xml:space="preserve">
-    <value>提取指定 XML</value>
-  </data>
 
-  <data name="strUseAppNameLang" xml:space="preserve">
-    <value>应用名称使用指定语言:</value>
-  </data>
-  <data name="strFollowUiLanguage" xml:space="preserve">
-    <value>(跟随界面语言)</value>
-  </data>
-  <data name="strDebugLog" xml:space="preserve">
-    <value>写入调试日志（重启资源管理器后生效）</value>
-  </data>
   <data name="menuExportCsv" xml:space="preserve">
     <value>导出信息 (CSV)…</value>
   </data>
-  <data name="strExportCsvTitle" xml:space="preserve">
-    <value>导出包信息</value>
-  </data>
-  <data name="strExportCsvProgress" xml:space="preserve">
-    <value>正在导出第 {0} 个，共 {1} 个</value>
-  </data>
-  <data name="strExportCsvFailed" xml:space="preserve">
-    <value>无法写入 CSV 文件。详情请查看 apkshellext-error.log。</value>
-  </data>
 
-  <data name="strPatternVariableInsertHint" xml:space="preserve">
-    <value>将变量插入到模式中</value>
-  </data>
-  <data name="strPatternVariableListHint" xml:space="preserve">
-    <value>选择并复制全部变量列表</value>
-  </data>
-  <data name="strPatternVariablesMoreInfo" xml:space="preserve">
-    <value>了解更多变量信息</value>
-  </data>
-  <data name="strVarAppNameDescription" xml:space="preserve">
-    <value>包的应用程序名称</value>
-  </data>
-  <data name="strVarPackageDescription" xml:space="preserve">
-    <value>包名，例如 com.company.app</value>
-  </data>
-  <data name="strVarPublisherDescription" xml:space="preserve">
-    <value>包的发布者</value>
-  </data>
-  <data name="strVarVersionDescription" xml:space="preserve">
-    <value>包的版本名称</value>
-  </data>
-  <data name="strVarRevisionDescription" xml:space="preserve">
-    <value>包的版本代码</value>
-  </data>
-  <data name="strVarFileSizeDescription" xml:space="preserve">
-    <value>包的文件大小</value>
-  </data>
-  <data name="strVarMinSdkDescription" xml:space="preserve">
-    <value>包的最低 Android SDK 版本</value>
-  </data>
-  <data name="strVarTargetSdkDescription" xml:space="preserve">
-    <value>包的目标 Android SDK 版本</value>
-  </data>
-  <data name="strVarPackerDescription" xml:space="preserve">
-    <value>对包签名的工具，例如 Walle</value>
-  </data>
-  <data name="strVarOSDescription" xml:space="preserve">
-    <value>Android、iOS 或 Windows</value>
-  </data>
-  <data name="strVarLastModifyDescription" xml:space="preserve">
-    <value>文件的最后修改时间</value>
-  </data>
-  <data name="strVarDebuggableDescription" xml:space="preserve">
-    <value>Debug 或 Release</value>
-  </data>
-  <data name="strVarAttributeDescription" xml:space="preserve">
-    <value>清单属性，例如 %Attr(minSdkVersion,sdkVersion)%</value>
-  </data>
   <data name="menuCopyInfo" xml:space="preserve">
     <value>复制信息</value>
   </data>

@@ -117,21 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="btnOK" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="btnGitHub" xml:space="preserve">
-    <value>Offizielle Seite auf GitHub</value>
-  </data>
-  <data name="btnUpdate" xml:space="preserve">
-    <value>Aktualisieren</value>
-  </data>
-  <data name="btnUpdateToolTip" xml:space="preserve">
-    <value>Projekt-Website nach Updates durchsuchen</value>
-  </data>
-  <data name="lblRenamePattern" xml:space="preserve">
-    <value>Umbenennungsmuster</value>
-  </data>
   <data name="menuGotoAmazonAppStore" xml:space="preserve">
     <value>{0} im Amazon Appstore aufrufen</value>
   </data>
@@ -153,125 +138,21 @@
   <data name="menuRenameAs" xml:space="preserve">
     <value>Umbenennen in {0}</value>
   </data>
-  <data name="strAlwaysShowGooglePlay" xml:space="preserve">
-    <value>Zeige App-Store-Menüs, wenn mehrere Dateien ausgewählt sind</value>
-  </data>
-  <data name="strAlwaysShowGooglePlayToolTip" xml:space="preserve">
-    <value>Wenn diese Option aktiviert ist, wird das App-Store-Menü bei mehreren ausgewählten apk-Dateien angezeigt. 
-Hinweis: Dabei werden viele Browser-Fenster bzw. Tabs geöffnet, was die Leistung erheblich beeinträchtigen kann.
-Standardmäßig wird das Menü nur angezeigt, wenn eine Datei ausgewählt ist</value>
-  </data>
-  <data name="strCurrVersion" xml:space="preserve">
-    <value>Aktuelle Version: {0}</value>
-  </data>
-  <data name="strGotLatest" xml:space="preserve">
-    <value>Toll! Du hast die neueste Version.</value>
-  </data>
-  <data name="strGotoProjectSite" xml:space="preserve">
-    <value>ApkShell-Projektseite öffnen</value>
-  </data>
-  <data name="strLanguages" xml:space="preserve">
-    <value>Sprache:</value>
-  </data>
   <data name="strNewVersionAvailible" xml:space="preserve">
     <value>Neue Version {0} ist verfügbar</value>
-  </data>
-  <data name="strPreferencesCaption" xml:space="preserve">
-    <value>ApkShell Einstellungen</value>
   </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>Lesen der Datei fehlgeschlagen</value>
   </data>
-  <data name="strReferToWiki" xml:space="preserve">
-    <value>Die Variablen-Nutzung wird im Projekt-Wiki näher erläutert</value>
-  </data>
-  <data name="strShowAppxIcon" xml:space="preserve">
-    <value>Zeige Symbole für Windows-Phone-Apps (appx, appxbundle) an.</value>
-  </data>
-  <data name="strShowIpaIcon" xml:space="preserve">
-    <value>Zeige Symbole für iOS-Apps (ipa) an.</value>
-  </data>
-  <data name="strShowOverlayIcon" xml:space="preserve">
-    <value>Zeige Overlays für die jeweilige Plattform an</value>
-  </data>
-  <data name="strShowOverlayIconToolTip" xml:space="preserve">
-    <value>Overlay-Icon für das jeweilige Betriebssystem anzeigen</value>
-  </data>
-  <data name="strShowContextMenuIcon" xml:space="preserve">
-    <value>Verwende Symbole im Kontextmenü</value>
-  </data>
-  <data name="btnCancel" xml:space="preserve">
-    <value>Abbrechen</value>
-  </data>
-  <data name="strRenamePattern" xml:space="preserve">
-    <value>Umbenennungsmuster: (ohne Dateiendung)</value>
-  </data>
-  <data name="twContextMenu" xml:space="preserve">
-    <value>Kontextmenü</value>
-  </data>
-  <data name="twGeneral" xml:space="preserve">
-    <value>Allgemein</value>
-  </data>
-  <data name="twIcon" xml:space="preserve">
-    <value>Symbol</value>
-  </data>
-  <data name="twRename" xml:space="preserve">
-    <value>Umbenennen</value>
-  </data>
-  <data name="twInfotip" xml:space="preserve">
-    <value>Tool-Tip</value>
-  </data>
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>{0} auf ApkMirror.com aufrufen</value>
   </data>
-  <data name="btnResetPattern" xml:space="preserve">
-    <value>Zuletzt gespeichertes Muster verwenden</value>
-  </data>
-  <data name="strShowAmazonStore" xml:space="preserve">
-    <value>Amazon App Store im Kontextmenü anzeigen</value>
-  </data>
-  <data name="strShowApkMirror" xml:space="preserve">
-    <value>ApkMirror-Link im Kontextmenü anzeigen</value>
-  </data>
-  <data name="strShowAppleStore" xml:space="preserve">
-    <value>Apple Store-Link (für ipa) im Kontextmenü anzeigen</value>
-  </data>
-  <data name="strShowGooglePlay" xml:space="preserve">
-    <value>Google Play-Link im Kontextmenü anzeigen</value>
-  </data>
-  <data name="strShowMSStore" xml:space="preserve">
-    <value>Microsoft Store-Link anzeigen (für appx/appxbundle)</value>
-  </data>
-  <data name="strInfoTipPattern" xml:space="preserve">
-    <value>Tool-Tip-Muster:</value>
-  </data>
   
-  <data name="strShowNewVerInfo" xml:space="preserve">
-    <value>Benachrichtigen, wenn eine neue Version verfügbar ist</value>
-  </data>
-  <data name="strStretchThumbnail" xml:space="preserve">
-    <value>Vorschaubild vergrößern, wenn erforderlich</value>
-  </data>
-  <data name="strClearCache" xml:space="preserve">
-    <value>Symbol- und Vorschaubildcache löschen</value>
-  </data>
-  <data name="dialogClearCache" xml:space="preserve">
-    <value>Alle geöffneten Explorer-Fenster werden geschlossen. Fortfahren?</value>
-  </data>
-  <data name="strEnableThumbnail" xml:space="preserve">
-    <value>Vorschaubilder statt Symbolen anzeigen.</value>
-  </data>
-  <data name="dialogNeedClearCache" xml:space="preserve">
-    <value>Um Symbol und Vorschaubilder korrekt anzuzeigen, muss der Cache gelöscht werden. Soll der Cache jetzt gelöscht werden?</value>
-  </data>
   <data name="strSearchStore" xml:space="preserve">
     <value>In Stores suchen</value>
   </data>
   <data name="menuDump" xml:space="preserve">
     <value>Dump</value>
-  </data>
-  <data name="strSupportAdaptiveIcon" xml:space="preserve">
-    <value>Unterstütze Adaptive Icon</value>
   </data>
   <data name="menuDumpManifest" xml:space="preserve">
     <value>androidmanifest.xml exportieren</value>
@@ -284,87 +165,12 @@ Standardmäßig wird das Menü nur angezeigt, wenn eine Datei ausgewählt ist</v
   </data>
   
   
-  <data name="strReplaceSpaceWith_" xml:space="preserve">
-    <value>Leerzeichen ersetzen durch:</value>
-  </data>
-  <data name="strUseAppNameLang" xml:space="preserve">
-    <value>Sprache des App-Namens:</value>
-  </data>
-  <data name="strFollowUiLanguage" xml:space="preserve">
-    <value>(UI-Sprache folgen)</value>
-  </data>
-  <data name="strDebugLog" xml:space="preserve">
-    <value>Debug-Protokoll schreiben (Explorer neu starten)</value>
-  </data>
   <data name="menuExportCsv" xml:space="preserve">
     <value>Informationen exportieren (CSV)…</value>
   </data>
-  <data name="strExportCsvTitle" xml:space="preserve">
-    <value>Paketinformationen exportieren</value>
-  </data>
-  <data name="strExportCsvProgress" xml:space="preserve">
-    <value>Exportiere {0} von {1}</value>
-  </data>
-  <data name="strExportCsvFailed" xml:space="preserve">
-    <value>Die CSV-Datei konnte nicht geschrieben werden. Details stehen in apkshellext-error.log.</value>
-  </data>
 
-  <data name="strPatternVariableInsertHint" xml:space="preserve">
-    <value>Variable in das Muster einfügen</value>
-  </data>
-  <data name="strPatternVariableListHint" xml:space="preserve">
-    <value>Gesamte Variablenliste auswählen und kopieren</value>
-  </data>
-  <data name="strPatternVariablesMoreInfo" xml:space="preserve">
-    <value>Mehr zu den Variablen</value>
-  </data>
-  <data name="strVarAppNameDescription" xml:space="preserve">
-    <value>App-Name des Pakets</value>
-  </data>
-  <data name="strVarPackageDescription" xml:space="preserve">
-    <value>Paketname, z. B. com.company.app</value>
-  </data>
-  <data name="strVarPublisherDescription" xml:space="preserve">
-    <value>Herausgeber des Pakets</value>
-  </data>
-  <data name="strVarVersionDescription" xml:space="preserve">
-    <value>Versionsname des Pakets</value>
-  </data>
-  <data name="strVarRevisionDescription" xml:space="preserve">
-    <value>Versionscode des Pakets</value>
-  </data>
-  <data name="strVarFileSizeDescription" xml:space="preserve">
-    <value>Dateigröße des Pakets</value>
-  </data>
-  <data name="strVarMinSdkDescription" xml:space="preserve">
-    <value>Minimale Android SDK-Version des Pakets</value>
-  </data>
-  <data name="strVarTargetSdkDescription" xml:space="preserve">
-    <value>Ziel-Android SDK-Version des Pakets</value>
-  </data>
-  <data name="strVarPackerDescription" xml:space="preserve">
-    <value>Tool, mit dem das Paket signiert wurde, z. B. Walle</value>
-  </data>
-  <data name="strVarOSDescription" xml:space="preserve">
-    <value>Android, iOS oder Windows</value>
-  </data>
-  <data name="strVarLastModifyDescription" xml:space="preserve">
-    <value>Zeitpunkt der letzten Änderung der Datei</value>
-  </data>
-  <data name="strVarDebuggableDescription" xml:space="preserve">
-    <value>Debug oder Release</value>
-  </data>
-  <data name="strVarAttributeDescription" xml:space="preserve">
-    <value>Manifest-Attribut, z. B. %Attr(minSdkVersion,sdkVersion)%</value>
-  </data>
   <data name="menuCheckVirusTotal" xml:space="preserve">
     <value>Hash auf VirusTotal prüfen</value>
-  </data>
-  <data name="strPickFolderTitle" xml:space="preserve">
-    <value>Ordner für die extrahierte XML-Datei auswählen</value>
-  </data>
-  <data name="strXmlEntryTitle" xml:space="preserve">
-    <value>XML-Eintrag extrahieren</value>
   </data>
   <data name="menuCopyInfo" xml:space="preserve">
     <value>Informationen kopieren</value>

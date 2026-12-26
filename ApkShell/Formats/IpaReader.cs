@@ -23,7 +23,7 @@ namespace ApkShell
         private IArchive zip;
 
         private const string iTunesMetadataPath = @"iTunesMetadata.plist";
-        // Built once; the timeout stops a crafted entry name stalling Explorer (no GeneratedRegex: net48).
+        // Built once; the timeout stops a crafted entry name stalling Explorer.
         private static readonly Regex InfoPlistPath = new Regex(
             @"^((?:\./|/)?Payload/[^/]+\.app/)Info\.plist$",
             RegexOptions.CultureInvariant,

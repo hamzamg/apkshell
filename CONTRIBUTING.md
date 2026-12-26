@@ -10,8 +10,8 @@ These rules apply to every file in the repository. Tests enforce them.
 
 ## Before opening a pull request
 
-- The 4.x edition builds with zero warnings: `msbuild ApkShell\ApkShell.csproj -p:Configuration=Release`.
-- For the modern edition: `dotnet build ApkShell.sln -c Release -p:Platform=x64` and the tests listed in [docs/testing.md](docs/testing.md).
+- Changes to 4.x go to the [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x) branch.
+- Run `dotnet build ApkShell.sln -c Release -p:Platform=x64` and the tests listed in [docs/testing.md](docs/testing.md).
 - User-visible changes get a line under *Unreleased* in [CHANGELOG.md](CHANGELOG.md).
 - README.md and README.ar.md change together.
 - A file move goes in its own commit, with no logic change, so `git blame` keeps the history.

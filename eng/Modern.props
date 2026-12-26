@@ -1,5 +1,5 @@
 <Project>
-  <!-- Shared settings for the net10 projects; the net48 project does not import this. -->
+  <!-- Shared settings for the net10 projects. -->
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Platforms>x64;ARM64</Platforms>
@@ -15,7 +15,7 @@
     <InvariantGlobalization>false</InvariantGlobalization>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <WarningsAsErrors>$(WarningsAsErrors);IL2026;IL2057;IL2067;IL2070;IL2072;IL2075;IL2087;IL2091;IL3000;IL3002;IL3050;IL3053</WarningsAsErrors>
-    <!-- version.txt stays the single version source, as in the net48 build. -->
+    <!-- version.txt stays the single version source. -->
     <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\version.txt').Trim())</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Company>ApkShell</Company>

@@ -8,13 +8,12 @@ Every test project must keep passing. Build requirements are in [building.md](bu
 |------|---------|---------|
 | Parsers and shared code on .NET 10, plus the inherited tests | `tests/ApkShell.Core.Tests` | `dotnet test tests\ApkShell.Core.Tests` |
 | Command line tool | `tests/ApkShell.Cli.Tests` | `dotnet test tests\ApkShell.Cli.Tests` |
-| Inherited .NET Framework 4.8 suite | `tests/ApkShell.Tests` | `dotnet test tests\ApkShell.Tests -p:SignAssembly=false` |
 | JIT and NativeAOT give the same output | `tests/ApkShell.Core.AotSmoke` | `tests\ApkShell.Core.AotSmoke\run-parity.ps1` |
 | Mutation fuzzing of the readers (NativeAOT) | `tests/ApkShell.Fuzz` | `tests\ApkShell.Fuzz\run-fuzz.ps1` |
 | Load the shell DLL the way Explorer does | `tests/ApkShell.Native.Harness` | see [below](#native-harness) |
 | Register and check in Explorer | `eng/native/*.ps1` | see [Windows Sandbox](#windows-sandbox) |
 
-`ApkShell.Tests` and `ApkShell.Fuzz` are not in `ApkShell.sln`; run them by path.
+`ApkShell.Fuzz` is not in `ApkShell.sln`; run it by path.
 Python 3 with Pillow is needed by `run-parity.ps1` and `new-sandbox.ps1`: they generate the sample packages.
 
 ## Unit tests
@@ -23,8 +22,7 @@ Python 3 with Pillow is needed by `run-parity.ps1` and `new-sandbox.ps1`: they g
 
 Tests for the modern code: AAB protobuf reader, adaptive icon mask, APPX logos, icon cache key, IPA artwork,
 per-user handlers, preview renderer, shell menu, WebP under a `.png` name and the package version.
-It also compiles the inherited tests from `tests/ApkShell.Tests` by link, except the tests of the 4.x
-shell and registration layer, so the parsers are checked on .NET 10 too.
+It also compiles the inherited parser tests from `tests/ApkShell.Tests` by link; that folder has no project.
 
 Two tests enforce the repository rules from [CONTRIBUTING.md](../CONTRIBUTING.md):
 
@@ -38,12 +36,7 @@ Two tests enforce the repository rules from [CONTRIBUTING.md](../CONTRIBUTING.md
 ADB argument planning (`AdbPlanTests`), the share server (`ShareTests`) and the cache file filter and
 registration state of `repair` (`RepairTests`).
 
-### ApkShell.Tests (NUnit 3, net48)
-
-The suite of the 4.x edition: readers, parsers, archive guards, CSV, verdicts, translations, the shell layer
-and registration. It runs on Windows only.
-
-`TestRunScope` points `HKCU` at a scratch key while Core.Tests and the net48 suite run, so the tests do not touch
+`TestRunScope` points `HKCU` at a scratch key while Core.Tests runs, so the tests do not touch
 the settings of an installed ApkShell.
 
 ## AOT parity
@@ -132,7 +125,7 @@ lefthook install
 | Hook | Runs |
 |------|------|
 | `pre-commit` | `CommentRuleTests` and `LanguageRuleTests`, when `.cs`, `.md` or `.xaml` files are staged |
-| `pre-push` | `eng\build-solution.ps1`, then Core.Tests, Cli.Tests and the net48 suite; stops at the first failure |
+| `pre-push` | `eng\build-solution.ps1`, then Core.Tests and Cli.Tests; stops at the first failure |
 
 Run a hook by hand with `lefthook run pre-push`. Skip one in an emergency with `LEFTHOOK=0 git push`.
 

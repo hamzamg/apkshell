@@ -24,5 +24,3 @@ pre-push:
       run: dotnet test tests/ApkShell.Core.Tests -c Release -nologo
     - name: cli tests
       run: dotnet test tests/ApkShell.Cli.Tests -c Release -nologo
-    - name: net48 tests
-      run: dotnet test tests/ApkShell.Tests -c Release -p:SignAssembly=false -nologo

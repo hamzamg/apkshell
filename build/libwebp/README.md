@@ -1,13 +1,8 @@
 # libwebp 1.6.0 native DLL rebuild
 
-`ApkShell/LibWebP/libwebp_x64.dll` / `libwebp_x86.dll` shipped in this repo
-(2026 refresh: moved out of the WebP-wrapper submodule into the main repo so the
-binaries are version-tracked by apkshellext itself)
-are built from **official libwebp v1.6.0 sources** with one local patch
-(`sharpyuv-static.patch`): libsharpyuv is linked **statically** into libwebp so that each
-bitness DLL is self-contained. This matters because both `libwebp_x86.dll` and
-`libwebp_x64.dll` sit in the *same* install directory; an official build would add a
-`libsharpyuv.dll` dependency whose fixed file name cannot serve two bitnesses at once.
+`ApkShell/LibWebP/libwebp_x64.dll` and `libwebp_arm64.dll` are built from the official libwebp v1.6.0
+sources with one local patch (`sharpyuv-static.patch`): libsharpyuv is linked statically, so each DLL
+needs no second file beside it. `libwebp_x86.dll` is used by 4.x only and lives on its branch.
 
 Why 1.6.0: shipped DLLs were 1.0.3 (2013). Since then: CVE-2023-4863 (libwebp ≤1.3.1,
 heap overflow in libwebp decoder, fixed 1.3.2), CVE-2023-51294 (≤1.3.2, fixed 1.3.3+),
