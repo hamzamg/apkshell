@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.1.5] - 2026-12-26 (modern edition)
+
+### Changed
+
+- The readers of `.ipa`, `.appx`, `.msix` and their bundles are rewritten in 40% fewer lines, with the same results.
+
 ## [6.1.4] - 2026-12-26 (modern edition)
 
 ### Changed
