@@ -1,11 +1,6 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Drawing;
 using System.Globalization;
-using ApkQuickReader;
 using System.IO;
 
 namespace ApkShell {
@@ -35,7 +30,6 @@ namespace ApkShell {
             // HarmonyOS module (.hap)
             HarmonyApp
         }
-        private Dictionary<string, object> Flags;
 
         public virtual string FileName { get; protected set; }
         // App name 
@@ -72,40 +66,17 @@ namespace ApkShell {
         public virtual PackageVerdict Verdict { get { return PackageVerdict.Info; } }
         public virtual string VerdictEvidence { get { return ""; } }
 
-        // use for other information, or file type specific info
-        public virtual void setFlag(string flag, object value) {
-            if (Flags == null)
-                Flags = new Dictionary<string, object>();
-            Flags[flag] = value;
-        }
-
-        public virtual object getFlag(string flag) {
-            if (Flags != null && Flags.ContainsKey(flag))
-                return Flags[flag];
-            else
-                return null;
-        }
-
         public virtual Bitmap getIcon(Size size) {
             return Utility.ResizeBitmap(Icon, size);
         }
 
-        // Public implementation of Dispose pattern callable by consumers. 
         public void Dispose() {
             Dispose(true);
             GC.SuppressFinalize(this);
         }
 
-        bool disposed;
-        // Protected implementation of Dispose pattern. 
-        protected virtual void Dispose(bool disposing) {
-            if (disposed)
-                return;
-            if (Flags != null)
-                Flags.Clear();
-            Flags = null;
-            disposed = true;
-        }
+        /// <summary>Readers close their archive here; a second call must do nothing.</summary>
+        protected virtual void Dispose(bool disposing) { }
 
         protected void Log(string message) {
             Utility.Log(this, Path.GetFileName(FileName), message);

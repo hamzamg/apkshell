@@ -14,11 +14,8 @@ namespace ApkShell.Core.Tests {
         private static bool TryIcon(string name, byte[] data, out Bitmap icon) {
             byte[] zip = ZipBuilder.Build(new ZipBuilder.EntrySpec { Name = name, Data = data });
             using (IArchive archive = SafeArchive.Open(new MemoryStream(zip, false))) {
-                IconRequest request = new IconRequest(new Size(48, 48), archive) {
-                    Lookup = IconLookupKind.ArchivePath,
-                    Path = name
-                };
-                return new ArchiveImageIconSource().TryGetIcon(request, out icon);
+                icon = PackageImages.Decode(archive, name, new Size(48, 48));
+                return icon != null;
             }
         }
 

@@ -108,7 +108,7 @@ namespace ApkShell.Shell.Commands {
                             if (m.Success) {
                                 string tag = m.Groups[1].Value;
                                 string attr = m.Groups[2].Value;
-                                replacement = apkreader.QuickSearchManifestXml(tag, attr);
+                                replacement = apkreader.ManifestText(tag, attr);
                             }
                         } catch (Exception ex) {
                             Utility.Log(null, "Replace variables", ex.Message + "\nError happens during replacing " + NonLocalizeResources.varAttribute);

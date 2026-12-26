@@ -24,7 +24,7 @@ source.
 flowchart TD
     subgraph Core["ApkShell.Core"]
         Formats["Formats<br/>APK, AAB, IPA, APPX, HAP readers, ARSC and AXML parsers"]
-        Imaging["Imaging<br/>safe archive, icon source chain, vector drawables"]
+        Imaging["Imaging<br/>safe archive, package images, XML drawables"]
         Menu["Shell<br/>command catalog, info tip"]
     end
     Vendored["third_party<br/>SVG, PNGDecrush, libwebp"]
@@ -99,17 +99,17 @@ flowchart TD
     Extract["IExtractIconW.Extract asks IconRenderer for each size"]
     Cache{"Cached?<br/>key: path, write time, length, size, drawing settings"}
     Factory2["PackageReaderFactory.Create<br/>reader chosen by extension"]
-    Chain["IconSourceChain<br/>APK: manifest reference, archive image, vector drawable"]
+    Chain["PackageImages<br/>finds the icon the manifest names"]
     Decode["Decode PNG, WebP via libwebp, or VectorDrawable via SVG"]
     Out["Resize, optional overlay, HICON to Explorer"]
     Generic["Generic platform icon"]
     Reg --> Lookup --> Load --> Factory --> Path --> Extract --> Cache
     Cache -- "yes" --> Out
     Cache -- "no" --> Factory2 --> Chain --> Decode --> Out
-    Chain -- "every source failed" --> Generic
+    Chain -- "nothing readable" --> Generic
 ```
 
-The chain never throws: a source that fails is logged and the next one is tried.
+A failure while an icon is read is logged, and the next candidate is tried.
 The icon cache holds 64 entries.
 
 ## Registration
@@ -173,7 +173,7 @@ Code comments are one line, so the reasoning behind the parser limits lives here
   - A `0xFFFFFFFF` size with no ZIP64 record counts as unknown, so only the hard cap bounds it.
 - `SafeArchive.OpenNested` reads an uncompressed container inside a bundle in place (`StoredEntryStream`). A compressed
   one is copied to memory, up to 512 MiB.
-- `TocPb` reads `toc.pb` from `.apks` bundles along the chain
+- `TocPb` reads the path below in the `toc.pb` of `.apks` bundles:
   `BuildApksResult.variant(1)` down to `Int32Value.value(1)`, after apk-info's `toc.rs`.
   Split `.apks` files report MinSdk 21 because Android supports split APKs from API 21.
 - `SharpZipLibShim` holds only the zlib framing (RFC 1950), Adler-32 and CRC-32 that the

@@ -34,10 +34,6 @@ namespace ApkShell {
         PackageVerdict Verdict { get; }
         // Reasons behind Verdict joined with "; " (at most MaxEvidenceItems); empty when Verdict is Info
         string VerdictEvidence { get; }
-
-        // use for other information, or file type specific info
-        void setFlag(string flag, object value);
-        object getFlag(string flag);
         Bitmap getIcon(Size size);
     }
 }

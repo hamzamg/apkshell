@@ -109,7 +109,7 @@ flowchart TD
     Handler["IconHandler or ThumbnailHandler<br/>no CLR is loaded"]
     Cache{"Icon in cache?"}
     Reader["PackageReaderFactory picks the reader<br/>APK, AAB, split bundle, IPA, APPX, HAP"]
-    Chain["Icon source chain<br/>manifest reference, archive image, vector drawable"]
+    Chain["Find the icon<br/>image or XML drawable the manifest names"]
     Bitmap["Resize, optional overlay<br/>HICON or HBITMAP to Explorer"]
     Generic["Generic platform icon"]
     Reg --> Clsid --> Load --> Handler --> Cache

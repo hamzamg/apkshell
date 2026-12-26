@@ -100,15 +100,9 @@ namespace ApkShell {
         /// <summary>The best manifest logo; throws without one, so the shell keeps its icon.</summary>
         public override Bitmap Icon {
             get {
-                if (logos.Count == 0) throw new EntryPointNotFoundException("Cannot find logo path");
-                var request = new IconRequest(new Size(0, 0), zip) {
-                    Reader = IconReaderKind.Appx,
-                    Lookup = IconLookupKind.ManifestLogo,
-                    LogoPath = storeLogo,
-                    LogoCandidates = logos,
-                    Log = Log
-                };
-                if (new IconSourceChain(Log).Add(new AppxManifestLogoIconSource()).TryGetIcon(request, out Bitmap icon)) return icon;
+                if (storeLogo.Length == 0) throw new EntryPointNotFoundException("Cannot find logo path");
+                Bitmap icon = PackageImages.Try(() => PackageImages.AppxLogo(zip, logos), Log);
+                if (icon != null) return icon;
                 throw new EntryPointNotFoundException("Cannot find Logo file: " + storeLogo);
             }
         }

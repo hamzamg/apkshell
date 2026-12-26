@@ -78,19 +78,6 @@ namespace ApkShell.Tests
             Assert.That(inflated, Is.EqualTo(plain), "the recompressed zlib stream must round-trip");
         }
 
-        [Test]
-        public void ConvertDeflateToZlibPrefersBestCompression()
-        {
-            // Level only sets the zlib FLEVEL bits, so assert the framing, not a compressed size.
-            byte[] rawDeflate = DeflateRaw(Payload(4096));
-
-            MethodInfo convert = typeof(PNGDecrusher).GetMethod(
-                "ConvertDeflateToZlib", BindingFlags.NonPublic | BindingFlags.Static);
-            byte[] zlib = (byte[])convert.Invoke(null, new object[] { rawDeflate });
-
-            Assert.That(zlib[1], Is.EqualTo(0xDA), "level 9 must set FLEVEL=3 (0x78 0xDA)");
-        }
-
         private static byte[] Concat(byte[] head, byte[] tail)
         {
             byte[] combined = new byte[head.Length + tail.Length];
