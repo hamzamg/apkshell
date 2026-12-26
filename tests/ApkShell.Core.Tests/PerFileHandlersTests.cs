@@ -32,12 +32,12 @@ namespace ApkShell.Tests {
             Assert.That(Read(@"SystemFileAssociations\.apk\DefaultIcon"), Is.EqualTo("%1"));
             Assert.That(Read(@"SystemFileAssociations\.ipa\ShellEx\{00021500-0000-0000-C000-000000000046}"), Is.Not.Null);
             Assert.That(Read(@"SystemFileAssociations\.aab\ShellEx\{00021500-0000-0000-C000-000000000046}"), Is.Null);
-            foreach (string ext in ColumnHandlers.Extensions) {
+            foreach (string ext in PackageTypes.Streamed) {
                 Assert.That(Read($@"SystemFileAssociations\{ext}\{Thumbnail}"), Is.EqualTo(ThumbnailClsid), ext);
                 Assert.That(Read($@"SystemFileAssociations\{ext}\ShellEx\IconHandler"), Is.Not.Null, ext);
             }
             Assert.That(Read($@"CLSID\{ThumbnailClsid}\InprocServer32"), Is.EqualTo(_dll));
-            Assert.That(Read($@"CLSID\{ColumnHandlers.Clsid}\InprocServer32"), Is.Null, "columns are a separate option");
+            Assert.That(Read($@"CLSID\{HandlerIds.Properties}\InprocServer32"), Is.Null, "columns are a separate option");
         }
 
         [Test]
@@ -97,7 +97,7 @@ namespace ApkShell.Tests {
             PerFileHandlers columns = PerFileHandlers.ForColumns(Root);
             columns.Register(_dll);
             Assert.That(columns.IsRegistered, Is.True);
-            Assert.That(Read($@"CLSID\{ColumnHandlers.Clsid}\InprocServer32"), Is.EqualTo(_dll));
+            Assert.That(Read($@"CLSID\{HandlerIds.Properties}\InprocServer32"), Is.EqualTo(_dll));
             Assert.That(_handlers.IsRegistered, Is.False);
             Assert.That(Registry.CurrentUser.OpenSubKey(Root + @"\SystemFileAssociations"), Is.Null);
             columns.Unregister();

@@ -13,19 +13,17 @@ namespace ApkShell {
         private const string OwnerValue = "ApkShell.App";
         private const string ThumbnailSlot = "{e357fccd-a995-4576-b01f-234630154e96}";
 
-        public static readonly string[] Extensions = { ".apk", ".ipa", ".aab", ".appx", ".appxbundle", ".apks", ".apkm", ".xapk", ".hap", ".msix", ".msixbundle" };
-
-        // Same CLSIDs and slots as eng/native/common.ps1; no info tip for .aab, as in the net48 build.
+        // Same slots as eng/native/common.ps1; no info tip for .aab, as in the net48 build.
         private static readonly (string Name, string Clsid, string Slot, string[] Extensions)[] ViewHandlers = {
-            ("ApkShell icon handler", "{1F869CEE-4FDA-35D9-896F-43975A87D1F6}", "IconHandler", Extensions),
-            ("ApkShell info tip handler", "{946435A5-FE96-416D-99DB-E94EE9FB46C8}", "{00021500-0000-0000-C000-000000000046}", Extensions.Where(e => e != ".aab").ToArray()),
+            ("ApkShell icon handler", HandlerIds.Icon, "IconHandler", PackageTypes.All),
+            ("ApkShell info tip handler", HandlerIds.InfoTip, "{00021500-0000-0000-C000-000000000046}", PackageTypes.All.Where(e => e != ".aab").ToArray()),
             // The manifest entry works only while ApkShell is the default app for the type.
-            ("ApkShell thumbnail handler", "{D747C5A7-2F66-4B7D-8301-8531838E4ED3}", ThumbnailSlot, ColumnHandlers.Extensions),
+            ("ApkShell thumbnail handler", HandlerIds.Thumbnail, ThumbnailSlot, PackageTypes.Streamed),
         };
 
         // The column class alone; ColumnHandlers names it for each file type under HKLM.
         private static readonly (string Name, string Clsid, string Slot, string[] Extensions)[] ColumnClass = {
-            ("ApkShell property handler", ColumnHandlers.Clsid, "", Array.Empty<string>()),
+            ("ApkShell property handler", HandlerIds.Properties, "", Array.Empty<string>()),
         };
 
         private readonly string _classesPath;

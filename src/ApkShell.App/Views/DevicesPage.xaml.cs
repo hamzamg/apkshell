@@ -46,7 +46,7 @@ public sealed partial class DevicesPage : Page {
     }
 
     private async void OnInstallBrowse(object sender, RoutedEventArgs e) {
-        if (await UiHelpers.PickFile([".apk", ".xapk", ".apks", ".apkm"]) is { } path) await Model.InstallAsync(path);
+        if (await UiHelpers.PickFile([".apk", .. PackageTypes.SplitContainers]) is { } path) await Model.InstallAsync(path);
     }
 
     private async void OnUninstallDrop(object sender, DragEventArgs e) {

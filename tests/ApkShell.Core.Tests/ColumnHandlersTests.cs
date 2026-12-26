@@ -23,11 +23,11 @@ namespace ApkShell.Tests {
         public void Commands_RegisterAndRemoveEveryExtension() {
             Assert.That(_handlers.IsRegistered, Is.False);
             Run(_handlers.Command(true));
-            foreach (string ext in ColumnHandlers.Extensions) Assert.That(Read(ext), Is.EqualTo(ColumnHandlers.Clsid), ext);
+            foreach (string ext in PackageTypes.Streamed) Assert.That(Read(ext), Is.EqualTo(HandlerIds.Properties), ext);
             Assert.That(_handlers.IsRegistered, Is.True);
             Assert.That(_handlers.Command(true), Is.Empty, "nothing left to add");
             Run(_handlers.Command(false));
-            foreach (string ext in ColumnHandlers.Extensions) Assert.That(Read(ext), Is.Null, ext);
+            foreach (string ext in PackageTypes.Streamed) Assert.That(Read(ext), Is.Null, ext);
             Assert.That(_handlers.Command(false), Is.Empty, "nothing left to remove");
         }
 
@@ -53,7 +53,7 @@ namespace ApkShell.Tests {
                 if (!columns) continue;
                 foreach (var type in association.Descendants()) if (type.Name.LocalName == "FileType") declared.Add(type.Value);
             }
-            Assert.That(ColumnHandlers.Extensions, Is.EquivalentTo(declared));
+            Assert.That(PackageTypes.Streamed, Is.EquivalentTo(declared));
         }
 
         private static void Run(string arguments) {

@@ -8,8 +8,6 @@ using Windows.Storage.Pickers;
 namespace ApkShell.App;
 
 internal static class UiHelpers {
-    public static readonly string[] PackageTypes = [".apk", ".aab", ".xapk", ".apks", ".apkm", ".ipa", ".appx", ".msix", ".appxbundle", ".msixbundle", ".hap"];
-
     public static async Task<BitmapImage?> ToImage(byte[]? png) {
         if (png == null) return null;
         var image = new BitmapImage();
@@ -20,7 +18,7 @@ internal static class UiHelpers {
 
     public static async Task<string?> PickFile(IEnumerable<string>? types = null) {
         var picker = new FileOpenPicker();
-        foreach (string type in types ?? PackageTypes) picker.FileTypeFilter.Add(type);
+        foreach (string type in types ?? PackageTypes.All) picker.FileTypeFilter.Add(type);
         WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(App.Main!));
         StorageFile? file = await picker.PickSingleFileAsync();
         return file?.Path;

@@ -46,7 +46,7 @@ public static partial class Program {
 
     // The line can start with the path of the app itself, which is not a package.
     private static bool IsPackage(string path) =>
-        UiHelpers.PackageTypes.Contains(Path.GetExtension(path).ToLowerInvariant()) && File.Exists(path);
+        PackageTypes.All.Contains(Path.GetExtension(path).ToLowerInvariant()) && File.Exists(path);
 
     private static string[] Split(string line) {
         if (string.IsNullOrWhiteSpace(line)) return [];
