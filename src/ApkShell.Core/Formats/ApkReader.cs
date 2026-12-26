@@ -34,8 +34,6 @@ namespace ApkQuickReader
         private const string AttrIcon = @"icon";
         private const string AttrPackage = @"package";
         private const string ConstFalse = "false";
-        private const string viewportWidth = "viewportWidth";
-        private const string viewportHeight = "viewportHeight";
 
         static ApkReader() {
             SvgSafety.Ensure();

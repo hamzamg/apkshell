@@ -17,6 +17,9 @@ namespace ApkShell
 {
     public partial class AabReader
     {
+        private XmlDrawableRenderer _drawables;
+        private XmlDrawableRenderer Drawables => _drawables ??= new XmlDrawableRenderer(ExtractCompressedXml, getImage, Log, "#000000");
+
         // get an icon with size
         public override Bitmap getIcon(Size size)
         {
@@ -35,7 +38,7 @@ namespace ApkShell
         /// <summary>Gets an icon bitmap referenced by a manifest tag attribute.</summary>
         public Bitmap getImage(string tag, string attr, Size size)
         {
-            layerBudget.Reset();
+            Drawables.Begin();
             Log(tag+ "..." + attr + "..." + size.ToString());
             if (protoManifest != null)
             {
@@ -65,7 +68,7 @@ namespace ApkShell
         /// <summary>Returns the bitmap of a png, adaptive-icon or vector drawable inside the zip.</summary>
         public Bitmap getImage(string path, Size size)
         {
-            layerBudget.Take(path);
+            Drawables.Take(path);
             IconSourceChain chain = ImageDecodeChain();
             IconRequest request = new IconRequest(size, zip)
             {
@@ -78,6 +81,8 @@ namespace ApkShell
             Bitmap icon;
             return chain.TryGetIcon(request, out icon) ? icon : null;
         }
+
+        Bitmap IVectorIconRenderer.RenderXmlDrawable(IconRequest request, string path) => Drawables.Render(path, request.Size);
 
         private IconSourceChain imageDecodeChain;
 

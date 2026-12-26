@@ -6,22 +6,24 @@ using System.Xml;
 
 namespace ApkQuickReader
 {
-    /// <summary>Translates a VectorDrawable to SVG for Svg.NET; throws so callers use GDI+.</summary>
+    /// <summary>Translates vector and shape drawables to SVG for Svg.NET.</summary>
     internal static class VectorDrawableToSvg
     {
         sealed class Ctx
         {
             public Func<string, XmlDocument> Load;      // loads a res xml reference
             public StringBuilder Defs = new StringBuilder();
-            public Dictionary<string, string> PaintCache = new Dictionary<string, string>();
+            public Dictionary<string, (string Paint, double Alpha)> PaintCache = new Dictionary<string, (string, double)>();
+            public string UnknownPaint;                  // null leaves the path out
+            public bool Shape;                           // <shape> gradients use fractions
             public int NextId;
             public float ViewW, ViewH;
         }
 
-        public static string Translate(XmlElement vector, Func<string, XmlDocument> loadXml)
+        public static string Translate(XmlElement vector, Func<string, XmlDocument> loadXml, string unknownPaint = null)
         {
             if (vector == null || vector.LocalName != "vector") throw new Exception("not a <vector>");
-            Ctx ctx = new Ctx { Load = loadXml };
+            Ctx ctx = new Ctx { Load = loadXml, UnknownPaint = unknownPaint };
             ctx.ViewW = AttrF(vector, "viewportWidth", 0);
             ctx.ViewH = AttrF(vector, "viewportHeight", 0);
             if (ctx.ViewW <= 0) ctx.ViewW = ctx.ViewH;
@@ -30,6 +32,35 @@ namespace ApkQuickReader
 
             StringBuilder body = new StringBuilder();
             EmitChildren(body, ctx, vector, 1);
+            return Document(ctx, body);
+        }
+
+        /// <summary>A shape fills the whole icon, so its own size and corners are not used.</summary>
+        public static string TranslateShape(XmlElement shape, System.Drawing.Size size)
+        {
+            Ctx ctx = new Ctx { ViewW = size.Width, ViewH = size.Height, Shape = true };
+            XmlElement solid = shape.SelectSingleNode("solid") as XmlElement;
+            XmlElement gradient = shape.SelectSingleNode("gradient") as XmlElement;
+            double alpha = 1;
+            string fill = solid != null ? ResolvePaint(solid.GetAttribute("color"), ctx, 0, out alpha) ?? "#000000"
+                : gradient != null ? "url(#" + EmitGradient(gradient, ctx) + ")" : "#000000";
+            string paint = " fill=\"" + fill + "\" fill-opacity=\"" + F(alpha) + "\"/>";
+            string w = F(size.Width), h = F(size.Height), cx = F(size.Width / 2.0), cy = F(size.Height / 2.0);
+            StringBuilder body = new StringBuilder();
+            switch (shape.GetAttribute("shape"))
+            {
+                case "": // rectangle is the default
+                case "0": body.Append("<rect width=\"" + w + "\" height=\"" + h + "\"" + paint); break;
+                case "1": body.Append("<ellipse cx=\"" + cx + "\" cy=\"" + cy + "\" rx=\"" + cx + "\" ry=\"" + cy + "\"" + paint); break;
+                case "2": // a line and a ring have no area to fill
+                case "3": break;
+                default: throw new NotSupportedException("unsupported shape type " + shape.GetAttribute("shape"));
+            }
+            return Document(ctx, body);
+        }
+
+        static string Document(Ctx ctx, StringBuilder body)
+        {
             return "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\""
                 + F(ctx.ViewW) + "\" height=\"" + F(ctx.ViewH) + "\" viewBox=\"0 0 "
                 + F(ctx.ViewW) + " " + F(ctx.ViewH) + "\">"
@@ -90,27 +121,18 @@ namespace ApkQuickReader
         {
             string d = e.GetAttribute("pathData");
             if (string.IsNullOrEmpty(d)) return;
-            double alpha;
-            string fill = ResolvePaint(AttrRaw(e, "fillColor", ctx), ctx, 0, out alpha);
-            double sa;
-            string stroke = ResolvePaint(AttrRaw(e, "strokeColor", ctx), ctx, 0, out sa);
-            // aapt:attr inline gradients override the plain attribute
-            foreach (XmlNode n in e.ChildNodes)
+            double alpha, sa = 1;
+            string fill, stroke = null;
+            try { fill = PathPaint(e, "fillColor", ctx, out alpha); }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
             {
-                XmlElement a = n as XmlElement;
-                if (a == null || a.LocalName != "attr") continue;
-                string an = a.GetAttribute("name");
-                XmlElement grad = null;
-                foreach (XmlNode g in a.ChildNodes)
-                {
-                    XmlElement ge = g as XmlElement;
-                    if (ge != null && ge.LocalName == "gradient") { grad = ge; break; }
-                }
-                if (grad == null) continue;
-                string id = EmitGradient(grad, ctx, null);
-                if (an == "android:fillColor") { fill = "url(#" + id + ")"; alpha = 1; }
-                else if (an == "android:strokeColor") { stroke = "url(#" + id + ")"; sa = 1; }
+                // One unreadable color must not lose the whole icon.
+                if (ctx.UnknownPaint == null) return;
+                fill = ctx.UnknownPaint;
+                alpha = 1;
             }
+            try { stroke = PathPaint(e, "strokeColor", ctx, out sa); }
+            catch (Exception ex) when (ex is not OutOfMemoryException) { }
             double fa = AttrF(e, "fillAlpha", 1f) * alpha;
             double soa = AttrF(e, "strokeAlpha", 1f) * sa;
 
@@ -132,6 +154,20 @@ namespace ApkQuickReader
             }
             else sb.Append(" stroke=\"none\"");
             sb.Append(" d=\"").Append(Esc(d)).Append("\"/>");
+        }
+
+        /// <summary>A path's fill or stroke: an inline gradient wins.</summary>
+        static string PathPaint(XmlElement path, string name, Ctx ctx, out double alpha)
+        {
+            alpha = 1;
+            foreach (XmlNode n in path.ChildNodes)
+            {
+                XmlElement attr = n as XmlElement;
+                if (attr == null || attr.LocalName != "attr" || attr.GetAttribute("name") != "android:" + name) continue;
+                foreach (XmlNode child in attr.ChildNodes)
+                    if (child is XmlElement gradient && gradient.LocalName == "gradient") return "url(#" + EmitGradient(gradient, ctx) + ")";
+            }
+            return ResolvePaint(path.HasAttribute(name) ? path.GetAttribute(name) : null, ctx, 0, out alpha);
         }
 
         static string Esc(string s)
@@ -165,19 +201,22 @@ namespace ApkQuickReader
             if (string.IsNullOrEmpty(raw)) return null;
             if (raw.EndsWith(".xml", StringComparison.OrdinalIgnoreCase))
             {
-                string cached;
-                if (ctx.PaintCache.TryGetValue(raw, out cached)) return cached;
+                if (ctx.PaintCache.TryGetValue(raw, out var cached))
+                {
+                    alpha = cached.Alpha;
+                    return cached.Paint;
+                }
                 XmlDocument doc = null;
                 if (ctx.Load != null) try { doc = ctx.Load(raw); } catch { doc = null; }
                 if (doc == null || doc.DocumentElement == null) throw new Exception("cannot load paint " + raw);
                 XmlElement root = doc.DocumentElement;
                 string result;
                 if (root.LocalName == "gradient")
-                    result = "url(#" + EmitGradient(root, ctx, raw) + ")";
+                    result = "url(#" + EmitGradient(root, ctx) + ")";
                 else if (depth < 4)
                     result = ResolvePaint(IndirectColor(root, ctx), ctx, depth + 1, out alpha);
                 else throw new Exception("paint reference chain too deep: " + raw);
-                ctx.PaintCache[raw] = result;
+                ctx.PaintCache[raw] = (result, alpha);
                 return result;
             }
             System.Drawing.Color c = ParseColor(raw);
@@ -216,7 +255,7 @@ namespace ApkQuickReader
             throw new Exception("no resolvable color in <" + root.LocalName + ">");
         }
 
-        static string EmitGradient(XmlElement grad, Ctx ctx, string cacheKey)
+        static string EmitGradient(XmlElement grad, Ctx ctx)
         {
             string id = "g" + (ctx.NextId++);
             string type = grad.GetAttribute("type"); // "0"=linear "1"=radial "2"=sweep (or names)
@@ -243,7 +282,7 @@ namespace ApkQuickReader
                 string sc = grad.GetAttribute("startColor"), ec = grad.GetAttribute("endColor"), cc = grad.GetAttribute("centerColor");
                 if (string.IsNullOrEmpty(sc) || string.IsNullOrEmpty(ec)) throw new Exception("gradient without colors");
                 cols.Add(ParseColor(sc)); offs.Add(0);
-                if (!string.IsNullOrEmpty(cc)) { cols.Add(ParseColor(cc)); offs.Add(radial ? 0.5 : 0.5); }
+                if (!string.IsNullOrEmpty(cc)) { cols.Add(ParseColor(cc)); offs.Add(0.5); }
                 cols.Add(ParseColor(ec)); offs.Add(1);
             }
             // stable insertion sort by offset
@@ -263,6 +302,12 @@ namespace ApkQuickReader
                 float cx = AttrF(grad, "centerX", ctx.ViewW / 2), cy = AttrF(grad, "centerY", ctx.ViewH / 2);
                 float r = AttrF(grad, "gradientRadius", Math.Min(ctx.ViewW, ctx.ViewH) / 2);
                 if (r <= 0) r = Math.Min(ctx.ViewW, ctx.ViewH) / 2;
+                if (ctx.Shape)
+                {
+                    cx = AttrF(grad, "centerX", 0.5f) * ctx.ViewW;
+                    cy = AttrF(grad, "centerY", 0.5f) * ctx.ViewH;
+                    r = Math.Min(ctx.ViewW, ctx.ViewH) / 2; // the declared radius is in dp
+                }
                 gtag.Append("<radialGradient id=\"").Append(id).Append("\" gradientUnits=\"userSpaceOnUse\" cx=\"")
                     .Append(F(cx)).Append("\" cy=\"").Append(F(cy)).Append("\" r=\"").Append(F(r)).Append("\">");
             }
@@ -279,7 +324,7 @@ namespace ApkQuickReader
                 else
                 {
                     double ang = AttrF(grad, "angle", 0) * Math.PI / 180.0;
-                    double dx = Math.Cos(ang), dy = Math.Sin(ang);
+                    double dx = Math.Cos(ang), dy = Math.Sin(ang) * (ctx.Shape ? -1 : 1); // shapes turn upwards
                     double len = Math.Abs(ctx.ViewW * dx) + Math.Abs(ctx.ViewH * dy);
                     double cx = ctx.ViewW / 2.0, cy = ctx.ViewH / 2.0;
                     x1 = (float)(cx - dx * len / 2); y1 = (float)(cy - dy * len / 2);
@@ -334,7 +379,7 @@ namespace ApkQuickReader
             }
         }
 
-        static System.Drawing.Color ParseColor(string v)
+        internal static System.Drawing.Color ParseColor(string v)
         {
             v = v.Trim();
             System.Drawing.Color fw;
@@ -359,11 +404,6 @@ namespace ApkQuickReader
             if (uint.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out d))
                 return System.Drawing.Color.FromArgb((int)d);
             throw new Exception("bad color " + v);
-        }
-
-        static string AttrRaw(XmlElement e, string name, Ctx ctx)
-        {
-            return e.HasAttribute(name) ? e.GetAttribute(name) : null;
         }
 
         static float AttrF(XmlElement e, string name, float def)

@@ -16,6 +16,9 @@ namespace ApkQuickReader
 {
     public partial class ApkReader
     {
+        private XmlDrawableRenderer _drawables;
+        private XmlDrawableRenderer Drawables => _drawables ??= new XmlDrawableRenderer(ExtractCompressedXml, getImage, Log, null);
+
         // get an icon with size
         public override Bitmap getIcon(Size size) {
             return getImage(TagApplication, AttrIcon, size);
@@ -48,6 +51,7 @@ namespace ApkQuickReader
         }
         /// <summary>Gets the manifest icon image through the shared icon source chain.</summary>
         public Bitmap getImage(string tag, string attr, Size size) {
+            Drawables.Begin();
             if (getFlag("Density") == null) {
                 setFlag("Density", 1);
             }
@@ -86,6 +90,7 @@ namespace ApkQuickReader
                     _ignoreXmlDensity = true;
                     string legacy = QuickSearchManifestXml(tag, attr);
                     if (legacy != "" && legacy != path) {
+                        Drawables.Begin();
                         Bitmap fallbackImg = getImage(legacy, size);
                         if (fallbackImg != null) {
                             Log("xml drawable failed, fell back to " + legacy);
@@ -122,7 +127,7 @@ namespace ApkQuickReader
 
         /// <summary>Bitmap of a png, adaptive-icon or vector drawable path inside the apk.</summary>
         public Bitmap getImage(string path, Size size) {
-            if (_xmlDepth > 0) layerBudget.Take(path);
+            Drawables.Take(path);
             IconSourceChain chain = ImageDecodeChain();
             IconRequest request = new IconRequest(size, zip) {
                 Reader = IconReaderKind.Apk,
@@ -146,7 +151,7 @@ namespace ApkQuickReader
         }
 
         Bitmap IVectorIconRenderer.RenderXmlDrawable(IconRequest request, string path) {
-            return renderXmlDrawable(path, request.Size);
+            return Drawables.Render(path, request.Size);
         }
     }
 }
