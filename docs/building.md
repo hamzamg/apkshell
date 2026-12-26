@@ -51,6 +51,17 @@ The script:
 
 Use `-OutDir <folder>` to write the package elsewhere.
 
+### Release files
+
+```powershell
+.\eng\build-release.ps1
+```
+
+This builds the x64 and ARM64 packages and the command line tool, and writes the zips and the notes into
+`artifacts\release`. CI runs it on every pull request. After a merge to `main`, once all checks pass, CI
+publishes the files as a new release and records where they were built. Check a download with
+`gh attestation verify <file> --repo hamzamg/apkshell`.
+
 ### ARM64
 
 ```powershell

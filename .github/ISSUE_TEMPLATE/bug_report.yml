@@ -12,7 +12,7 @@ body:
     attributes:
       label: ApkShell version
       description: Shown on the About page of the app, or by `apkshellext --version`.
-      placeholder: 5.4.7
+      placeholder: 5.4.8
     validations:
       required: true
   - type: input
