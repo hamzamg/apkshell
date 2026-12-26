@@ -1,5 +1,4 @@
 using System.IO;
-using ApkShell;
 using ApkShell.Tests;
 using NUnit.Framework;
 

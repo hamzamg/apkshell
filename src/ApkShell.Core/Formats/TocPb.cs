@@ -1,6 +1,6 @@
 using System;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Bounded reader of the app-wide minSdk from a bundletool toc.pb; never throws.</summary>
     internal static class TocPb {
         /// <summary>Size cap for toc.pb; a real one is a few hundred KiB.</summary>

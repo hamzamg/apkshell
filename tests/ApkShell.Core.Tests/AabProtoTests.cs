@@ -3,7 +3,6 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
-using ApkShell;
 using ApkShell.Aapt2;
 using ApkShell.Tests;
 using NUnit.Framework;
@@ -112,14 +111,14 @@ namespace ApkShell.Core.Tests {
         }
 
         private static byte[] AdaptiveXml() {
-            return Node(Element("adaptive-icon", new ProtoWriter[0],
+            return Node(Element("adaptive-icon", System.Array.Empty<ProtoWriter>(),
                 Element("background", new[] { Attr("drawable", "@color/bg", Ref(BackgroundId)) }),
                 Element("foreground", new[] { Attr("drawable", "@drawable/fg", Ref(ForegroundId)) })));
         }
 
         // A layer-list whose only item is the drawable that names this same file.
         private static byte[] LoopXml() {
-            return Node(Element("layer-list", new ProtoWriter[0],
+            return Node(Element("layer-list", System.Array.Empty<ProtoWriter>(),
                 Element("item", new[] { Attr("drawable", "@drawable/fg", Ref(ForegroundId)) })));
         }
 

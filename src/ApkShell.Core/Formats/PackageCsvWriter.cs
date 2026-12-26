@@ -251,7 +251,9 @@ namespace ApkShell {
             return line.Length == 0 ? exception.GetType().Name : line.ToString();
         }
 
-        private static void WriteRecord(TextWriter writer, string[] values) {
+        private static readonly System.Buffers.SearchValues<char> Quoted = System.Buffers.SearchValues.Create(",\"\r\n");
+
+        private static void WriteRecord(StreamWriter writer, string[] values) {
             for (int i = 0; i < values.Length; i++) {
                 if (i > 0) writer.Write(',');
                 writer.Write(Escape(values[i]));
@@ -264,8 +266,8 @@ namespace ApkShell {
         private static string Escape(string value) {
             if (string.IsNullOrEmpty(value)) return "";
             // A package controls its own name: keep spreadsheets from running it as a formula.
-            if (FormulaStarts.IndexOf(value[0]) >= 0) value = "'" + value;
-            bool quotes = value.IndexOfAny(new[] { ',', '"', '\r', '\n' }) >= 0
+            if (FormulaStarts.Contains(value[0])) value = "'" + value;
+            bool quotes = value.AsSpan().ContainsAny(Quoted)
                 || char.IsWhiteSpace(value[0])
                 || char.IsWhiteSpace(value[value.Length - 1]);
             if (!quotes) return value;

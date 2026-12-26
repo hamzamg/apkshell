@@ -25,8 +25,8 @@ namespace ApkShell {
             // Android App Bundle
             AndroidAab,
             iOSApp,
-            WindowsPhoneAppBundle,
-            WindowsPhoneApp,
+            WindowsAppBundle,
+            WindowsApp,
             // HarmonyOS module (.hap)
             HarmonyApp
         }

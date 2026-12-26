@@ -7,7 +7,7 @@ namespace ApkShell.Shell.Commands {
     public sealed class CommandModel {
         internal CommandModel(CommandItem root, IReadOnlyList<string> selectedPaths) {
             Root = root;
-            SelectedPaths = selectedPaths ?? new string[0];
+            SelectedPaths = selectedPaths ?? Array.Empty<string>();
             var items = new List<CommandItem>();
             Flatten(root, items);
             Items = items;

@@ -7,8 +7,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using NUnit.Framework;
-using ApkShell;
-using ApkQuickReader;
 
 namespace ApkShell.Tests
 {
@@ -247,7 +245,7 @@ namespace ApkShell.Tests
         [Test]
         public void OutputStartsWithTheUtf8ByteOrderMark()
         {
-            byte[] bytes = Bytes(Write(new string[0]));
+            byte[] bytes = Bytes(Write(Array.Empty<string>()));
 
             Assert.That(bytes.Length, Is.GreaterThanOrEqualTo(3));
             Assert.That(bytes[0], Is.EqualTo(0xEF));
@@ -258,7 +256,7 @@ namespace ApkShell.Tests
         [Test]
         public void HeaderIsTheDocumentedColumnOrder()
         {
-            string header = Lines(Text(Write(new string[0])))[0];
+            string header = Lines(Text(Write(Array.Empty<string>())))[0];
 
             Assert.That(PackageCsvWriter.Columns, Is.EqualTo(new[] {
                 "File", "Folder", "AppName", "Package", "Version", "Revision",
@@ -651,7 +649,7 @@ namespace ApkShell.Tests
             string text;
             using (var output = new MemoryStream())
             {
-                result = PackageCsvWriter.Write(output, new string[0]);
+                result = PackageCsvWriter.Write(output, Array.Empty<string>());
                 output.Position = 0;
                 text = Text(output);
             }

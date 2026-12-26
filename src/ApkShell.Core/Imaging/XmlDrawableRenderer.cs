@@ -3,12 +3,12 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Xml;
-using ApkShell;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Draws the XML drawables of .apk and .aab files; one instance per reader.</summary>
     internal sealed class XmlDrawableRenderer {
         private const int MaxDepth = 8;
+        private static readonly string[] AdaptiveLayers = { "background", "foreground" };
 
         private readonly Func<string, XmlDocument> _load;
         private readonly Func<string, Size, Bitmap> _image;
@@ -99,7 +99,7 @@ namespace ApkQuickReader {
             var layerSize = new Size(size.Width + size.Width / 2, size.Height + size.Height / 2);
             IconDecodeLimits.ValidateRenderTarget(layerSize, "adaptive icon layer");
             return AdaptiveIconMask.Apply(Compose(size, g => {
-                foreach (string name in new[] { "background", "foreground" }) {
+                foreach (string name in AdaptiveLayers) {
                     string drawable = icon.ChildNodes.OfType<XmlElement>().FirstOrDefault(e => e.Name == name)?.GetAttribute("drawable");
                     // A layer that fails throws, so the caller falls back to the older bitmap icon.
                     if (!string.IsNullOrEmpty(drawable)) AdaptiveLayer(g, drawable, layerSize, size);

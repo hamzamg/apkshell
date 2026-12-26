@@ -1,7 +1,6 @@
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Xml;
-using ApkQuickReader;
 
 namespace ApkShell.App;
 

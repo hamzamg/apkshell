@@ -21,7 +21,7 @@ namespace ApkShell.Tests
 
         public FileDropDataObject(params string[] paths)
         {
-            this.paths = paths ?? new string[0];
+            this.paths = paths ?? Array.Empty<string>();
         }
 
         public void GetData(ref FORMATETC format, out STGMEDIUM medium)
@@ -155,7 +155,7 @@ namespace ApkShell.Tests
             for (int i = 0; i < count; i++)
             {
                 MENUITEMINFO info = new MENUITEMINFO();
-                info.cbSize = (uint)Marshal.SizeOf(typeof(MENUITEMINFO));
+                info.cbSize = (uint)Marshal.SizeOf<MENUITEMINFO>();
                 info.fMask = MiimId | MiimString | MiimFType | MiimState | MiimSubMenu | MiimBitmap;
                 info.cch = 512;
                 info.dwTypeData = Marshal.AllocCoTaskMem((int)info.cch * 2);

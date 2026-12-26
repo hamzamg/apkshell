@@ -24,7 +24,7 @@ namespace ApkShell.Tests
         internal sealed class Pair
         {
             public uint Id;
-            public byte[] Value = new byte[0];
+            public byte[] Value = Array.Empty<byte>();
 
             /// <summary>Length declared in the pair header; -1 means "4 + Value.Length".</summary>
             public long DeclaredLength = -1;

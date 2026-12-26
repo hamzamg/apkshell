@@ -1,6 +1,6 @@
 using System;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Names of the framework attributes, for manifests that dropped them.</summary>
     internal static class AndroidAttributes {
         private const uint First = 0x01010000;

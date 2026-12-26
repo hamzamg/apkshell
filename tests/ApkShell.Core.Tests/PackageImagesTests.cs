@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
-using ApkQuickReader;
 using NUnit.Framework;
 
 namespace ApkShell.Tests

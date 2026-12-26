@@ -46,7 +46,7 @@ namespace ApkShell.Tests
             });
 
             Assert.That(set.FilePath, Is.EqualTo(Path.GetFullPath("a.apk") + "\r\n" + Path.GetFullPath("b.apk")));
-            Assert.That(set.FilePath.EndsWith("\r\n"), Is.False, "no trailing line break");
+            Assert.That(set.FilePath.EndsWith("\r\n", StringComparison.Ordinal), Is.False, "no trailing line break");
         }
 
         [Test]
@@ -151,14 +151,14 @@ namespace ApkShell.Tests
             });
 
             Assert.That(set.AppName, Is.EqualTo("One\r\nTwo"));
-            Assert.That(set.AppName.EndsWith("\r\n"), Is.False);
+            Assert.That(set.AppName.EndsWith("\r\n", StringComparison.Ordinal), Is.False);
             Assert.That(set.AppName, Does.Not.Match("(?<!\r)\n"), "every break is a CRLF");
         }
 
         [Test]
         public void EmptySelection_HasNoValues()
         {
-            var set = PackageClipboardText.Join(new PackageClipboardEntry[0]);
+            var set = PackageClipboardText.Join(Array.Empty<PackageClipboardEntry>());
 
             foreach (PackageClipboardText.Field field in PackageClipboardText.Fields)
             {

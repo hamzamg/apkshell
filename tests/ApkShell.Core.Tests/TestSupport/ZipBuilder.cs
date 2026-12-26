@@ -30,7 +30,7 @@ namespace ApkShell.Tests
             /// <summary>Declared uncompressed size; -1 uses the data length.</summary>
             public long DeclaredUncompressedSize = -1;
 
-            public byte[] Data = new byte[0];
+            public byte[] Data = Array.Empty<byte>();
         }
 
         private const uint LocalHeaderSignature = 0x04034b50;
@@ -55,7 +55,7 @@ namespace ApkShell.Tests
 
                 foreach (EntrySpec entry in entries)
                 {
-                    byte[] data = entry.Data ?? new byte[0];
+                    byte[] data = entry.Data ?? Array.Empty<byte>();
                     byte[] name = NameBytesOf(entry);
                     ushort method = 0;
                     byte[] payload = data;
@@ -140,7 +140,7 @@ namespace ApkShell.Tests
             using (MemoryStream buffer = new MemoryStream())
             using (BinaryWriter writer = new BinaryWriter(buffer, Encoding.UTF8))
             {
-                byte[] data = entry.Data ?? new byte[0];
+                byte[] data = entry.Data ?? Array.Empty<byte>();
                 byte[] name = NameBytesOf(entry);
                 uint crc = data.Length == 0 ? 0u : Crc32.Compute(data, 0, data.Length);
 

@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using System.Xml;
-using ApkQuickReader;
 using ApkShell.Diagnostics;
 using ApkShell.Properties;
 
@@ -73,7 +72,7 @@ namespace ApkShell.Shell.Commands {
         }
 
         public static void Execute(CommandAction action, IReadOnlyList<string> selectedPaths) {
-            var paths = selectedPaths ?? new string[0];
+            var paths = selectedPaths ?? Array.Empty<string>();
             switch (action) {
                 case CommandAction.Rename:
                     renameWithVersion(paths);

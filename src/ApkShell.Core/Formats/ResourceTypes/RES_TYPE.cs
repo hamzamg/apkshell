@@ -1,4 +1,3 @@
-using ApkShell;
 using System.IO.Compression;
 using System;
 using System.Collections;
@@ -12,7 +11,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Xml;
 
-namespace ApkQuickReader
+namespace ApkShell
 {
     /// <summary>From ResourceTypes.h.</summary>
     public enum RES_TYPE : UInt16

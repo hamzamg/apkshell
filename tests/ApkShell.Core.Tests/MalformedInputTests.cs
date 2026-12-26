@@ -4,7 +4,6 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using ApkQuickReader;
 using ApkShell.Aapt2;
 using NUnit.Framework;
 using static ApkShell.Core.Tests.FanOutPackages;
@@ -82,7 +81,7 @@ namespace ApkShell.Core.Tests {
             const int count = 100000;
             string path = Write(".hap", PermissionPackage(count));
             using var reader = new HapReader(path);
-            Assert.That(reader.Permissions.Count(), Is.EqualTo(count));
+            Assert.That(reader.Permissions.Count, Is.EqualTo(count));
         }
 
         [Test]

@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Names an apk's packer from its signing block id, with capped reads.</summary>
     internal static class SigningBlockReader {
         private static void Log(string message) {

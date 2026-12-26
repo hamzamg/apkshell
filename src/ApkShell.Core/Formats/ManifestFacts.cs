@@ -1,4 +1,4 @@
-namespace ApkQuickReader
+namespace ApkShell
 {
     /// <summary>Sdk levels and debuggable flag kept as raw manifest text.</summary>
     internal sealed class ManifestFacts

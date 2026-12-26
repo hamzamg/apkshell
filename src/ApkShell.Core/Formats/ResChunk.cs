@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>One chunk of a compiled resource file, checked against the end of its parent.</summary>
     internal readonly struct ResChunk {
         public readonly byte[] Data;

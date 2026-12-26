@@ -2,7 +2,7 @@
 using System;
 using System.IO;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>A seekable view of an uncompressed zip entry; it does not own the container.</summary>
     internal sealed class StoredEntryStream : Stream {
         private readonly Stream _container;

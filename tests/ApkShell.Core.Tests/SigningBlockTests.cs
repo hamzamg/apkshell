@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using ApkQuickReader;
 using NUnit.Framework;
 
 namespace ApkShell.Tests
@@ -190,7 +189,7 @@ namespace ApkShell.Tests
         [Test]
         public void AnEmptyStreamIsNotNamed()
         {
-            Assert.That(PackerOfRaw(new byte[0]), Is.Empty);
+            Assert.That(PackerOfRaw(Array.Empty<byte>()), Is.Empty);
         }
 
         [Test]

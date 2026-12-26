@@ -40,7 +40,7 @@ namespace ApkShell.Tests
                 Assert.That(reader.Version, Is.EqualTo(AppxFixtures.DefaultVersion));
                 Assert.That(reader.PackageName, Is.EqualTo(AppxFixtures.DefaultPackageName));
                 Assert.That(reader.Publisher, Is.EqualTo("Test Publisher"));
-                Assert.That(reader.Type, Is.EqualTo(AppPackageReader.AppType.WindowsPhoneAppBundle));
+                Assert.That(reader.Type, Is.EqualTo(AppPackageReader.AppType.WindowsAppBundle));
             }
         }
 
@@ -49,10 +49,10 @@ namespace ApkShell.Tests
         {
             byte[] bundle = Core.Tests.FanOutPackages.Stored(("AppxMetadata/AppxBundleManifest.xml",
                 Encoding.UTF8.GetBytes(AppxFixtures.BundleManifest("Test.appx"))), ("Test.appx", AppxFixtures.Appx()));
-            using (var zip = ApkQuickReader.SafeArchive.Open(new MemoryStream(bundle)))
-            using (Stream nested = ApkQuickReader.SafeArchive.OpenNested(zip, zip.GetEntry("Test.appx"), "test"))
+            using (var zip = ApkShell.SafeArchive.Open(new MemoryStream(bundle)))
+            using (Stream nested = ApkShell.SafeArchive.OpenNested(zip, zip.GetEntry("Test.appx"), "test"))
             {
-                Assert.That(nested, Is.InstanceOf<ApkQuickReader.StoredEntryStream>());
+                Assert.That(nested, Is.InstanceOf<ApkShell.StoredEntryStream>());
                 byte[] copy = new byte[nested.Length];
                 nested.Seek(-10, SeekOrigin.End);
                 Assert.That(nested.Read(copy, 0, 20), Is.EqualTo(10));

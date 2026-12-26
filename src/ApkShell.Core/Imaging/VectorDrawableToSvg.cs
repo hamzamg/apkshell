@@ -1,10 +1,11 @@
+using System.IO;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using System.Xml;
 
-namespace ApkQuickReader
+namespace ApkShell
 {
     /// <summary>Translates vector and shape drawables to SVG for Svg.NET.</summary>
     internal static class VectorDrawableToSvg
@@ -22,13 +23,13 @@ namespace ApkQuickReader
 
         public static string Translate(XmlElement vector, Func<string, XmlDocument> loadXml, string unknownPaint = null)
         {
-            if (vector == null || vector.LocalName != "vector") throw new Exception("not a <vector>");
+            if (vector == null || vector.LocalName != "vector") throw new InvalidDataException("not a <vector>");
             Ctx ctx = new Ctx { Load = loadXml, UnknownPaint = unknownPaint };
             ctx.ViewW = AttrF(vector, "viewportWidth", 0);
             ctx.ViewH = AttrF(vector, "viewportHeight", 0);
             if (ctx.ViewW <= 0) ctx.ViewW = ctx.ViewH;
             if (ctx.ViewH <= 0) ctx.ViewH = ctx.ViewW;
-            if (ctx.ViewW <= 0) throw new Exception("vector without viewport size");
+            if (ctx.ViewW <= 0) throw new InvalidDataException("vector without viewport size");
 
             StringBuilder body = new StringBuilder();
             EmitChildren(body, ctx, vector, 1);
@@ -71,7 +72,7 @@ namespace ApkQuickReader
         static void EmitChildren(StringBuilder sb, Ctx ctx, XmlElement parent, int depth)
         {
             // Hostile packages nest <group> thousands deep; uncapped recursion overflows explorer's stack.
-            if (depth > 128) throw new Exception("group nesting too deep");
+            if (depth > 128) throw new InvalidDataException("group nesting too deep");
             // <clip-path> children of <group> clip all siblings of the same group
             string clipId = null;
             foreach (XmlNode n in parent.ChildNodes)
@@ -188,8 +189,8 @@ namespace ApkQuickReader
             if (sx != 1 || sy != 1)
             {
                 if (px != 0 || py != 0) t.Append("translate(").Append(F(px)).Append(',').Append(F(py)).Append(") ");
-                t.Append("scale(").Append(F(sx)).Append(',').Append(F(sy)).Append(")");
-                if (px != 0 || py != 0) t.Append(" translate(").Append(F(-px)).Append(',').Append(F(-py)).Append(")");
+                t.Append("scale(").Append(F(sx)).Append(',').Append(F(sy)).Append(')');
+                if (px != 0 || py != 0) t.Append(" translate(").Append(F(-px)).Append(',').Append(F(-py)).Append(')');
             }
             return t.ToString().TrimEnd();
         }
@@ -208,14 +209,14 @@ namespace ApkQuickReader
                 }
                 XmlDocument doc = null;
                 if (ctx.Load != null) try { doc = ctx.Load(raw); } catch { doc = null; }
-                if (doc == null || doc.DocumentElement == null) throw new Exception("cannot load paint " + raw);
+                if (doc == null || doc.DocumentElement == null) throw new InvalidDataException("cannot load paint " + raw);
                 XmlElement root = doc.DocumentElement;
                 string result;
                 if (root.LocalName == "gradient")
                     result = "url(#" + EmitGradient(root, ctx) + ")";
                 else if (depth < 4)
                     result = ResolvePaint(IndirectColor(root, ctx), ctx, depth + 1, out alpha);
-                else throw new Exception("paint reference chain too deep: " + raw);
+                else throw new InvalidDataException("paint reference chain too deep: " + raw);
                 ctx.PaintCache[raw] = (result, alpha);
                 return result;
             }
@@ -252,7 +253,7 @@ namespace ApkQuickReader
             {
                 return root.HasAttribute("color") ? root.GetAttribute("color") : root.InnerText.Trim();
             }
-            throw new Exception("no resolvable color in <" + root.LocalName + ">");
+            throw new InvalidDataException("no resolvable color in <" + root.LocalName + ">");
         }
 
         static string EmitGradient(XmlElement grad, Ctx ctx)
@@ -280,7 +281,7 @@ namespace ApkQuickReader
             if (cols.Count == 0)
             {
                 string sc = grad.GetAttribute("startColor"), ec = grad.GetAttribute("endColor"), cc = grad.GetAttribute("centerColor");
-                if (string.IsNullOrEmpty(sc) || string.IsNullOrEmpty(ec)) throw new Exception("gradient without colors");
+                if (string.IsNullOrEmpty(sc) || string.IsNullOrEmpty(ec)) throw new InvalidDataException("gradient without colors");
                 cols.Add(ParseColor(sc)); offs.Add(0);
                 if (!string.IsNullOrEmpty(cc)) { cols.Add(ParseColor(cc)); offs.Add(0.5); }
                 cols.Add(ParseColor(ec)); offs.Add(1);
@@ -368,9 +369,9 @@ namespace ApkQuickReader
                 string v = raw.Trim();
                 if (v.Length > 2 && v[0] == '(' && v[v.Length - 1] == ')')
                     v = v.Substring(1, v.Length - 2);
-                if (!v.StartsWith("0x") && !v.StartsWith("0X")) return false;
+                if (!v.StartsWith("0x", StringComparison.OrdinalIgnoreCase)) return false;
                 uint id;
-                if (!uint.TryParse(v.Substring(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out id))
+                if (!uint.TryParse(v.AsSpan(2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out id))
                     return false;
                 uint argb;
                 if (!IdToArgb.TryGetValue(id, out argb)) return false;
@@ -384,7 +385,7 @@ namespace ApkQuickReader
             v = v.Trim();
             System.Drawing.Color fw;
             if (FrameworkColors.TryResolve(v, out fw)) return fw;
-            if (v.StartsWith("#"))
+            if (v.StartsWith('#'))
             {
                 if (v.Length == 9)
                     return System.Drawing.Color.FromArgb(
@@ -398,12 +399,12 @@ namespace ApkQuickReader
                     return System.Drawing.Color.FromArgb(
                         Convert.ToInt32(new string(v[1], 2), 16), Convert.ToInt32(new string(v[2], 2), 16),
                         Convert.ToInt32(new string(v[3], 2), 16));
-                throw new Exception("bad color " + v);
+                throw new InvalidDataException("bad color " + v);
             }
             uint d;
             if (uint.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out d))
                 return System.Drawing.Color.FromArgb((int)d);
-            throw new Exception("bad color " + v);
+            throw new InvalidDataException("bad color " + v);
         }
 
         static float AttrF(XmlElement e, string name, float def)

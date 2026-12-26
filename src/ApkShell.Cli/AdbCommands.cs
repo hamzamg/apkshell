@@ -1,5 +1,4 @@
 using System.CommandLine;
-using ApkShell;
 
 namespace ApkShell.Cli;
 

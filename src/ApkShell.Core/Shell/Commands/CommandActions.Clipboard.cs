@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using System.Xml;
-using ApkQuickReader;
 using ApkShell.Diagnostics;
 using ApkShell.Properties;
 

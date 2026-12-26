@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using ApkQuickReader;
 
 namespace ApkShell {
     // One logo the manifest names, with its size in pixels at scale-100.

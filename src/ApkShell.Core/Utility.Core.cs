@@ -105,8 +105,8 @@ namespace ApkShell {
                     return LoadIcon("Android.png");
                 case AppPackageReader.AppType.iOSApp:
                     return LoadIcon("Apple.png");
-                case AppPackageReader.AppType.WindowsPhoneApp:
-                case AppPackageReader.AppType.WindowsPhoneAppBundle:
+                case AppPackageReader.AppType.WindowsApp:
+                case AppPackageReader.AppType.WindowsAppBundle:
                     return LoadIcon("Windows.png");
                 default:
                     return null;
@@ -136,9 +136,9 @@ namespace ApkShell {
         public static string getFileSize(string path) {
             float filesize = new System.IO.FileInfo(path).Length;
             if (filesize < 1024 * 1024) {
-                return string.Format("{0:0.###}K", filesize / 1024);
+                return string.Format(CultureInfo.CurrentCulture, "{0:0.###}K", filesize / 1024);
             } else {
-                return string.Format("{0:0.###}M", filesize / 1024 / 1024);
+                return string.Format(CultureInfo.CurrentCulture, "{0:0.###}M", filesize / 1024 / 1024);
             }
         }
 

@@ -1,5 +1,4 @@
 using System.Drawing;
-using ApkShell;
 using NUnit.Framework;
 
 namespace ApkShell.Core.Tests {

@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.1.7] - 2026-12-26 (modern edition)
+
+### Changed
+
+- The type of Windows packages is `WindowsApp` or `WindowsAppBundle` in the CSV report, the command line output and the
+  app. It was `WindowsPhoneApp` and `WindowsPhoneAppBundle`, also for desktop packages.
+- All code is in the `ApkShell` namespace, and the build has no warnings.
+
 ## [6.1.6] - 2026-12-26 (modern edition)
 
 ### Changed

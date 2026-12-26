@@ -34,7 +34,7 @@ namespace ApkShell.Core.Tests {
                 for (int i = 0; i < lines.Length; i++) {
                     string line = lines[i];
                     string where = Path.GetRelativePath(RepoLayout.Root, file) + ":" + (i + 1);
-                    if (line.Contains("/*", System.StringComparison.Ordinal) && !line.Contains("\"", System.StringComparison.Ordinal))
+                    if (line.Contains("/*", System.StringComparison.Ordinal) && !line.Contains('"'))
                         problems.Add(where + " block comment");
                     if (!LineComment().IsMatch(line)) continue;
                     if (Separator().IsMatch(line)) problems.Add(where + " separator line");

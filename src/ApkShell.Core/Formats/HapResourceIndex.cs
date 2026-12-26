@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Name lookups in a HarmonyOS resources.index; every offset is checked.</summary>
     internal sealed class HapResourceIndex {
         private const int HeaderVersionLength = 128;

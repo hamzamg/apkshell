@@ -58,16 +58,16 @@ namespace ApkShell.Tests
             return AxmlBuilder.Build(root);
         }
 
-        private static ApkQuickReader.ApkReader Open(byte[] apk)
+        private static ApkShell.ApkReader Open(byte[] apk)
         {
-            return new ApkQuickReader.ApkReader(new MemoryStream(apk, 0, apk.Length, false, false));
+            return new ApkShell.ApkReader(new MemoryStream(apk, 0, apk.Length, false, false));
         }
 
         [Test]
         public void AHealthyPackageIsInfoWithNoEvidence()
         {
             byte[] apk = Apk(Fixture("spectroid-manifest.bin"), Fixture("spectroid-resources.arsc"), HealthyIconEntry);
-            using (ApkQuickReader.ApkReader reader = Open(apk))
+            using (ApkShell.ApkReader reader = Open(apk))
             {
                 Assert.That(reader.IconEntryPath, Is.EqualTo(HealthyIconEntry), "the fixture table maps the launcher icon to this entry");
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Info));
@@ -79,7 +79,7 @@ namespace ApkShell.Tests
         public void AManifestIconMissingFromTheArchiveIsTampered()
         {
             byte[] apk = Apk(Fixture("spectroid-manifest.bin"), Fixture("spectroid-resources.arsc"));
-            using (ApkQuickReader.ApkReader reader = Open(apk))
+            using (ApkShell.ApkReader reader = Open(apk))
             {
                 Assert.That(reader.IconEntryPath, Is.EqualTo(HealthyIconEntry));
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Tampered));
@@ -91,7 +91,7 @@ namespace ApkShell.Tests
         public void AResourceReferenceWithoutTheResourceTableIsTampered()
         {
             byte[] apk = Apk(Fixture("spectroid-manifest.bin"));
-            using (ApkQuickReader.ApkReader reader = Open(apk))
+            using (ApkShell.ApkReader reader = Open(apk))
             {
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Tampered));
                 Assert.That(reader.VerdictEvidence, Is.EqualTo("resources.arsc is missing"));
@@ -104,7 +104,7 @@ namespace ApkShell.Tests
         public void APackerNamedByTheSigningBlockIsSuspicious(uint blockId, string packer)
         {
             byte[] apk = SigningBlockBuilder.Insert(Apk(Manifest()), SigningBlockBuilder.Block(SigningBlockBuilder.Pair.Of(blockId)));
-            using (ApkQuickReader.ApkReader reader = Open(apk))
+            using (ApkShell.ApkReader reader = Open(apk))
             {
                 Assert.That(reader.Packer, Is.EqualTo(packer));
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Suspicious));
@@ -116,7 +116,7 @@ namespace ApkShell.Tests
         public void TheGooglePlayBlockIsNotSuspicious()
         {
             byte[] apk = SigningBlockBuilder.Insert(Apk(Manifest()), SigningBlockBuilder.Block(SigningBlockBuilder.Pair.Of(SigningBlockBuilder.Frosting)));
-            using (ApkQuickReader.ApkReader reader = Open(apk))
+            using (ApkShell.ApkReader reader = Open(apk))
             {
                 Assert.That(reader.Packer, Is.EqualTo("Frosting"));
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Info));
@@ -129,7 +129,7 @@ namespace ApkShell.Tests
         {
             byte[] apk = SigningBlockBuilder.Insert(Apk(Manifest()), SigningBlockBuilder.Block(
                 SigningBlockBuilder.Pair.Of(SigningBlockBuilder.Frosting), SigningBlockBuilder.Pair.Of(SigningBlockBuilder.Walle)));
-            using (ApkQuickReader.ApkReader reader = Open(apk))
+            using (ApkShell.ApkReader reader = Open(apk))
             {
                 Assert.That(reader.Packer, Is.EqualTo("Walle"));
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Suspicious));
@@ -140,7 +140,7 @@ namespace ApkShell.Tests
         public void ADebuggableManifestIsSuspicious()
         {
             byte[] apk = Apk(Manifest(debuggable: true));
-            using (ApkQuickReader.ApkReader reader = Open(apk))
+            using (ApkShell.ApkReader reader = Open(apk))
             {
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Suspicious));
                 Assert.That(reader.VerdictEvidence, Is.EqualTo("the manifest marks the package debuggable"));
@@ -152,7 +152,7 @@ namespace ApkShell.Tests
         {
             byte[] apk = Apk(Manifest(debuggable: true, icon: "res/missing.png"), Fixture("spectroid-resources.arsc"));
             apk = SigningBlockBuilder.Insert(apk, SigningBlockBuilder.Block(SigningBlockBuilder.Pair.Of(SigningBlockBuilder.Walle)));
-            using (ApkQuickReader.ApkReader reader = Open(apk))
+            using (ApkShell.ApkReader reader = Open(apk))
             {
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Tampered), "one tampered fact outweighs any number of suspicious facts");
                 Assert.That(reader.VerdictEvidence, Is.EqualTo(
@@ -170,7 +170,7 @@ namespace ApkShell.Tests
             byte[] bundle = ZipBuilder.Build(new ZipBuilder.EntrySpec { Name = "base.apk", Data = baseApk });
             string path = Path.Combine(directory, "synthetic-bundle.apks");
             File.WriteAllBytes(path, bundle);
-            using (ApkQuickReader.SplitApkBundleReader reader = new ApkQuickReader.SplitApkBundleReader(path))
+            using (ApkShell.SplitApkBundleReader reader = new ApkShell.SplitApkBundleReader(path))
             {
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Suspicious));
                 Assert.That(reader.VerdictEvidence, Is.EqualTo("the manifest marks the package debuggable"));
@@ -181,7 +181,7 @@ namespace ApkShell.Tests
         public void AMalformedManifestDoesNotThrowAndStaysInfo()
         {
             byte[] apk = Apk(new byte[] { 0x03, 0x00 });
-            using (ApkQuickReader.ApkReader reader = Open(apk))
+            using (ApkShell.ApkReader reader = Open(apk))
             {
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Info));
                 Assert.That(reader.VerdictEvidence, Is.Empty);
@@ -192,7 +192,7 @@ namespace ApkShell.Tests
         public void AnApkWithoutAnIconReferenceOrATableIsInfo()
         {
             byte[] apk = Apk(Manifest());
-            using (ApkQuickReader.ApkReader reader = Open(apk))
+            using (ApkShell.ApkReader reader = Open(apk))
             {
                 Assert.That(reader.IconEntryPath, Is.Empty);
                 Assert.That(reader.Verdict, Is.EqualTo(PackageVerdict.Info));

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Small strict JSON reader: objects become dictionaries, arrays lists.</summary>
     internal sealed class MiniJson {
         private const int MaxDepth = 64;
@@ -113,7 +113,7 @@ namespace ApkQuickReader {
                     case 't': sb.Append('\t'); break;
                     case 'u':
                         if (pos + 4 > text.Length) throw Error("short unicode escape");
-                        sb.Append((char)int.Parse(text.Substring(pos, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture));
+                        sb.Append((char)int.Parse(text.AsSpan(pos, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture));
                         pos += 4;
                         break;
                     default: throw Error("bad escape");
@@ -122,11 +122,11 @@ namespace ApkQuickReader {
             throw Error("unterminated string");
         }
 
-        private object ReadNumber() {
+        private double ReadNumber() {
             int start = pos;
-            while (pos < text.Length && "+-0123456789.eE".IndexOf(text[pos]) >= 0) pos++;
+            while (pos < text.Length && "+-0123456789.eE".Contains(text[pos])) pos++;
             double d;
-            if (!double.TryParse(text.Substring(start, pos - start), NumberStyles.Float, CultureInfo.InvariantCulture, out d))
+            if (!double.TryParse(text.AsSpan(start, pos - start), NumberStyles.Float, CultureInfo.InvariantCulture, out d))
                 throw Error("bad number");
             return d;
         }

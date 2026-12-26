@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Archive entry; declared sizes are attacker data, never used to allocate.</summary>
     internal interface IArchiveEntry {
         /// <summary>The full stored path (zip "FullName": directories end in '/').</summary>

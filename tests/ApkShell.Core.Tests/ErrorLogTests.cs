@@ -271,17 +271,13 @@ namespace ApkShell.Tests
         [Test]
         public void TheUnobservedTaskExceptionHookMarksTheExceptionObserved()
         {
-            // The event args constructor is internal, so fill an uninitialized instance.
-            Type argsType = typeof(System.Threading.Tasks.TaskScheduler).Assembly
-                .GetType("System.Threading.Tasks.UnobservedTaskExceptionEventArgs", true);
-            object args = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(argsType);
-            argsType.GetField("m_exception", BindingFlags.Instance | BindingFlags.NonPublic)
-                .SetValue(args, new AggregateException(new InvalidOperationException("task boom")));
+            var args = new System.Threading.Tasks.UnobservedTaskExceptionEventArgs(
+                new AggregateException(new InvalidOperationException("task boom")));
 
             MethodInfo hook = ErrorLogType.GetMethod("OnUnobservedTaskException", BindingFlags.Static | BindingFlags.NonPublic);
             Assert.That(() => hook.Invoke(null, new object[] { null, args }), Throws.Nothing);
 
-            Assert.That(argsType.GetProperty("Observed").GetValue(args, null), Is.EqualTo(true));
+            Assert.That(args.Observed, Is.True);
             Assert.That(ReadLog(), Does.Contain("UnobservedTaskException"));
         }
     }

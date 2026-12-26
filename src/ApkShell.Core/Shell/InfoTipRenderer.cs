@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
-using ApkQuickReader;
 using ApkShell.Diagnostics;
 using ApkShell.Properties;
 using ApkShell.Shell.Commands;
@@ -39,7 +37,7 @@ namespace ApkShell {
             string tipPattern = Utility.GetSetting("ToolTipPattern", NonLocalizeResources.strInfoTipDefault);
             List<string> lines = new List<string>();
             bool sawAnyToken = false;
-            foreach (string line in Regex.Split(tipPattern, "\r\n|\n|\r")) {
+            foreach (string line in tipPattern.Replace("\r\n", "\n").Split('\n', '\r')) {
                 bool sawToken;
                 bool allTokenEmpty;
                 string expanded = CommandRename.ReplaceVariables(line, reader, out sawToken, out allTokenEmpty);

@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Threading;
-using ApkQuickReader;
-using ApkShell;
 using NUnit.Framework;
 
 namespace ApkShell.Tests
@@ -109,7 +107,7 @@ namespace ApkShell.Tests
         {
             int minSdk;
             // a variant whose targeting carries no sdk_version_targeting at all
-            byte[] toc = TocPbBuilder.Toc(TocPbBuilder.BytesField(1, new byte[0]));
+            byte[] toc = TocPbBuilder.Toc(TocPbBuilder.BytesField(1, Array.Empty<byte>()));
 
             Assert.That(ProductApi.TryReadTocMinSdk(toc, out minSdk), Is.False);
         }
@@ -120,7 +118,7 @@ namespace ApkShell.Tests
             int minSdk;
 
             Assert.That(ProductApi.TryReadTocMinSdk(null, out minSdk), Is.False);
-            Assert.That(ProductApi.TryReadTocMinSdk(new byte[0], out minSdk), Is.False);
+            Assert.That(ProductApi.TryReadTocMinSdk(Array.Empty<byte>(), out minSdk), Is.False);
         }
 
         [Test]

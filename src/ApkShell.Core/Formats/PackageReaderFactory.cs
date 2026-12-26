@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using ApkQuickReader;
 
 namespace ApkShell {
     /// <summary>Maps a file extension to its app type and builds the matching reader.</summary>
@@ -18,11 +17,11 @@ namespace ApkShell {
             }
             else if (suffix == AppPackageReader.extAPPXBUNDLE || suffix == AppPackageReader.extMSIXBUNDLE)
             {
-                return AppPackageReader.AppType.WindowsPhoneAppBundle;
+                return AppPackageReader.AppType.WindowsAppBundle;
             }
             else if (suffix == AppPackageReader.extAPPX || suffix == AppPackageReader.extMSIX)
             {
-                return AppPackageReader.AppType.WindowsPhoneApp;
+                return AppPackageReader.AppType.WindowsApp;
             }
             else if (suffix == AppPackageReader.extHAP)
             {
@@ -51,9 +50,9 @@ namespace ApkShell {
                     return new ApkReader(path);
                 case AppPackageReader.AppType.iOSApp:
                     return new IpaReader(path);
-                case AppPackageReader.AppType.WindowsPhoneAppBundle:
+                case AppPackageReader.AppType.WindowsAppBundle:
                     return new AppxBundleReader(path);
-                case AppPackageReader.AppType.WindowsPhoneApp:
+                case AppPackageReader.AppType.WindowsApp:
                     return new AppxReader(path);
                 case AppPackageReader.AppType.HarmonyApp:
                     return new HapReader(path);
@@ -72,9 +71,9 @@ namespace ApkShell {
             switch (type) {
                 case AppPackageReader.AppType.iOSApp:
                     return new IpaReader(stream);
-                case AppPackageReader.AppType.WindowsPhoneApp:
+                case AppPackageReader.AppType.WindowsApp:
                     return new AppxReader(stream);
-                case AppPackageReader.AppType.WindowsPhoneAppBundle:
+                case AppPackageReader.AppType.WindowsAppBundle:
                     return new AppxBundleReader(stream);
                 case AppPackageReader.AppType.HarmonyApp:
                     return new HapReader(stream);
@@ -93,8 +92,8 @@ namespace ApkShell {
                 var names = new System.Collections.Generic.List<string>();
                 foreach (var entry in zip.Entries) names.Add(entry.FullName);
                 if (names.Contains("AndroidManifest.xml")) return AppPackageReader.AppType.AndroidApp;
-                if (names.Contains("AppxManifest.xml")) return AppPackageReader.AppType.WindowsPhoneApp;
-                if (names.Contains("AppxMetadata/AppxBundleManifest.xml")) return AppPackageReader.AppType.WindowsPhoneAppBundle;
+                if (names.Contains("AppxManifest.xml")) return AppPackageReader.AppType.WindowsApp;
+                if (names.Contains("AppxMetadata/AppxBundleManifest.xml")) return AppPackageReader.AppType.WindowsAppBundle;
                 if (HapReader.LooksLikeHap(names)) return AppPackageReader.AppType.HarmonyApp;
                 foreach (string name in names) {
                     if (name.StartsWith("Payload/", StringComparison.Ordinal) && name.EndsWith(".app/Info.plist", StringComparison.Ordinal))

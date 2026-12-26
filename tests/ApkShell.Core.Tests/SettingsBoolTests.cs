@@ -2,7 +2,6 @@ using System;
 using System.Reflection;
 using Microsoft.Win32;
 using NUnit.Framework;
-using ApkShell;
 
 namespace ApkShell.Tests
 {

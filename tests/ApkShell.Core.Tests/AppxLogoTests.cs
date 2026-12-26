@@ -2,8 +2,6 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Text;
-using ApkQuickReader;
-using ApkShell;
 using ApkShell.Tests;
 using NUnit.Framework;
 

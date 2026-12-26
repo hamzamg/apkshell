@@ -15,11 +15,11 @@ namespace ApkShell.Tests
         [TestCase("e.xapk", AppPackageReader.AppType.AndroidApp)]
         [TestCase("f.aab", AppPackageReader.AppType.AndroidAab)]
         [TestCase("g.ipa", AppPackageReader.AppType.iOSApp)]
-        [TestCase("h.appx", AppPackageReader.AppType.WindowsPhoneApp)]
-        [TestCase("i.appxbundle", AppPackageReader.AppType.WindowsPhoneAppBundle)]
-        [TestCase("k.msix", AppPackageReader.AppType.WindowsPhoneApp)]
-        [TestCase("l.MSIXBUNDLE", AppPackageReader.AppType.WindowsPhoneAppBundle)]
-        [TestCase(@"C:\some dir\j.APPXBUNDLE", AppPackageReader.AppType.WindowsPhoneAppBundle)]
+        [TestCase("h.appx", AppPackageReader.AppType.WindowsApp)]
+        [TestCase("i.appxbundle", AppPackageReader.AppType.WindowsAppBundle)]
+        [TestCase("k.msix", AppPackageReader.AppType.WindowsApp)]
+        [TestCase("l.MSIXBUNDLE", AppPackageReader.AppType.WindowsAppBundle)]
+        [TestCase(@"C:\some dir\j.APPXBUNDLE", AppPackageReader.AppType.WindowsAppBundle)]
         public void GetAppType_MapsKnownExtensions(string fileName, AppPackageReader.AppType expected)
         {
             Assert.That(PackageReaderFactory.GetAppType(fileName), Is.EqualTo(expected));
@@ -76,7 +76,7 @@ namespace ApkShell.Tests
         public void AppPackageReader_ImplementsIPackageReader()
         {
             Assert.That(typeof(IPackageReader).IsAssignableFrom(typeof(AppPackageReader)), Is.True);
-            Assert.That(typeof(IPackageReader).IsAssignableFrom(typeof(ApkQuickReader.ApkReader)), Is.True);
+            Assert.That(typeof(IPackageReader).IsAssignableFrom(typeof(ApkShell.ApkReader)), Is.True);
         }
 
         [Test]

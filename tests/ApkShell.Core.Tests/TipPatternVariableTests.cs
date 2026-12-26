@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
-using ApkQuickReader;
 using ApkShell.Shell.Commands;
 using NUnit.Framework;
 

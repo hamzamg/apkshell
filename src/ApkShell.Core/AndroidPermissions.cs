@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml;
-using ApkQuickReader;
 
 namespace ApkShell {
     // How much a permission matters to the user; Dangerous is Android's runtime-prompt group.

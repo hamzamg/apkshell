@@ -2,9 +2,8 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Xml;
-using ApkShell;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Reader for Android .apk packages.</summary>
     public class ApkReader : AppPackageReader {
         private const string ManifestTag = "manifest";

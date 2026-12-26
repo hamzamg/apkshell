@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace ApkShell.Shell.Commands {
     /// <summary>Immutable context menu node: leaf command, submenu parent or separator.</summary>
     public sealed class CommandItem {
-        private static readonly CommandItem[] NoChildren = new CommandItem[0];
+        private static readonly CommandItem[] NoChildren = Array.Empty<CommandItem>();
 
         internal CommandItem(string text) {
             Text = text ?? string.Empty;
@@ -48,7 +48,7 @@ namespace ApkShell.Shell.Commands {
         }
 
         public override string ToString() {
-            return IsSeparator ? "<separator>" : string.Format("{0} (#{1})", Text, Index);
+            return IsSeparator ? "<separator>" : $"{Text} (#{Index})";
         }
     }
 }

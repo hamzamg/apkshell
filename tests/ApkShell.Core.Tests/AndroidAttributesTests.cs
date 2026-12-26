@@ -1,4 +1,3 @@
-using ApkQuickReader;
 using NUnit.Framework;
 
 namespace ApkShell.Core.Tests {
