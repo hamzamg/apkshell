@@ -10,12 +10,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Each merge has its own group, so the next one never cuts off a release.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 jobs:
   modern:
-    name: Modern edition (.NET 10, NativeAOT, MSIX)
+    name: Modern edition (.NET 10, tests)
     runs-on: windows-2025
     steps:
       - name: Checkout
@@ -47,17 +48,6 @@ jobs:
           dotnet test tests\ApkShell.Cli.Tests -c Release -nologo
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Build the MSIX package
-        shell: pwsh
-        run: .\eng\build-package.ps1
-
-      - name: Upload the MSIX package
-        uses: actions/upload-artifact@v7
-        with:
-          name: apkshellext-msix
-          path: artifacts/msix/**/*.msix
-          if-no-files-found: error
-
   readers:
     name: Readers (AOT parity, fuzzing)
     runs-on: windows-2025
@@ -86,3 +76,77 @@ jobs:
         run: .\tests\ApkShell.Fuzz\run-fuzz.ps1 -Seconds 60 -Rounds 2 -Seed ${{ github.run_number }}
 
       # A finding can be a working attack file, so it is named in the log but never uploaded.
+
+  package:
+    name: Release files (x64, ARM64)
+    runs-on: windows-2025
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Set up .NET SDK (global.json)
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Build the packages, the command line tool and the notes
+        shell: pwsh
+        run: .\eng\build-release.ps1
+
+      - name: Upload the release files
+        uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: artifacts/release
+          if-no-files-found: error
+
+  # Every merge raises version.txt, so a version without a tag is a new release.
+  publish:
+    name: Publish the release
+    needs: [modern, readers, package]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download the release files
+        uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+
+      - name: Read the version
+        id: version
+        run: |
+          file=$(basename release/assets/ApkShell-*-x64.zip -x64.zip)
+          tag="v${file#ApkShell-}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "$tag is already published."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Attest where the files were built
+        if: steps.version.outputs.new == 'true'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: release/assets/*.zip
+
+      - name: Publish
+        if: steps.version.outputs.new == 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release create "$TAG" release/assets/*.zip --target "$GITHUB_SHA" --title "ApkShell ${TAG#v}" --notes-file release/notes.md --draft
+          gh release download "$TAG" --dir check
+          (cd release/assets && sha256sum *.zip) > sums
+          (cd check && sha256sum --check --strict ../sums)
+          gh release edit "$TAG" --draft=false --latest

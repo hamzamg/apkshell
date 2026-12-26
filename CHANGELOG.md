@@ -7,6 +7,13 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.4.8] - 2026-12-26 (modern edition)
+
+### Added
+
+- GitHub builds and publishes each release itself after all checks pass, and records where the files were built.
+  `gh attestation verify <file> --repo hamzamg/apkshell` checks a download.
+
 ## [5.4.7] - 2026-12-26 (modern edition)
 
 ### Fixed
@@ -465,6 +472,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.4.8]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.8
 [5.4.7]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.7
 [5.4.6]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.6
 [5.4.5]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.5
