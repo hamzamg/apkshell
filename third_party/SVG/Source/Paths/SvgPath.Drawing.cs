@@ -23,7 +23,10 @@ namespace Svg
                 {
                     var start = PointF.Empty;
                     foreach (var segment in pathData)
+                    {
+                        SvgWork.CheckTime();
                         start = segment.AddToPath(_path, start, pathData);
+                    }
 
                     if (_path.PointCount == 0)
                     {

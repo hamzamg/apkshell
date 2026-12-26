@@ -55,16 +55,18 @@ namespace ApkShell {
             throw new NotSupportedException("unsupported drawable <" + root.Name + ">");
         }
 
-        private static Bitmap Svg(string svg, Size size) {
+        private Bitmap Svg(string svg, Size size) {
             SvgSafety.Ensure();
             lock (SvgSafety.RenderLock) {
                 // Svg.NET caches the system DPI, which differs per host process.
                 int before = global::Svg.SvgDocument.PointsPerInch;
                 global::Svg.SvgDocument.PointsPerInch = 96;
+                global::Svg.SvgWork.Start(_budget.Left);
                 try {
                     var document = global::Svg.SvgDocument.FromSvg<global::Svg.SvgDocument>(svg);
                     using (Bitmap rendered = document.Draw(size.Width, size.Height)) return new Bitmap(rendered);
                 } finally {
+                    global::Svg.SvgWork.Stop();
                     global::Svg.SvgDocument.PointsPerInch = before;
                 }
             }

@@ -41,6 +41,8 @@ namespace Svg
                 }
 
 
+                using (var transform = renderer.Transform) SvgWork.CheckRange(path, transform);
+
                 // Calculate any required scaling
                 var scaleBounds = RectangleF.Inflate(renderingElement.Bounds, renderingElement.StrokeWidth, renderingElement.StrokeWidth);
                 var scale = CalcScale(scaleBounds, path);
@@ -135,8 +137,9 @@ namespace Svg
                 transform.Scale(.95f, .95f, MatrixOrder.Append);
                 transform.Translate(pathCenter.X, pathCenter.Y, MatrixOrder.Append);
 
-                while (!(path.IsVisible(points[0]) && path.IsVisible(points[1]) &&
-                         path.IsVisible(points[2]) && path.IsVisible(points[3])))
+                // Rounding can keep a huge gradient from ever fitting; 0.95^1000 is below any float ratio.
+                for (var step = 0; step < 1000 && !(path.IsVisible(points[0]) && path.IsVisible(points[1]) &&
+                         path.IsVisible(points[2]) && path.IsVisible(points[3])); step++)
                 {
                     var previousPoints = new PointF[]
                     {
@@ -146,6 +149,7 @@ namespace Svg
                         new PointF(points[3].X, points[3].Y)
                     };
 
+                    SvgWork.CheckTime();
                     transform.TransformPoints(points);
 
                     if (Enumerable.SequenceEqual(previousPoints, points))

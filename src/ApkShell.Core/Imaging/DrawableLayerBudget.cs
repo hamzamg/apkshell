@@ -18,6 +18,9 @@ namespace ApkShell
             clock = Stopwatch.StartNew();
         }
 
+        /// <summary>Milliseconds that are left for this icon.</summary>
+        public long Left => MaxMilliseconds - clock.ElapsedMilliseconds;
+
         public void Take(string layer)
         {
             if (++used > MaxLayers || clock.ElapsedMilliseconds > MaxMilliseconds)
