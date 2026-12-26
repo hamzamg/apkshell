@@ -1,11 +1,11 @@
 # ApkShell documentation
 
-This branch holds 6.x. The 4.x edition has its own branch and gets fixes only.
+These pages cover 6.x. Support for the 4.x edition ended with 6.1.1.
 
 | Edition | Runs on | Status |
 |---------|---------|--------|
 | Modern (6.x) | Windows 11 build 22000 or later, x64 or ARM64, .NET 10 | Current |
-| 4.x | Windows 10 and 11, .NET Framework 4.8 | Fixes only, on [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/legacy) |
+| 4.x | Windows 10 and 11, .NET Framework 4.8 | No longer supported; its guide is in the tag [`v5.4.0`](https://github.com/hamzamg/apkshell/tree/v5.4.0/docs/legacy) |
 
 ## Use
 

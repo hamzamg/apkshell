@@ -11,7 +11,7 @@
   IgnorableNamespaces="uap rescap com desktop2 desktop4 desktop5 virtualization">
 
   <!-- Publisher must match the signing certificate chosen in phase 8. -->
-  <Identity Name="ApkShell" Publisher="CN=ApkShell Development" Version="6.1.0.0" />
+  <Identity Name="ApkShell" Publisher="CN=ApkShell Development" Version="6.1.1.0" />
 
   <Properties>
     <DisplayName>ApkShell</DisplayName>

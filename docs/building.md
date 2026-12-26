@@ -1,6 +1,6 @@
 # Building the modern edition
 
-This page covers 6.x. The 4.x edition is built from its [own branch](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/legacy/building.md).
+This page covers 6.x. The 4.x edition, no longer supported, is built from the tag [`v5.4.0`](https://github.com/hamzamg/apkshell/blob/v5.4.0/docs/legacy/building.md).
 
 ## Requirements
 
