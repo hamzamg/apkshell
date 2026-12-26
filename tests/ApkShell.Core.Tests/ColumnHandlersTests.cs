@@ -63,8 +63,8 @@ namespace ApkShell.Tests {
             Assert.That(process.ExitCode, Is.Zero);
         }
 
-        private static string? Read(string ext) {
-            using RegistryKey? key = Registry.Users.OpenSubKey(Root + @"\" + ext);
+        private static string Read(string ext) {
+            using RegistryKey key = Registry.Users.OpenSubKey(Root + @"\" + ext);
             return key?.GetValue(null) as string;
         }
     }

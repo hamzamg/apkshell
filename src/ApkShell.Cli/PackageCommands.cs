@@ -4,9 +4,7 @@ using System.Drawing.Imaging;
 using System.Text;
 using System.Text.Json;
 using System.Xml;
-using ApkShell;
 using ApkShell.Shell.Commands;
-using ApkQuickReader;
 
 namespace ApkShell.Cli;
 

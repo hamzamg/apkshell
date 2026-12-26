@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using ApkQuickReader;
 using ApkShell.Diagnostics;
 
 namespace ApkShell {
@@ -49,8 +48,8 @@ namespace ApkShell {
                 using (IPackageReader reader = PackageReaderFactory.Create(path)) {
                     if (reader.Type == AppPackageReader.AppType.iOSApp && !Utility.GetSettingBool("ShowIpaIcon", true)) {
                         icon = Utility.AppTypeIcon(reader.Type);
-                    } else if ((reader.Type == AppPackageReader.AppType.WindowsPhoneApp ||
-                        reader.Type == AppPackageReader.AppType.WindowsPhoneAppBundle) &&
+                    } else if ((reader.Type == AppPackageReader.AppType.WindowsApp ||
+                        reader.Type == AppPackageReader.AppType.WindowsAppBundle) &&
                         !Utility.GetSettingBool("ShowAppxIcon", false)) {
                         icon = Utility.AppTypeIcon(reader.Type);
                     } else {

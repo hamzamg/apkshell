@@ -15,7 +15,7 @@ namespace ApkShell.Tests
         public void Crc32MatchesThePngIendChunk()
         {
             // Canonical IEND CRC: type "IEND" with an empty payload, as PNGDecrusher calls it.
-            Assert.That(PNGDecrusher.CalculateCRCForChunk("IEND", new byte[0]), Is.EqualTo(0xAE426082u));
+            Assert.That(PNGDecrusher.CalculateCRCForChunk("IEND", Array.Empty<byte>()), Is.EqualTo(0xAE426082u));
         }
 
         [Test]

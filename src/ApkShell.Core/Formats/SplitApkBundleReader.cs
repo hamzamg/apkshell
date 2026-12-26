@@ -7,11 +7,25 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using ApkShell;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Reader for .apks/.apkm/.xapk split containers; identity is the base apk.</summary>
-    public class SplitApkBundleReader : AppPackageReader {
+    public partial class SplitApkBundleReader : AppPackageReader {
+        [GeneratedRegex(@"\{[^{}]*\}")]
+        private static partial Regex FlatObject();
+
+        [GeneratedRegex(@"""id""\s*:\s*""([^""]*)""")]
+        private static partial Regex IdValue();
+
+        [GeneratedRegex(@"""file""\s*:\s*""([^""]*)""")]
+        private static partial Regex FileValue();
+
+        [GeneratedRegex(@"""apkFile""\s*:\s*""([^""]*)""", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+        private static partial Regex ApkFileValue();
+
+        [GeneratedRegex(@"standalones/standalone(\d{1,6})\.apk$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+        private static partial Regex StandaloneName();
+
         private Stream outerStream;
         private IArchive outer;
         private ApkReader inner;
@@ -71,9 +85,9 @@ namespace ApkQuickReader {
             if (mf != null) {
                 string json = ReadEntryText(mf);
                 // tolerant to BOM/whitespace; pair file/id inside each flat object
-                foreach (Match block in Regex.Matches(json, @"\{[^{}]*\}")) {
-                    Match id = Regex.Match(block.Value, @"""id""\s*:\s*""([^""]*)""");
-                    Match file = Regex.Match(block.Value, @"""file""\s*:\s*""([^""]*)""");
+                foreach (Match block in FlatObject().Matches(json)) {
+                    Match id = IdValue().Match(block.Value);
+                    Match file = FileValue().Match(block.Value);
                     if (id.Success && file.Success &&
                         string.Equals(id.Groups[1].Value, "base", StringComparison.OrdinalIgnoreCase)) {
                         string cand = file.Groups[1].Value.Replace('\\', '/');
@@ -82,7 +96,7 @@ namespace ApkQuickReader {
                     }
                 }
                 // alternate xapk schema: {"name":"pkg","split_apks":[{"apkFile":"..."}]}
-                foreach (Match alt in Regex.Matches(json, @"""apkFile""\s*:\s*""([^""]*)""", RegexOptions.IgnoreCase)) {
+                foreach (Match alt in ApkFileValue().Matches(json)) {
                     string cand = alt.Groups[1].Value.Replace('\\', '/');
                     // Checked outside the pattern: "base" inside it backtracks quadratically on hostile text.
                     if (!cand.EndsWith(".apk", StringComparison.OrdinalIgnoreCase) ||
@@ -104,7 +118,7 @@ namespace ApkQuickReader {
                 int bestN = int.MaxValue;
                 foreach (IArchiveEntry e in outer.Entries) {
                     if (!outer.IsFile(e)) continue;
-                    Match m = Regex.Match(e.FullName, @"standalones/standalone(\d{1,6})\.apk$", RegexOptions.IgnoreCase);
+                    Match m = StandaloneName().Match(e.FullName);
                     int n;
                     if (m.Success && int.TryParse(m.Groups[1].Value, out n) && n < bestN) {
                         bestN = n;
@@ -122,12 +136,12 @@ namespace ApkQuickReader {
                 if (!n.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) continue;
                 if (n.StartsWith("META-INF/", StringComparison.OrdinalIgnoreCase)) continue;
                 string leaf = Path.GetFileName(n);
-                if (leaf.IndexOf("config", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                if (leaf.Contains("config", StringComparison.OrdinalIgnoreCase) ||
                     leaf.StartsWith("split", StringComparison.OrdinalIgnoreCase)) continue;
                 int depth = n.Count(c => c == '/');
                 int score = (depth == 0 ? 1 << 30 : 0) + (int)(SizeOf(e) >> 20);
                 int bestScore = best == null ? -1
-                    : (best.FullName.Count(c => c == '/') == 0 ? 1 << 30 : 0) + (int)(SizeOf(best) >> 20);
+                    : (!best.FullName.Contains('/') ? 1 << 30 : 0) + (int)(SizeOf(best) >> 20);
                 if (score > bestScore) best = e;
             }
             return best == null ? null : best.FullName;
@@ -142,8 +156,8 @@ namespace ApkQuickReader {
         // Names come from attacker-controlled manifest.json; used only as zip lookups, kept clean.
         private static bool IsValidEntryName(string name) {
             if (string.IsNullOrEmpty(name) || name.Length > 260) return false;
-            if (name.IndexOf(':') >= 0) return false;               // drive letter / NTFS stream
-            if (name.StartsWith("/") || name.StartsWith("\\")) return false;
+            if (name.Contains(':')) return false;               // drive letter / NTFS stream
+            if (name.StartsWith('/') || name.StartsWith('\\')) return false;
             foreach (string seg in name.Split('/'))
                 if (seg == "..") return false;
             return true;

@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using ApkShell;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>The values of one resource, one for each configuration that has it.</summary>
     internal sealed class ApkResource {
         public readonly List<byte[]> configs = [];
@@ -75,7 +74,7 @@ namespace ApkQuickReader {
                     }
                 }
             } catch (InvalidDataException ex) {
-                DbgLog.W("ARSC 0x" + id.ToString("X8") + " is damaged: " + ex.Message);
+                DbgLog.W($"ARSC 0x{id:X8} is damaged: " + ex.Message);
             }
         }
 

@@ -1,10 +1,10 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using System.Xml;
-using ApkQuickReader;
 using ApkShell.Diagnostics;
 using ApkShell.Properties;
 
@@ -30,7 +30,7 @@ namespace ApkShell.Shell.Commands {
                     string url;
                     try {
                         FileHash hash = FileHasher.Compute(path);
-                        url = string.Format(NonLocalizeResources.urlVirusTotal, hash.Sha256);
+                        url = string.Format(CultureInfo.InvariantCulture, NonLocalizeResources.urlVirusTotal, hash.Sha256);
                     } catch (Exception ex) {
                         ErrorLog.Warn(LogCaller.GetType().Name, "Error happens during hashing " + path, ex);
                         continue;
@@ -73,7 +73,7 @@ namespace ApkShell.Shell.Commands {
         }
 
         private static string Url(string format, string value) {
-            return string.IsNullOrEmpty(value) ? "" : string.Format(format, Uri.EscapeDataString(value));
+            return string.IsNullOrEmpty(value) ? "" : string.Format(CultureInfo.InvariantCulture, format, Uri.EscapeDataString(value));
         }
 
         // Other types in the selection are skipped, and one unreadable file does not stop the rest.

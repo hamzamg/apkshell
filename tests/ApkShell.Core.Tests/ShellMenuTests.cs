@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using ApkShell;
 using ApkShell.Shell.Commands;
 using ApkShell.Tests;
 using NUnit.Framework;

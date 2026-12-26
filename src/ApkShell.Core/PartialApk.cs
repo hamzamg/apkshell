@@ -5,7 +5,6 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
-using ApkQuickReader;
 
 namespace ApkShell {
     // An APK of which only some files are here; it tells which other files a read needed.

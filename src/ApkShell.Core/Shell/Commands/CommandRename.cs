@@ -1,13 +1,20 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
-using ApkQuickReader;
 using ApkShell.Properties;
 
 namespace ApkShell.Shell.Commands {
     /// <summary>Rename target and pattern expansion shared by menu preview and action.</summary>
-    public static class CommandRename {
+    public static partial class CommandRename {
+        // The backslash too: the name goes to File.Move.
+        [GeneratedRegex(@"[\\/:*?""<>|-]+")]
+        private static partial Regex InvalidNameChars();
+
+        [GeneratedRegex(@"\s+")]
+        private static partial Regex Spaces();
+
         // Lazy so a resource failure stays in the caller's try, not the type initializer.
         private static readonly Lazy<Regex> AttributeVariable = new Lazy<Regex>(() =>
             new Regex(NonLocalizeResources.varAttribute, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)));
@@ -30,9 +37,9 @@ namespace ApkShell.Shell.Commands {
                     }
                 }
 
-                newFileName = Regex.Replace(newFileName, @"[\\/:*?""<>|-]+", ""); // remove invalid chars (incl. backslash: File.Move below)
+                newFileName = InvalidNameChars().Replace(newFileName, "");
                 if (Utility.GetSettingBool("ReplaceSpace", false)) {
-                    newFileName = Regex.Replace(newFileName, @"\s+", "_");
+                    newFileName = Spaces().Replace(newFileName, "_");
                 }
                 string oldFileName = Path.GetFileName(path);
                 string folderPath = Path.GetDirectoryName(path);
@@ -43,7 +50,7 @@ namespace ApkShell.Shell.Commands {
                 while (File.Exists(folderPath + @"\" + tmpFileName) &&
                     (tmpFileName != oldFileName)) {
                     i++;
-                    tmpFileName = newFileName + "_(" + i.ToString() + ")" + suffix;
+                    tmpFileName = newFileName + "_(" + i + ")" + suffix;
                 }
                 newFileName = folderPath + @"\" + tmpFileName;
             } catch {
@@ -62,7 +69,7 @@ namespace ApkShell.Shell.Commands {
         /// <summary>Expands tokens and reports whether any appeared and all were empty.</summary>
         internal static string ReplaceVariables(string ori, IPackageReader reader,
             out bool sawToken, out bool allTokenEmpty) {
-            string[] tokens = ori.Split(new char[] { '%' });
+            string[] tokens = ori.Split('%');
             string newstr = "";
             bool inpattern = false;
             sawToken = false;
@@ -96,7 +103,7 @@ namespace ApkShell.Shell.Commands {
                             : (reader.Type == AppPackageReader.AppType.iOSApp ? "iOS"
                             : "Windows"));
                     else if (t == NonLocalizeResources.varLastModify)
-                        replacement = File.GetLastWriteTime(reader.FileName).ToString("dd/MM/yy HH:mm:ss");
+                        replacement = File.GetLastWriteTime(reader.FileName).ToString("dd/MM/yy HH:mm:ss", CultureInfo.CurrentCulture);
                     else if (t == NonLocalizeResources.varDebuggable)
                         // an unwritten flag means the platform default, which is not debuggable
                         replacement = (reader.Type == AppPackageReader.AppType.AndroidApp) ?

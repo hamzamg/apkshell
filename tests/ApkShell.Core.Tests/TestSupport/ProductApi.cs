@@ -64,7 +64,7 @@ namespace ApkShell.Tests
                 new[] { typeof(Stream), typeof(long) },
                 null);
             Assert.That(ctor, Is.Not.Null,
-                "ApkQuickReader.SafeArchive(Stream, long) was not found; update TestSupport/ProductApi.cs.");
+                "ApkShell.SafeArchive(Stream, long) was not found; update TestSupport/ProductApi.cs.");
             try
             {
                 return new ArchiveHandle(ctor.Invoke(new object[] { stream, maxTotalReadBytes }));
@@ -176,15 +176,15 @@ namespace ApkShell.Tests
         public static long SafeArchiveConstant(string name)
         {
             FieldInfo field = SafeArchiveType.GetField(name, StaticAnyVisibility);
-            Assert.That(field, Is.Not.Null, "ApkQuickReader.SafeArchive." + name + " was not found; update TestSupport/ProductApi.cs.");
+            Assert.That(field, Is.Not.Null, "ApkShell.SafeArchive." + name + " was not found; update TestSupport/ProductApi.cs.");
             return Convert.ToInt64(field.GetRawConstantValue());
         }
 
-        // bundletool table of contents (ApkQuickReader.TocPb)
+        // bundletool table of contents (ApkShell.TocPb)
 
         private static Type TocPbType
         {
-            get { return RequireType("ApkQuickReader.TocPb"); }
+            get { return RequireType("ApkShell.TocPb"); }
         }
 
         /// <summary>Calls internal TocPb.TryReadMinSdk; guard exceptions escape unwrapped.</summary>
@@ -192,7 +192,7 @@ namespace ApkShell.Tests
         {
             minSdk = 0;
             MethodInfo method = TocPbType.GetMethod("TryReadMinSdk", StaticAnyVisibility);
-            Assert.That(method, Is.Not.Null, "ApkQuickReader.TocPb.TryReadMinSdk was not found; update TestSupport/ProductApi.cs.");
+            Assert.That(method, Is.Not.Null, "ApkShell.TocPb.TryReadMinSdk was not found; update TestSupport/ProductApi.cs.");
             object[] arguments = { data, 0 };
             try
             {
@@ -211,7 +211,7 @@ namespace ApkShell.Tests
         public static long TocPbConstant(string name)
         {
             FieldInfo field = TocPbType.GetField(name, StaticAnyVisibility);
-            Assert.That(field, Is.Not.Null, "ApkQuickReader.TocPb." + name + " was not found; update TestSupport/ProductApi.cs.");
+            Assert.That(field, Is.Not.Null, "ApkShell.TocPb." + name + " was not found; update TestSupport/ProductApi.cs.");
             return Convert.ToInt64(field.GetRawConstantValue());
         }
 
@@ -293,7 +293,7 @@ namespace ApkShell.Tests
 
         private static Type SafeArchiveType
         {
-            get { return RequireType("ApkQuickReader.SafeArchive"); }
+            get { return RequireType("ApkShell.SafeArchive"); }
         }
 
         private static object InvokeSafeArchiveStatic(string name, params object[] arguments)
@@ -342,17 +342,17 @@ namespace ApkShell.Tests
 
         private static Type AxmlParserType
         {
-            get { return RequireType("ApkQuickReader.AxmlParser"); }
+            get { return RequireType("ApkShell.AxmlParser"); }
         }
 
         private static Type ArscParserType
         {
-            get { return RequireType("ApkQuickReader.ArscParser"); }
+            get { return RequireType("ApkShell.ArscParser"); }
         }
 
         private static Type ApkResourceType
         {
-            get { return RequireType("ApkQuickReader.ApkResource"); }
+            get { return RequireType("ApkShell.ApkResource"); }
         }
 
         /// <summary>Creates the parser like ApkReader.createImage, with shipping icon defaults.</summary>
@@ -366,7 +366,7 @@ namespace ApkShell.Tests
             Assert.That(
                 ctor,
                 Is.Not.Null,
-                "ApkQuickReader.AxmlParser(byte[], bool, bool, bool, Action<string>) was not found; " +
+                "ApkShell.AxmlParser(byte[], bool, bool, bool, Action<string>) was not found; " +
                 "update TestSupport/ProductApi.cs together with the parser so the regression stays pinned.");
             try
             {
@@ -383,7 +383,7 @@ namespace ApkShell.Tests
         public static object ArscOf(object axmlParser)
         {
             FieldInfo field = AxmlParserType.GetField("arsc", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-            Assert.That(field, Is.Not.Null, "ApkQuickReader.AxmlParser.arsc was not found; update TestSupport/ProductApi.cs.");
+            Assert.That(field, Is.Not.Null, "ApkShell.AxmlParser.arsc was not found; update TestSupport/ProductApi.cs.");
             return field.GetValue(axmlParser);
         }
 
@@ -422,7 +422,7 @@ namespace ApkShell.Tests
         /// <summary>SigningBlockReader.Read(Stream): the packer named by the apk signing block.</summary>
         public static string SigningBlockPacker(Stream stream)
         {
-            Type type = RequireType("ApkQuickReader.SigningBlockReader");
+            Type type = RequireType("ApkShell.SigningBlockReader");
             MethodInfo read = type.GetMethod(
                 "Read",
                 StaticAnyVisibility,
@@ -432,7 +432,7 @@ namespace ApkShell.Tests
             Assert.That(
                 read,
                 Is.Not.Null,
-                "ApkQuickReader.SigningBlockReader.Read(Stream) was not found; " +
+                "ApkShell.SigningBlockReader.Read(Stream) was not found; " +
                 "update TestSupport/ProductApi.cs together with the reader so the regression stays pinned.");
             try
             {
@@ -476,7 +476,7 @@ namespace ApkShell.Tests
         public static long ArscConstant(string name)
         {
             FieldInfo field = ArscParserType.GetField(name, StaticAnyVisibility);
-            Assert.That(field, Is.Not.Null, "ApkQuickReader.ArscParser." + name + " was not found; update TestSupport/ProductApi.cs.");
+            Assert.That(field, Is.Not.Null, "ApkShell.ArscParser." + name + " was not found; update TestSupport/ProductApi.cs.");
             return Convert.ToInt64(field.GetRawConstantValue());
         }
 

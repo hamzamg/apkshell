@@ -13,6 +13,7 @@ namespace ApkShell.Diagnostics {
         private const int MaxLogBytes = 1024 * 1024;
         private const int MaxLineBytes = 4096;
 
+        private static readonly char[] LineEnds = { '\r', '\n' };
         private static readonly object _writeLock = new object();
         private static readonly UTF8Encoding _utf8 = new UTF8Encoding(false);
         private static string _logPath = BuildPath("apkshellext-error.log");
@@ -26,7 +27,7 @@ namespace ApkShell.Diagnostics {
 
         static ErrorLog() {
             try { _process = Process.GetCurrentProcess().ProcessName; } catch { _process = "?"; }
-            try { _pid = Process.GetCurrentProcess().Id.ToString(CultureInfo.InvariantCulture); }
+            try { _pid = Environment.ProcessId.ToString(CultureInfo.InvariantCulture); }
             catch { _pid = "?"; }
             try {
                 Assembly a = Assembly.GetExecutingAssembly();
@@ -172,7 +173,7 @@ namespace ApkShell.Diagnostics {
             StringBuilder sb = new StringBuilder(256);
             sb.Append(DateTime.Now.ToString("yyyy-MM-dd'T'HH:mm:ss.fffzzz", CultureInfo.InvariantCulture));
             sb.Append(" | ").Append(_process).Append('(').Append(_pid).Append(')');
-            sb.Append(" | tid ").Append(Thread.CurrentThread.ManagedThreadId.ToString(CultureInfo.InvariantCulture));
+            sb.Append(" | tid ").Append(Environment.CurrentManagedThreadId.ToString(CultureInfo.InvariantCulture));
             sb.Append(" | ").Append(_version);
             sb.Append(" | ").Append(level ?? "");
             sb.Append(" | ").Append(OneLine(module));
@@ -214,7 +215,7 @@ namespace ApkShell.Diagnostics {
                     if (inner.Count > 0) st = inner[0].StackTrace;
                 }
                 if (string.IsNullOrEmpty(st)) return "";
-                string[] frames = st.Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                string[] frames = st.Split(LineEnds, StringSplitOptions.RemoveEmptyEntries);
                 StringBuilder sb = new StringBuilder();
                 for (int i = 0; i < frames.Length && i < 4; i++) {
                     if (i > 0) sb.Append(" <- ");
@@ -230,7 +231,7 @@ namespace ApkShell.Diagnostics {
                 if (maxBytes <= 0) return "";
                 int bytes = 0;
                 for (int i = 0; i < s.Length; i++) {
-                    int w = _utf8.GetByteCount(s.Substring(i, 1));
+                    int w = _utf8.GetByteCount(s.AsSpan(i, 1));
                     if (bytes + w > maxBytes) return s.Substring(0, i);
                     bytes += w;
                 }

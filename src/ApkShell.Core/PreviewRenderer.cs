@@ -20,6 +20,8 @@ namespace ApkShell {
     }
 
     public static class PreviewRenderer {
+        private static readonly string[] LineEnds = { "\r\n", "\n" };
+
         public const int IconPixels = 256;
 
         public static PreviewContent Load(string path, string module) {
@@ -42,7 +44,7 @@ namespace ApkShell {
                 ErrorLog.Warn(module, "Preview could not read " + System.IO.Path.GetFileName(path), ex);
             }
             content.Icon ??= Utility.AppTypeIcon(TypeFromExtension(path));
-            string[] lines = tip.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+            string[] lines = tip.Split(LineEnds, StringSplitOptions.RemoveEmptyEntries);
             if (lines.Length > 0 && lines[0] == content.Title) lines = lines[1..];
             content.Lines = lines;
             if (content.Title.Length == 0 && lines.Length > 0) {
@@ -55,7 +57,7 @@ namespace ApkShell {
         private static AppPackageReader.AppType TypeFromExtension(string path) {
             string ext = System.IO.Path.GetExtension(path).ToLowerInvariant();
             if (ext == ".ipa") return AppPackageReader.AppType.iOSApp;
-            if (ext == ".appx" || ext == ".appxbundle" || ext == ".msix" || ext == ".msixbundle") return AppPackageReader.AppType.WindowsPhoneApp;
+            if (ext == ".appx" || ext == ".appxbundle" || ext == ".msix" || ext == ".msixbundle") return AppPackageReader.AppType.WindowsApp;
             if (ext == ".hap") return AppPackageReader.AppType.HarmonyApp;
             return AppPackageReader.AppType.AndroidApp;
         }

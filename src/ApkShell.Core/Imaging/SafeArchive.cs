@@ -5,7 +5,7 @@ using System.IO.Compression;
 using System.Text;
 using ApkShell.Diagnostics;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>The only IArchive: bounded reads of hostile ZIPs inside explorer.exe.</summary>
     internal sealed class SafeArchive : IArchive {
         // generous per-role caps; real payloads are far below these
@@ -104,7 +104,7 @@ namespace ApkQuickReader {
         private Dictionary<string, ZipArchiveEntry> Index(StringComparer comparer) {
             var index = new Dictionary<string, ZipArchiveEntry>(comparer);
             foreach (ZipArchiveEntry entry in zip.Entries) {
-                if (!index.ContainsKey(entry.FullName)) index.Add(entry.FullName, entry);
+                index.TryAdd(entry.FullName, entry);
             }
             return index;
         }
@@ -125,7 +125,7 @@ namespace ApkQuickReader {
 
         /// <summary>A file entry, i.e. not a directory (name ending in '/').</summary>
         public bool IsFile(IArchiveEntry entry) {
-            return entry != null && !entry.FullName.EndsWith("/", StringComparison.Ordinal);
+            return entry != null && !entry.FullName.EndsWith('/');
         }
 
         public int DeclaredEntryCount {

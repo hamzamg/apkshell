@@ -11,8 +11,8 @@ namespace ApkShell.Tests
     {
         private static MethodInfo GetCultureMethod()
         {
-            Type type = ProductApi.Assembly.GetType("ApkQuickReader.ArscParser", false);
-            Assert.That(type, Is.Not.Null, "ApkQuickReader.ArscParser was not found");
+            Type type = ProductApi.Assembly.GetType("ApkShell.ArscParser", false);
+            Assert.That(type, Is.Not.Null, "ApkShell.ArscParser was not found");
             MethodInfo method = type.GetMethod("GetCulture",
                 BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
             Assert.That(method, Is.Not.Null, "ArscParser.GetCulture(byte[]) was not found");

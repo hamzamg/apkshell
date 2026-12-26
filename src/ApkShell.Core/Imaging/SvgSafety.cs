@@ -1,4 +1,4 @@
-namespace ApkQuickReader
+namespace ApkShell
 {
     // Svg.NET global state shared by every reader that renders package drawables.
     internal static class SvgSafety

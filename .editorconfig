@@ -14,3 +14,24 @@ indent_size = 4
 dotnet_sort_system_directives_first = true
 csharp_style_namespace_declarations = block_scoped:silent
 # Comment rule (plan rule 7): English, one short line, no separator lines; checked by CommentRuleTests.
+
+# The format texts are translated and change with the language, so they are not cached.
+dotnet_diagnostic.CA1863.severity = none
+
+[src/ApkShell.Core/Diagnostics/ModuleInitializer.cs]
+# The error log must be ready in every host that loads the library.
+dotnet_diagnostic.CA2255.severity = none
+
+[src/ApkShell.Core/Formats/Plist.cs]
+# Fit returns a boxed int or a boxed long, which the rule does not see.
+dotnet_diagnostic.CA1859.severity = none
+
+[tests/**.cs]
+# Rules about speed, locale and API style that do not matter in a test.
+dotnet_diagnostic.CA1305.severity = none
+dotnet_diagnostic.CA1822.severity = none
+dotnet_diagnostic.CA1859.severity = none
+dotnet_diagnostic.CA1861.severity = none
+dotnet_diagnostic.CA2201.severity = none
+dotnet_diagnostic.SYSLIB1045.severity = none
+dotnet_diagnostic.SYSLIB1054.severity = none

@@ -23,7 +23,7 @@ iconPath=
 verdict=Info 
 icon=256x256 FE76B57C738ACA94
 == sample.appx
-type=WindowsPhoneApp
+type=WindowsApp
 name=Sample Appx
 package=Example.Sample
 version=1.2.3.4 rev=

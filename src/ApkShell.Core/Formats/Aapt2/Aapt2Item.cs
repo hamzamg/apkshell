@@ -1,5 +1,4 @@
 using System.Globalization;
-using ApkQuickReader;
 
 namespace ApkShell.Aapt2 {
     // One aapt.pb.Item reduced to what the readers need.

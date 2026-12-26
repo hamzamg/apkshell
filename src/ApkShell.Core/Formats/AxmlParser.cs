@@ -2,9 +2,8 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Xml;
-using ApkShell;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Reads compiled binary XML; its bounds checks cover every reader.</summary>
     internal sealed class AxmlParser {
         // Callers walk the DOM recursively, and .NET cannot catch a stack overflow.
@@ -157,7 +156,7 @@ namespace ApkQuickReader {
             if (id == None) return "";
             string name = QuickSearchStringPool(xml, id);
             if (name == "") name = QuickSearchCompressedXMlResMap(xml, id);
-            return name == "" ? "(0x" + id.ToString("X8") + ")" : name;
+            return name == "" ? $"(0x{id:X8})" : name;
         }
 
         private string TagOf(in Walk walk) => NameOf(walk.Xml, ResChunk.U32(walk.Xml, walk.Body + 4));
@@ -178,8 +177,8 @@ namespace ApkQuickReader {
                 case DATA_TYPE.TYPE_REFERENCE when resolveReferences:
                     string value = arsc.ResolveIdToValue(data, densityRequested, ignoreXmlDensity, preferLocale);
                     if (value != null) return value;
-                    log("No resource with ID:0x" + data.ToString("X8"));
-                    return "(0x" + data.ToString("X8") + ")";
+                    log($"No resource with ID:0x{data:X8}");
+                    return $"(0x{data:X8})";
                 case DATA_TYPE.TYPE_INT_BOOLEAN: return data == 0 ? "false" : "true";
                 case DATA_TYPE.TYPE_DIMENSION: return ResourceValueText.Dimension(data);
                 case DATA_TYPE.TYPE_FLOAT: return ResourceValueText.Float(data);

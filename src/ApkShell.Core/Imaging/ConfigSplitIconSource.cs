@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Text.RegularExpressions;
-using ApkQuickReader;
 
 namespace ApkShell
 {
     /// <summary>Last-resort icon lookup in config splits when the base apk yields no icon.</summary>
-    internal static class ConfigSplitIconSource
+    internal static partial class ConfigSplitIconSource
     {
         /// <summary>Cap on the bytes one configuration split may occupy.</summary>
         internal const long MaxSplitBytes = 64L * 1024 * 1024;
@@ -17,9 +16,9 @@ namespace ApkShell
         internal const int MaxSplits = 16;
 
         // bundletool split_config.<qualifier>.apk and prefix-less variants; qualifier parts join with _
-        private static readonly Regex SplitName = new Regex(
-            @"^(?:splits/)?(?:split_)?config\.(?<qualifier>[A-Za-z0-9_]+)\.apk$",
-            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+        [GeneratedRegex(@"^(?:splits/)?(?:split_)?config\.(?<qualifier>[A-Za-z0-9_]+)\.apk$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+        private static partial Regex SplitName();
 
         // Density keywords, most specific first; anydpi leads because vector drawables scale freely
         private static readonly KeyValuePair<string, int>[] DensityRanks = {
@@ -42,8 +41,8 @@ namespace ApkShell
 
             List<KeyValuePair<int, string>> candidates = new List<KeyValuePair<int, string>>();
             foreach (IArchiveEntry entry in outer.Entries) {
-                if (entry.FullName.EndsWith("/", StringComparison.Ordinal)) continue;
-                Match match = SplitName.Match(entry.FullName);
+                if (entry.FullName.EndsWith('/')) continue;
+                Match match = SplitName().Match(entry.FullName);
                 if (!match.Success) continue;
                 candidates.Add(new KeyValuePair<int, string>(
                     DensityRank(match.Groups["qualifier"].Value), entry.FullName));

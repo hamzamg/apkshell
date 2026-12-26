@@ -28,14 +28,14 @@ namespace ApkShell.Tests
             xml.Append("<?xml version=\"1.0\" encoding=\"utf-8\"?>");
             xml.Append("<Package xmlns=\"http://schemas.microsoft.com/appx/manifest/foundation/windows10\"");
             xml.Append(" xmlns:mp=\"http://schemas.microsoft.com/appx/2014/phone/manifest\">");
-            xml.Append("<Identity Name=\"").Append(XmlEscape(packageName)).Append("\"");
-            xml.Append(" Version=\"").Append(XmlEscape(version)).Append("\"");
+            xml.Append("<Identity Name=\"").Append(XmlEscape(packageName)).Append('"');
+            xml.Append(" Version=\"").Append(XmlEscape(version)).Append('"');
             xml.Append(" Publisher=\"").Append(XmlEscape(publisher)).Append("\" />");
             xml.Append("<Properties>");
             xml.Append("<DisplayName>").Append(XmlEscape(appName)).Append("</DisplayName>");
             xml.Append("<Logo>").Append(XmlEscape(logo)).Append("</Logo>");
             xml.Append("</Properties>");
-            xml.Append("<mp:PhoneIdentity PhoneProductId=\"").Append(XmlEscape(productId)).Append("\"");
+            xml.Append("<mp:PhoneIdentity PhoneProductId=\"").Append(XmlEscape(productId)).Append('"');
             xml.Append(" PhonePublisherId=\"{00000000-0000-0000-0000-000000000000}\" />");
             xml.Append("</Package>");
             return xml.ToString();

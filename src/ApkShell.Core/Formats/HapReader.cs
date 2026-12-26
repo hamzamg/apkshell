@@ -4,9 +4,8 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
-using ApkShell;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Reader for HarmonyOS .hap modules (module.json or config.json).</summary>
     public class HapReader : AppPackageReader {
         private const string StageManifest = "module.json";

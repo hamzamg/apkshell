@@ -18,7 +18,7 @@ namespace ApkShell {
                 EmptyClipboard();
                 nuint bytes = (nuint)((text.Length + 1) * 2);
                 nint memory = GlobalAlloc(GmemMoveable, bytes);
-                if (memory == 0) throw new OutOfMemoryException();
+                if (memory == 0) throw new InvalidOperationException("no memory for the clipboard text");
                 nint target = GlobalLock(memory);
                 try {
                     Marshal.Copy(text.ToCharArray(), 0, target, text.Length);

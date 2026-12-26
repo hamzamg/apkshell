@@ -5,7 +5,6 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Text;
-using ApkQuickReader;
 using ApkShell.Tests;
 using Microsoft.Win32;
 using NUnit.Framework;

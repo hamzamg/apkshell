@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
-using ApkQuickReader;
 using ApkShell.Diagnostics;
 
 namespace ApkShell.Native {

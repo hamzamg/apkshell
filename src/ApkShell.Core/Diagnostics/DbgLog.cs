@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Win32;
 using System;
 using System.Diagnostics;
@@ -74,8 +75,8 @@ namespace ApkShell {
         public static void W(string msg) {
             if (_enabled != true) return;
             try {
-                string line = DateTime.Now.ToString("HH:mm:ss.fff") + " [" + _proc + "/" +
-                    Thread.CurrentThread.ManagedThreadId + " clr" + Environment.Version + "] " + msg + "\n";
+                string line = DateTime.Now.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture) + " [" + _proc + "/" +
+                    Environment.CurrentManagedThreadId + " clr" + Environment.Version + "] " + msg + "\n";
                 lock (_lock) {
                     Diagnostics.LogSpace.Rotate(_path, _olderPath, MaxLogBytes);
                     File.AppendAllText(_path, line);
@@ -98,7 +99,7 @@ namespace ApkShell {
                 string dir = DumpFolder();
                 string safe = tag.Replace('\\', '_').Replace('/', '_');
                 if (safe.Length > 40) safe = safe.Substring(safe.Length - 40);
-                string p = Path.Combine(dir, DateTime.Now.ToString("HHmmss_fff") + "_" + _proc + "_" + safe + "_" + b.Width + ".png");
+                string p = Path.Combine(dir, DateTime.Now.ToString("HHmmss_fff", CultureInfo.InvariantCulture) + "_" + _proc + "_" + safe + "_" + b.Width + ".png");
                 b.Save(p, System.Drawing.Imaging.ImageFormat.Png);
                 W("DUMP " + safe + " -> " + p);
             } catch { }
@@ -114,8 +115,7 @@ namespace ApkShell {
                 var sb = new System.Text.StringBuilder(b.Width + "x" + b.Height + ":");
                 foreach (int y in ys) foreach (int x in xs) {
                     var c = b.GetPixel(x, y);
-                    sb.Append(' ').Append(c.A.ToString("X2")).Append(c.R.ToString("X2"))
-                      .Append(c.G.ToString("X2")).Append(c.B.ToString("X2"));
+                    sb.Append(' ').Append(c.ToArgb().ToString("X8", CultureInfo.InvariantCulture));
                 }
                 return sb.ToString();
             } catch (Exception ex) { return "sample-fail " + ex.Message; }

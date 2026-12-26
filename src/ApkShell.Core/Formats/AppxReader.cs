@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Xml;
-using ApkQuickReader;
 
 namespace ApkShell {
     /// <summary>Reader for Windows .appx and .msix packages (AppxManifest.xml).</summary>
@@ -85,7 +84,7 @@ namespace ApkShell {
             }
         }
 
-        public override AppType Type => AppType.WindowsPhoneApp;
+        public override AppType Type => AppType.WindowsApp;
 
         public override string AppName => appName;
 

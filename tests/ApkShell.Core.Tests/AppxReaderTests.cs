@@ -23,7 +23,7 @@ namespace ApkShell.Tests
                 Assert.That(reader.Version, Is.EqualTo("1.2.3.4"));
                 Assert.That(reader.PackageName, Is.EqualTo("Test.App"));
                 Assert.That(reader.AppID, Is.EqualTo(AppxFixtures.DefaultProductId));
-                Assert.That(reader.Type, Is.EqualTo(AppPackageReader.AppType.WindowsPhoneApp));
+                Assert.That(reader.Type, Is.EqualTo(AppPackageReader.AppType.WindowsApp));
             }
         }
 

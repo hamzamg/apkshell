@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Xml;
-using ApkQuickReader;
 using NUnit.Framework;
 
 namespace ApkShell.Core.Tests {

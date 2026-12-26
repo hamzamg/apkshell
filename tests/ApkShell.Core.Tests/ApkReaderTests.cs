@@ -25,9 +25,9 @@ namespace ApkShell.Tests
                 new ZipBuilder.EntrySpec { Name = "AndroidManifest.xml", Data = Fixture(manifest) });
         }
 
-        private static ApkQuickReader.ApkReader Open(string resourceTable, string manifest = "spectroid-manifest.bin")
+        private static ApkShell.ApkReader Open(string resourceTable, string manifest = "spectroid-manifest.bin")
         {
-            return new ApkQuickReader.ApkReader(new MemoryStream(Apk(resourceTable, manifest)));
+            return new ApkShell.ApkReader(new MemoryStream(Apk(resourceTable, manifest)));
         }
 
         private static void AssertReturnsQuickly(string what, Action action, int maxMilliseconds = 2000)
@@ -42,7 +42,7 @@ namespace ApkShell.Tests
         [Test]
         public void ReadsTheManifestFieldsOfARealApk()
         {
-            ApkQuickReader.ApkReader reader = Open("spectroid-resources.arsc");
+            ApkShell.ApkReader reader = Open("spectroid-resources.arsc");
             Assert.That(reader.PackageName, Is.EqualTo("org.intoorbit.spectrum"));
             Assert.That(reader.AppName, Is.Not.Null.And.Not.Empty);
             Assert.That(reader.Version, Is.Not.Null.And.Not.Empty);
@@ -52,7 +52,7 @@ namespace ApkShell.Tests
         public void EntryCountCap_IsEnforcedThroughTheFullReader()
         {
             // string chunk entryCount = 0x20000: the label lookup must come back empty.
-            ApkQuickReader.ApkReader reader = Open("spectroid-arsc-entries.bin");
+            ApkShell.ApkReader reader = Open("spectroid-arsc-entries.bin");
             string name = null;
             AssertReturnsQuickly("the label lookup", () => name = reader.AppName);
             // The string chunk is rejected, so the unresolved reference falls back to the hex placeholder
@@ -64,7 +64,7 @@ namespace ApkShell.Tests
         public void PackageCountCap_IsEnforcedThroughTheFullReader()
         {
             // packageCount = 0x200: no package can be trusted, so no label resolves.
-            ApkQuickReader.ApkReader reader = Open("spectroid-arsc-packages.bin");
+            ApkShell.ApkReader reader = Open("spectroid-arsc-packages.bin");
             string name = null;
             AssertReturnsQuickly("the label lookup", () => name = reader.AppName);
             // As with the entry cap: the lookup is rejected and the hex placeholder surfaces, not table text
@@ -76,7 +76,7 @@ namespace ApkShell.Tests
         public void ConfigSizeCap_DoesNotBreakTheIconPath()
         {
             // Configs are oversized or truncated; the icon chain must answer instead of throwing
-            ApkQuickReader.ApkReader reader = Open("spectroid-arsc-configsize.bin");
+            ApkShell.ApkReader reader = Open("spectroid-arsc-configsize.bin");
             AssertReturnsQuickly("the icon lookup", () => { System.Drawing.Bitmap icon = reader.Icon; });
         }
 
@@ -89,7 +89,7 @@ namespace ApkShell.Tests
         public void ReferenceChainCap_ReturnsWithoutWalkingTheWholeChain()
         {
             // The fixture chains 0x28 string entries; without the depth cap the lookup would walk them all
-            ApkQuickReader.ApkReader reader = Open("spectroid-arsc-chain.bin");
+            ApkShell.ApkReader reader = Open("spectroid-arsc-chain.bin");
             AssertReturnsQuickly("the label lookup", () => { string name = reader.AppName; });
         }
 
@@ -101,7 +101,7 @@ namespace ApkShell.Tests
 #endif
         public void SelfReference_DoesNotRecurseThroughTheReader()
         {
-            ApkQuickReader.ApkReader reader = Open("spectroid-arsc-selfref.bin");
+            ApkShell.ApkReader reader = Open("spectroid-arsc-selfref.bin");
             AssertReturnsQuickly("the label lookup", () => { string name = reader.AppName; });
         }
     }

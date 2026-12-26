@@ -149,7 +149,7 @@ namespace ApkShell.Tests
         public void ContainsAndIsFileKeepTheLegacySemantics()
         {
             byte[] archive = ZipBuilder.Build(
-                new ZipBuilder.EntrySpec { Name = "res/", Data = new byte[0] },
+                new ZipBuilder.EntrySpec { Name = "res/", Data = Array.Empty<byte>() },
                 new ZipBuilder.EntrySpec { Name = "res/icon.png", Data = Payload(16) });
 
             using (Archive opened = ProductApi.OpenArchive(archive))

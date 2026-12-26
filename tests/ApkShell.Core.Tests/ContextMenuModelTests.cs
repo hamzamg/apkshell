@@ -498,7 +498,7 @@ namespace ApkShell.Tests
 
                 Assert.That(copy.Children.All(c => c.Enabled && c.IsCommand), Is.True);
                 Assert.That(copy.Children.Select(c => c.Verb).Distinct().Count(), Is.EqualTo(4));
-                Assert.That(copy.Children.All(c => c.Verb.StartsWith("ApkShell.Copy")), Is.True);
+                Assert.That(copy.Children.All(c => c.Verb.StartsWith("ApkShell.Copy", StringComparison.Ordinal)), Is.True);
             }
         }
 
@@ -507,7 +507,7 @@ namespace ApkShell.Tests
         {
             using (Chinese())
             {
-                CommandModel model = CommandCatalog.Build(new string[0]);
+                CommandModel model = CommandCatalog.Build(Array.Empty<string>());
 
                 Assert.That(model.Items.Any(copy => copy.Children.Any(c => c.Action == CommandAction.CopyFilePath)),
                     Is.False, "no value means no submenu");

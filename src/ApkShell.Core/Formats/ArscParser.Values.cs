@@ -3,9 +3,8 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
-using ApkShell;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     // Which of the values of a resource is used, and what an icon value names.
     internal sealed partial class ArscParser {
         // Offsets inside ResTable_config, without its size field.
@@ -95,7 +94,7 @@ namespace ApkQuickReader {
             string[] name = ResourceName(value);
             uint id = name == null ? 0 : FindResourceId(name[0], name[1]);
             string resolved = id == 0 ? null : ResolveIdToValue(id, densityRequested, ignoreXmlDensity);
-            DbgLog.W("ICON name lookup " + value + " -> 0x" + id.ToString("X8") + " -> " + resolved);
+            DbgLog.W("ICON name lookup " + value + $" -> 0x{id:X8} -> " + resolved);
             return string.IsNullOrEmpty(resolved) ? value : resolved;
         }
 

@@ -2,7 +2,6 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Xml;
-using ApkQuickReader;
 
 namespace ApkShell {
     /// <summary>Reader for .appxbundle and .msixbundle; the app inside gives the answers.</summary>
@@ -75,7 +74,7 @@ namespace ApkShell {
             return null;
         }
 
-        public override AppType Type => AppType.WindowsPhoneAppBundle;
+        public override AppType Type => AppType.WindowsAppBundle;
 
         public override string AppName => app.AppName;
 

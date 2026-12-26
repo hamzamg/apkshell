@@ -114,8 +114,8 @@ namespace ApkShell.Tests {
             Assert.That(excluded, Is.EquivalentTo(PerFileHandlers.KeysToUnvirtualize()));
         }
 
-        private static string? Read(string path) {
-            using RegistryKey? key = Registry.CurrentUser.OpenSubKey(Root + @"\" + path);
+        private static string Read(string path) {
+            using RegistryKey key = Registry.CurrentUser.OpenSubKey(Root + @"\" + path);
             return key?.GetValue(null) as string;
         }
     }

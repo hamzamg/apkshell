@@ -1,6 +1,5 @@
 using System;
 using NUnit.Framework;
-using ApkShell;
 
 namespace ApkShell.Tests
 {
@@ -71,7 +70,7 @@ namespace ApkShell.Tests
         [Test]
         public void EmptyInputHasTheDocumentedDigest()
         {
-            Assert.That(Xxh3.Hash(new byte[0]).ToString("x16"), Is.EqualTo("2d06800538d394c2"));
+            Assert.That(Xxh3.Hash(Array.Empty<byte>()).ToString("x16"), Is.EqualTo("2d06800538d394c2"));
         }
 
         [Test]

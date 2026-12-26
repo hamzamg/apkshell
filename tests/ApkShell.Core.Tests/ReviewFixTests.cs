@@ -5,8 +5,6 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Text;
-using ApkQuickReader;
-using ApkShell;
 using ApkShell.Diagnostics;
 using ApkShell.Shell.Commands;
 using ApkShell.Tests;

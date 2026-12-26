@@ -1,7 +1,5 @@
 using System.Drawing;
 using System.IO;
-using ApkQuickReader;
-using ApkShell;
 using ApkShell.Tests;
 using NUnit.Framework;
 

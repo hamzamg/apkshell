@@ -1,8 +1,8 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using ApkQuickReader;
 using ApkShell.Diagnostics;
 using ApkShell.Properties;
 
@@ -68,14 +68,14 @@ namespace ApkShell.Shell.Commands {
             var rename = new CommandItem("") { Icon = CommandIcon.Rename, Action = CommandAction.Rename };
             if (singleSelected) {
                 if (singleNewName != "") {
-                    rename.Text = string.Format(Resources.menuRenameAs, Path.GetFileName(singleNewName));
+                    rename.Text = string.Format(CultureInfo.CurrentCulture, Resources.menuRenameAs, Path.GetFileName(singleNewName));
                 } else {
                     rename.Text = Resources.strReadFileFailed;
                     rename.Enabled = false;
                 }
             } else {
                 string renamePattern = Utility.GetSetting("RenamePattern", NonLocalizeResources.strRenamePatternDefault);
-                rename.Text = string.Format(Resources.menuRenameAs, renamePattern);
+                rename.Text = string.Format(CultureInfo.CurrentCulture, Resources.menuRenameAs, renamePattern);
             }
             rename.Verb = CommandVerb.Rename;
             children.Add(rename);
@@ -105,15 +105,15 @@ namespace ApkShell.Shell.Commands {
                 var storeChildren = new List<CommandItem>();
                 bool storeEnabled = singleSelected ? readable : Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true);
                 if (Utility.GetSettingBool("ShowGooglePlay", true)) {
-                    storeChildren.Add(Leaf(string.Format(Resources.menuGotoGooglePlay, storeAppName),
+                    storeChildren.Add(Leaf(string.Format(CultureInfo.CurrentCulture, Resources.menuGotoGooglePlay, storeAppName),
                         CommandAction.GooglePlay, CommandIcon.GooglePlay, storeEnabled));
                 }
                 if (Utility.GetSettingBool("ShowAmazonStore", true)) {
-                    storeChildren.Add(Leaf(string.Format(Resources.menuGotoAmazonAppStore, storeAppName),
+                    storeChildren.Add(Leaf(string.Format(CultureInfo.CurrentCulture, Resources.menuGotoAmazonAppStore, storeAppName),
                         CommandAction.AmazonAppStore, CommandIcon.AmazonStore, storeEnabled));
                 }
                 if (Utility.GetSettingBool("ShowApkMirror", false)) {
-                    storeChildren.Add(Leaf(string.Format(Resources.menuGotoApkMirror, storeAppName),
+                    storeChildren.Add(Leaf(string.Format(CultureInfo.CurrentCulture, Resources.menuGotoApkMirror, storeAppName),
                         CommandAction.ApkMirror, CommandIcon.ApkMirror, storeEnabled));
                 }
                 // Hashing happens after the click, so this entry never slows the menu down.
@@ -129,7 +129,7 @@ namespace ApkShell.Shell.Commands {
 
             if (hasipa && Utility.GetSettingBool("ShowAppleStore", true)) {
                 string appleAppName = singleSelected ? appname : AppPackageReader.extIPA;
-                middle.Add(Leaf(string.Format(Resources.menuGotoAppleAppStore, appleAppName),
+                middle.Add(Leaf(string.Format(CultureInfo.CurrentCulture, Resources.menuGotoAppleAppStore, appleAppName),
                     CommandAction.AppleAppStore, CommandIcon.AppleStore,
                     singleSelected ? readable && hasStoreId : Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true)));
             }
@@ -137,7 +137,7 @@ namespace ApkShell.Shell.Commands {
             if ((hasappx || hasappxbundle) && Utility.GetSettingBool("ShowMSStore", true)) {
                 string msAppName = singleSelected ? appname :
                     (AppPackageReader.extAPPX + @"/" + AppPackageReader.extAPPXBUNDLE);
-                middle.Add(Leaf(string.Format(Resources.menuGotoMicrosoftStore, msAppName),
+                middle.Add(Leaf(string.Format(CultureInfo.CurrentCulture, Resources.menuGotoMicrosoftStore, msAppName),
                     CommandAction.MicrosoftStore, CommandIcon.MicrosoftStore,
                     singleSelected ? readable : Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true)));
             }

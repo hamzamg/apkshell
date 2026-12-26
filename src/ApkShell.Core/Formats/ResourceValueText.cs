@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace ApkQuickReader {
+namespace ApkShell {
     /// <summary>Text of typed resource values, the same for binary XML and for bundles.</summary>
     internal static class ResourceValueText {
         private static readonly string[] Units = ["px", "dp", "sp", "pt", "in", "mm"];
