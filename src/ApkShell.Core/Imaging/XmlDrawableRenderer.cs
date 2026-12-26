@@ -58,12 +58,14 @@ namespace ApkShell {
         // One render at a time: PointsPerInch is shared by the whole process.
         private static readonly object SvgLock = new object();
 
-        private Bitmap Svg(string svg, Size size) {
+        private Bitmap Svg(string svg, Size size) => DrawSvg(svg, size, _budget.Left);
+
+        internal static Bitmap DrawSvg(string svg, Size size, long milliseconds) {
             lock (SvgLock) {
                 // Svg.NET caches the system DPI, which differs per host process.
                 int before = global::Svg.SvgDocument.PointsPerInch;
                 global::Svg.SvgDocument.PointsPerInch = 96;
-                global::Svg.SvgWork.Start(_budget.Left);
+                global::Svg.SvgWork.Start(milliseconds);
                 try {
                     var document = global::Svg.SvgDocument.FromSvg<global::Svg.SvgDocument>(svg);
                     using (Bitmap rendered = document.Draw(size.Width, size.Height)) return new Bitmap(rendered);

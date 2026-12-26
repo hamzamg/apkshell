@@ -6,34 +6,27 @@ using ApkShell.Diagnostics;
 namespace ApkShell.Shell.Commands {
     /// <summary>Resolves a CommandIcon to a bitmap, shared by both menu layers.</summary>
     public static class CommandIconResolver {
+        // Middle tones that stay readable on the light and on the dark Explorer menu.
+        private static readonly Color Blue = Color.FromArgb(0x2F, 0x7F, 0xE0), Teal = Color.FromArgb(0x12, 0x90, 0x8A),
+            Purple = Color.FromArgb(0x9A, 0x62, 0xE0), Orange = Color.FromArgb(0xD0, 0x66, 0x1A),
+            Green = Color.FromArgb(0x2A, 0x95, 0x50), Gray = Color.FromArgb(0x7D, 0x86, 0x92);
+
         /// <summary>Icon bitmap at the given size (null for None); the caller owns it.</summary>
         public static Bitmap Resolve(CommandIcon icon, int size, IReadOnlyList<string> selectedPaths) {
             switch (icon) {
-                case CommandIcon.Rename:
-                    return Load("Rename.png", size);
-                case CommandIcon.DumpOutput:
-                    return Load("Output.png", size);
-                case CommandIcon.Logo:
-                    return Load("Logo.png", size);
-                case CommandIcon.GooglePlay:
-                    return Load("GooglePlay.png", size);
-                case CommandIcon.AmazonStore:
-                    return Load("AmazonStore.png", size);
-                case CommandIcon.ApkMirror:
-                    return Load("ApkMirror.png", size);
-                case CommandIcon.AppleStore:
-                    return Load("AppleStore.png", size);
-                case CommandIcon.MicrosoftStore:
-                    return Load("MicrosoftStore.png", size);
-                case CommandIcon.PackageThumbnails:
-                    return ComposePackageIcons(size, selectedPaths);
-                default:
-                    return null;
+                case CommandIcon.Rename: return BuiltInIcons.Glyph('\uE8AC', Purple, size);
+                case CommandIcon.DumpOutput: return BuiltInIcons.Glyph('\uEDE1', Orange, size); // Export
+                case CommandIcon.Logo: return BuiltInIcons.Glyph('\uE7B8', Teal, size); // Package
+                case CommandIcon.Preferences: return BuiltInIcons.Glyph('\uE713', Gray, size); // Settings
+                case CommandIcon.Stores: return BuiltInIcons.Glyph('\uE721', Blue, size); // Search
+                case CommandIcon.GooglePlay: return BuiltInIcons.Glyph('\uE768', Green, size); // Play
+                case CommandIcon.AmazonStore: return BuiltInIcons.Glyph('\uE7BF', Orange, size); // Shopping cart
+                case CommandIcon.ApkMirror: return BuiltInIcons.Glyph('\uE896', Teal, size); // Download
+                case CommandIcon.AppleStore: return BuiltInIcons.Glyph('\uE71D', Blue, size); // All apps
+                case CommandIcon.MicrosoftStore: return BuiltInIcons.Glyph('\uE719', Blue, size); // Shop
+                case CommandIcon.PackageThumbnails: return ComposePackageIcons(size, selectedPaths);
+                default: return null;
             }
-        }
-
-        private static Bitmap Load(string name, int size) {
-            using (Bitmap icon = Utility.LoadIcon(name)) return Utility.ResizeBitmap(icon, size);
         }
 
         /// <summary>Up to three package icons stacked diagonally, else the logo.</summary>
@@ -53,7 +46,7 @@ namespace ApkShell.Shell.Commands {
                 return b;
             } catch (Exception ex) {
                 ErrorLog.Warn("ApkContextMenu", "Error happens during extracting icon", ex);
-                return Load("Logo.png", size);
+                return Resolve(CommandIcon.Logo, size, selectedPaths);
             }
         }
     }
