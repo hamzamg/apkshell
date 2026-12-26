@@ -7,6 +7,19 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.4.4] - 2026-12-26 (modern edition)
+
+### Fixed
+
+- Adaptive icons of `.aab` files look like those of `.apk` files: the layers are no longer drawn too small, and an icon
+  with only one layer is shown.
+- Shapes with a gradient, a size in dp or no declared type are drawn. They used to fail, which lost the icon.
+- One unreadable color no longer makes a vector icon lose its outlines and transparency.
+
+### Changed
+
+- `.apk` and `.aab` icons are drawn by one class instead of two copies, and the second vector renderer is gone.
+
 ## [5.4.3] - 2026-12-26 (modern edition)
 
 ### Changed
@@ -418,6 +431,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.4.4]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.4
 [5.4.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.3
 [5.4.2]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.2
 [5.4.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.1
