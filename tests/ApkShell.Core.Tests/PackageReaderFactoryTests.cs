@@ -25,6 +25,15 @@ namespace ApkShell.Tests
             Assert.That(PackageReaderFactory.GetAppType(fileName), Is.EqualTo(expected));
         }
 
+        [TestCase(@"C:\some dir\a.APK", true)]
+        [TestCase("b.msixbundle", true)]
+        [TestCase("photo.png", false)]
+        [TestCase("apk", false)]
+        public void OnlyPackagesCanBeShared(string path, bool expected)
+        {
+            Assert.That(PackageTypes.IsPackage(path), Is.EqualTo(expected));
+        }
+
         [TestCase(".zip", ".zip type is not supported.")]
         [TestCase("PORTABLE", " type is not supported.")]
         [TestCase("路径带空格.TXT", ".txt type is not supported.")]

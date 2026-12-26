@@ -50,5 +50,7 @@
     <Compile Include="..\ApkShell.Cli\Adb.cs" Link="Shared\Adb.cs" />
     <Compile Include="..\ApkShell.Cli\AdbApps.cs" Link="Shared\AdbApps.cs" />
     <Compile Include="..\ApkShell.Cli\ShareServer.cs" Link="Shared\ShareServer.cs" />
+    <Compile Include="..\ApkShell.Cli\ShareCertificate.cs" Link="Shared\ShareCertificate.cs" />
+    <Compile Include="..\ApkShell.Cli\LanAddresses.cs" Link="Shared\LanAddresses.cs" />
   </ItemGroup>
 </Project>

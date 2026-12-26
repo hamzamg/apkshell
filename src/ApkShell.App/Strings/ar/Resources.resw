@@ -53,6 +53,12 @@
   <data name="Sharing" xml:space="preserve"><value>تجري مشاركة {0}. امسح الرمز بكاميرا الهاتف.</value></data>
   <data name="ShareDone" xml:space="preserve"><value>اكتمل التنزيل وتوقفت المشاركة.</value></data>
   <data name="ShareStopped" xml:space="preserve"><value>توقفت المشاركة.</value></data>
+  <data name="ShareNotPackage" xml:space="preserve"><value>يمكن مشاركة حزم التطبيقات فقط: {0}</value></data>
+  <data name="NetworkBox.Header" xml:space="preserve"><value>الشبكة</value></data>
+  <data name="ShareCertificateBar.Message" xml:space="preserve"><value>الرابط مشفّر بشهادة أُنشئت على هذا الحاسوب. سيعرض الهاتف تحذيراً: اضغط «خيارات متقدمة» (Advanced) ثم «المتابعة» (Proceed).</value></data>
+  <data name="ShareUrlBox.Header" xml:space="preserve"><value>الرابط</value></data>
+  <data name="NoPhoneBar.Title" xml:space="preserve"><value>لم يتصل أي هاتف بعد</value></data>
+  <data name="NoPhoneBar.Message" xml:space="preserve"><value>إذا ظهر على الهاتف أن الموقع لا يمكن الوصول إليه، فأوقف Wi-Fi على هذا الحاسوب ثم شغّله وشارك من جديد. وتأكد أن الجهازين على الشبكة نفسها لا على شبكة ضيوف، وأن جدار حماية Windows يسمح لـ ApkShell.</value></data>
   <data name="LanguageSystem" xml:space="preserve"><value>لغة Windows</value></data>
   <data name="MaskNone" xml:space="preserve"><value>كما رُسمت</value></data>
   <data name="MaskCircle" xml:space="preserve"><value>دائرة</value></data>
@@ -240,7 +246,7 @@
   <data name="PrivacySubtitle" xml:space="preserve"><value>ما يفعله ApkShell ببياناتك، وما لا يفعله أبداً.</value></data>
   <data name="TermsTitle" xml:space="preserve"><value>شروط الخدمة</value></data>
   <data name="TermsSubtitle" xml:space="preserve"><value>ما يحق لك فعله بـ ApkShell، وما يمكنك توقعه منه.</value></data>
-  <data name="LegalUpdated" xml:space="preserve"><value>آخر تحديث: 26 ديسمبر 2026. تشمل التطبيق والجزء الذي يعمل في مستكشف الملفات وأداة سطر الأوامر، بدءاً من الإصدار 6.0.</value></data>
+  <data name="LegalUpdated" xml:space="preserve"><value>آخر تحديث: 26 ديسمبر 2026. تشمل التطبيق والجزء الذي يعمل في مستكشف الملفات وأداة سطر الأوامر، بدءاً من الإصدار 6.1.</value></data>
   <data name="LegalWeb" xml:space="preserve"><value>اقرأها على الويب</value></data>
   <data name="LegalAsk" xml:space="preserve"><value>اطرح سؤالاً</value></data>
   <data name="LegalBack.Text" xml:space="preserve"><value>العودة إلى حول</value></data>
@@ -274,7 +280,9 @@
   <data name="PrivacyShareTitle" xml:space="preserve"><value>المشاركة برمز QR</value></data>
   <data name="PrivacyShareText" xml:space="preserve"><value>- تتيح صفحة المشاركة الملف الوحيد الذي اخترته للأجهزة الموجودة على شبكتك المحلية. لا يمر الملف عبر الإنترنت ولا عبر خادم لنا.
 - الرابط عشوائي، ويتوقف بعد أول تنزيل كامل، أو بعد 10 دقائق، أو عندما تضغط إيقاف أو تغادر الصفحة. وتتيح أداة سطر الأوامر اختيار حدود أخرى.
-- النقل غير مشفّر، وكل من يملك الرابط على الشبكة نفسها يستطيع تنزيل الملف. شارك على شبكة تثق بها فقط.</value></data>
+- النقل مشفّر بشهادة تُنشأ على حاسوبك لتلك المشاركة وحدها. لا يستطيع الهاتف التحقق ممن أنشأها، لذلك يعرض متصفحه تحذيراً. ويمكن لأداة سطر الأوامر أن تشارك دون تشفير إذا طلبت ذلك.
+- كل من يملك الرابط على الشبكة نفسها يستطيع تنزيل الملف. شارك على شبكة تثق بها فقط.
+- إلى أن يتصل جهاز، يرسل حاسوبك رسالة صغيرة جداً إلى عناوين شبكتك المحلية ليتمكن الهاتف من العثور عليه، وليس فيها شيء عنك ولا عن الملف.</value></data>
   <data name="PrivacyDevicesTitle" xml:space="preserve"><value>هاتفك</value></data>
   <data name="PrivacyDevicesText" xml:space="preserve"><value>- تتواصل صفحة الأجهزة مع هاتفك عبر `adb`، وهي أداة منفصلة من Google تثبّتها بنفسك.
 - تقرأ طراز الهاتف ورقمه التسلسلي، وأسماء تطبيقاته وإصداراتها وتفاصيلها، لتعرضها عليك. ولا يُحفظ منها إلا أسماء التطبيقات وأيقوناتها المذكورة أعلاه.

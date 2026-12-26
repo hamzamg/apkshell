@@ -20,8 +20,8 @@
             </Grid>
         </DataTemplate>
     </Page.Resources>
-    <ScrollViewer>
-        <StackPanel Spacing="12" MaxWidth="1000" Margin="24,20,24,24">
+    <ScrollViewer c:PageColumn.IsEnabled="True">
+        <StackPanel Spacing="12">
             <Border Background="{ThemeResource BannerBrush}" CornerRadius="10" Padding="24">
                 <Grid ColumnSpacing="20">
                     <Grid.ColumnDefinitions>

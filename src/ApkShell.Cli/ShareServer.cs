@@ -1,21 +1,23 @@
 using System.Net;
-using System.Net.NetworkInformation;
+using System.Net.Security;
 using System.Net.Sockets;
+using System.Security.Authentication;
 using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using QRCoder;
 
 namespace ApkShell.Cli;
 
-// One-file HTTP server on the local network behind a random path; shared by the CLI and the app.
+// One-file HTTPS server on the local network behind a random path; shared by the CLI and the app.
 internal static class ShareServer {
     // Opens the listener and returns the link to put in the QR code.
-    public static (TcpListener Listener, string Path, string Url) Open(IPAddress ip, int port, string fileName) {
+    public static (TcpListener Listener, string Path, string Url) Open(IPAddress ip, int port, string fileName, bool https) {
         var listener = new TcpListener(ip, port);
         listener.Start();
         string token = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
         string path = "/" + token + "/" + Uri.EscapeDataString(fileName);
-        return (listener, path, $"http://{ip}:{((IPEndPoint)listener.LocalEndpoint).Port}{path}");
+        return (listener, path, $"{(https ? "https" : "http")}://{listener.LocalEndpoint}{path}");
     }
 
     public static List<System.Collections.BitArray> Matrix(string url) {
@@ -29,7 +31,8 @@ internal static class ShareServer {
     // Devices are served side by side, so a slow or silent one cannot block the others.
     private const int MaxClients = 16;
 
-    internal static async Task<int> Serve(TcpListener listener, string path, FileInfo source, bool keep, CancellationToken stop) {
+    internal static async Task<int> Serve(TcpListener listener, string path, FileInfo source, bool keep, CancellationToken stop,
+        X509Certificate2? certificate = null, Action? connected = null) {
         int served = 0;
         using var done = CancellationTokenSource.CreateLinkedTokenSource(stop);
         using var slots = new SemaphoreSlim(MaxClients);
@@ -38,6 +41,7 @@ internal static class ShareServer {
             while (true) {
                 await slots.WaitAsync(done.Token);
                 TcpClient client = await listener.AcceptTcpClientAsync(done.Token);
+                connected?.Invoke();
                 clients.RemoveAll(t => t.IsCompleted);
                 clients.Add(ServeClient(client));
             }
@@ -49,29 +53,73 @@ internal static class ShareServer {
         async Task ServeClient(TcpClient client) {
             using (client) {
                 try {
-                    if (await Handle(client.GetStream(), path, source, done.Token) == Outcome.Sent) {
+                    if (await Answer(client) == Outcome.Sent) {
                         Interlocked.Increment(ref served);
                         if (!keep) done.Cancel();
                     }
-                } catch (Exception ex) when (ex is IOException or SocketException or OperationCanceledException) {
+                } catch (Exception ex) when (ex is IOException or SocketException or AuthenticationException or OperationCanceledException) {
                     if (!done.IsCancellationRequested) Interrupted?.Invoke(ex.Message);
                 } finally {
                     slots.Release();
                 }
             }
         }
+
+        async Task<Outcome> Answer(TcpClient client) {
+            NetworkStream plain = client.GetStream();
+            if (certificate == null) return await Handle(plain, path, source, done.Token);
+            // A browser that was given the link without https is sent to the right one.
+            if (!await StartsTls(client.Client, done.Token)) return await Handle(plain, path, source, done.Token, $"https://{listener.LocalEndpoint}{path}");
+            await using var secure = new SslStream(plain);
+            if (!await Handshake(secure, certificate, done.Token)) return Outcome.Rejected;
+            Outcome outcome = await Handle(secure, path, source, done.Token);
+            try {
+                await secure.ShutdownAsync();
+            } catch (IOException) {
+                // The phone already has the whole file and closed the connection first.
+            }
+            return outcome;
+        }
+    }
+
+    // Every TLS connection begins with a handshake record, whose type is 22.
+    private static async Task<bool> StartsTls(Socket socket, CancellationToken stop) {
+        using CancellationTokenSource timeout = Timeout(stop);
+        var first = new byte[1];
+        return await socket.ReceiveAsync(first, SocketFlags.Peek, timeout.Token) == 1 && first[0] == 22;
+    }
+
+    // A browser drops its first connection while it shows the certificate warning; that is no error.
+    private static async Task<bool> Handshake(SslStream secure, X509Certificate2 certificate, CancellationToken stop) {
+        using CancellationTokenSource timeout = Timeout(stop);
+        try {
+            await secure.AuthenticateAsServerAsync(new SslServerAuthenticationOptions { ServerCertificate = certificate }, timeout.Token);
+            return true;
+        } catch (Exception ex) when (ex is IOException or AuthenticationException or OperationCanceledException) {
+            return false;
+        }
+    }
+
+    private static CancellationTokenSource Timeout(CancellationToken stop) {
+        var timeout = CancellationTokenSource.CreateLinkedTokenSource(stop);
+        timeout.CancelAfter(TimeSpan.FromSeconds(15));
+        return timeout;
     }
 
     internal enum Outcome { Sent, Head, Rejected }
 
-    internal static async Task<Outcome> Handle(Stream stream, string path, FileInfo source, CancellationToken stop) {
-        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(stop);
-        timeout.CancelAfter(TimeSpan.FromSeconds(15));
-        string? requestLine = await ReadHead(stream, timeout.Token);
-        string[] parts = requestLine?.Split(' ') ?? [];
+    internal static async Task<Outcome> Handle(Stream stream, string path, FileInfo source, CancellationToken stop, string? redirect = null) {
+        string? requestLine = await ReadHead(stream, stop);
+        // The other side left, or never sent a request, so there is nobody to answer.
+        if (requestLine == null) return Outcome.Rejected;
+        string[] parts = requestLine.Split(' ');
         bool head = parts.Length == 3 && parts[0] == "HEAD";
         if (parts.Length != 3 || (parts[0] != "GET" && !head) || !string.Equals(parts[1], path, StringComparison.Ordinal)) {
             await stream.WriteAsync(Encoding.ASCII.GetBytes("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"), stop);
+            return Outcome.Rejected;
+        }
+        if (redirect != null) {
+            await stream.WriteAsync(Encoding.ASCII.GetBytes($"HTTP/1.1 307 Temporary Redirect\r\nLocation: {redirect}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"), stop);
             return Outcome.Rejected;
         }
         string type = source.Extension.Equals(".apk", StringComparison.OrdinalIgnoreCase) ? "application/vnd.android.package-archive" : "application/octet-stream";
@@ -89,33 +137,23 @@ internal static class ShareServer {
     }
 
     // Reads the request head (at most 8 KB) and returns its first line.
-    private static async Task<string?> ReadHead(Stream stream, CancellationToken cancel) {
+    private static async Task<string?> ReadHead(Stream stream, CancellationToken stop) {
+        using CancellationTokenSource timeout = Timeout(stop);
         var buffer = new byte[8192];
         int length = 0;
         while (length < buffer.Length) {
-            int read = await stream.ReadAsync(buffer.AsMemory(length), cancel);
+            int read;
+            try {
+                read = await stream.ReadAsync(buffer.AsMemory(length), timeout.Token);
+            } catch (Exception ex) when (ex is IOException or AuthenticationException or OperationCanceledException) {
+                return null;
+            }
             if (read == 0) return null;
             length += read;
             string text = Encoding.ASCII.GetString(buffer, 0, length);
             if (text.Contains("\r\n\r\n", StringComparison.Ordinal)) return text[..text.IndexOf("\r\n", StringComparison.Ordinal)];
         }
         return null;
-    }
-
-    internal static IPAddress? LanAddress() {
-        var candidates = NetworkInterface.GetAllNetworkInterfaces()
-            .Where(n => n.OperationalStatus == OperationalStatus.Up && n.NetworkInterfaceType is not (NetworkInterfaceType.Loopback or NetworkInterfaceType.Tunnel))
-            .Select(n => n.GetIPProperties())
-            .Select(p => (HasGateway: p.GatewayAddresses.Any(g => g.Address.AddressFamily == AddressFamily.InterNetwork && !g.Address.Equals(IPAddress.Any)),
-                Address: p.UnicastAddresses.Select(u => u.Address).FirstOrDefault(a => a.AddressFamily == AddressFamily.InterNetwork && IsPrivate(a))))
-            .Where(c => c.Address != null)
-            .OrderByDescending(c => c.HasGateway);
-        return candidates.Select(c => c.Address).FirstOrDefault();
-    }
-
-    internal static bool IsPrivate(IPAddress address) {
-        byte[] b = address.GetAddressBytes();
-        return b[0] == 10 || (b[0] == 172 && b[1] >= 16 && b[1] <= 31) || (b[0] == 192 && b[1] == 168);
     }
 
     // Two module rows per text line; light modules are drawn so dark terminals show a normal code.

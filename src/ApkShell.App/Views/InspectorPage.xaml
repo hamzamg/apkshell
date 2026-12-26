@@ -6,8 +6,8 @@
     xmlns:vm="using:ApkShell.App.ViewModels"
     xmlns:c="using:ApkShell.App.Controls"
     AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
-    <ScrollViewer>
-        <StackPanel Spacing="12" MaxWidth="1000" Margin="24,20,24,24" HorizontalAlignment="Stretch">
+    <ScrollViewer c:PageColumn.IsEnabled="True">
+        <StackPanel Spacing="12">
             <c:PageHeader x:Uid="InspectorHeader" Glyph="&#xE721;" />
             <c:Card x:Uid="OpenCard" Glyph="&#xE8E5;" Tint="{ThemeResource TintTealBrush}">
                 <StackPanel Orientation="Horizontal" Spacing="12">

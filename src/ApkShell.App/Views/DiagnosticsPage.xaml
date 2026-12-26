@@ -6,17 +6,16 @@
     xmlns:c="using:ApkShell.App.Controls"
     xmlns:vm="using:ApkShell.App.ViewModels">
     <!-- The page is one list, so a long log scrolls with it and only the visible rows are created. -->
-    <ListView x:Name="LogList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="OnRowClick" Padding="24,20,24,24">
+    <ListView x:Name="LogList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="OnRowClick" c:PageColumn.IsEnabled="True">
         <ListView.ItemContainerStyle>
             <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                <Setter Property="MaxWidth" Value="1000" />
                 <Setter Property="Padding" Value="0" />
                 <Setter Property="Margin" Value="0,0,0,4" />
             </Style>
         </ListView.ItemContainerStyle>
         <ListView.Header>
-            <StackPanel Spacing="12" MaxWidth="1000" Margin="0,0,0,8">
+            <StackPanel Spacing="12" Margin="0,0,0,8">
                 <c:PageHeader x:Uid="DiagnosticsHeader" Glyph="&#xE90F;" />
                 <c:Card x:Uid="RegistrationCard" Glyph="&#xE71D;" Tint="{ThemeResource TintGreenBrush}">
                     <ItemsRepeater x:Name="Registration">

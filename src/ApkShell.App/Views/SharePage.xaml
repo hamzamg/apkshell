@@ -5,8 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:c="using:ApkShell.App.Controls"
     AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
-    <ScrollViewer>
-        <StackPanel Spacing="12" MaxWidth="1000" Margin="24,20,24,24">
+    <ScrollViewer c:PageColumn.IsEnabled="True">
+        <StackPanel Spacing="12">
             <c:PageHeader x:Uid="ShareHeader" Glyph="&#xE72D;" />
             <c:Card x:Uid="ShareCard" Glyph="&#xED14;" Tint="{ThemeResource TintBlueBrush}">
                 <StackPanel Spacing="12">
@@ -14,9 +14,15 @@
                         <Button x:Uid="BrowseButton" Style="{StaticResource AccentButtonStyle}" Click="OnBrowse" />
                         <Button x:Name="StopButton" x:Uid="StopButton" Click="OnStop" IsEnabled="False" />
                     </StackPanel>
+                    <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" Visibility="{x:Bind ErrorBar.IsOpen, Mode=OneWay}" />
+                    <ComboBox x:Name="NetworkBox" x:Uid="NetworkBox" MinWidth="280" SelectionChanged="OnNetwork" Visibility="Collapsed" />
                     <TextBlock x:Name="StatusText" TextWrapping="Wrap" />
-                    <Image x:Name="QrImage" MaxWidth="280" MaxHeight="280" HorizontalAlignment="Left" />
-                    <TextBox x:Name="UrlBox" IsReadOnly="True" FlowDirection="LeftToRight" Visibility="Collapsed" />
+                    <InfoBar x:Name="NoPhoneBar" x:Uid="NoPhoneBar" Severity="Warning" IsOpen="False" Visibility="{x:Bind NoPhoneBar.IsOpen, Mode=OneWay}" />
+                    <StackPanel x:Name="LinkPanel" Spacing="12" Visibility="Collapsed">
+                        <InfoBar x:Uid="ShareCertificateBar" Severity="Informational" IsOpen="True" IsClosable="False" />
+                        <Image x:Name="QrImage" MaxWidth="280" MaxHeight="280" HorizontalAlignment="Left" />
+                        <TextBox x:Name="UrlBox" x:Uid="ShareUrlBox" IsReadOnly="True" FlowDirection="LeftToRight" />
+                    </StackPanel>
                 </StackPanel>
             </c:Card>
         </StackPanel>

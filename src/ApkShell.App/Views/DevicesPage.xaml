@@ -6,17 +6,16 @@
     xmlns:c="using:ApkShell.App.Controls"
     xmlns:vm="using:ApkShell.App.ViewModels">
     <!-- The page is one list, so hundreds of apps scroll with it and only the visible rows are created. -->
-    <ListView ItemsSource="{x:Bind Rows(Model.Apps, Model.Tab), Mode=OneWay}" SelectionMode="None" Padding="24,20,24,24">
+    <ListView ItemsSource="{x:Bind Rows(Model.Apps, Model.Tab), Mode=OneWay}" SelectionMode="None" c:PageColumn.IsEnabled="True">
         <ListView.ItemContainerStyle>
             <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                <Setter Property="MaxWidth" Value="1000" />
                 <Setter Property="Padding" Value="0" />
                 <Setter Property="Margin" Value="0,0,0,4" />
             </Style>
         </ListView.ItemContainerStyle>
         <ListView.Header>
-            <StackPanel Spacing="12" MaxWidth="1000" Margin="0,0,0,8">
+            <StackPanel Spacing="12" Margin="0,0,0,8">
                 <c:PageHeader x:Uid="DevicesHeader" Glyph="&#xE8EA;" />
                 <InfoBar x:Name="Bar1" x:Uid="AdbMissingBar" Severity="Warning" IsOpen="{x:Bind Model.AdbMissing, Mode=OneWay}" IsClosable="False" Visibility="{x:Bind Bar1.IsOpen, Mode=OneWay}" />
                 <StackPanel Orientation="Horizontal" Spacing="8">

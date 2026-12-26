@@ -11,8 +11,8 @@
             <Setter Property="MinWidth" Value="0" />
         </Style>
     </Page.Resources>
-    <ScrollViewer>
-        <StackPanel Spacing="12" MaxWidth="1000" Margin="24,20,24,24">
+    <ScrollViewer c:PageColumn.IsEnabled="True">
+        <StackPanel Spacing="12">
             <c:PageHeader x:Uid="SettingsHeader" Glyph="&#xE713;" />
             <InfoBar x:Name="ToolStatus" IsOpen="False" Visibility="{x:Bind ToolStatus.IsOpen, Mode=OneWay}" />
 
