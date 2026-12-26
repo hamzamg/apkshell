@@ -39,6 +39,29 @@ public class ShareTests {
     }
 
     [Test]
+    public async Task SilentAndWrongClientsDoNotStopTheOthers() {
+        string file = Path.GetTempFileName();
+        await File.WriteAllTextAsync(file, "content");
+        var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        int port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        try {
+            Task<int> server = ShareServer.Serve(listener, "/token/app.apk", new FileInfo(file), keep: false, stop.Token);
+            using var silent = new TcpClient();
+            await silent.ConnectAsync(IPAddress.Loopback, port);
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+            for (int i = 0; i < 60; i++)
+                Assert.That((await http.GetAsync($"http://127.0.0.1:{port}/{i}")).StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+            Assert.That(await http.GetStringAsync($"http://127.0.0.1:{port}/token/app.apk"), Is.EqualTo("content"));
+            Assert.That(await server.WaitAsync(TimeSpan.FromSeconds(5)), Is.EqualTo(1), "the silent client is dropped");
+        } finally {
+            listener.Stop();
+            File.Delete(file);
+        }
+    }
+
+    [Test]
     public void TheTerminalCodePacksTwoRowsPerLine() {
         var matrix = new List<System.Collections.BitArray> {
             new(new[] { true, false }), new(new[] { true, true }), new(new[] { false, false }),

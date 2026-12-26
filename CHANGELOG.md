@@ -7,6 +7,14 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.4.7] - 2026-12-26 (modern edition)
+
+### Fixed
+
+- Sharing a file no longer stops after 50 wrong requests, and a slow or silent device on the network no longer keeps
+  the others waiting: up to 16 are served at the same time.
+- `.hap` files without a resource index show their icon in Explorer.
+
 ## [5.4.6] - 2026-12-26 (modern edition)
 
 ### Fixed
@@ -457,6 +465,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.4.7]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.7
 [5.4.6]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.6
 [5.4.5]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.5
 [5.4.4]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.4

@@ -23,6 +23,10 @@ namespace ApkShell
             this.log = log;
         }
 
+        /// <summary>Decodes an image or an XML drawable that is already an archive path.</summary>
+        internal static IconSourceChain ForImages(Action<string> log) =>
+            new IconSourceChain(log).Add(new ArchiveImageIconSource()).Add(new VectorDrawableIconSource());
+
         /// <summary>Sources currently registered, in the order they are tried.</summary>
         public int Count
         {

@@ -44,12 +44,12 @@ namespace ApkQuickReader {
 
         /// <summary>True when the zip looks like a HAP module (used to sniff a bare stream).</summary>
         internal static bool LooksLikeHap(IEnumerable<string> entryNames) {
-            bool json = false, index = false;
+            bool json = false, resources = false;
             foreach (string name in entryNames) {
                 if (name == StageManifest || name == FaManifest) json = true;
-                else if (name == ResourceIndex) index = true;
+                else if (name == ResourceIndex || name.StartsWith("resources/base/", StringComparison.Ordinal)) resources = true;
             }
-            return json && index;
+            return json && resources;
         }
 
         public override AppType Type { get { return AppType.HarmonyApp; } }

@@ -26,30 +26,40 @@ internal static class ShareServer {
 
     public static Action<string>? Interrupted { get; set; }
 
+    // Devices are served side by side, so a slow or silent one cannot block the others.
+    private const int MaxClients = 16;
+
     internal static async Task<int> Serve(TcpListener listener, string path, FileInfo source, bool keep, CancellationToken stop) {
-        int served = 0, rejected = 0;
-        while (!stop.IsCancellationRequested && rejected < 50) {
-            TcpClient client;
-            try {
-                client = await listener.AcceptTcpClientAsync(stop);
-            } catch (OperationCanceledException) {
-                break;
+        int served = 0;
+        using var done = CancellationTokenSource.CreateLinkedTokenSource(stop);
+        using var slots = new SemaphoreSlim(MaxClients);
+        var clients = new List<Task>();
+        try {
+            while (true) {
+                await slots.WaitAsync(done.Token);
+                TcpClient client = await listener.AcceptTcpClientAsync(done.Token);
+                clients.RemoveAll(t => t.IsCompleted);
+                clients.Add(ServeClient(client));
             }
+        } catch (OperationCanceledException) {
+        }
+        await Task.WhenAll(clients);
+        return served;
+
+        async Task ServeClient(TcpClient client) {
             using (client) {
                 try {
-                    Outcome outcome = await Handle(client.GetStream(), path, source, stop);
-                    if (outcome == Outcome.Sent) {
-                        served++;
-                        if (!keep) break;
-                    } else if (outcome == Outcome.Rejected) {
-                        rejected++;
+                    if (await Handle(client.GetStream(), path, source, done.Token) == Outcome.Sent) {
+                        Interlocked.Increment(ref served);
+                        if (!keep) done.Cancel();
                     }
                 } catch (Exception ex) when (ex is IOException or SocketException or OperationCanceledException) {
-                    Interrupted?.Invoke(ex.Message);
+                    if (!done.IsCancellationRequested) Interrupted?.Invoke(ex.Message);
+                } finally {
+                    slots.Release();
                 }
             }
         }
-        return served;
     }
 
     internal enum Outcome { Sent, Head, Rejected }
