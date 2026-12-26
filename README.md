@@ -19,10 +19,10 @@ Website: <https://hamzamg.github.io/apkshell/> (replaces the old apkshellext.com
 
 | Edition | Runs on | Ships as | Status |
 |---------|---------|----------|--------|
-| **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | Fixes only, source on the [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x) branch, [releases on nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
+| **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | No longer supported here. Last source: tag [`v5.4.0`](https://github.com/hamzamg/apkshell/tree/v5.4.0); [releases on nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
 | **6.x (modern)** | Windows 11 x64 or ARM64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (6.1.0)](https://github.com/hamzamg/apkshell/releases/latest) |
 
-This branch holds 6.x only.
+Only 6.x is supported. It needs Windows 11, so Windows 10 has no supported edition in this project.
 
 ## Supported file types
 
@@ -119,10 +119,10 @@ To test a local build instead, run `.\eng\build-package.ps1` and `.\eng\dev-inst
 In the app, open Settings and turn on **Icons and tooltips in every Explorer view** for icons in every view and the info tip.
 Details: [docs/installing.md](docs/installing.md).
 
-**4.x (legacy):** extract the release archive to a permanent folder, such as `C:\Program Files\ApkShell\`.
+**4.x (legacy, no longer supported):** extract the release archive to a permanent folder, such as `C:\Program Files\ApkShell\`.
 Run `install.bat` as administrator, or `install_user.bat` without admin rights.
 `update.bat` upgrades in place and `uninstall.bat` removes it.
-Details: [installing 4.x](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/installing.md#4x-edition).
+Details: [installing 4.x](https://github.com/hamzamg/apkshell/blob/v5.4.0/docs/installing.md#4x-edition).
 
 ## Build
 
@@ -147,7 +147,7 @@ Details: [docs/building.md](docs/building.md).
 | [docs/testing.md](docs/testing.md) | Test projects, fuzzing, harness and Windows Sandbox |
 | [Privacy Policy](https://hamzamg.github.io/apkshell/privacy.html), [Terms of Service](https://hamzamg.github.io/apkshell/terms.html) | Also in the app, under **About**. [docs/legal.md](docs/legal.md) says how to change them |
 | [docs/decisions/README.md](docs/decisions/README.md) | Architecture decision records |
-| [4.x branch](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/legacy) | Build guide and architecture of the 4.x edition |
+| [4.x guide](https://github.com/hamzamg/apkshell/tree/v5.4.0/docs/legacy) | Build guide and architecture of the 4.x edition, no longer supported |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Third-party components and licenses |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Language and comment rules |

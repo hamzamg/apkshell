@@ -10,7 +10,7 @@ These rules apply to every file in the repository. Tests enforce them.
 
 ## Before opening a pull request
 
-- Changes to 4.x go to the [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x) branch.
+- Only 6.x takes changes. Support for 4.x ended with 6.1.1.
 - Run `dotnet build ApkShell.sln -c Release -p:Platform=x64` and the tests listed in [docs/testing.md](docs/testing.md).
 - User-visible changes get a line under *Unreleased* in [CHANGELOG.md](CHANGELOG.md).
 - README.md and README.ar.md change together.

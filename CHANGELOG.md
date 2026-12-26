@@ -7,6 +7,15 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [6.1.1] - 2026-12-26 (modern edition)
+
+Documentation only. It has no release of its own and ships with the next one.
+
+### Removed
+
+- Support for the 4.x edition has ended and the branch `maintenance/4.x` is deleted. Its last source and its guide stay in
+  the tag `v5.4.0`. Windows 10 has no supported edition in this project.
+
 ## [6.1.0] - 2026-12-26 (modern edition)
 
 ### Added

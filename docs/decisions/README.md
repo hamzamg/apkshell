@@ -28,10 +28,11 @@ Each line is a short English summary. "Owner" marks a decision the project owner
 | ADR-021 | Explorer columns | Accepted | Windows ignores the packaged property handler unless `HKLM\...\PropertySystem\PropertyHandlers\<ext>` names its CLSID. An app option writes those values after an administrator prompt. The packaged COM class still loads the DLL, so package updates need no change. |
 | ADR-022 | Handlers when another app is the default | Accepted | On Windows build 26300, Explorer ignores the packaged thumbnail and property handlers of a type whose default app is another package. The app options also register both classes under HKCU, which works for any default app. |
 | ADR-023 | Logs in the user's own folder | Accepted | Log lines name the user's files, so they are kept in `%LOCALAPPDATA%\ApkShell\Logs` and not in the shared Public folder. The package excludes `%LOCALAPPDATA%\ApkShell` from file virtualization, so the app and Explorer use the same file. |
-| ADR-024 | 4.x on its own branch | Accepted | 4.x gets fixes only, so its DLL, scripts, tests and CI jobs live on `maintenance/4.x`. The shared sources no longer need `#if NETFULL`, which ends that part of ADR-011. |
+| ADR-024 | 4.x on its own branch | Superseded by ADR-028 | 4.x gets fixes only, so its DLL, scripts, tests and CI jobs live on `maintenance/4.x`. The shared sources no longer need `#if NETFULL`, which ends that part of ADR-011. |
 | ADR-025 | `src/` and `third_party/` | Accepted | First-party projects are in `src/`, vendored code in `third_party/`. `ApkShell.Core` owns its files, so nothing is linked from an old folder (replaces the rest of ADR-011). |
 | ADR-026 | Own readers for plist and WebP | Accepted | The app only read plists and only decoded WebP, so `Plist` and `WebPImage` replace two vendored libraries of 3,200 lines. |
 | ADR-027 | https for shared files | Accepted (owner) | The share server uses TLS with a new self-signed certificate for each share, so phones show a warning once. No public certificate can name a private address, and installing our own root on phones is not acceptable. The PC greets the local network first, because some networks lose the ARP broadcast of a phone. |
+| ADR-028 | End of 4.x support | Accepted (owner) | 4.x gets no more changes here and the branch `maintenance/4.x` is deleted. It had no commit of its own: its last state is the tag `v5.4.0`. Windows 10 has no supported edition, see ADR-019. |
 
 ## Related
 

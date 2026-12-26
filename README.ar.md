@@ -21,10 +21,10 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 
 | النسخة | تعمل على | تُوزَّع بصيغة | الحالة |
 |--------|----------|---------------|--------|
-| **4.x (القديمة)** | Windows 10 و11، .NET Framework 4.8 | أرشيف 7z مع `install.bat` | إصلاحات فقط، والمصدر في الفرع [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x)، و[إصداراتها في nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
+| **4.x (القديمة)** | Windows 10 و11، .NET Framework 4.8 | أرشيف 7z مع `install.bat` | انتهى دعمها هنا. آخر مصدر لها في الوسم [`v5.4.0`](https://github.com/hamzamg/apkshell/tree/v5.4.0)، و[إصداراتها في nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
 | **6.x (الحديثة)** | Windows 11 x64 أو ARM64 (build 22000 فأحدث)، .NET 10 | MSIX: DLL للواجهة مبني بـ NativeAOT، وتطبيق WinUI 3، وأداة `apkshellext` | [الإصدار الحالي (6.1.0)](https://github.com/hamzamg/apkshell/releases/latest) |
 
-هذا الفرع فيه 6.x فقط.
+النسخة المدعومة هي 6.x فقط، وتحتاج إلى Windows 11، فلا توجد نسخة مدعومة لـ Windows 10 في هذا المشروع.
 
 ## أنواع الملفات المدعومة
 
@@ -129,10 +129,10 @@ flowchart TD
 في التطبيق، افتح Settings وفعّل الخيار **Icons and tooltips in every Explorer view** لتظهر الأيقونات في كل العروض ويظهر التلميح.
 التفاصيل في [docs/installing.md](docs/installing.md).
 
-**النسخة 4.x (القديمة):** فك أرشيف الإصدار في مجلد دائم، مثل `C:\Program Files\ApkShell\`.
+**النسخة 4.x (القديمة، انتهى دعمها):** فك أرشيف الإصدار في مجلد دائم، مثل `C:\Program Files\ApkShell\`.
 شغّل `install.bat` بصلاحيات المدير، أو `install_user.bat` دون صلاحيات المدير.
 يحدّث `update.bat` النسخة في مكانها، ويزيلها `uninstall.bat`.
-التفاصيل في [docs/installing.md](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/installing.md#4x-edition).
+التفاصيل في [docs/installing.md](https://github.com/hamzamg/apkshell/blob/v5.4.0/docs/installing.md#4x-edition).
 
 ## البناء
 
@@ -163,7 +163,7 @@ dotnet build ApkShell.sln -c Release -p:Platform=x64
 | [docs/testing.md](docs/testing.md) | مشاريع الاختبار، والـ fuzzing، والـ harness، وWindows Sandbox |
 | [سياسة الخصوصية](https://hamzamg.github.io/apkshell/privacy-ar.html)، [شروط الخدمة](https://hamzamg.github.io/apkshell/terms-ar.html) | موجودتان أيضاً في التطبيق ضمن صفحة **حول** |
 | [docs/decisions/README.md](docs/decisions/README.md) | سجل القرارات المعمارية |
-| [فرع 4.x](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/legacy) | دليل بناء النسخة 4.x وبنيتها |
+| [دليل 4.x](https://github.com/hamzamg/apkshell/tree/v5.4.0/docs/legacy) | دليل بناء النسخة 4.x وبنيتها، وقد انتهى دعمها |
 | [CHANGELOG.md](CHANGELOG.md) | سجل الإصدارات |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | مكونات الأطراف الثالثة وتراخيصها |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | قواعد اللغة والتعليقات |

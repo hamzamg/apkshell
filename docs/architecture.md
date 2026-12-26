@@ -1,7 +1,7 @@
 # Architecture
 
-This page describes 6.x. The 4.x edition is described on its
-[own branch](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/legacy/architecture.md).
+This page describes 6.x. The 4.x edition, no longer supported, is described in the tag
+[`v5.4.0`](https://github.com/hamzamg/apkshell/blob/v5.4.0/docs/legacy/architecture.md).
 
 ## Projects
 

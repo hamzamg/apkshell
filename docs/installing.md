@@ -92,4 +92,5 @@ See [cli.md](cli.md#repair).
 
 ## 4.x edition
 
-The 4.x scripts and their guide are on the [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x/docs/installing.md#4x-edition) branch.
+Support for 4.x ended with 6.1.1. Its scripts and guide, with the steps to remove it, stay in the tag
+[`v5.4.0`](https://github.com/hamzamg/apkshell/blob/v5.4.0/docs/installing.md#4x-edition).
