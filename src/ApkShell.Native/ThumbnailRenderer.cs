@@ -8,7 +8,7 @@ namespace ApkShell {
     /// <summary>Thumbnail pipeline; on by default, off with EnableThumbnail.</summary>
     internal static class ThumbnailRenderer {
         /// <summary>Thumbnail at the requested width, or null when disabled or unreadable.</summary>
-        internal static Bitmap Render(Stream stream, uint width, string module, Action<string> log = null) {
+        internal static Bitmap Render(Stream stream, uint width, string module) {
             if (!Utility.GetSettingBool("EnableThumbnail", true)) return null;
 
             Bitmap m_icon = null;
@@ -20,9 +20,7 @@ namespace ApkShell {
                 AppPackageReader.AppType type = AppPackageReader.AppType.AndroidApp;
                 using (AppPackageReader reader = PackageReaderFactory.Create(stream)) {
                     type = reader.Type;
-                    if (log != null) log("Reading stream from " + reader.AppName);
-                    appName = reader.AppName;
-                    DbgLog.W("THUMB reader ok app=" + reader.AppName);
+                    if (DbgLog.Enabled) DbgLog.W("THUMB reader ok app=" + (appName = reader.AppName));
                     // Render at the requested size: the fixed 64px Icon looked blurry when upscaled.
                     m_icon = reader.getIcon(new Size(outputSize, outputSize));
                     DbgLog.W("THUMB getIcon -> " + DbgLog.Sample(m_icon));
@@ -33,10 +31,8 @@ namespace ApkShell {
                 if (m_icon.Height < outputSize && !Utility.GetSettingBool("StretchThumbnail", true))
                     outputSize = m_icon.Height;
 
-                if (log != null) log("Got icon, resizing...");
                 Bitmap composed;
                 if (Utility.GetSettingBool("ShowOverlayIcon", false)) {
-                    if (log != null) log("Draw overlay");
                     composed = Utility.CombineBitmap(m_icon,
                         Utility.AppTypeIcon(type),
                         new Rectangle(0, 0, outputSize, outputSize),

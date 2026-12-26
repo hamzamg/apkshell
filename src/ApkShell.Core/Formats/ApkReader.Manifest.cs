@@ -25,19 +25,28 @@ namespace ApkQuickReader
         }
 
         /// <summary>Picks the resource table and density for the shared AxmlParser walk.</summary>
-        private AxmlParser NewAxmlParser() {
-            return new AxmlParser(resources, true, getFlag("Density") != null, _ignoreXmlDensity, Log);
+        private AxmlParser Parser() {
+            var options = (getFlag("Density") != null, _ignoreXmlDensity);
+            if (parser == null || options != parserOptions) {
+                parser = new AxmlParser(resources, true, options.Item1, options.Item2, Log);
+                parserOptions = options;
+            }
+            return parser;
         }
 
+        // Kept, so the string pools of the manifest and the table are decoded once.
+        private AxmlParser parser;
+        private (bool, bool) parserOptions;
+
         private string QuickSearchCompressedXml(byte[] xml, string xpath, string attribute, bool preferLocale) {
-            return NewAxmlParser().QuickSearchCompressedXml(xml, xpath, attribute, preferLocale);
+            return Parser().QuickSearchCompressedXml(xml, xpath, attribute, preferLocale);
         }
 
         public XmlDocument ExtractCompressedXml(string path) {
             try {
                 IArchiveEntry en = zip.GetEntryExact(path);
                 byte[] bytes = zip.ReadEntryBounded(en, SafeArchive.MAX_XML, "xml " + path);
-                return NewAxmlParser().ExtractCompressedXml(bytes);
+                return Parser().ExtractCompressedXml(bytes);
             } catch (Exception ex) {
                 throw new Exception(ex.Message + "\nError happens during dump " + path);
             }

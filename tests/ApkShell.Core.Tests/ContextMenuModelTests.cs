@@ -32,7 +32,6 @@ namespace ApkShell.Tests
                 .Set("ShowAmazonStore", "True")
                 .Set("ShowApkMirror", "False")
                 .Set("ShowAppStoreWhenMultiSelected", "True")
-                .Set("ShowNewVersion", "False")
                 .Set("ShowMenuIcon", "True")
                 .Set("ShowAppleStore", "True")
                 .Set("ShowMSStore", "True");
@@ -272,20 +271,6 @@ namespace ApkShell.Tests
             }
         }
 
-#if NETFRAMEWORK
-        // The NativeAOT shell DLL never advertises updates (plan rule 2).
-        [Test]
-        public void NewVersion_IsAppendedToTheRootText()
-        {
-            using (Chinese().Set("ShowNewVersion", "True").Set("LatestVersion", "9.9.9.9"))
-            {
-                CommandModel model = CommandCatalog.Build(new[] { MenuFixtures.PlainApkPath() });
-
-                Assert.That(model.Root.Text, Is.EqualTo("APK文件助手 (已有更新版本可用: 9.9.9.9)"));
-            }
-        }
-
-#endif
         [Test]
         public void ShowMenuIconOff_SwitchesTheRootIconToTheLogo()
         {

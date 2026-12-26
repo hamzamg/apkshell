@@ -6,7 +6,7 @@ This page covers 6.x. The 4.x edition, no longer supported, is built from the ta
 
 | Tool | Why |
 |------|-----|
-| .NET 10 SDK | `global.json` pins `10.0.404` with `rollForward: latestMajor`. |
+| .NET 10 SDK | `global.json` pins `10.0.404` with `rollForward: latestFeature`. |
 | Visual Studio 2022 or later, or Build Tools, with *Desktop development with C++* | NativeAOT links with the MSVC linker. |
 | Windows SDK 10.0.26100 | The app targets `net10.0-windows10.0.26100.0`. |
 | Windows 11 x64 | The net10 projects build for `win-x64`, or for `win-arm64` with `-p:Platform=ARM64`. |

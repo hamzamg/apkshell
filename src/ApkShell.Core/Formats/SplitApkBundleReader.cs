@@ -49,10 +49,7 @@ namespace ApkQuickReader {
         private void EnsureInner() {
             if (inner != null) return;
             IArchiveEntry baseEntry = outer.GetEntry(baseEntryName);
-            // ZipArchive needs a seekable nested apk: buffer the entry under hard zip-bomb caps.
-            byte[] baseBytes = outer.ReadEntryBounded(baseEntry, SafeArchive.MAX_BASE_APK, "base apk " + baseEntryName);
-            MemoryStream ms = new MemoryStream(baseBytes, 0, baseBytes.Length, false, false);
-            AppPackageReader candidate = new ApkReader(ms);
+            AppPackageReader candidate = new ApkReader(SafeArchive.OpenNested(outer, baseEntry, "base apk " + baseEntryName));
             // wrong-base guard: a split has android:split in its manifest
             if (!string.IsNullOrEmpty(((ApkReader)candidate).getAttribute("manifest", "split"))) {
                 candidate.Dispose();

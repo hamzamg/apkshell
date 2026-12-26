@@ -109,7 +109,7 @@ namespace ApkQuickReader
 
         /// <summary>Manifest half of the icon chain: icon attribute to archive path.</summary>
         string IManifestIconLookup.ResolveIconPath(string tag, string attr, out uint referenceId, out int dataType) {
-            AxmlParser iconParser = NewAxmlParser();
+            AxmlParser iconParser = Parser();
             DATA_TYPE iconType;
             uint iconData;
             string path = iconParser.QuickSearchCompressedXmlTyped(manifest, tag, attr, false, out iconType, out iconData);

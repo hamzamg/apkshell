@@ -162,11 +162,7 @@ namespace ApkShell.Shell.Commands {
         /// <summary>The menu label, shared by the classic submenu and IExplorerCommand.GetTitle.</summary>
         internal static string RootTitle() {
             Utility.Localize();
-
-            string newVerAvai = "";
-            if (Utility.NewVersionAvailible() && Utility.GetSettingBool("ShowNewVersion", true))
-                newVerAvai = " (" + string.Format(Resources.strNewVersionAvailible, Utility.GetSetting("LatestVersion")) + ")";
-            return Resources.menuMain + newVerAvai;
+            return Resources.menuMain;
         }
 
         /// <summary>True when any selected path is a package the extension handles.</summary>

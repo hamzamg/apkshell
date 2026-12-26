@@ -43,7 +43,7 @@ namespace ApkShell {
         static object getRegisterySetting(string key, object defValue) {
             try {
                 using (RegistryKey k = Registry.CurrentUser.OpenSubKey(SettingsKeyPath))
-                    return k.GetValue(key, defValue);
+                    return k?.GetValue(key, defValue) ?? defValue; // no key before the first saved setting
             } catch (Exception ex) {
                 ErrorLog.Error("Settings", "Error happens during reading settings: " + key, ex);
                 return defValue;
@@ -141,9 +141,6 @@ namespace ApkShell {
                 return string.Format("{0:0.###}M", filesize / 1024 / 1024);
             }
         }
-
-        // The shell DLL never checks for updates (plan rule 2), so the menu shows no version hint.
-        public static bool NewVersionAvailible() => false;
 
         // Picks the language for our strings without touching the host thread's culture.
         public static void Localize() {

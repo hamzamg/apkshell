@@ -204,9 +204,6 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>חפש את {0} ב-ApkMirror.com</value>
   </data>
-  <data name="strNewVersionAvailible" xml:space="preserve">
-    <value>גירסה חדשה {0} זמינה</value>
-  </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>כשל בקריאת הקובץ</value>
   </data>

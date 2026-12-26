@@ -138,9 +138,6 @@
   <data name="menuRenameAs" xml:space="preserve">
     <value>Rename to {0}</value>
   </data>
-  <data name="strNewVersionAvailible" xml:space="preserve">
-    <value>New version {0} is available</value>
-  </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>Fail to read file</value>
   </data>

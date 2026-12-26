@@ -95,9 +95,7 @@ namespace ApkShell {
             if (en == null)
                 throw new EntryPointNotFoundException("cannot find appx " + appxFileName);
 
-            // ZipArchive needs a seekable stream, so the nested appx is buffered via the bounded read
-            byte[] appxBytes = zip.ReadEntryBounded(en, SafeArchive.MAX_NESTED_CONTAINER, "appx " + en.FullName);
-            appxReader = new AppxReader(new MemoryStream(appxBytes, 0, appxBytes.Length, false, false));
+            appxReader = new AppxReader(SafeArchive.OpenNested(zip, en, "appx " + en.FullName));
         }
 
         public override AppPackageReader.AppType Type {
@@ -162,11 +160,7 @@ namespace ApkShell {
         }
 
         public void Close() {
-            Dispose(true);
-        }
-
-        ~AppxBundleReader() {
-            Dispose(true);
+            Dispose();
         }
     }
 }

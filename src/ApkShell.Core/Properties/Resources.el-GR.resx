@@ -197,9 +197,6 @@
   
   
   
-  <data name="strNewVersionAvailible" xml:space="preserve">
-    <value>Διαθέσιμη νέα έκδοση {0}</value>
-  </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>Αποτυχία ανάγνωσης αρχείου</value>
   </data>

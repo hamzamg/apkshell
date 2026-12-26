@@ -138,9 +138,6 @@
   <data name="menuRenameAs" xml:space="preserve">
     <value>{0} تغییر نام به </value>
   </data>
-  <data name="strNewVersionAvailible" xml:space="preserve">
-    <value>نسخه جدید {0} موجود است</value>
-  </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>خطا در خواندن فایل</value>
   </data>

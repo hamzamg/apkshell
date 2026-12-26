@@ -185,11 +185,7 @@ namespace ApkShell {
         }
 
         public void Close() {
-            Dispose(true);
-        }
-
-        ~AppxReader() {
-            Dispose(true);
+            Dispose();
         }
 
     }

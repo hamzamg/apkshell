@@ -300,11 +300,7 @@ namespace ApkShell
         }
 
         public void Close() {
-            Dispose(true);
-        }
-
-        ~IpaReader() {
-            Dispose(true);
+            Dispose();
         }
     }
 }

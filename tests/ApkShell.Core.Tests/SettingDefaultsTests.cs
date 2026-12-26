@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 using ApkShell.Tests;
+using Microsoft.Win32;
 using NUnit.Framework;
 
 namespace ApkShell.Core.Tests {
@@ -33,6 +34,18 @@ namespace ApkShell.Core.Tests {
                 }
             }
             Assert.That(problems, Is.Empty);
+        }
+
+        [Test]
+        public void ReadingASettingBeforeAnyWasSavedIsNotAnError() {
+            // The real user hive always has this key, the scratch one of the tests never does.
+            using (RegistryKey real = Registry.CurrentUser.OpenSubKey("Environment")) Assume.That(real, Is.Null);
+            Registry.CurrentUser.DeleteSubKeyTree(@"Software\ApkShell", false);
+            string log = Diagnostics.ErrorLog.LogPath;
+            long before = File.Exists(log) ? new FileInfo(log).Length : 0;
+            Assert.That(Utility.GetSetting("Language", "fr-FR"), Is.EqualTo("fr-FR"));
+            Assert.That(Utility.GetSettingBool("EnableThumbnail", true), Is.True);
+            Assert.That(File.Exists(log) ? new FileInfo(log).Length : 0, Is.EqualTo(before));
         }
     }
 }

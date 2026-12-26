@@ -97,6 +97,10 @@ public class AdbPlanTests {
             string big = Path.Combine(folder, "big.xapk");
             using (ZipArchive zip = ZipFile.Open(big, ZipArchiveMode.Create)) Add(zip, "base.apk", new string('x', 4096));
             Assert.Throws<InvalidDataException>(() => AdbPlan.ExtractSplits(big, folder, maxBytes: 1024));
+            string many = Path.Combine(folder, "many.apks");
+            using (ZipArchive zip = ZipFile.Open(many, ZipArchiveMode.Create))
+                for (int i = 0; i <= AdbPlan.MaxSplits; i++) Add(zip, i + ".apk", "");
+            Assert.Throws<InvalidDataException>(() => AdbPlan.ExtractSplits(many, folder));
         } finally {
             Directory.Delete(folder, true);
         }

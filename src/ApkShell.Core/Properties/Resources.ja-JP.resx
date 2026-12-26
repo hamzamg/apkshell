@@ -136,9 +136,6 @@
     <value>名前を {0} に変更</value>
   </data>
   
-  <data name="strNewVersionAvailible" xml:space="preserve">
-    <value>新しいバージョン {0} があります</value>
-  </data>
   
   <data name="strReadFileFailed" xml:space="preserve">
     <value>ファイルを読み取れません</value>

@@ -1,5 +1,4 @@
-# Dependency updates. Every generated PR runs the full CI workflow, so an
-# update that breaks the build or a test cannot merge unnoticed.
+# Dependency updates. Every generated PR runs the full CI workflow.
 version: 2
 updates:
   - package-ecosystem: nuget
@@ -8,7 +7,6 @@ updates:
       interval: weekly
       day: monday
       time: "05:00"
-      timezone: Asia/Shanghai
     open-pull-requests-limit: 5
     commit-message:
       prefix: deps(nuget)
@@ -16,26 +14,18 @@ updates:
       minor-patch:
         applies-to: version-updates
         update-types: [minor, patch]
-    # third_party\SVG\Generators is vendored upstream code (vvvv/SVG) that runs
-    # as an analyzer of the main build. It implements the non-incremental
-    # ISourceGenerator API, so Microsoft.CodeAnalysis 4.14+ makes RS1035 an
-    # error (warnings are errors) unless the generator is rewritten as
-    # IIncrementalGenerator. Keep the pair pinned to the versions the vendored
-    # source compiles against; adopting newer Roslyn is a deliberate port with
-    # the 87-sample icon baseline, not a dependency refresh.
+    # The SVG generator is vendored; Roslyn 4.14 and later refuse its old ISourceGenerator API.
     ignore:
       - dependency-name: "Microsoft.CodeAnalysis.CSharp"
       - dependency-name: "Microsoft.CodeAnalysis.Analyzers"
 
-  # Action major bumps (v4 -> v5) change runner requirements, so they come
-  # individually; minor/patch movers of the existing pins are grouped.
+  # A major version of an action changes its runner requirements, so it comes alone.
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
       day: monday
       time: "05:10"
-      timezone: Asia/Shanghai
     open-pull-requests-limit: 5
     commit-message:
       prefix: deps(actions)
@@ -44,12 +34,7 @@ updates:
         applies-to: version-updates
         update-types: [minor, patch]
 
-  # PNGDecrush is our fork pinned at a revision the icon pipeline was verified
-  # against, so an automatic bump is exactly the change we do not want: adopting
-  # a new upstream commit is a deliberate port with a 87-sample pixel baseline,
-  # not a dependency refresh. Review upstream manually instead. The block stays
-  # for any future submodule (SharpZipLib and SVG were absorbed
-  # into the repository in phase 2).
+  # PNGDecrush stays at the commit the icons were checked against; port a newer one by hand.
   - package-ecosystem: gitsubmodule
     directory: "/"
     schedule:
