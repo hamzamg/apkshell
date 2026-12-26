@@ -56,7 +56,7 @@ internal static class AdbCommands {
             string? temp = null;
             try {
                 List<string> apks;
-                if (AdbPlan.SplitContainers.Contains(extension)) {
+                if (PackageTypes.SplitContainers.Contains(extension)) {
                     temp = Directory.CreateTempSubdirectory("apkshellext-").FullName;
                     apks = AdbPlan.ExtractSplits(path, temp);
                     Console.Error.WriteLine($"{apks.Count} APK(s) from {Path.GetFileName(path)}");

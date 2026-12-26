@@ -28,8 +28,6 @@ internal sealed record AdbDevice(string Serial, string State, string Description
 
 // Builds adb argument lists; kept free of process calls so the rules can be tested.
 internal static partial class AdbPlan {
-    public static readonly string[] SplitContainers = [".xapk", ".apks", ".apkm"];
-
     [GeneratedRegex(@"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$")]
     private static partial Regex PackagePattern();
 

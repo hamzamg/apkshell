@@ -13,11 +13,11 @@ public sealed partial class DiagnosticsPage : Page {
 
     // The menu has two classes: one from the package, one from the 4.x scripts.
     private static readonly (string Name, string Glyph, string[] Clsids)[] Handlers = [
-        ("HandlerThumbnail", "\uE91B", ["D747C5A7-2F66-4B7D-8301-8531838E4ED3"]),
-        ("HandlerPreview", "\uE8FF", ["3E468362-BB85-4A2C-8045-B7FE66954FDB"]),
-        ("HandlerMenu", "\uE700", ["0B6C1F2A-7D34-4E5B-9A18-3C2D4E5F6071", "DCB629FC-F86F-456F-8E24-98B9B2643A9B"]),
-        ("HandlerIcon", "\uE8B9", ["1F869CEE-4FDA-35D9-896F-43975A87D1F6"]),
-        ("HandlerInfoTip", "\uE90A", ["946435A5-FE96-416D-99DB-E94EE9FB46C8"]),
+        ("HandlerThumbnail", "\uE91B", [HandlerIds.Thumbnail]),
+        ("HandlerPreview", "\uE8FF", [HandlerIds.Preview]),
+        ("HandlerMenu", "\uE700", [HandlerIds.Menu, HandlerIds.ClassicMenu]),
+        ("HandlerIcon", "\uE8B9", [HandlerIds.Icon]),
+        ("HandlerInfoTip", "\uE90A", [HandlerIds.InfoTip]),
     ];
 
     private List<LogRow> _rows = [];
@@ -62,8 +62,9 @@ public sealed partial class DiagnosticsPage : Page {
     private void Refresh() {
         string manifest = Path.Combine(AppContext.BaseDirectory, "AppxManifest.xml");
         string package = File.Exists(manifest) ? File.ReadAllText(manifest) : "";
+        // Quoted, so the keys the manifest only excludes from virtualization do not count.
         var states = Handlers.Select(h => State(h.Name, h.Glyph,
-            h.Clsids.Any(c => package.Contains(c, StringComparison.OrdinalIgnoreCase)) ? "HandlerFromPackage"
+            h.Clsids.Any(c => package.Contains($"\"{c.Trim('{', '}')}\"", StringComparison.OrdinalIgnoreCase)) ? "HandlerFromPackage"
             : h.Clsids.Any(IsRegistered) ? "HandlerForUser" : null)).ToList();
         states.Add(State("HandlerColumns", "\uE8A9", new ColumnHandlers().IsRegistered ? "HandlerForPc" : null));
         Registration.ItemsSource = states;
@@ -107,7 +108,7 @@ public sealed partial class DiagnosticsPage : Page {
     }
 
     private static bool IsRegistered(string clsid) {
-        using RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"Software\Classes\CLSID\{" + clsid + @"}\InprocServer32");
+        using RegistryKey? key = Registry.CurrentUser.OpenSubKey($@"Software\Classes\CLSID\{clsid}\InprocServer32");
         return key?.GetValue(null) is string path && File.Exists(path);
     }
 }

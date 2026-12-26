@@ -188,7 +188,7 @@ public sealed partial class DevicesViewModel : ObservableObject {
             bool replace = Replace;
             var (exit, output, error) = await Task.Run(() => {
                 List<string> apks;
-                if (AdbPlan.SplitContainers.Contains(Path.GetExtension(path).ToLowerInvariant())) {
+                if (PackageTypes.SplitContainers.Contains(Path.GetExtension(path).ToLowerInvariant())) {
                     temp = Directory.CreateTempSubdirectory("apkshellext-").FullName;
                     apks = AdbPlan.ExtractSplits(path, temp);
                 } else {

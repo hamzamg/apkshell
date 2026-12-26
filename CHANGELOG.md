@@ -7,6 +7,18 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.4.5] - 2026-12-26 (modern edition)
+
+### Fixed
+
+- The Diagnostics page says "from the package" only for the handlers the package really provides. The icon and the info
+  tip were always shown that way, even when they were not registered.
+
+### Changed
+
+- The handler ids and the lists of package types are each written once, and tests compare the manifest and the scripts
+  with them.
+
 ## [5.4.4] - 2026-12-26 (modern edition)
 
 ### Fixed
@@ -431,6 +443,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.4.5]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.5
 [5.4.4]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.4
 [5.4.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.3
 [5.4.2]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.2
