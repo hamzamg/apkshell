@@ -98,28 +98,8 @@ namespace ApkShell {
             return Thread.CurrentThread.CurrentUICulture;
         }
 
-        public static Bitmap AppTypeIcon(AppPackageReader.AppType type) {
-            switch (type) {
-                case AppPackageReader.AppType.AndroidApp:
-                case AppPackageReader.AppType.AndroidAab:
-                    return LoadIcon("Android.png");
-                case AppPackageReader.AppType.iOSApp:
-                    return LoadIcon("Apple.png");
-                case AppPackageReader.AppType.WindowsApp:
-                case AppPackageReader.AppType.WindowsAppBundle:
-                    return LoadIcon("Windows.png");
-                default:
-                    return null;
-            }
-        }
-
-        // Resx bitmaps need BinaryFormatter-era readers, so the PNGs are embedded raw.
-        internal static Bitmap LoadIcon(string name) {
-            using (var s = typeof(Utility).Assembly.GetManifestResourceStream("ApkShell.Icons." + name)) {
-                if (s == null) return null;
-                using (var decoded = new Bitmap(s)) return new Bitmap(decoded);
-            }
-        }
+        /// <summary>The badge of a package type, or null; the caller owns it.</summary>
+        public static Bitmap AppTypeIcon(AppPackageReader.AppType type) => BuiltInIcons.Badge(type);
 
         public static Bitmap CombineBitmap(Bitmap background, Bitmap foreground, Rectangle backgroundPos, Rectangle foregroundPos, Size outputSize) {
             Bitmap b = new Bitmap(outputSize.Width, outputSize.Height);

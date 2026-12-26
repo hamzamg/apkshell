@@ -101,7 +101,7 @@ namespace ApkShell.Shell.Commands {
             var middle = new List<CommandItem>();
             string storeAppName = singleSelected ? appname : AppPackageReader.extAPK;
             if (hasapk) {
-                var store = new CommandItem(Resources.strSearchStore) { Icon = CommandIcon.GooglePlay };
+                var store = new CommandItem(Resources.strSearchStore) { Icon = CommandIcon.Stores };
                 var storeChildren = new List<CommandItem>();
                 bool storeEnabled = singleSelected ? readable : Utility.GetSettingBool("ShowAppStoreWhenMultiSelected", true);
                 if (Utility.GetSettingBool("ShowGooglePlay", true)) {
@@ -149,7 +149,7 @@ namespace ApkShell.Shell.Commands {
             if (children.Count > 1) {
                 children.Add(Separator());
             }
-            children.Add(Leaf(Resources.menuPreferences, CommandAction.Preferences, CommandIcon.Logo, true));
+            children.Add(Leaf(Resources.menuPreferences, CommandAction.Preferences, CommandIcon.Preferences, true));
 
             if (children.Count > CommandIds.MaxItems) {
                 throw new InvalidOperationException("The context menu exceeds " + CommandIds.MaxItems + " items.");

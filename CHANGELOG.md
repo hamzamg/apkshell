@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.2.0] - 2026-12-26 (modern edition)
+
+### Added
+
+- New badges name the package type: APK, AAB, IPA and MSIX. They replace the Android, Apple and Windows logos, on the
+  icon overlay and for a package without an icon of its own. An `.aab` has its own badge.
+
+### Changed
+
+- The Explorer menu uses the icon font of Windows, so its icons are sharp at every display scale and readable on a
+  light and on a dark menu. The settings entry and the store list have icons of their own.
+
 ## [6.1.11] - 2026-12-26 (modern edition)
 
 This release also holds the changes of 6.1.9 and 6.1.10, which had none of their own.

@@ -20,7 +20,7 @@
   <ItemGroup>
     <!-- Localized UI strings; satellites are found by their culture suffix. -->
     <EmbeddedResource Include="Properties\Resources.resx;Properties\Resources.*.resx" />
-    <EmbeddedResource Include="Resources\*.png" LogicalName="ApkShell.Icons.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources\*.svg" LogicalName="ApkShell.Icons.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

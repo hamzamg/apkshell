@@ -5,6 +5,8 @@ namespace ApkShell.Shell.Commands {
         Rename,
         DumpOutput,
         Logo,
+        Preferences,
+        Stores,
         GooglePlay,
         AmazonStore,
         ApkMirror,

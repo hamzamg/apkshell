@@ -176,6 +176,8 @@ Code comments are one line, so the reasoning behind the parser limits lives here
 - `TocPb` reads the path below in the `toc.pb` of `.apks` bundles:
   `BuildApksResult.variant(1)` down to `Int32Value.value(1)`, after apk-info's `toc.rs`.
   Split `.apks` files report MinSdk 21 because Android supports split APKs from API 21.
+- `BuiltInIcons` draws the package badges from the SVG files in `src/ApkShell.Core/Resources`, and the menu icons
+  from the icon font of Windows (Segoe Fluent Icons, or Segoe MDL2 Assets on Windows 10). No font ships with it.
 - `ApplePng` turns the PNG form that Xcode writes into standard PNG and corrects its colours. It stops when the
   data unpacks to more pixels than the header declares.
 - `Plist` checks the depth of an XML plist before it builds the document, because `XmlNode.InnerText` recurses.

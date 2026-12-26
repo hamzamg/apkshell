@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4CC46A" />
+      <stop offset="1" stop-color="#137A3A" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#back)" d="M72 8H184C228 8 248 28 248 72V184C248 228 228 248 184 248H72C28 248 8 228 8 184V72C8 28 28 8 72 8Z" />
+  <path fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="6" d="M72 11H184C226 11 245 30 245 72V184C245 226 226 245 184 245H72C30 245 11 226 11 184V72C11 30 30 11 72 11Z" />
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M114 34H142A12 12 0 0 1 154 46V106A12 12 0 0 1 142 118H114A12 12 0 0 1 102 106V46A12 12 0 0 1 114 34ZM115 43H141A4 4 0 0 1 145 47V105A4 4 0 0 1 141 109H115A4 4 0 0 1 111 105V47A4 4 0 0 1 115 43ZM128 49H128A5 5 0 0 1 133 54V54A5 5 0 0 1 128 59H128A5 5 0 0 1 123 54V54A5 5 0 0 1 128 49Z" />
+  <path fill="none" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" d="M37.7 207.4L61.6 143L85.5 207.4M46.9 185.3H76.3M110.5 207.4V143H130.8A19.3 19.3 0 0 1 130.8 181.6H110.5M176 143V207.4M216.5 143L177.8 179.8M190.7 168.8L218.3 207.4" />
+</svg>
