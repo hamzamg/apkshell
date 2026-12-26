@@ -16,6 +16,18 @@ These rules apply to every file in the repository. Tests enforce them.
 - README.md and README.ar.md change together.
 - A file move goes in its own commit, with no logic change, so `git blame` keeps the history.
 
+## Versions, branches and releases
+
+- Do the work in the local repository first, then push the branch.
+- Every pull request raises the version once: PATCH for fixes, docs and maintenance, MINOR for features, MAJOR for
+  breaking changes. Change `version.txt`, `src/ApkShell.App/Package.appxmanifest` and [CHANGELOG.md](CHANGELOG.md),
+  and state the old and new version in the description. Never reuse a number.
+- After the merge, delete the branch locally and on GitHub.
+- CI publishes a new version when it reaches `main`. A change to docs, CI or internals alone has no release: put
+  `[skip ci]` in the merge commit, and it ships with the next one.
+- Crash, security, data loss and install fixes and new features are released at once. Other fixes are grouped.
+- The notes of a release cover every change since the last one.
+
 ## Local checks
 
 Install [lefthook](https://lefthook.dev) and run `lefthook install` once. It runs the rule tests before each commit

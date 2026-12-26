@@ -23,13 +23,12 @@ These pages cover 6.x. Support for the 4.x edition ended with 6.1.1.
 | [testing.md](testing.md) | Unit tests, AOT parity, fuzzing, native harness, Windows Sandbox, CI |
 | [../third_party/libwebp/README.md](../third_party/libwebp/README.md) | Rebuild the native libwebp DLLs |
 | [decisions/README.md](decisions/README.md) | Architecture decision records |
-| [decisions/hosting-spike.md](decisions/hosting-spike.md) | Measurements behind the NativeAOT choice |
 
 ## Repository pages
 
 | Page | Content |
 |------|---------|
-| [../CHANGELOG.md](../CHANGELOG.md) | Release history; detailed 3.6 to 4.2 notes are in [../release-notes/](../release-notes/) |
-| [../CONTRIBUTING.md](../CONTRIBUTING.md) | Language, comment and pull request rules |
+| [../CHANGELOG.md](../CHANGELOG.md) | Release history from 5.0.0 |
+| [../CONTRIBUTING.md](../CONTRIBUTING.md) | Language, comment, version and pull request rules |
 | [../SECURITY.md](../SECURITY.md) | How to report a vulnerability |
 | [../THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) | Third-party components and licenses |

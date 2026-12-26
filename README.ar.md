@@ -11,9 +11,9 @@
 
 ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع حزم تطبيقات الهاتف وحزم Windows.
 يعرض File Explorer أيقونة التطبيق الحقيقية، وتلميحاً بمعلومات الحزمة، ومعاينة، وقائمة سياق.
-يقرأ حزم Android (`.apk` و`.aab` والحزم المقسّمة)، وiOS (`.ipa`)، وWindows (`.appx` و`.appxbundle`)، وHarmonyOS (`.hap`).
+يقرأ حزم Android (`.apk` و`.aab` والحزم المقسّمة)، وiOS (`.ipa`)، وWindows (`.appx` و`.msix` وحزمهما المجمّعة)، وHarmonyOS (`.hap`).
 الـ DLL الذي يعمل داخل Explorer لا يتصل بالشبكة أبداً.
-وتضيف النسخة الحديثة تطبيقاً لسطح المكتب وأداة سطر أوامر.
+ومعه تطبيق لسطح المكتب وأداة سطر أوامر.
 
 موقع المشروع: <https://hamzamg.github.io/apkshell/ar.html> (بدلاً من الموقع القديم apkshellext.com).
 
@@ -28,31 +28,31 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 
 ## أنواع الملفات المدعومة
 
-| الامتداد | الأيقونة | التلميح | الصورة المصغّرة | لوحة المعاينة (5.0) | قائمة السياق |
+| الامتداد | الأيقونة | التلميح | الصورة المصغّرة | لوحة المعاينة | قائمة السياق |
 |----------|:-------:|:-------:|:---------------:|:-------------------:|:------------:|
 | `.apk` | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `.apks` `.apkm` `.xapk` (حزم مقسّمة) | ✔ | ✔ | — | ✔ | ✔ |
-| `.aab` | ✔ | — | — | ✔ | في 5.0 فقط |
+| `.aab` | ✔ | — | — | ✔ | ✔ |
 | `.ipa` | ✔ | ✔ | ✔ | ✔ | ✔ |
-| `.appx` `.appxbundle` | ✔ | ✔ | ✔ | ✔ | ✔ |
-| `.hap` (HarmonyOS، ليس في 4.x) | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `.appx` `.msix` `.appxbundle` `.msixbundle` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `.hap` (HarmonyOS) | ✔ | ✔ | ✔ | ✔ | ✔ |
 
 صيغة `.xap` غير مدعومة.
-في النسخة 6.0 تحتاج أيقونة كل ملف والتلميح إلى خيار في التطبيق؛ انظر [التثبيت](#التثبيت).
+تحتاج أيقونة كل ملف والتلميح إلى خيار في التطبيق؛ انظر [التثبيت](#التثبيت).
 
 ## الميزات
 
 | المجال | ماذا يفعل |
 |--------|-----------|
-| **الأيقونات** | أيقونة التطبيق الحقيقية بكل أحجام Explorer. الأيقونات التكيّفية في Android تُقص من المركز بنسبة 1.5x كما يفعل Android. ويمكن للنسخة 5.0 أن تضيف لها قناعاً (دائرة، أو مربع بزوايا مستديرة، أو squircle). |
-| **الصور المصغّرة** | معاينة ملفات `.apk` في عرض المجلد. وترسم النسخة 5.0 أيضاً ملفات `.ipa` و`.appx` و`.hap`. |
+| **الأيقونات** | أيقونة التطبيق الحقيقية بكل أحجام Explorer. الأيقونات التكيّفية في Android تُقص من المركز بنسبة 1.5x كما يفعل Android. ويمكن إضافة قناع لها (دائرة، أو مربع بزوايا مستديرة، أو squircle). |
+| **الصور المصغّرة** | معاينة ملفات `.apk` و`.ipa` و`.appx` و`.msix` وحزمهما المجمّعة و`.hap` في عرض المجلد. |
 | **أعمدة المستكشف** | اسم التطبيق (Title)، ومعرّف الحزمة (Subject)، والإصدار (File version)، والناشر (Company) كأعمدة قابلة للترتيب. فعّلها من إعدادات التطبيق، ويطلب Windows موافقة المدير. |
 | **التلميح** | الإصدار، واسم الحزمة، والحجم، وأدنى SDK والمستهدف، وأداة التغليف (packer). ويمكن تعديل نمطه. |
-| **لوحة المعاينة (5.0)** | الأيقونة والاسم ومعلومات الحزمة في لوحة المعاينة. وتنعكس الواجهة للغات التي تُكتب من اليمين إلى اليسار. |
+| **لوحة المعاينة** | الأيقونة والاسم ومعلومات الحزمة في لوحة المعاينة. وتنعكس الواجهة للغات التي تُكتب من اليمين إلى اليسار. |
 | **قائمة السياق** | إعادة التسمية بنمط، ونسخ المعلومات، وصفحات المتاجر (Google Play وAmazon وAPKMirror وApp Store وMicrosoft Store)، والبحث عن البصمة في VirusTotal. |
 | **قائمة Windows 11** | مدخل في أعلى قائمة Windows 11. وتبقى القائمة الكلاسيكية تحت *Show more options*. |
-| **تطبيق سطح المكتب (5.0)** | فاحص الحزم مع قائمة الصلاحيات (الخطرة منها مميزة)، ومقارنة حزمتين جنباً إلى جنب، وأجهزة ADB مع التثبيت بالسحب والإفلات على جهاز تختاره وقائمة تطبيقاته بأيقوناتها، والمشاركة على الشبكة المحلية برمز QR، والإعدادات، والتشخيص، وتحديثات تُثبَّت من التطبيق. بالإنجليزية والعربية والفرنسية. |
-| **سطر الأوامر (5.0)** | الأوامر `apkshellext info` (مع `--permissions`) و`compare` و`icon` و`csv` و`xml` و`rename` و`adb` و`share` و`repair`. انظر [docs/cli.md](docs/cli.md). |
+| **تطبيق سطح المكتب** | فاحص الحزم مع قائمة الصلاحيات (الخطرة منها مميزة)، ومقارنة حزمتين جنباً إلى جنب، وأجهزة ADB مع التثبيت بالسحب والإفلات على جهاز تختاره وقائمة تطبيقاته بأيقوناتها، والمشاركة على الشبكة المحلية برمز QR، والإعدادات، والتشخيص، وتحديثات تُثبَّت من التطبيق. بالإنجليزية والعربية والفرنسية. |
+| **سطر الأوامر** | الأوامر `apkshellext info` (مع `--permissions`) و`compare` و`icon` و`csv` و`xml` و`rename` و`adb` و`share` و`repair`. انظر [docs/cli.md](docs/cli.md). |
 | **تحليل محصَّن** | لكل قراءة حد للحجم ولنسبة الضغط. وتُختبر المحللات بالـ fuzzing. وتُفك أيقونات WebP بمكتبة libwebp 1.6.0. |
 | **اللغات** | نصوص Explorer متوفرة بـ 19 لغة. |
 
@@ -79,7 +79,7 @@ ApkShell امتداد لواجهة Windows (shell extension) يتعامل مع �
 
 ```mermaid
 flowchart LR
-    Src["third_party/<br/>SVG, WebP, PNG and plist code"]
+    Src["third_party/<br/>SVG, PNGDecrush and libwebp"]
     Core["ApkShell.Core<br/>readers, imaging, menu model"]
     Native["ApkShell.Native<br/>NativeAOT shell DLL"]
     Cli["ApkShell.Cli<br/>apkshellext.exe"]
@@ -108,7 +108,7 @@ flowchart TD
     Load["COM loads ApkShell.Native.dll<br/>and calls DllGetClassObject"]
     Handler["IconHandler or ThumbnailHandler<br/>no CLR is loaded"]
     Cache{"Icon in cache?"}
-    Reader["PackageReaderFactory picks the reader<br/>APK, AAB, split bundle, IPA, APPX"]
+    Reader["PackageReaderFactory picks the reader<br/>APK, AAB, split bundle, IPA, APPX, HAP"]
     Chain["Icon source chain<br/>manifest reference, archive image, vector drawable"]
     Bitmap["Resize, optional overlay<br/>HICON or HBITMAP to Explorer"]
     Generic["Generic platform icon"]
@@ -123,20 +123,17 @@ flowchart TD
 
 ## التثبيت
 
-**النسخة 6.0 (الحديثة):** نزّل ملف `ApkShell` المضغوط لمعالج x64 أو ARM64 من [آخر إصدار](https://github.com/hamzamg/apkshell/releases/latest) وفك ضغطه.
+نزّل ملف `ApkShell` المضغوط لمعالج x64 أو ARM64 من [آخر إصدار](https://github.com/hamzamg/apkshell/releases/latest) وفك ضغطه.
 الحزمة غير موقّعة بعد: فعّل Developer Mode، ثم شغّل `.\install.ps1 -WithShellHandlers` في ذلك المجلد.
 ولتجربة نسخة مبنية محلياً بدلاً من ذلك، شغّل `.\eng\build-package.ps1` و`.\eng\dev-install.ps1 -WithShellHandlers`.
 في التطبيق، افتح Settings وفعّل الخيار **Icons and tooltips in every Explorer view** لتظهر الأيقونات في كل العروض ويظهر التلميح.
 التفاصيل في [docs/installing.md](docs/installing.md).
 
-**النسخة 4.x (القديمة، انتهى دعمها):** فك أرشيف الإصدار في مجلد دائم، مثل `C:\Program Files\ApkShell\`.
-شغّل `install.bat` بصلاحيات المدير، أو `install_user.bat` دون صلاحيات المدير.
-يحدّث `update.bat` النسخة في مكانها، ويزيلها `uninstall.bat`.
-التفاصيل في [docs/installing.md](https://github.com/hamzamg/apkshell/blob/v5.4.0/docs/installing.md#4x-edition).
+انتهى دعم 4.x. دليلها مع خطوات إزالتها: [تثبيت 4.x](https://github.com/hamzamg/apkshell/blob/v5.4.0/docs/installing.md#4x-edition).
 
 ## البناء
 
-تحتاج النسخة 6.0 إلى .NET 10 SDK، وVisual Studio مع حزمة *Desktop development with C++*، وWindows SDK 10.0.26100.
+يحتاج البناء إلى .NET 10 SDK، وVisual Studio مع حزمة *Desktop development with C++*، وWindows SDK 10.0.26100.
 
 </div>
 
@@ -157,7 +154,7 @@ dotnet build ApkShell.sln -c Release -p:Platform=x64
 |---------|---------|
 | [docs/README.md](docs/README.md) | فهرس كل الوثائق |
 | [docs/architecture.md](docs/architecture.md) | المشاريع، ونموذج الاستضافة، ومعالجات COM، والتسجيل |
-| [docs/building.md](docs/building.md) | بناء النسخة الحديثة |
+| [docs/building.md](docs/building.md) | بناء الـ DLL والتطبيق وسطر الأوامر والحزمة |
 | [docs/installing.md](docs/installing.md) | التثبيت والإزالة والإصلاح |
 | [docs/cli.md](docs/cli.md) | كل أوامر `apkshellext` وخياراتها |
 | [docs/testing.md](docs/testing.md) | مشاريع الاختبار، والـ fuzzing، والـ harness، وWindows Sandbox |
@@ -166,14 +163,14 @@ dotnet build ApkShell.sln -c Release -p:Platform=x64
 | [دليل 4.x](https://github.com/hamzamg/apkshell/tree/v5.4.0/docs/legacy) | دليل بناء النسخة 4.x وبنيتها، وقد انتهى دعمها |
 | [CHANGELOG.md](CHANGELOG.md) | سجل الإصدارات |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | مكونات الأطراف الثالثة وتراخيصها |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | قواعد اللغة والتعليقات |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | قواعد اللغة والتعليقات والإصدارات وطلبات الدمج |
 | [SECURITY.md](SECURITY.md) | كيف تبلّغ عن ثغرة |
 
 ## تاريخ المشروع
 
 | الفترة | المشرف | المساهمة |
 |--------|--------|----------|
-| 2009 – | [kkguo](https://github.com/kkguo) | المؤلف الأصلي لـ ApkShell |
+| 2009 – | [kkguo](https://github.com/kkguo) | المؤلف الأصلي لـ ApkShellext2 |
 | – 2023 | [1595901624](https://github.com/1595901624) | صيانة الإصدارات 3.x، وإنشاء الفرع `ApkShellext2_hy` (دعم .aab وغيره) |
 | 2026 – | [nkh0472](https://github.com/nkh0472) | مشرف 4.x: تحديث الاعتماديات (libwebp 1.6.0)، وإصلاح أيقونات Windows 11، والتسميات المترجمة، والحزم المقسّمة، وتحصين قراءة الأرشيفات |
 | 2026 – | [hamzamg](https://github.com/hamzamg) | مشرف النسخة الحديثة (5.0 فأحدث): مكتبة الواجهة NativeAOT على .NET 10، وتطبيق WinUI 3، وسطر الأوامر، وحزمة MSIX، والوثائق و[موقع المشروع](https://hamzamg.github.io/apkshell/) |

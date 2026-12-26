@@ -20,16 +20,15 @@ Python 3 with Pillow is needed by `run-parity.ps1` and `new-sandbox.ps1`: they g
 
 ### ApkShell.Core.Tests (NUnit 5, net10)
 
-Tests for the modern code: AAB protobuf reader, adaptive icon mask, APPX logos, icon cache key, IPA artwork,
-per-user handlers, preview renderer, shell menu, WebP under a `.png` name and the package version.
-It also holds the parser tests that came from 4.x.
+Tests for the readers and the shared code: AAB protobuf reader, adaptive icon mask, APPX logos, icon cache key, IPA artwork,
+per-user handlers, preview renderer, shell menu, WebP under a `.png` name, hostile packages and the package version.
 
 Two tests enforce the repository rules from [CONTRIBUTING.md](../CONTRIBUTING.md):
 
 | Test | Rule |
 |------|------|
 | `LanguageRuleTests` | No Chinese, Japanese or full-width characters in text files. UI translations, test data and vendored third-party folders are skipped. |
-| `CommentRuleTests` | Comments in new code are English, one line, at most 100 characters, with no separator lines. It covers the modern projects and a list of rewritten files. |
+| `CommentRuleTests` | Comments are English, one line, at most 100 characters, with no separator lines. It covers every first-party `.cs` file. |
 
 ### ApkShell.Cli.Tests (NUnit 5, net10)
 
@@ -56,10 +55,11 @@ Update `golden.txt` only on purpose, after reviewing the change.
 tests\ApkShell.Fuzz\run-fuzz.ps1 [-Seconds 60] [-Rounds 5] [-Seed 1]
 ```
 
+Run `run-parity.ps1` first: it makes the samples.
 The fuzzer is a NativeAOT build. It mutates the samples (`png-icon.apk`, `webp-icon.apk`, `sample.aab`,
 `sample.ipa`, `sample.appx`) and reads each result the way Explorer would.
 About one input in eight is built instead of mutated: `FanOutPackages` makes small packages whose parts name each
-other many times (resource references, layer lists, plist objects, permissions).
+other many times (resource references, layer lists, plist objects, permissions), nest deeply or repeat a long name.
 A round fails on a crash, on a read slower than 2 seconds, or on a file left open.
 Inputs that fail are copied to `tests\ApkShell.Fuzz\work\findings`.
 The script prints `FUZZ PASS` when every round passed.
@@ -131,7 +131,15 @@ Run a hook by hand with `lefthook run pre-push`. Skip one in an emergency with `
 
 ## Continuous integration
 
-`.github/workflows/` has two workflows: `ci.yml` (the builds and tests of each edition, plus a job for AOT parity and
-two one-minute fuzz rounds with a new seed on each run) and `codeql.yml` (code scanning of the whole solution).
+`.github/workflows/` has two workflows: `ci.yml` and `codeql.yml` (code scanning of the whole solution).
+The jobs of `ci.yml`:
+
+| Job | Does |
+|-----|------|
+| `modern` | Checks the layers, builds the solution, runs Core.Tests and Cli.Tests |
+| `readers` | AOT parity and two one-minute fuzz rounds, with a new seed on each run |
+| `package` | Builds the release files for x64 and ARM64 |
+| `publish` | After a push to `main`, publishes a version that has no release yet |
+
 Both use standard GitHub-hosted runners, which are free for public repositories. Do not switch them to larger
 runners, and review the cost first if the repository becomes private.
