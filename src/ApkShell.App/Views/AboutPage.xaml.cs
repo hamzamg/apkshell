@@ -22,8 +22,10 @@ public sealed partial class AboutPage : Page {
             new("CommunityToolkit.Mvvm", "MIT"),
             new("QRCoder", "MIT"),
             new("System.CommandLine", "MIT"),
+            new("System.Drawing.Common", "MIT"),
             new("Svg.NET", "MS-PL"),
             new("libwebp", "BSD-3-Clause"),
+            new("PNGDecrush", "MIT"),
             new("Readex Pro (Google Fonts)", "OFL-1.1"),
         };
     }
