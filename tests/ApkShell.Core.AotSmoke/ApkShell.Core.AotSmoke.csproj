@@ -12,7 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\ApkShell.Core\ApkShell.Core.csproj" />
+    <ProjectReference Include="..\..\src\ApkShell.Core\ApkShell.Core.csproj" />
     <TrimmerRootAssembly Include="ApkShell.Core" />
   </ItemGroup>
 </Project>

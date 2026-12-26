@@ -13,7 +13,7 @@ This page covers 5.x. The 4.x edition is built from its [own branch](https://git
 | MSVC ARM64 build tools (ARM64 only) | NativeAOT links ARM64 code with them. In Visual Studio Installer, add `Microsoft.VisualStudio.Component.VC.Tools.ARM64`. |
 | Python 3 | Only for the test sample generator and `eng/icons/make_icons.py`. |
 
-Clone with submodules (`git clone --recursive`), because `ApkShell/PNGDecrush` is a submodule.
+Clone with submodules (`git clone --recursive`), because `third_party/PNGDecrush` is a submodule.
 
 ### Linker not found
 
@@ -34,7 +34,7 @@ dotnet build ApkShell.sln -c Release -p:Platform=x64
 
 This is a JIT build. It checks that everything compiles. The AOT and trimming warnings listed in
 `eng/Modern.props` are errors.
-The app picks up the shell DLL only if `ApkShell.Native\out\ApkShell.Native.dll` exists, so publish
+The app picks up the shell DLL only if `src\ApkShell.Native\out\ApkShell.Native.dll` exists, so publish
 the DLL first when you need a complete app folder.
 
 ## Build the MSIX package
@@ -45,7 +45,7 @@ the DLL first when you need a complete app folder.
 
 The script:
 
-1. Publishes `ApkShell.Native` with NativeAOT into `ApkShell.Native\out`.
+1. Publishes `ApkShell.Native` with NativeAOT into `src\ApkShell.Native\out`.
 2. Builds `ApkShell.App` with `GenerateAppxPackageOnBuild=true`. The app copies the DLL into the package.
 3. Writes an unsigned `.msix` into `artifacts\msix` and lists it.
 
@@ -58,9 +58,9 @@ Use `-OutDir <folder>` to write the package elsewhere.
 ```
 
 This writes `ApkShell.App_<version>_arm64.msix`. The shell DLL, the app and libwebp in it are all ARM64.
-The ARM64 libwebp is `ApkShell\LibWebP\libwebp_arm64.dll`. The build copies it as `libwebp_x64.dll`,
+The ARM64 libwebp is `third_party\libwebp\libwebp_arm64.dll`. The build copies it as `libwebp_x64.dll`,
 the 64-bit name the P/Invokes use. An x64 PC can build this package but cannot run it, so test it on
-an ARM64 device. The CLI builds the same way: `dotnet publish ApkShell.Cli -c Release -p:Platform=ARM64`.
+an ARM64 device. The CLI builds the same way: `dotnet publish src\ApkShell.Cli -c Release -p:Platform=ARM64`.
 
 The package version comes from `Package.appxmanifest`. A test keeps it equal to `version.txt`.
 The package is self-contained (Windows App SDK and .NET runtime inside). Signing is off
@@ -71,7 +71,7 @@ To install the result for testing, see [installing.md](installing.md).
 ## Build the shell DLL alone
 
 ```powershell
-dotnet publish ApkShell.Native -c Release -o ApkShell.Native\out
+dotnet publish src\ApkShell.Native -c Release -o src\ApkShell.Native\out
 ```
 
 The output is one native DLL with no .NET runtime dependency. `libwebp_x64.dll` must sit next to it for WebP
@@ -80,7 +80,7 @@ icons.
 ## Build the CLI
 
 ```powershell
-dotnet publish ApkShell.Cli -c Release -o ApkShell.Cli\out
+dotnet publish src\ApkShell.Cli -c Release -o src\ApkShell.Cli\out
 ```
 
 The output is `apkshellext.exe`, built with NativeAOT. See [cli.md](cli.md).

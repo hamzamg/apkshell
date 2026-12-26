@@ -1,7 +1,7 @@
 # Fails when the parsing layer reaches into the shell/COM layer.
 #
-# ApkShell\Formats (the package readers and the arsc/axml parsers) and
-# ApkShell\Imaging (the safe archive and the icon chain) are the testable core: a plain
+# src\ApkShell.Core\Formats (the package readers and the arsc/axml parsers) and
+# Imaging (the safe archive and the icon chain) are the testable core: a plain
 # console process or NUnit run must be able to load and drive them without explorer, COM
 # registration, WinForms or WPF. Everything shell-shaped lives in Shell\
 # and is allowed to reference these layers, never the other way around.
@@ -10,7 +10,7 @@
 # token anywhere in the code (comments excluded), so a future `using System.Windows.Forms;`
 # fails the gate even when no type from it is used yet.
 param(
-    [string]$SourceRoot = 'ApkShell'
+    [string]$SourceRoot = 'src\ApkShell.Core'
 )
 
 $ErrorActionPreference = 'Stop'

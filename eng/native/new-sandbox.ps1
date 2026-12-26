@@ -10,7 +10,7 @@ New-Item "$stage\bin", "$stage\harness", "$stage\samples", "$stage\scripts", "$s
 $results = Join-Path $run 'results'
 New-Item $results -ItemType Directory | Out-Null
 
-dotnet publish "$repo\ApkShell.Native" -c Release -o "$stage\bin" | Out-Null
+dotnet publish "$repo\src\ApkShell.Native" -c Release -o "$stage\bin" | Out-Null
 if ($LASTEXITCODE) { throw 'publish ApkShell.Native failed' }
 dotnet publish "$repo\tests\ApkShell.Native.Harness" -c Release -o "$stage\harness" | Out-Null
 if ($LASTEXITCODE) { throw 'publish harness failed' }
@@ -19,7 +19,7 @@ Get-ChildItem $stage -Recurse -Filter *.pdb | Remove-Item
 $msix = Get-ChildItem "$repo\artifacts\msix" -Recurse -Filter *.msix -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1
 if ($msix) { Copy-Item $msix.FullName "$stage\package\ApkShell.msix" } else { Write-Warning 'No MSIX; run eng\build-package.ps1 to include the package test.' }
 
-python "$repo\tests\ApkShell.Core.AotSmoke\samples\make_samples.py" "$repo\tests\ApkShell.Tests\fixtures" "$stage\samples"
+python "$repo\tests\ApkShell.Core.AotSmoke\samples\make_samples.py" "$repo\tests\ApkShell.Core.Tests\fixtures" "$stage\samples"
 Copy-Item "$PSScriptRoot\common.ps1", "$PSScriptRoot\register.ps1", "$PSScriptRoot\unregister.ps1", "$PSScriptRoot\run-in-sandbox.ps1" "$stage\scripts"
 
 $sandboxDir = 'C:\Users\WDAGUtilityAccount\Desktop\ApkShell-staged'

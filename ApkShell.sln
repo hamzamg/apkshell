@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.28803.352
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.Core", "ApkShell.Core\ApkShell.Core.csproj", "{0ED33C0B-718A-47B4-B202-2C82A5A31EFC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.Core", "src\ApkShell.Core\ApkShell.Core.csproj", "{0ED33C0B-718A-47B4-B202-2C82A5A31EFC}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ApkShell.Sources", "ApkShell.Sources", "{35E29998-C48F-6995-9572-2B7801F21DF9}"
 EndProject
@@ -11,7 +11,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SVG", "SVG", "{334BBA64-58D
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Generators", "Generators", "{8D12D955-1107-6630-1DC9-C771EFF7B5CE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Svg.Generators", "ApkShell\SVG\Generators\Svg.Generators.csproj", "{BEC92E51-4A0D-427F-8274-A2C2364667A6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Svg.Generators", "third_party\SVG\Generators\Svg.Generators.csproj", "{BEC92E51-4A0D-427F-8274-A2C2364667A6}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
@@ -19,15 +19,15 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.Core.Tests", "test
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.Core.AotSmoke", "tests\ApkShell.Core.AotSmoke\ApkShell.Core.AotSmoke.csproj", "{25686562-EA9F-4D05-B399-EFCC63325ED3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.Native", "ApkShell.Native\ApkShell.Native.csproj", "{5520FBFC-0853-4B21-9C95-B9B10BD661E7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.Native", "src\ApkShell.Native\ApkShell.Native.csproj", "{5520FBFC-0853-4B21-9C95-B9B10BD661E7}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.Native.Harness", "tests\ApkShell.Native.Harness\ApkShell.Native.Harness.csproj", "{6FA609F2-8DAA-4061-B85E-7D143EAF042A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.Cli", "ApkShell.Cli\ApkShell.Cli.csproj", "{9EEC3B40-1CCE-422C-8074-DCBFC759CC70}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.Cli", "src\ApkShell.Cli\ApkShell.Cli.csproj", "{9EEC3B40-1CCE-422C-8074-DCBFC759CC70}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.Cli.Tests", "tests\ApkShell.Cli.Tests\ApkShell.Cli.Tests.csproj", "{C041BE29-6187-4D17-A8CD-D86CA1226DE6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.App", "ApkShell.App\ApkShell.App.csproj", "{CB42E324-5E6C-421D-846A-F641CF6D5CCA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApkShell.App", "src\ApkShell.App\ApkShell.App.csproj", "{CB42E324-5E6C-421D-846A-F641CF6D5CCA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

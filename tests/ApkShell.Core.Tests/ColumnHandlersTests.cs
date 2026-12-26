@@ -43,7 +43,7 @@ namespace ApkShell.Tests {
 
         [Test]
         public void Extensions_MatchThePackageManifest() {
-            string manifest = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoLayout.Root, "ApkShell.App", "Package.appxmanifest"));
+            string manifest = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoLayout.Root, "src", "ApkShell.App", "Package.appxmanifest"));
             System.Xml.Linq.XDocument xml = System.Xml.Linq.XDocument.Parse(manifest);
             var declared = new System.Collections.Generic.List<string>();
             foreach (var association in xml.Descendants()) {

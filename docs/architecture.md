@@ -7,11 +7,11 @@ This page describes 5.x. The 4.x edition is described on its
 
 | Project | Output | Role |
 |---------|--------|------|
-| `ApkShell/` | none | Shared sources: parsers, imaging code, menu commands and vendored libraries. |
-| `ApkShell.Core` | class library (net10) | Links the shared sources and adds settings, the menu model, preview rendering and the per-user handler registration. |
+| `ApkShell.Core` | class library (net10) | Package readers, imaging, settings, the menu model, preview rendering and the per-user handler registration. |
 | `ApkShell.Native` | `ApkShell.Native.dll` (NativeAOT) | COM server loaded by Explorer: icon, thumbnail, info tip, preview, property, classic menu and Windows 11 menu. |
 | `ApkShell.Cli` | `apkshellext.exe` (NativeAOT) | Command line tool. See [cli.md](cli.md). |
 | `ApkShell.App` | MSIX package (WinUI 3) | Desktop app. It also carries the shell DLL and declares its handlers. |
+| `third_party/` | none | Vendored SVG, WebP, PNG and plist code, compiled into `ApkShell.Core`. |
 | `tests/*` | test projects and tools | See [testing.md](testing.md). |
 
 All net10 projects import `eng/Modern.props`: target `net10.0-windows`, platform x64 or ARM64, central package versions
@@ -22,21 +22,17 @@ source.
 
 ```mermaid
 flowchart TD
-    subgraph Shared["ApkShell/ (shared sources)"]
+    subgraph Core["ApkShell.Core"]
         Formats["Formats<br/>APK, AAB, IPA, APPX, HAP readers, ARSC and AXML parsers"]
         Imaging["Imaging<br/>safe archive, icon source chain, vector drawables"]
-        Vendored["Vendored<br/>SVG, PlistCS, PNGDecrush, WebP-wrapper"]
-        ShellShared["Shell<br/>command catalog, info tip, icon and thumbnail renderers"]
+        Menu["Shell<br/>command catalog, info tip"]
     end
-    Core["ApkShell.Core"]
+    Vendored["third_party<br/>SVG, PlistCS, PNGDecrush, WebP-wrapper"]
     Native["ApkShell.Native"]
     Cli["ApkShell.Cli"]
     App["ApkShell.App"]
-    Formats -- "linked" --> Core
-    Imaging -- "linked" --> Core
-    Vendored -- "linked" --> Core
-    ShellShared -- "linked" --> Core
-    ShellShared -- "IconRenderer, ThumbnailRenderer linked" --> Native
+    Vendored -- "compiled into" --> Core
+    Menu --> Formats --> Imaging
     Core --> Native
     Core --> Cli
     Core --> App
@@ -46,7 +42,6 @@ flowchart TD
 
 Rules:
 
-- `ApkShell.Core` compiles the files of `ApkShell/` by link.
 - The parsing layer (`Formats`, `Imaging`) must not reach into the shell or COM layer.
   `eng/check-layers.ps1` checks this in CI.
 - Nothing that runs inside Explorer may use the network or show a window (ADR-001, ADR-012).
@@ -66,7 +61,7 @@ The shell DLL is built with NativeAOT (`PublishAot`, `NativeLib=Shared`). This i
 
 ## COM handlers
 
-The CLSIDs come from `ApkShell.Native/Exports.cs`. The first four and the classic menu keep the 4.x
+The CLSIDs come from `src/ApkShell.Native/Exports.cs`. The first four and the classic menu keep the 4.x
 values, so an upgrade can find and remove the old registration (ADR-006).
 
 | Handler | CLSID | Interfaces | File types | Registered by |
@@ -121,7 +116,7 @@ The icon cache holds 64 entries.
 
 ### MSIX package
 
-`ApkShell.App/Package.appxmanifest` declares the DLL as a COM surrogate server with four classes:
+`src/ApkShell.App/Package.appxmanifest` declares the DLL as a COM surrogate server with four classes:
 thumbnail, preview, property and Windows 11 menu. File type associations attach the preview to all types, and
 the thumbnail and property handlers to the types in the table above. `windows.fileExplorerContextMenus` adds the Windows 11 verb. Windows adds all of this on install
 and removes it on uninstall. The package needs Windows 10.0.22000 or later (ADR-019).

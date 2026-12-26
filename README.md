@@ -2,7 +2,7 @@
 
 **English** | [العربية](README.ar.md)
 
-[![release](https://img.shields.io/badge/release-5.4.1-blue)](https://github.com/hamzamg/apkshell/releases/latest)
+[![release](https://img.shields.io/badge/release-5.4.2-blue)](https://github.com/hamzamg/apkshell/releases/latest)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/README.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshell/)
@@ -20,7 +20,7 @@ Website: <https://hamzamg.github.io/apkshell/> (replaces the old apkshellext.com
 | Edition | Runs on | Ships as | Status |
 |---------|---------|----------|--------|
 | **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | Fixes only, source on the [`maintenance/4.x`](https://github.com/hamzamg/apkshell/tree/maintenance/4.x) branch, [releases on nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
-| **5.x (modern)** | Windows 11 x64 or ARM64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (5.4.1)](https://github.com/hamzamg/apkshell/releases/latest) |
+| **5.x (modern)** | Windows 11 x64 or ARM64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (5.4.2)](https://github.com/hamzamg/apkshell/releases/latest) |
 
 This branch holds 5.x only.
 
@@ -70,13 +70,13 @@ Package icons in File Explorer (APK, APPX, IPA):
 
 ## Architecture
 
-The modern edition has four projects. They all compile the shared parsers from `ApkShell/`.
+There are four projects in `src/`. They share the readers in `src/ApkShell.Core`.
 Details: [docs/architecture.md](docs/architecture.md).
 
 ```mermaid
 flowchart LR
-    Src["ApkShell/<br/>parsers, imaging, vendored libraries"]
-    Core["ApkShell.Core<br/>net10 library"]
+    Src["third_party/<br/>SVG, WebP, PNG and plist code"]
+    Core["ApkShell.Core<br/>readers, imaging, menu model"]
     Native["ApkShell.Native<br/>NativeAOT shell DLL"]
     Cli["ApkShell.Cli<br/>apkshellext.exe"]
     App["ApkShell.App<br/>WinUI 3 app, MSIX"]
@@ -113,7 +113,7 @@ flowchart TD
 
 ## Install
 
-**5.0 (modern):** download `ApkShell-5.4.1-x64.zip` from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
+**5.0 (modern):** download `ApkShell-5.4.2-x64.zip` from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
 The package is not signed yet: turn on Developer Mode, then run `.\install.ps1 -WithShellHandlers` in that folder.
 To test a local build instead, run `.\eng\build-package.ps1` and `.\eng\dev-install.ps1 -WithShellHandlers`.
 In the app, open Settings and turn on **Icons and tooltips in every Explorer view** for icons in every view and the info tip.

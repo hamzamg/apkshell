@@ -19,7 +19,7 @@ function Convert-Body([string]$text) {
 }
 foreach ($lang in 'en-US', 'ar') {
     $strings = [ordered]@{}
-    $file = [xml][IO.File]::ReadAllText("$root/ApkShell.App/Strings/$lang/Resources.resw")
+    $file = [xml][IO.File]::ReadAllText("$root/src/ApkShell.App/Strings/$lang/Resources.resw")
     foreach ($data in $file.root.data) { $strings[$data.name] = $data.value }
     $arabic = $lang -eq 'ar'
     $suffix = $arabic ? '-ar' : ''

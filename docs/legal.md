@@ -1,6 +1,6 @@
 # Privacy Policy and Terms of Service
 
-The texts are in `ApkShell.App/Strings/<language>/Resources.resw`, under the names that start with `Privacy` and `Terms`.
+The texts are in `src/ApkShell.App/Strings/<language>/Resources.resw`, under the names that start with `Privacy` and `Terms`.
 The app shows them on the pages opened from **About**. The site shows the English and Arabic ones.
 
 They state facts about the program, so a change to any of these needs a look at the texts:

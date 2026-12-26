@@ -7,12 +7,12 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $env:PATH += ';C:\Program Files (x86)\Microsoft Visual Studio\Installer'
-$nativeOut = Join-Path $root 'ApkShell.Native\out'
+$nativeOut = Join-Path $root 'src\ApkShell.Native\out'
 # One architecture at a time: a DLL left from the other one must not end up in the package.
 if (Test-Path $nativeOut) { Remove-Item $nativeOut -Recurse -Force }
-dotnet publish (Join-Path $root 'ApkShell.Native') -c Release "-p:Platform=$Platform" -o $nativeOut
+dotnet publish (Join-Path $root 'src\ApkShell.Native') -c Release "-p:Platform=$Platform" -o $nativeOut
 if ($LASTEXITCODE -ne 0) { throw 'native publish failed' }
 $dir = [IO.Path]::GetFullPath($OutDir) + '\'
-dotnet build (Join-Path $root 'ApkShell.App') -c Release "-p:Platform=$Platform" -p:GenerateAppxPackageOnBuild=true "-p:AppxPackageDir=$dir"
+dotnet build (Join-Path $root 'src\ApkShell.App') -c Release "-p:Platform=$Platform" -p:GenerateAppxPackageOnBuild=true "-p:AppxPackageDir=$dir"
 if ($LASTEXITCODE -ne 0) { throw 'package build failed' }
 Get-ChildItem $dir -Recurse -Filter *.msix | Select-Object FullName, Length

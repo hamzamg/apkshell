@@ -7,6 +7,13 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.4.2] - 2026-12-26 (modern edition)
+
+### Changed
+
+- The projects moved to `src/`, the vendored code to `third_party/`, and the tests of the readers to one project.
+  Nothing changes for users.
+
 ## [5.4.1] - 2026-12-26 (modern edition)
 
 ### Fixed
@@ -403,6 +410,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.4.2]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.2
 [5.4.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.1
 [5.4.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.0
 [5.3.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.3.3

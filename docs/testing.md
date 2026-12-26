@@ -6,7 +6,7 @@ Every test project must keep passing. Build requirements are in [building.md](bu
 
 | What | Project | Command |
 |------|---------|---------|
-| Parsers and shared code on .NET 10, plus the inherited tests | `tests/ApkShell.Core.Tests` | `dotnet test tests\ApkShell.Core.Tests` |
+| Parsers and shared code on .NET 10, and the repository rules | `tests/ApkShell.Core.Tests` | `dotnet test tests\ApkShell.Core.Tests` |
 | Command line tool | `tests/ApkShell.Cli.Tests` | `dotnet test tests\ApkShell.Cli.Tests` |
 | JIT and NativeAOT give the same output | `tests/ApkShell.Core.AotSmoke` | `tests\ApkShell.Core.AotSmoke\run-parity.ps1` |
 | Mutation fuzzing of the readers (NativeAOT) | `tests/ApkShell.Fuzz` | `tests\ApkShell.Fuzz\run-fuzz.ps1` |
@@ -22,7 +22,7 @@ Python 3 with Pillow is needed by `run-parity.ps1` and `new-sandbox.ps1`: they g
 
 Tests for the modern code: AAB protobuf reader, adaptive icon mask, APPX logos, icon cache key, IPA artwork,
 per-user handlers, preview renderer, shell menu, WebP under a `.png` name and the package version.
-It also compiles the inherited parser tests from `tests/ApkShell.Tests` by link; that folder has no project.
+It also holds the parser tests that came from 4.x.
 
 Two tests enforce the repository rules from [CONTRIBUTING.md](../CONTRIBUTING.md):
 

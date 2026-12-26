@@ -1,0 +1,154 @@
+using System;
+using NUnit.Framework;
+
+namespace ApkShell.Tests
+{
+    /// <summary>Pins the shared resource-table parser against real Spectroid bytes.</summary>
+    [TestFixture]
+    public class ArscParserTests
+    {
+        private const string FixtureDir = "tests/ApkShell.Core.Tests/fixtures/";
+
+        private static byte[] Fixture(string name)
+        {
+            string path = RepoLayout.PathOf(FixtureDir + name);
+            Assert.That(path, Does.Exist, "fixture " + path + " is missing; regenerate it with tests\\ApkShell.Core.Tests\\fixtures\\make-fixtures.ps1.");
+            return System.IO.File.ReadAllBytes(path);
+        }
+
+        /// <summary>The parser the readers build: table bytes + the shared string-pool reader.</summary>
+        private static object ParserOver(byte[] table)
+        {
+            return ProductApi.ArscOf(ProductApi.NewAxmlParser(table, resolveReferences: true));
+        }
+
+        private static void AssertEmpty(object resource)
+        {
+            Assert.That(ProductApi.ResourceCount(resource), Is.EqualTo(0u), "the guard must reject the whole resource, not part of it");
+        }
+
+        [Test]
+        public void CapsBoundHostileTables()
+        {
+            // Loosening these is a security regression, not a tuning knob.
+            Assert.That(ProductApi.ArscConstant("MaxResourceConfigSize"), Is.EqualTo(1024L));
+            Assert.That(ProductApi.ArscConstant("MaxResourcePackages"), Is.EqualTo(256L));
+            Assert.That(ProductApi.ArscConstant("MaxResourceEntries"), Is.EqualTo(0x10000L));
+            Assert.That(ProductApi.ArscConstant("MaxResourceRefDepth"), Is.EqualTo(32L));
+        }
+
+        [Test]
+        public void FindResourceId_ResolvesTheLauncherIcon()
+        {
+            Assert.That(ProductApi.ArscFindResourceId(ParserOver(Fixture("spectroid-resources.arsc")), "mipmap", "ic_launcher"),
+                Is.EqualTo(0x7F080000u));
+        }
+
+        [Test]
+        public void FindResourceId_ResolvesAStringEntry()
+        {
+            Assert.That(ProductApi.ArscFindResourceId(ParserOver(Fixture("spectroid-resources.arsc")), "string", "action_pause"),
+                Is.EqualTo(0x7F090001u));
+        }
+
+        [Test]
+        public void FindResourceId_ResolvesAColorEntry()
+        {
+            Assert.That(ProductApi.ArscFindResourceId(ParserOver(Fixture("spectroid-resources.arsc")), "color", "ic_launcher_background"),
+                Is.EqualTo(0x7F030007u));
+        }
+
+        [Test]
+        public void FindResourceId_ReturnsZeroForAnUnknownName()
+        {
+            // "no such key" must look like "not found", never like package 0 entry 0.
+            Assert.That(ProductApi.ArscFindResourceId(ParserOver(Fixture("spectroid-resources.arsc")), "mipmap", "no_such_key"),
+                Is.EqualTo(0u));
+        }
+
+        [Test]
+        public void FindResourceId_TakesTheSmallestIdWhenTheNameIsDuplicated()
+        {
+            // The dup fixture holds the name twice; the smallest id wins even though it comes second.
+            object parser = ParserOver(Fixture("spectroid-arsc-dup.bin"));
+            Assert.That(ProductApi.ArscFindResourceId(parser, "mipmap", "ic_launcher"), Is.EqualTo(0x02080000u));
+            Assert.That(ProductApi.ArscFindResourceId(parser, "string", "action_pause"), Is.EqualTo(0x02090001u));
+        }
+
+        [Test]
+        public void QuickSearchResource_ReturnsOneValuePerConfig()
+        {
+            object resource = ProductApi.ArscQuickSearchResource(ParserOver(Fixture("spectroid-resources.arsc")), 0x7F080000);
+            Assert.That(ProductApi.ResourceCount(resource), Is.EqualTo(6u), "mipmap/ic_launcher ships six density configs");
+            Assert.That(ProductApi.ResourceValue(resource, 0), Is.EqualTo("res/u3.png"));
+            Assert.That(ProductApi.ResourceValue(resource, 4), Is.EqualTo("res/CG.png"));
+        }
+
+        [Test]
+        public void QuickSearchResource_FollowsAReferenceEntry()
+        {
+            // string/action_pause is a reference; the reader must return the final text.
+            object resource = ProductApi.ArscQuickSearchResource(ParserOver(Fixture("spectroid-resources.arsc")), 0x7F090026);
+            Assert.That(ProductApi.ResourceValue(resource, 0), Is.EqualTo("logarithmic"));
+        }
+
+        [Test]
+        public void ConfigSizeCap_RejectsAnOversizedConfig()
+        {
+            // colour chunk config_size = 8192 > MaxResourceConfigSize (1024).
+            AssertEmpty(ProductApi.ArscQuickSearchResource(ParserOver(Fixture("spectroid-arsc-configsize.bin")), 0x7F030000));
+        }
+
+        [Test]
+        public void ConfigSizeCap_RejectsAConfigThatUnderflows()
+        {
+            // config_size = 2 is less than already consumed, so configBytes would go negative.
+            AssertEmpty(ProductApi.ArscQuickSearchResource(ParserOver(Fixture("spectroid-arsc-configsize.bin")), 0x7F070000));
+        }
+
+        [Test]
+        public void ConfigSizeCap_RejectsAConfigPastTheChunkEnd()
+        {
+            // config_size = 1024 with 96 bytes left would read into the next chunk: drop the entry.
+            AssertEmpty(ProductApi.ArscQuickSearchResource(ParserOver(Fixture("spectroid-arsc-configsize.bin")), 0x7F040000));
+        }
+
+        [Test]
+        public void PackageCountCap_RejectsTooManyPackages()
+        {
+            // packageCount = 0x200 > MaxResourcePackages: both entry points must stop.
+            object parser = ParserOver(Fixture("spectroid-arsc-packages.bin"));
+            AssertEmpty(ProductApi.ArscQuickSearchResource(parser, 0x7F080000));
+            Assert.That(ProductApi.ArscFindResourceId(parser, "mipmap", "ic_launcher"), Is.EqualTo(0u));
+        }
+
+        [Test]
+        public void EntryCountCap_RejectsTooManyEntries()
+        {
+            // entryCount = 0x20000 > MaxResourceEntries: the whole chunk must be skipped.
+            AssertEmpty(ProductApi.ArscQuickSearchResource(ParserOver(Fixture("spectroid-arsc-entries.bin")), 0x7F090000));
+        }
+
+        [Test]
+        public void ReferenceDepthCap_StopsAtTheThirtySecondHop()
+        {
+            // Reference chain: 0x7F090009 is 31 hops and resolves; 0x7F090008 is 32 and is empty.
+            object parser = ParserOver(Fixture("spectroid-arsc-chain.bin"));
+            object near = ProductApi.ArscQuickSearchResource(parser, 0x7F090009);
+            Assert.That(ProductApi.ResourceValue(near, 0), Is.EqualTo("Linear"));
+            AssertEmpty(ProductApi.ArscQuickSearchResource(parser, 0x7F090008));
+        }
+
+        [Test]
+        public void SelfReference_StopsInsteadOfRecursing()
+        {
+            // Entry 0x0000 references itself; the guard returns empty immediately.
+            object parser = ParserOver(Fixture("spectroid-arsc-selfref.bin"));
+            System.Diagnostics.Stopwatch watch = System.Diagnostics.Stopwatch.StartNew();
+            object resource = ProductApi.ArscQuickSearchResource(parser, 0x7F090000);
+            watch.Stop();
+            AssertEmpty(resource);
+            Assert.That(watch.ElapsedMilliseconds, Is.LessThan(2000), "a self reference must not keep the shell waiting");
+        }
+    }
+}
