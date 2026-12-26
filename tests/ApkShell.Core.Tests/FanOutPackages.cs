@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using ApkShell.Tests;
@@ -147,6 +148,14 @@ namespace ApkShell.Core.Tests {
                     w.Write(last ? 7 : (int)FirstId + i + 1);
                 }
             }
+            return stream.ToArray();
+        }
+
+        public static byte[] Stored(params (string Name, byte[] Data)[] entries) {
+            var stream = new MemoryStream();
+            using (var zip = new ZipArchive(stream, ZipArchiveMode.Create, true))
+                foreach ((string name, byte[] data) in entries)
+                    using (Stream entry = zip.CreateEntry(name, CompressionLevel.NoCompression).Open()) entry.Write(data);
             return stream.ToArray();
         }
 

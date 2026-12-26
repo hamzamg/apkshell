@@ -171,6 +171,8 @@ Code comments are one line, so the reasoning behind the parser limits lives here
     (`com.csair.mbp`), the next 10,074 (`com.ubercab`).
   - Total reads stop at 1 GiB (`MaxTotalReadBytes`).
   - A `0xFFFFFFFF` size with no ZIP64 record counts as unknown, so only the hard cap bounds it.
+- `SafeArchive.OpenNested` reads an uncompressed container inside a bundle in place (`StoredEntryStream`). A compressed
+  one is copied to memory, up to 512 MiB.
 - `TocPb` reads `toc.pb` from `.apks` bundles along the chain
   `BuildApksResult.variant(1)` down to `Int32Value.value(1)`, after apk-info's `toc.rs`.
   Split `.apks` files report MinSdk 21 because Android supports split APKs from API 21.

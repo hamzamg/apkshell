@@ -138,9 +138,6 @@
   <data name="menuRenameAs" xml:space="preserve">
     <value>{0} olarak yeniden adlandırın</value>
   </data>
-  <data name="strNewVersionAvailible" xml:space="preserve">
-    <value>Yeni sürüm {0} bulundu</value>
-  </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>Dosya okuması başarısız</value>
   </data>

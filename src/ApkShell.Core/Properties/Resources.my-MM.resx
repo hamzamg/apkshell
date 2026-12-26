@@ -211,9 +211,6 @@
   <data name="menuRenameAs" xml:space="preserve">
     <value>{0} သို့ အမည်ပြောင်းရန်</value>
   </data>
-  <data name="strNewVersionAvailible" xml:space="preserve">
-    <value>ဗားရှင်းအသစ် {0} ရရှိနိုင်ပါသည်</value>
-  </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>ဖိုင်ဖတ်၍မရပါ</value>
   </data>

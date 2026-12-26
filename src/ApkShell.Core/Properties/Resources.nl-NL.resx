@@ -138,9 +138,6 @@
   <data name="menuRenameAs" xml:space="preserve">
     <value>Hernoemen naar {0}</value>
   </data>
-  <data name="strNewVersionAvailible" xml:space="preserve">
-    <value>Nieuwe versie {0} is beschikbaar</value>
-  </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>Kon bestand niet lezen</value>
   </data>

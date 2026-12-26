@@ -232,15 +232,6 @@ namespace ApkShell.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to New version {0} is available.
-        /// </summary>
-        internal static string strNewVersionAvailible {
-            get {
-                return ResourceManager.GetString("strNewVersionAvailible", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Fail to read file.
         /// </summary>
         internal static string strReadFileFailed {

@@ -83,26 +83,12 @@ namespace ApkShell {
             } catch { }
         }
 
-        private static int _seq;
         private static int _dumps;
 
         private static string DumpFolder() {
             Directory.CreateDirectory(_dumpFolder);
             if (Interlocked.Increment(ref _dumps) % DumpsPerTrim == 1) Diagnostics.LogSpace.Trim(_dumpFolder, MaxDumpBytes);
             return _dumpFolder;
-        }
-
-        /// <summary>Saves an intermediate text artifact (translated SVG) for diffing.</summary>
-        public static void DumpText(string text, string tag) {
-            if (_enabled != true || string.IsNullOrEmpty(text)) return;
-            try {
-                string dir = DumpFolder();
-                int n = Interlocked.Increment(ref _seq);
-                string safe = tag.Replace('\\', '_').Replace('/', '_');
-                string p = Path.Combine(dir, DateTime.Now.ToString("HHmmss") + "_" + n.ToString("D3") + "_" + _proc + "_" + safe);
-                File.WriteAllText(p, text);
-                W("DUMPTEXT " + safe + " -> " + p);
-            } catch { }
         }
 
         /// <summary>Saves the exact bitmap a handler returns for out-of-proc inspection.</summary>
@@ -120,6 +106,7 @@ namespace ApkShell {
 
         /// <summary>Compact 4x4 ARGB corner/center sample of a bitmap for pixel forensics.</summary>
         public static string Sample(System.Drawing.Bitmap b) {
+            if (!Enabled) return "";
             if (b == null) return "null";
             try {
                 int[] xs = { 2, b.Width / 4, b.Width / 2, b.Width - 3 };

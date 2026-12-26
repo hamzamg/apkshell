@@ -140,9 +140,6 @@
   <data name="menuRenameAs" xml:space="preserve">
     <value>파일 이름을 {0}(으)로 바꾸기</value>
   </data>
-  <data name="strNewVersionAvailible" xml:space="preserve">
-    <value>새 버전 {0} 사용 가능.</value>
-  </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>파일을 읽지 못했습니다.</value>
   </data>

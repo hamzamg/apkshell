@@ -33,6 +33,7 @@ namespace ApkQuickReader {
 
         private readonly ZipArchive zip;
         private readonly long maxTotalReadBytes;
+        private readonly Stream container;
         private readonly long containerLength;
         private long totalReadBytes;
         // Built on the first lookup; the first entry with a name wins, as in a linear scan.
@@ -87,6 +88,7 @@ namespace ApkQuickReader {
                 throw error;
             }
             zip = opened;
+            container = stream;
             containerLength = stream.Length;
             this.maxTotalReadBytes = maxTotalReadBytes;
         }
@@ -180,6 +182,16 @@ namespace ApkQuickReader {
             }
             // An exact fit is handed over as is; a copy would double the memory of a large entry.
             return ms.Length == ms.Capacity ? ms.GetBuffer() : ms.ToArray();
+        }
+
+        /// <summary>A seekable stream of a container inside this one; a stored one is not copied.</summary>
+        public static Stream OpenNested(IArchive archive, IArchiveEntry entry, string what) {
+            if (archive is SafeArchive safe && entry != null && entry.Length <= MAX_NESTED_CONTAINER) {
+                Stream stored = StoredEntryStream.TryOpen(safe.container, entry);
+                if (stored != null) return stored;
+            }
+            byte[] bytes = archive.ReadEntryBounded(entry, MAX_NESTED_CONTAINER, what);
+            return new MemoryStream(bytes, 0, bytes.Length, false, false);
         }
 
         public void Dispose() {

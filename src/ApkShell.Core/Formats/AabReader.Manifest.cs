@@ -33,14 +33,12 @@ namespace ApkShell
         }
 
         /// <summary>Shared AXML walk; an aab has no resources.arsc, so references keep bare ids.</summary>
-        private AxmlParser NewAxmlParser()
-        {
-            return new AxmlParser(null, false, false, false, Log);
-        }
+        private AxmlParser Parser => parser ??= new AxmlParser(null, false, false, false, Log);
+        private AxmlParser parser;
 
         private string QuickSearchCompressedXml(byte[] xml, string xpath, string attribute)
         {
-            return NewAxmlParser().QuickSearchCompressedXml(xml, xpath, attribute, false);
+            return Parser.QuickSearchCompressedXml(xml, xpath, attribute, false);
         }
 
         public XmlDocument ExtractCompressedXml(string path)
@@ -53,7 +51,7 @@ namespace ApkShell
                 {
                     return Aapt2Xml.ToDocument(bytes, ResolveReference);
                 }
-                return NewAxmlParser().ExtractCompressedXml(bytes);
+                return Parser.ExtractCompressedXml(bytes);
             }
             catch (Exception ex)
             {

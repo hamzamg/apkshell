@@ -173,7 +173,7 @@ namespace ApkShell
             {
                 try
                 {
-                    facts = protoManifest != null ? ProtoFacts() : NewAxmlParser().ReadManifestFacts(manifest);
+                    facts = protoManifest != null ? ProtoFacts() : Parser.ReadManifestFacts(manifest);
                 }
                 catch (Exception ex)
                 {
@@ -204,12 +204,7 @@ namespace ApkShell
 
         public void Close()
         {
-            Dispose(true);
-        }
-
-        ~AabReader()
-        {
-            Dispose(true);
+            Dispose();
         }
         #endregion
     }

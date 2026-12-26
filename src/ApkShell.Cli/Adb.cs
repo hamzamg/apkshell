@@ -77,6 +77,9 @@ internal static partial class AdbPlan {
         return devices;
     }
 
+    // A large app has some hundred splits; adb gets one argument for each.
+    internal const int MaxSplits = 1000;
+
     // Copies the installable splits of an XAPK/APKS/APKM; standalone APKs for old Android are skipped.
     public static List<string> ExtractSplits(string container, string folder, long maxBytes = 8L << 30) {
         using ZipArchive zip = ZipFile.OpenRead(container);
@@ -86,6 +89,7 @@ internal static partial class AdbPlan {
             .Where(e => !e.FullName.StartsWith("universal", StringComparison.OrdinalIgnoreCase) || zip.Entries.Count(x => x.FullName.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) == 1)
             .ToList();
         if (entries.Count == 0) throw new InvalidDataException("no APK inside " + Path.GetFileName(container) + " (an encrypted APKM cannot be installed)");
+        if (entries.Count > MaxSplits) throw new InvalidDataException("the container has " + entries.Count + " APK files");
         long total = entries.Sum(e => e.Length);
         if (total > maxBytes) throw new InvalidDataException("the splits are larger than " + (maxBytes >> 20) + " MB");
         var written = new List<string>();

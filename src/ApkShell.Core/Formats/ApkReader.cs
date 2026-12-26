@@ -179,7 +179,7 @@ namespace ApkQuickReader
         private ManifestFacts Facts() {
             if (facts == null) {
                 try {
-                    facts = NewAxmlParser().ReadManifestFacts(manifest);
+                    facts = Parser().ReadManifestFacts(manifest);
                 } catch (Exception ex) {
                     Log("manifest facts unreadable: " + ex.Message);
                     facts = new ManifestFacts();
@@ -205,6 +205,7 @@ namespace ApkQuickReader
                 resources = null;
                 manifest = null;
                 facts = null;
+                parser = null;
                 packer = null;
                 archiveStream = null;
                 if (zip != null)
@@ -215,13 +216,7 @@ namespace ApkQuickReader
         }
 
         public void Close() {
-            Dispose(true);
-            GC.SuppressFinalize(this);
-        }
-
-        ~ApkReader() {
-            // Never touch managed objects from a finalizer: owned streams release via their own.
-            Dispose(false);
+            Dispose();
         }
         #endregion
     }

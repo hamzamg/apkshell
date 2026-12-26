@@ -45,6 +45,27 @@ namespace ApkShell.Tests
         }
 
         [Test]
+        public void AStoredContainerIsReadInPlace()
+        {
+            byte[] bundle = Core.Tests.FanOutPackages.Stored(("AppxMetadata/AppxBundleManifest.xml",
+                Encoding.UTF8.GetBytes(AppxFixtures.BundleManifest("Test.appx"))), ("Test.appx", AppxFixtures.Appx()));
+            using (var zip = ApkQuickReader.SafeArchive.Open(new MemoryStream(bundle)))
+            using (Stream nested = ApkQuickReader.SafeArchive.OpenNested(zip, zip.GetEntry("Test.appx"), "test"))
+            {
+                Assert.That(nested, Is.InstanceOf<ApkQuickReader.StoredEntryStream>());
+                byte[] copy = new byte[nested.Length];
+                nested.Seek(-10, SeekOrigin.End);
+                Assert.That(nested.Read(copy, 0, 20), Is.EqualTo(10));
+                nested.Position = 0;
+                zip.ReadEntryBounded(zip.GetEntry("AppxMetadata/AppxBundleManifest.xml"), 1 << 20, "between");
+                nested.ReadExactly(copy);
+                Assert.That(copy, Is.EqualTo(AppxFixtures.Appx()));
+            }
+            using (AppxBundleReader reader = Open(bundle))
+                Assert.That(reader.AppName, Is.EqualTo(AppxFixtures.DefaultAppName));
+        }
+
+        [Test]
         public void ManifestDeclaringOver16MiBIsRejectedBeforeInflate()
         {
             // The gate reads the declared size, so a huge declared length suffices; nothing inflates.

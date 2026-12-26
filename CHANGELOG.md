@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.1.4] - 2026-12-26 (modern edition)
+
+### Changed
+
+- The tooltip, the columns and the other texts of an `.apk` are read about three times faster: its string tables are
+  decoded once.
+- Icons and thumbnails no longer do work for a detailed log that is off.
+- An uncompressed package inside a bundle (`.apks`, `.xapk`, `.appxbundle`, `.msixbundle`) is read in place, not copied to
+  memory.
+
+### Fixed
+
+- Before the first setting was saved, each read of a setting wrote an error to the log.
+- A split container with more than 1,000 APK files is refused before an install.
+
+### Removed
+
+- Unused code: the old "new version" text of the menu and a debug function.
+
 ## [6.1.3] - 2026-12-26 (modern edition)
 
 Documentation only. It has no release of its own and ships with the next one.

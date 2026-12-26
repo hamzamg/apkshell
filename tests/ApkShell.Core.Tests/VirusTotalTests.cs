@@ -31,7 +31,6 @@ namespace ApkShell.Tests
         {
             using (new SettingsScope()
                 .Set("Language", "zh-CN")
-                .Set("ShowNewVersion", "False")
                 .Set("CheckForUpdates", "False")
                 .Set("RenamePattern", "%AppName%_%Version%")
                 .Set("ShowGooglePlay", "True")
@@ -54,7 +53,6 @@ namespace ApkShell.Tests
         {
             using (new SettingsScope()
                 .Set("Language", "zh-CN")
-                .Set("ShowNewVersion", "False")
                 .Set("CheckForUpdates", "False"))
             {
                 CommandModel model = CommandCatalog.Build(new[] { MenuFixtures.IpaPath() });
@@ -72,7 +70,6 @@ namespace ApkShell.Tests
             CommandModel model;
             using (new SettingsScope()
                 .Set("Language", "zh-CN")
-                .Set("ShowNewVersion", "False")
                 .Set("CheckForUpdates", "False"))
             {
                 model = CommandCatalog.Build(new[] { MenuFixtures.PlainApkPath() });
