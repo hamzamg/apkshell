@@ -67,7 +67,7 @@ namespace ApkShell.Core.Tests {
             byte[] value = { 0x13, 0, 0, 0, 1, 0x80, 0x59, 0x3C, 0x5D };
             byte[] plist = BinaryPlistBuilder.Build(new List<byte[]> {
                 BinaryPlistBuilder.DictionaryObject(1, 2), BinaryPlistBuilder.StringObject("itemId"), value });
-            var read = (Dictionary<string, object>)PlistCS.Plist.readPlist(plist);
+            var read = (Dictionary<string, object>)ApkShell.Plist.Read(plist);
             Assert.That(read["itemId"], Is.EqualTo(0x180593C5DL));
         }
 

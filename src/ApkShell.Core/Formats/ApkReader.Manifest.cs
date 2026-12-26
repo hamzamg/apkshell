@@ -11,7 +11,6 @@ using System.Diagnostics;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Xml;
-using WebPWrapper;
 
 namespace ApkQuickReader
 {

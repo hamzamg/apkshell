@@ -11,7 +11,6 @@ using System.Xml;
 using System.Resources;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using WebPWrapper;
 using ApkShell.Aapt2;
 
 namespace ApkShell

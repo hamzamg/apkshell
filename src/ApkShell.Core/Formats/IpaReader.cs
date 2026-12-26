@@ -1,4 +1,3 @@
-using PlistCS;
 using PNGDecrush;
 using System;
 using System.Collections.Generic;
@@ -70,7 +69,7 @@ namespace ApkShell
             // bounded read (also fixes silent partial Stream.Read truncation)
             byte[] infoBytes = zip.ReadEntryBounded(infoPlist, SafeArchive.MAX_METADATA, "info.plist");
 
-            infoPlistDic = (Dictionary<string, object>)Plist.readPlist(infoBytes);
+            infoPlistDic = (Dictionary<string, object>)Plist.Read(infoBytes);
         }
 
         public string[] getStrings(Dictionary<string, object> dic, string[] keys) {
@@ -265,7 +264,7 @@ namespace ApkShell
                     if (itunesMetadata == null)
                         return "";
                     byte[] itunesMetadataBytes = zip.ReadEntryBounded(itunesMetadata, SafeArchive.MAX_METADATA, "iTunesMetadata.plist");
-                    itunesMetadataDic = (Dictionary<string, object>)Plist.readPlist(itunesMetadataBytes);
+                    itunesMetadataDic = (Dictionary<string, object>)Plist.Read(itunesMetadataBytes);
                     return getStrings(itunesMetadataDic, new string[] { flagCopyright })[0];
                 } catch {
                     return "";
@@ -280,7 +279,7 @@ namespace ApkShell
                     if (itunesMetadata == null)
                         return "";
                     byte[] itunesMetadataBytes = zip.ReadEntryBounded(itunesMetadata, SafeArchive.MAX_METADATA, "iTunesMetadata.plist");
-                    itunesMetadataDic = (Dictionary<string, object>)Plist.readPlist(itunesMetadataBytes);
+                    itunesMetadataDic = (Dictionary<string, object>)Plist.Read(itunesMetadataBytes);
                     return getStrings(itunesMetadataDic, new string[] { flagAppId })[0];
                 } catch {
                     return "";

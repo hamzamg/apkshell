@@ -23,7 +23,6 @@ public sealed partial class AboutPage : Page {
             new("QRCoder", "MIT"),
             new("System.CommandLine", "MIT"),
             new("Svg.NET", "MS-PL"),
-            new("WebP-wrapper", "MIT"),
             new("libwebp", "BSD-3-Clause"),
             new("Readex Pro (Google Fonts)", "OFL-1.1"),
         };

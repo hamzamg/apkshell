@@ -7,14 +7,14 @@ Each line is a short English summary. "Owner" marks a decision the project owner
 |---|-------|--------|----------|
 | ADR-001 | No network in the shell DLL | Accepted | The update check and its settings are removed from the DLL. A manual check may live in the app only. |
 | ADR-002 | `System.IO.Compression` instead of SharpZipLib and Ionic.Zlib | Accepted | Use the built-in `ZipArchive` and `ZLibStream` behind a layer that limits entry size, compression ratio and depth. Works under NativeAOT. |
-| ADR-003 | WebP decoding inside the DLL | Amended, open | The license question is settled: WebP-wrapper is MIT and libwebp is 1.6.0. Still to measure: Windows WIC against libwebp under NativeAOT; keep the simpler one that gives the same pixels. |
+| ADR-003 | WebP decoding inside the DLL | Amended, open | libwebp 1.6.0, called by `WebPImage` (see ADR-026). Still to measure: Windows WIC against libwebp under NativeAOT; keep the simpler one that gives the same pixels. |
 | ADR-004 | Hosting model | Accepted (owner) | H2: icon, thumbnail, info tip and `IExplorerCommand` handlers in one NativeAOT DLL. Preview, classic commands and the app run out of process. See [hosting-spike.md](hosting-spike.md). |
 | ADR-005 | Base of the work | Accepted (owner) | Build on the maintainer fork `nkh0472/apkshellext`, v4.2.0 (`83a7c11`), tagged `baseline-maintainer`, on branch `modernize`. |
 | ADR-006 | Keep the identifiers | Accepted | Same handler CLSIDs, settings key `HKCU\SOFTWARE\ApkShell` and value names, for a clean upgrade. |
 | ADR-007 | Where the spike lives | Superseded | The spike was kept in `spikes/hosting`. It is now removed from the tree and kept under the git tag `spike-hosting`. |
 | ADR-008 | Comment rule for inherited code | Superseded | Inherited files were brought in line in 5.0.0; the rule now covers all first-party code. Long explanations moved to `docs/architecture.md`. |
 | ADR-009 | Explorer tests in Windows Sandbox only | Accepted (owner) | Every Explorer registration of the DLL happens inside Windows Sandbox, never on the main machine. |
-| ADR-010 | NativeAOT inventory | Accepted | Parsers, SVG.NET and PlistCS build under NativeAOT without trimming warnings. WinForms is removed from the DLL path, and a few `Marshal`/`Assembly.Location` calls are replaced. |
+| ADR-010 | NativeAOT inventory | Accepted | Parsers and SVG.NET build under NativeAOT without trimming warnings. WinForms is removed from the DLL path, and a few `Marshal`/`Assembly.Location` calls are replaced. |
 | ADR-011 | Core layout and tests | Accepted | `ApkShell.Core` links the files of `ApkShell/` instead of moving them. Differences stay in `#if NETFULL`. NUnit 5 for the net10 tests. |
 | ADR-012 | No SharpShell; generated COM | Accepted | The DLL uses `[GeneratedComInterface]`, `[GeneratedComClass]` and `StrategyBasedComWrappers`. Commands that need a window move to the app or the CLI. |
 | ADR-013 | IPA icons and `Assets.car` | Accepted | Do not parse `Assets.car`. When the plist icon is small, use `iTunesArtwork@2x` or `iTunesArtwork` from the package root. |
@@ -30,6 +30,7 @@ Each line is a short English summary. "Owner" marks a decision the project owner
 | ADR-023 | Logs in the user's own folder | Accepted | Log lines name the user's files, so they are kept in `%LOCALAPPDATA%\ApkShell\Logs` and not in the shared Public folder. The package excludes `%LOCALAPPDATA%\ApkShell` from file virtualization, so the app and Explorer use the same file. |
 | ADR-024 | 4.x on its own branch | Accepted | 4.x gets fixes only, so its DLL, scripts, tests and CI jobs live on `maintenance/4.x`. The shared sources no longer need `#if NETFULL`, which ends that part of ADR-011. |
 | ADR-025 | `src/` and `third_party/` | Accepted | First-party projects are in `src/`, vendored code in `third_party/`. `ApkShell.Core` owns its files, so nothing is linked from an old folder (replaces the rest of ADR-011). |
+| ADR-026 | Own readers for plist and WebP | Accepted | The app only read plists and only decoded WebP, so `Plist` and `WebPImage` replace two vendored libraries of 3,200 lines. |
 
 ## Related
 

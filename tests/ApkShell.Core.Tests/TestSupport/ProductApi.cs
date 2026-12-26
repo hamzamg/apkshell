@@ -6,7 +6,6 @@ using System.IO.Compression;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using NUnit.Framework;
-using WebPWrapper;
 
 namespace ApkShell.Tests
 {
@@ -17,7 +16,7 @@ namespace ApkShell.Tests
 
         public static Assembly Assembly
         {
-            get { return typeof(WebP).Assembly; }
+            get { return typeof(ApkShell.WebPImage).Assembly; }
         }
 
         private static MethodInfo RequireMethod(Type type, string name)
@@ -36,29 +35,6 @@ namespace ApkShell.Tests
             Type type = Assembly.GetType(typeName, throwOnError: false);
             Assert.That(type, Is.Not.Null, "type " + typeName + " was not found in " + Assembly.FullName);
             return type;
-        }
-
-        /// <summary>Calls ValidateDecodeSize, rethrowing the guard's own exception unwrapped.</summary>
-        public static void ValidateDecodeSize(int width, int height)
-        {
-            MethodInfo method = RequireMethod(typeof(WebP), "ValidateDecodeSize");
-            try
-            {
-                method.Invoke(null, new object[] { width, height });
-            }
-            catch (TargetInvocationException ex) when (ex.InnerException != null)
-            {
-                ExceptionDispatchInfo.Capture(ex.InnerException).Throw();
-                throw; // unreachable: Throw() always rethrows
-            }
-        }
-
-        /// <summary>Reads a WebP decode limit constant so tests pin the exact limits.</summary>
-        public static object DecodeLimitConstant(string name)
-        {
-            FieldInfo field = typeof(WebP).GetField(name, StaticAnyVisibility);
-            Assert.That(field, Is.Not.Null, "ApkShell.WebP." + name + " was not found; update TestSupport/ProductApi.cs.");
-            return field.GetRawConstantValue();
         }
 
         /// <summary>Opens via SafeArchive.Open, the shipped entry point with all its gates.</summary>

@@ -17,7 +17,7 @@ namespace ApkShell.Core.Tests {
 
         // Third-party sources, build output and test data are out of scope.
         private static readonly string[] SkippedFolders = {
-            ".git", "bin", "obj", "out", "artifacts", "tests", "SVG", "PlistCS", "WebP-wrapper", "PNGDecrush",
+            ".git", "bin", "obj", "out", "artifacts", "tests", "SVG", "PNGDecrush",
         };
 
         [GeneratedRegex(@"[\u3000-\u303F\u3040-\u30FF\u4E00-\u9FFF\uFF00-\uFFEF]")]

@@ -7,6 +7,14 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.4.3] - 2026-12-26 (modern edition)
+
+### Changed
+
+- Plist files of iOS apps and WebP icons are read by small readers of our own. They replace two vendored libraries of
+  3,200 lines, and give the same results on valid files (ADR-026).
+- The table of Android attribute names takes 197 lines instead of 976.
+
 ## [5.4.2] - 2026-12-26 (modern edition)
 
 ### Changed
@@ -410,6 +418,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.4.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.3
 [5.4.2]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.2
 [5.4.1]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.1
 [5.4.0]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.0

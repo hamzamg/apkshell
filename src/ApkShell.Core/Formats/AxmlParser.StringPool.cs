@@ -127,11 +127,7 @@ namespace ApkQuickReader
                         //Resource map
                         if ((long)id * 4 + 12 > chunkSize) return "";
                         ms.Seek((long)id * 4, SeekOrigin.Current);
-                        string result = Enum.GetName(typeof(R_attr), br.ReadUInt32());
-                        if (result != null)
-                            return result;
-                        else
-                            return "";
+                        return AndroidAttributes.NameOf(br.ReadUInt32());
                     }
                     else
                     {

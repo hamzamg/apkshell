@@ -27,7 +27,7 @@ flowchart TD
         Imaging["Imaging<br/>safe archive, icon source chain, vector drawables"]
         Menu["Shell<br/>command catalog, info tip"]
     end
-    Vendored["third_party<br/>SVG, PlistCS, PNGDecrush, WebP-wrapper"]
+    Vendored["third_party<br/>SVG, PNGDecrush, libwebp"]
     Native["ApkShell.Native"]
     Cli["ApkShell.Cli"]
     App["ApkShell.App"]

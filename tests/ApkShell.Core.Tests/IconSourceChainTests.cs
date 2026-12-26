@@ -556,10 +556,8 @@ namespace ApkShell.Tests
                 ArchiveImageIconSource source = new ArchiveImageIconSource();
                 IconRequest request = ArchiveRequest(handle, "res/drawable/huge.webp", Icon64);
 
-                InvalidDataException ex = Assert.Throws<InvalidDataException>(
+                Assert.Throws<InvalidDataException>(
                     () => { Bitmap unused; source.TryGetIcon(request, out unused); });
-                Assert.That(ex.Message, Does.Contain("16384x16384"));
-                Assert.That(ex.Message, Does.Contain("decode limits"));
             }
         }
 
@@ -933,12 +931,12 @@ namespace ApkShell.Tests
         }
 
         [Test]
-        public void IconDecodeLimits_MatchTheWebpGate()
+        public void IconDecodeLimits_AreTheDocumentedOnes()
         {
             Assert.That(IconDecodeLimits.MaxIconSide,
-                Is.EqualTo((int)ProductApi.DecodeLimitConstant("MaxWebPDecodeSide")));
+                Is.EqualTo(4096));
             Assert.That(IconDecodeLimits.MaxIconPixels,
-                Is.EqualTo((long)ProductApi.DecodeLimitConstant("MaxWebPDecodePixels")));
+                Is.EqualTo(8L * 1024 * 1024));
         }
     }
 }

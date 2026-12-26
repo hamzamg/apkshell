@@ -5,7 +5,6 @@ using System.IO;
 using System.Text.RegularExpressions;
 using ApkQuickReader;
 using PNGDecrush;
-using WebPWrapper;
 
 namespace ApkShell
 {

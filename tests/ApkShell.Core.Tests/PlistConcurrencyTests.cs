@@ -6,7 +6,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
-using PlistCS;
 
 namespace ApkShell.Tests
 {
@@ -25,11 +24,11 @@ namespace ApkShell.Tests
 #endif
         public void ParsesTwoDifferentPlistsConcurrently_WithIdenticalResults()
         {
-            byte[] first = Plist.writeBinary(Fixture("alpha", 1));
-            byte[] second = Plist.writeBinary(Fixture("beta", 2));
+            byte[] first = Encode(Fixture("alpha", 1));
+            byte[] second = Encode(Fixture("beta", 2));
 
-            string expectedFirst = Describe(Plist.readPlist(first));
-            string expectedSecond = Describe(Plist.readPlist(second));
+            string expectedFirst = Describe(Plist.Read(first));
+            string expectedSecond = Describe(Plist.Read(second));
             Assert.That(expectedFirst, Is.Not.EqualTo(expectedSecond), "the two fixtures must actually differ, otherwise a mix-up is invisible");
             Assert.That(expectedFirst, Does.Contain("alpha"));
 
@@ -50,7 +49,7 @@ namespace ApkShell.Tests
                             string expected = takeFirst ? expectedFirst : expectedSecond;
                             try
                             {
-                                string actual = Describe(Plist.readPlist(input));
+                                string actual = Describe(Plist.Read(input));
                                 if (!string.Equals(actual, expected, StringComparison.Ordinal))
                                 {
                                     failures.Enqueue("thread " + id + " round " + round + " returned " + actual);
@@ -76,12 +75,12 @@ namespace ApkShell.Tests
         [Test]
         public void ReadsTheSameFixtureRepeatedly_WithoutDrift()
         {
-            byte[] plist = Plist.writeBinary(Fixture("gamma", 3));
-            string reference = Describe(Plist.readPlist(plist));
+            byte[] plist = Encode(Fixture("gamma", 3));
+            string reference = Describe(Plist.Read(plist));
 
             for (int i = 0; i < 200; i++)
             {
-                Assert.That(Describe(Plist.readPlist(plist)), Is.EqualTo(reference), "parse " + i + " drifted");
+                Assert.That(Describe(Plist.Read(plist)), Is.EqualTo(reference), "parse " + i + " drifted");
             }
         }
 
@@ -102,6 +101,35 @@ namespace ApkShell.Tests
                 },
                 { "enabled", seed % 2 == 1 },
             };
+        }
+
+        // Object 0 is the root; every child is appended before its parent's bytes are written.
+        private static byte[] Encode(object root) {
+            var objects = new List<byte[]>();
+            Add(root, objects);
+            return BinaryPlistBuilder.Build(objects);
+        }
+
+        private static byte Add(object value, List<byte[]> objects) {
+            int index = objects.Count;
+            objects.Add(null);
+            switch (value) {
+                case string text: objects[index] = BinaryPlistBuilder.StringObject(text); break;
+                case int number: objects[index] = BinaryPlistBuilder.LengthObject(number); break;
+                case bool flag: objects[index] = new[] { (byte)(flag ? 9 : 8) }; break;
+                case List<object> list:
+                    objects[index] = BinaryPlistBuilder.ArrayObject(list.ConvertAll(item => Add(item, objects)).ToArray());
+                    break;
+                case Dictionary<string, object> map:
+                    var refs = new List<byte>();
+                    foreach (var pair in map) {
+                        refs.Add(Add(pair.Key, objects));
+                        refs.Add(Add(pair.Value, objects));
+                    }
+                    objects[index] = BinaryPlistBuilder.DictionaryObject(refs.ToArray());
+                    break;
+            }
+            return (byte)index;
         }
 
         /// <summary>Order-independent rendering of a parsed plist for comparison.</summary>

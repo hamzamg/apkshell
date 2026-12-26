@@ -6,7 +6,7 @@ These rules apply to every file in the repository. Tests enforce them.
 
 - **English only.** Code, identifiers, comments, commit messages, documentation and scripts are written in English. The only exceptions are UI translations (`*.resx`, `*.resw`), test data that checks those translations or non-ASCII handling, and the Arabic README (`README.ar.md`). No Chinese text anywhere else (`LanguageRuleTests`).
 - **Comments are one line of at most 100 characters.** No multi-line comment blocks, no `/* */` blocks, no separator lines such as `// ----`. If an explanation needs more, it belongs in `docs/` (`CommentRuleTests` checks every first-party `.cs` file; third-party folders and generated `*.Designer.cs` files are exempt).
-- Third-party code under `third_party/SVG`, `third_party/WebP-wrapper`, `third_party/PlistCS` and the `PNGDecrush` submodule keeps its upstream form.
+- Third-party code under `third_party/SVG` and the `PNGDecrush` submodule keeps its upstream form.
 
 ## Before opening a pull request
 

@@ -43,8 +43,8 @@ namespace ApkShell.Core.Tests {
 
         [Test, CancelAfter(20000)]
         public void ABinaryPlistThatExpandsTooFarIsRefused() {
-            Assert.That(() => PlistCS.Plist.readPlist(Plist(28)), Throws.InstanceOf<PlistCS.PlistFormatException>());
-            Assert.That(PlistCS.Plist.readPlist(Plist(10)), Is.InstanceOf<List<object>>().And.Count.EqualTo(2));
+            Assert.That(() => ApkShell.Plist.Read(Plist(28)), Throws.InstanceOf<PlistFormatException>());
+            Assert.That(ApkShell.Plist.Read(Plist(10)), Is.InstanceOf<List<object>>().And.Count.EqualTo(2));
         }
 
         [TestCase(".apk"), CancelAfter(30000)]

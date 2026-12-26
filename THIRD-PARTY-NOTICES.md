@@ -8,9 +8,7 @@ Each component keeps its own license.
 | Component | Version | License | Used by | Link |
 |-----------|---------|---------|---------|------|
 | libwebp | 1.6.0, built from source, in `third_party/libwebp` | BSD-3-Clause | shell DLL, CLI, app | [chromium.googlesource.com/webm/libwebp](https://chromium.googlesource.com/webm/libwebp) |
-| WebP-wrapper | upstream `79e4234`, vendored in `third_party/WebP-wrapper` | MIT | all editions | [JosePineiro/WebP-wrapper](https://github.com/JosePineiro/WebP-wrapper) |
 | SVG (SVG.NET) | 3.5.0 sources, trimmed, vendored in `third_party/SVG` | Ms-PL | all editions (vector drawables) | [vvvv/SVG](https://github.com/vvvv/SVG) |
-| PlistCS | upstream `0fc69e7` with local hardening, vendored in `third_party/PlistCS` | MIT | all editions (iOS plist) | [animetrics/PlistCS](https://github.com/animetrics/PlistCS) |
 | PNGDecrush | git submodule `third_party/PNGDecrush` | MIT | all editions (iOS PNG) | [MikeWeller/PNGDecrush](https://github.com/MikeWeller/PNGDecrush) |
 | Ultimate Social icon set | — | see the upstream page | overlay icons | [iconfinder.com/iconsets/ultimate-social](https://www.iconfinder.com/iconsets/ultimate-social) |
 | Windows App SDK (WinUI, Foundation) | 2.7.2 | Microsoft Software License Terms; the files the package places with the app may be redistributed | app | [microsoft/WindowsAppSDK](https://github.com/microsoft/WindowsAppSDK) |

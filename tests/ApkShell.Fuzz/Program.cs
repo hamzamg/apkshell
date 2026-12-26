@@ -97,7 +97,7 @@ static string Exercise(string path) {
 }
 
 static string Where(Exception ex) {
-    string frame = (ex.StackTrace ?? "").Split('\n').FirstOrDefault(l => l.Contains("ApkShell", StringComparison.Ordinal) || l.Contains("ApkQuickReader", StringComparison.Ordinal) || l.Contains("PlistCS", StringComparison.Ordinal)) ?? "";
+    string frame = (ex.StackTrace ?? "").Split('\n').FirstOrDefault(l => l.Contains("ApkShell", StringComparison.Ordinal) || l.Contains("ApkQuickReader", StringComparison.Ordinal)) ?? "";
     return frame.Trim();
 }
 
