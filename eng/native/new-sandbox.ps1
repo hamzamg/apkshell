@@ -10,7 +10,7 @@ New-Item "$stage\bin", "$stage\harness", "$stage\samples", "$stage\scripts", "$s
 $results = Join-Path $run 'results'
 New-Item $results -ItemType Directory | Out-Null
 
-dotnet publish "$repo\ApkShell.Native" -c Release -o "$stage\bin" | Out-Null
+dotnet publish "$repo\src\ApkShell.Native" -c Release -o "$stage\bin" | Out-Null
 if ($LASTEXITCODE) { throw 'publish ApkShell.Native failed' }
 dotnet publish "$repo\tests\ApkShell.Native.Harness" -c Release -o "$stage\harness" | Out-Null
 if ($LASTEXITCODE) { throw 'publish harness failed' }
