@@ -55,23 +55,29 @@ namespace ApkShell.Tests
         [Test]
         public void HighBitJunkInTheLanguageAnswersNull()
         {
-            // The 0xAD byte reported from a repacked table, plus punctuation.
-            Assert.That(GetCulture(0xAD, 0xAD, 0x00, 0x00), Is.Null);
-            Assert.That(GetCulture(0xAD, 0x24, 0x00, 0x00), Is.Null);
+            // 0xFF bytes and punctuation cannot be a language.
+            Assert.That(GetCulture(0xFF, 0xFF, 0x00, 0x00), Is.Null);
+            Assert.That(GetCulture(0x24, 0xAD, 0x00, 0x00), Is.Null);
         }
 
         [Test]
         public void GarbageCountryAnswersNull()
         {
             // "es" plus junk in the country field: the language resolves, but the pair is not a culture
-            Assert.That(GetCulture(0x65, 0x73, 0xA4, 0x24), Is.Null);
+            Assert.That(GetCulture(0x65, 0x73, 0x24, 0xA4), Is.Null);
             Assert.That(GetCulture(0x65, 0x73, 0x24, 0x24), Is.Null);
+        }
+
+        [Test]
+        public void PackedCodesAnswerTheirCulture()
+        {
+            // The top bit packs three characters: 0xA4 0x24 is 419, Latin America.
+            Assert.That(GetCulture(0x65, 0x73, 0xA4, 0x24).Name, Is.EqualTo("es-419"));
         }
 
         [Test]
         public void ShortCulturesTakeTheLanguageOnlyFallback()
         {
-            // A three-letter language cannot fit the two-byte field, so the guard rejects it
             Assert.That(GetCulture(0x66, 0x69, 0x00, 0x00).Name, Is.EqualTo("fi"));
         }
 

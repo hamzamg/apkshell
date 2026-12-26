@@ -2,321 +2,208 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Text;
+using System.Linq;
 using ApkShell;
 
-namespace ApkQuickReader
-{
-    /// <summary>Bounded resources.arsc parser; malformed input returns what was read so far.</summary>
-    internal sealed partial class ArscParser
-    {
-        // Hard gates on every table read (the only copy).
+namespace ApkQuickReader {
+    /// <summary>The values of one resource, one for each configuration that has it.</summary>
+    internal sealed class ApkResource {
+        public readonly List<byte[]> configs = [];
+        public readonly List<string> values = [];
+
+        public int Count => values.Count;
+
+        public void Add(byte[] config, string value) {
+            configs.Add(config);
+            values.Add(value);
+        }
+    }
+
+    /// <summary>Bounded resources.arsc reader; malformed input returns what was read so far.</summary>
+    internal sealed partial class ArscParser {
         internal const int MaxResourceConfigSize = 1024;    // ResTable_config is 64 bytes today
         internal const int MaxResourcePackages = 256;       // a real table holds one package
-        internal const int MaxResourceEntries = 0x10000;    // entry offset index is 16 bits
+        internal const int MaxResourceEntries = 0x10000;    // an entry id is 16 bits
         internal const int MaxResourceRefDepth = 32;        // resource reference chains are shallow
-
         internal const int MaxChunkSteps = 20000000;        // chunks walked by all lookups of one parser
 
         private readonly byte[] table;
-        private readonly Func<byte[], uint, string> readStringPool;
+        private readonly ResStringPool strings;
+        private readonly List<ResChunk> packages = [];
 
-        // for handling loop reference
-        private readonly Stack<UInt32> searchstack = new Stack<UInt32>();
-        // Ids already followed by the current lookup, so shared references are read once.
-        private readonly HashSet<UInt32> followed = new HashSet<UInt32>();
+        // Ids already followed by the current lookup, so loops end and shared ids are read once.
+        private readonly HashSet<uint> followed = [];
         private int chunkSteps;
 
-        public ArscParser(byte[] table, Func<byte[], uint, string> readStringPool)
-        {
+        public ArscParser(byte[] table) {
             this.table = table;
-            this.readStringPool = readStringPool;
+            if (table == null || table.Length < 12) return;
+            int count = ResChunk.I32(table, 8);
+            if (count < 0 || count > MaxResourcePackages) return;
+            bool pooled = false;
+            for (long position = ResChunk.U16(table, 2); ResChunk.TryRead(table, position, table.Length, out ResChunk chunk); position = chunk.End) {
+                if (chunk.Type == RES_TYPE.RES_STRING_POOL_TYPE && !pooled) {
+                    strings = new ResStringPool(chunk);
+                    pooled = true;
+                } else if (chunk.Type == RES_TYPE.RES_TABLE_PACKAGE_TYPE && chunk.HeaderSize >= 12 && packages.Count < count) {
+                    packages.Add(chunk);
+                }
+            }
         }
 
-        // Skips a file-declared chunk; returns the next chunk position, or -1 if untrusted.
-        private static long SkipChunk(MemoryStream ms, BinaryReader br, long chunkPos, long limit)
-        {
-            if (chunkPos < 0 || chunkPos + 8 > limit) return -1;
-            ms.Seek(chunkPos + 4, SeekOrigin.Begin);
-            int chunkSize = br.ReadInt32();
-            if (chunkSize < 8 || chunkPos + chunkSize > limit) return -1;
-            long next = chunkPos + chunkSize;
-            ms.Seek(next, SeekOrigin.Begin);
-            return next;
+        /// <summary>Every value of the resource, following references; empty when it is absent.</summary>
+        public ApkResource QuickSearchResource(uint id) {
+            followed.Clear();
+            var found = new ApkResource();
+            Collect(id, found, 0);
+            return found;
         }
 
-        /// <summary>Finds the resource for the configured settings; null when the id is absent.</summary>
-        public ApkResource QuickSearchResource(UInt32 id)
-        {
-            ApkResource res = new ApkResource(id);
-            // Reference chains are file-chosen: stop before they can exhaust the stack.
-            if (searchstack.Count >= MaxResourceRefDepth)
-                return res;
-            if (searchstack.Count == 0) followed.Clear();
-            followed.Add(id);
-            searchstack.Push(id);
+        // Reference chains are chosen by the file: the depth stops them before the stack ends.
+        private void Collect(uint id, ApkResource found, int depth) {
+            if (depth >= MaxResourceRefDepth || !followed.Add(id)) return;
             try {
-                if (table == null || table.Length < 12)
-                    return res; // no table to read: behave like "resource not found"
-
-                using (MemoryStream ms = new MemoryStream(table))
-                using (BinaryReader br = new BinaryReader(ms)) {
-                    ms.Seek(8, SeekOrigin.Begin); // jump type/headersize/chunksize
-                    int packageCount = br.ReadInt32();
-                    if (packageCount < 0 || packageCount > MaxResourcePackages)
-                        return res; // a real table holds one package
-
-                    // comes to stringpool chunk, skipit
-                    long stringPoolPos = ms.Position;
-                    ms.Seek(4, SeekOrigin.Current);
-                    int stringPoolSize = br.ReadInt32();
-                    // a forged pool size must not seek outside the table
-                    if (stringPoolSize < 8 || stringPoolPos + stringPoolSize > ms.Length)
-                        return res;
-                    ms.Seek(stringPoolPos + stringPoolSize, SeekOrigin.Begin); // jump to the end
-
-                    //Package chunk now
-                    for (int pack = 0; pack < packageCount; pack++) {
-                        long PackChunkPos = ms.Position;
-                        // package header: type, headerSize, chunkSize, package id
-                        if (PackChunkPos + 12 > ms.Length) break;
-                        ms.Seek(2, SeekOrigin.Current); // jump type/headersize
-                        int headerSize = br.ReadInt16();
-                        int PackChunkSize = br.ReadInt32();
-                        int packID = br.ReadInt32();
-                        if (headerSize < 12 || PackChunkSize < headerSize ||
-                            PackChunkPos + PackChunkSize > ms.Length)
-                            break; // lying package header: stop with what we have
-                        long packEnd = PackChunkPos + PackChunkSize;
-
-                        if (packID != res.PackageID) { // check if the resource is in this pack
-                            // goto next chunk
-                            ms.Seek(packEnd, SeekOrigin.Begin);
-                            continue;
-                        }
-
-                        // skip typestring chunk and keystring chunk
-                        long typeStringsPos = SkipChunk(ms, br, PackChunkPos + headerSize, packEnd);
-                        if (typeStringsPos < 0) return res;
-                        long keyStringsPos = SkipChunk(ms, br, typeStringsPos, packEnd);
-                        if (keyStringsPos < 0) return res;
-
-                        // Typespec and type chunks may follow each other in a row.
-                        long chunkPos = keyStringsPos;
-                        while (chunkPos + 8 <= packEnd) {
-                            if (chunkSteps >= MaxChunkSteps) return res;
-                            chunkSteps++;
-                            ms.Seek(chunkPos, SeekOrigin.Begin);
-                            short chunkType = br.ReadInt16();
-                            short chunkHeaderSize = br.ReadInt16();
-                            int chunkSize = br.ReadInt32();
-                            // Tiny chunks stall the walk; chunks past the package read foreign bytes.
-                            if (chunkHeaderSize < 8 || chunkSize < 8 ||
-                                chunkPos + chunkSize > packEnd)
-                                break;
-                            long chunkEnd = chunkPos + chunkSize;
-
-                            if (chunkType == (short)RES_TYPE.RES_TABLE_TYPE_TYPE &&
-                                chunkHeaderSize >= 24) { // 20 fixed bytes + config size
-                                byte typeid = br.ReadByte();
-                                if (typeid == res.TypeID) {
-                                    ms.Seek(3, SeekOrigin.Current); // skip 0
-                                    int entryCount = br.ReadInt32();
-                                    int entryStart = br.ReadInt32();
-
-                                    // read the config section: 4-byte size prefix + payload
-                                    int config_size = br.ReadInt32();
-                                    int configBytes = config_size - 4;
-                                    // Entry counts and config drive a seek and allocation: bound both.
-                                    if (entryCount < 0 || entryCount > MaxResourceEntries ||
-                                        entryStart < 0 || entryStart > chunkSize ||
-                                        configBytes < 0 || config_size > MaxResourceConfigSize ||
-                                        configBytes > chunkEnd - ms.Position ||
-                                        res.EntryID >= (uint)entryCount)
-                                        break;
-                                    byte[] conf = br.ReadBytes(configBytes);
-
-                                    long indexPos = chunkPos + chunkHeaderSize + (long)res.EntryID * 4;
-                                    if (indexPos + 4 > chunkEnd) break;
-                                    ms.Seek(indexPos, SeekOrigin.Begin); // goto index
-                                    uint entryIndic = br.ReadUInt32();
-                                    if (entryIndic != 0xffffffff) { // else no entry here
-                                        long entryPos = chunkPos + entryStart + (long)entryIndic;
-                                        if (entryPos + 16 > chunkEnd) break;
-                                        ms.Seek(entryPos, SeekOrigin.Begin);
-
-                                        // get to the entry
-                                        ms.Seek(11, SeekOrigin.Current); // skip entry size, flags, key, size, 0
-                                        byte dataType = br.ReadByte();
-                                        uint data = br.ReadUInt32();
-                                        if (dataType == (byte)DATA_TYPE.TYPE_STRING) {
-                                            res.Add(conf, readStringPool(table, data));
-                                        } else if (dataType == (byte)DATA_TYPE.TYPE_REFERENCE) {
-                                            // Self reference: searchstack stops it; the log keeps it diagnosable.
-                                            if (data == id) {
-                                                ApkShell.DbgLog.W("ARSC self reference 0x" + id.ToString("X8") + " ignored");
-                                            } else if (data != 0x00000000 && !followed.Contains(data)) {
-                                                // the entry is null, in a loop or already read: skip it
-                                                res.Add(QuickSearchResource((UInt32)data));
-                                            }
-                                        } else { // Only string, reference and integer types are expected; complex is not handled
-                                            res.Add(conf, data.ToString());
-                                        }
-                                    }
-                                }
-                            }
-                            chunkPos = chunkEnd; // chunkSize >= 8 keeps this strictly forward
-                        }
+                foreach (ResChunk package in packages) {
+                    if (PackageId(package) != id >> 24) continue;
+                    foreach (TypeChunk type in Types(package, typeId => typeId == (byte)(id >> 16))) {
+                        long entry = type.Find((ushort)id);
+                        if (entry < 0) continue;
+                        if (!type.TryReadValue(entry, out DATA_TYPE kind, out uint data)) break;
+                        if (kind == DATA_TYPE.TYPE_STRING) found.Add(type.Config(), strings.Get(data));
+                        else if (kind != DATA_TYPE.TYPE_REFERENCE) found.Add(type.Config(), data.ToString(CultureInfo.InvariantCulture));
+                        else if (data != 0) Collect(data, found, depth + 1);
                     }
                 }
-                return res;
-            } catch (Exception ex) when (!(ex is OutOfMemoryException)) {
-                // Malformed table: return what was collected, never a partial value.
-                return res;
-            } finally {
-                searchstack.Pop();
+            } catch (InvalidDataException ex) {
+                DbgLog.W("ARSC 0x" + id.ToString("X8") + " is damaged: " + ex.Message);
             }
         }
 
         /// <summary>Finds a resource id by type and key name; smallest id wins, 0 if absent.</summary>
-        public uint FindResourceId(string typeName, string entryName)
-        {
-            if (table == null || table.Length < 12 ||
-                string.IsNullOrEmpty(typeName) || string.IsNullOrEmpty(entryName))
-                return 0;
+        public uint FindResourceId(string typeName, string entryName) {
+            uint best = 0;
+            if (string.IsNullOrEmpty(typeName) || string.IsNullOrEmpty(entryName)) return best;
             try {
-                using (MemoryStream ms = new MemoryStream(table))
-                using (BinaryReader br = new BinaryReader(ms)) {
-                    ms.Seek(8, SeekOrigin.Begin);
-                    int packageCount = br.ReadInt32();
-                    if (packageCount < 0 || packageCount > MaxResourcePackages)
-                        return 0;
-
-                    long stringPoolPos = ms.Position;
-                    ms.Seek(4, SeekOrigin.Current);
-                    int stringPoolSize = br.ReadInt32();
-                    if (stringPoolSize < 8 || stringPoolPos + stringPoolSize > ms.Length)
-                        return 0;
-                    ms.Seek(stringPoolPos + stringPoolSize, SeekOrigin.Begin);
-
-                    uint best = 0;
-                    for (int pack = 0; pack < packageCount; pack++) {
-                        long packPos = ms.Position;
-                        if (packPos + 12 > ms.Length) break;
-                        ms.Seek(2, SeekOrigin.Current);
-                        int headerSize = br.ReadInt16();
-                        int packChunkSize = br.ReadInt32();
-                        uint packID = br.ReadUInt32();
-                        if (headerSize < 12 || packChunkSize < headerSize ||
-                            packPos + packChunkSize > ms.Length)
-                            break;
-                        long packEnd = packPos + packChunkSize;
-
-                        // Pool offsets sit after the 256-byte name (+268, +276); need a full header.
-                        if (headerSize < 284 || packEnd - packPos < 284) {
-                            ms.Seek(packEnd, SeekOrigin.Begin);
-                            continue;
+                foreach (ResChunk package in packages) {
+                    if (package.HeaderSize < 284) continue;
+                    ResStringPool typeNames = PoolAt(package, 268), keys = PoolAt(package, 276);
+                    // Type ids start at 1.
+                    foreach (TypeChunk type in Types(package, id => id > 0 && typeNames.Get(id - 1u) == typeName)) {
+                        for (int slot = 0; slot < type.Count; slot++) {
+                            long entry = type.EntryAt(slot, out uint entryId);
+                            if (entry < 0 || !type.TryReadKey(entry, out uint key)) continue;
+                            uint id = (PackageId(package) << 24) | ((uint)type.Id << 16) | entryId;
+                            // The same id repeats across configs and packages: the smallest is stable.
+                            if ((best == 0 || id < best) && keys.Get(key) == entryName) best = id;
                         }
-                        ms.Seek(packPos + 268, SeekOrigin.Begin);
-                        long typePoolPos = packPos + br.ReadUInt32();
-                        ms.Seek(packPos + 276, SeekOrigin.Begin);
-                        long keyPoolPos = packPos + br.ReadUInt32();
-                        if (typePoolPos <= packPos || keyPoolPos <= packPos ||
-                            typePoolPos + 8 > packEnd || keyPoolPos + 8 > packEnd) {
-                            ms.Seek(packEnd, SeekOrigin.Begin);
-                            continue;
-                        }
-
-                        long chunkPos = packPos + headerSize;
-                        while (chunkPos + 8 <= packEnd) {
-                            ms.Seek(chunkPos, SeekOrigin.Begin);
-                            short chunkType = br.ReadInt16();
-                            short chunkHeaderSize = br.ReadInt16();
-                            int chunkSize = br.ReadInt32();
-                            if (chunkHeaderSize < 8 || chunkSize < 8 ||
-                                chunkPos + chunkSize > packEnd)
-                                break;
-                            long chunkEnd = chunkPos + chunkSize;
-
-                            if (chunkType == (short)RES_TYPE.RES_TABLE_TYPE_TYPE &&
-                                chunkHeaderSize >= 24) {
-                                FindEntryIdInTypeChunk(ms, br, packID, typePoolPos, keyPoolPos,
-                                    chunkPos, chunkEnd, chunkHeaderSize, typeName, entryName, ref best);
-                            }
-                            chunkPos = chunkEnd;
-                        }
-                        ms.Seek(packEnd, SeekOrigin.Begin);
                     }
-                    return best;
                 }
-            } catch (Exception ex) when (!(ex is OutOfMemoryException)) {
-                // a malformed table must not surface as an exception from an icon lookup
-                ApkShell.DbgLog.W("ARSC name lookup failed: " + ex.Message.Split('\n')[0]);
-                return 0;
+            } catch (InvalidDataException ex) {
+                DbgLog.W("ARSC name lookup failed: " + ex.Message);
+            }
+            return best;
+        }
+
+        private uint PackageId(in ResChunk package) => ResChunk.U32(table, package.Start + 8);
+
+        private ResStringPool PoolAt(in ResChunk package, int field) =>
+            ResChunk.TryRead(table, package.Start + ResChunk.U32(table, package.Start + field), package.End, out ResChunk pool)
+                ? new ResStringPool(pool)
+                : default;
+
+        // The type chunks with a wanted id; the walk ends at the first damaged one.
+        private IEnumerable<TypeChunk> Types(ResChunk package, Predicate<byte> wanted) {
+            for (long position = package.Body; ResChunk.TryRead(table, position, package.End, out ResChunk chunk); position = chunk.End) {
+                if (++chunkSteps > MaxChunkSteps) yield break;
+                if (chunk.Type != RES_TYPE.RES_TABLE_TYPE_TYPE || chunk.HeaderSize < 24 || !wanted(table[chunk.Start + 8])) continue;
+                var type = new TypeChunk(chunk);
+                if (!type.IsValid) yield break;
+                yield return type;
             }
         }
 
-        // Records the smallest id whose key equals entryName; file offsets checked before seeking.
-        private void FindEntryIdInTypeChunk(MemoryStream ms, BinaryReader br, uint packID,
-            long typePoolPos, long keyPoolPos, long chunkPos, long chunkEnd,
-            short chunkHeaderSize, string typeName, string entryName, ref uint best)
-        {
-            ms.Seek(chunkPos + 8, SeekOrigin.Begin);
-            uint typeId = br.ReadByte(); // type ids are 1-based
-            int flags = br.ReadByte();
-            if (typeId == 0) return;
-            // the type name lives in the package type pool at index typeId - 1
-            if (ReadPoolString(typePoolPos, typeId - 1) != typeName) return;
+        /// <summary>ResTable_type: the entries of one type for one configuration.</summary>
+        private readonly struct TypeChunk {
+            private const int ConfigStart = 20;
+            private const int Sparse = 1, ShortOffsets = 2;   // chunk flags
+            private const int Compact = 8;                    // entry flag
 
-            ms.Seek(chunkPos + 12, SeekOrigin.Begin);
-            int entryCount = br.ReadInt32();
-            int entryStart = br.ReadInt32();
-            int configSize = br.ReadInt32();
-            if (entryCount < 0 || entryCount > MaxResourceEntries ||
-                entryStart < 0 || entryStart > chunkEnd - chunkPos ||
-                configSize < 4 || configSize > MaxResourceConfigSize ||
-                configSize > chunkEnd - (chunkPos + 20))
-                return;
+            private readonly ResChunk _chunk;
+            private readonly int _flags;
+            private readonly int _entries;
+            private readonly int _configSize;
+            public readonly byte Id;
+            public readonly int Count;
 
-            bool sparse = (flags & 0x01) != 0;          // ResTable_type FLAG_SPARSE
-            bool offset16 = !sparse && (flags & 0x02) != 0; // FLAG_OFFSET16
-            int indexUnit = offset16 ? 2 : 4;
-            long indexPos = chunkPos + chunkHeaderSize;
-            if (indexPos + (long)entryCount * indexUnit > chunkEnd) return;
+            public TypeChunk(ResChunk chunk) {
+                _chunk = chunk;
+                Id = chunk.Data[chunk.Start + 8];
+                _flags = chunk.Data[chunk.Start + 9];
+                Count = ResChunk.I32(chunk.Data, chunk.Start + 12);
+                _entries = ResChunk.I32(chunk.Data, chunk.Start + 16);
+                _configSize = ResChunk.I32(chunk.Data, chunk.Start + ConfigStart);
+            }
 
-            for (int i = 0; i < entryCount; i++) {
-                uint entryId;
-                long offset;
-                if (sparse) {
-                    // A sparse chunk stores the real entry id next to the offset.
-                    ms.Seek(indexPos + (long)i * 4, SeekOrigin.Begin);
-                    entryId = br.ReadUInt16();
-                    offset = (long)br.ReadUInt16() * 4; // offsets are in 4-byte units
-                } else if (offset16) {
-                    ms.Seek(indexPos + (long)i * 2, SeekOrigin.Begin);
-                    ushort raw = br.ReadUInt16();
-                    if (raw == 0xffff) continue;
-                    entryId = (uint)i;
-                    offset = (long)raw * 4;
+            private int SlotSize => (_flags & (Sparse | ShortOffsets)) == ShortOffsets ? 2 : 4;
+
+            public bool IsValid => Count >= 0 && Count <= MaxResourceEntries && _chunk.Body + (long)Count * SlotSize <= _chunk.End
+                && _entries >= 0 && _entries <= _chunk.Size
+                && _configSize >= 4 && _configSize <= MaxResourceConfigSize && ConfigStart + _configSize <= _chunk.Size;
+
+            /// <summary>The configuration without its size field.</summary>
+            public byte[] Config() => ResChunk.Bytes(_chunk.Data, _chunk.Start + ConfigStart + 4, _configSize - 4).ToArray();
+
+            /// <summary>Position of the entry in a slot, or -1 when the slot is empty.</summary>
+            public long EntryAt(int slot, out uint entryId) {
+                long at = _chunk.Body + (long)slot * SlotSize;
+                entryId = (uint)slot;
+                uint offset;
+                if ((_flags & Sparse) != 0) {
+                    entryId = ResChunk.U16(_chunk.Data, at);
+                    offset = ResChunk.U16(_chunk.Data, at + 2) * 4u;
+                } else if ((_flags & ShortOffsets) != 0) {
+                    offset = ResChunk.U16(_chunk.Data, at) * 4u;
+                    if (offset == 0xffff * 4u) return -1;
                 } else {
-                    ms.Seek(indexPos + (long)i * 4, SeekOrigin.Begin);
-                    uint raw = br.ReadUInt32();
-                    if (raw == 0xffffffff) continue;
-                    entryId = (uint)i;
-                    offset = raw;
+                    offset = ResChunk.U32(_chunk.Data, at);
+                    if (offset == 0xffffffff) return -1;
                 }
-
-                long entryPos = chunkPos + entryStart + offset;
-                if (entryPos + 16 > chunkEnd) continue; // entry header + Res_value
-                ms.Seek(entryPos + 4, SeekOrigin.Begin); // ResTable_entry.key
-                uint key = br.ReadUInt32();
-                if (ReadPoolString(keyPoolPos, key) != entryName) continue;
-
-                uint id = (packID << 24) | (typeId << 16) | entryId;
-                // Same id may repeat across configs and packages: the smallest id is stable.
-                if (best == 0 || id < best) best = id;
+                return _chunk.Start + _entries + offset;
             }
-        }
 
+            /// <summary>Position of the entry with this id, or -1; sparse slots are sorted by id.</summary>
+            public long Find(uint entryId) {
+                if ((_flags & Sparse) == 0) return entryId < Count ? EntryAt((int)entryId, out _) : -1;
+                for (int low = 0, high = Count - 1; low <= high;) {
+                    int middle = (low + high) / 2;
+                    long entry = EntryAt(middle, out uint id);
+                    if (id == entryId) return entry;
+                    if (id < entryId) low = middle + 1;
+                    else high = middle - 1;
+                }
+                return -1;
+            }
+
+            public bool TryReadKey(long entry, out uint key) {
+                key = 0;
+                if (entry + 8 > _chunk.End) return false;
+                key = IsCompact(entry) ? ResChunk.U16(_chunk.Data, entry) : ResChunk.U32(_chunk.Data, entry + 4);
+                return true;
+            }
+
+            public bool TryReadValue(long entry, out DATA_TYPE type, out uint data) {
+                type = DATA_TYPE.TYPE_NULL;
+                data = 0;
+                if (entry + 8 > _chunk.End) return false;
+                bool compact = IsCompact(entry);
+                if (!compact && entry + 16 > _chunk.End) return false;
+                // A compact entry keeps the value type in the upper flag byte, and the value next.
+                type = (DATA_TYPE)_chunk.Data[entry + (compact ? 3 : 11)];
+                data = ResChunk.U32(_chunk.Data, entry + (compact ? 4 : 12));
+                return true;
+            }
+
+            private bool IsCompact(long entry) => (_chunk.Data[entry + 2] & Compact) != 0;
+        }
     }
 }

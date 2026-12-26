@@ -458,7 +458,7 @@ namespace ApkShell.Tests
 
         public static uint ResourceCount(object resource)
         {
-            return (uint)GetInstanceProperty(resource, "Count");
+            return Convert.ToUInt32(GetInstanceProperty(resource, "Count"));
         }
 
         public static string ResourceValue(object resource, int index)

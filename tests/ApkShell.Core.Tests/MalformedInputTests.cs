@@ -28,7 +28,7 @@ namespace ApkShell.Core.Tests {
 
         [Test, CancelAfter(20000)]
         public void SharedResourceReferencesAreReadOnce() {
-            var parser = new ArscParser(ResourceTable(2, 30), (table, index) => "s");
+            var parser = new ArscParser(ResourceTable(2, 30));
             ApkResource found = parser.QuickSearchResource(FirstId);
             Assert.That(found.Count, Is.EqualTo(2));
             Assert.That(found.values, Is.All.EqualTo("7"));

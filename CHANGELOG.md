@@ -7,6 +7,20 @@ Detailed notes for recent releases are in [release-notes/](release-notes/).
 
 ## [Unreleased]
 
+## [5.4.6] - 2026-12-26 (modern edition)
+
+### Fixed
+
+- Packages built with sparse, short or compact resource entries show their name and icon. These forms were read wrongly.
+- Languages with a three-letter code and regions with a number, such as Filipino and Latin American Spanish, are
+  recognized when an app name is chosen by language.
+- Vector icons are drawn correctly on systems that write decimals with a comma, and sizes such as 1.5dp keep their
+  fraction.
+
+### Changed
+
+- The readers of binary XML and of the resource table share one bounds-checked chunk reader, in about half the code.
+
 ## [5.4.5] - 2026-12-26 (modern edition)
 
 ### Fixed
@@ -443,6 +457,7 @@ Notes: [release-notes/v3.6.0.md](release-notes/v3.6.0.md).
 - Fixed the Chrome/Edge download crash.
 - Upgraded to .NET Framework 4.8.
 
+[5.4.6]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.6
 [5.4.5]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.5
 [5.4.4]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.4
 [5.4.3]: https://github.com/hamzamg/apkshell/releases/tag/v5.4.3
