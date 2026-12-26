@@ -2,7 +2,7 @@
 
 **English** | [العربية](README.ar.md)
 
-[![release](https://img.shields.io/badge/release-6.1.0-blue)](https://github.com/hamzamg/apkshell/releases/latest)
+[![release](https://img.shields.io/github/v/release/hamzamg/apkshell?label=release)](https://github.com/hamzamg/apkshell/releases/latest)
 [![.NET](https://img.shields.io/badge/.NET-10-512BD4)](docs/README.md)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![website](https://img.shields.io/badge/website-hamzamg.github.io-2f7fe0)](https://hamzamg.github.io/apkshell/)
@@ -20,7 +20,7 @@ Website: <https://hamzamg.github.io/apkshell/> (replaces the old apkshellext.com
 | Edition | Runs on | Ships as | Status |
 |---------|---------|----------|--------|
 | **4.x (legacy)** | Windows 10 and 11, .NET Framework 4.8 | 7z archive with `install.bat` | No longer supported here. Last source: tag [`v5.4.0`](https://github.com/hamzamg/apkshell/tree/v5.4.0); [releases on nkh0472/apkshellext](https://github.com/nkh0472/apkshellext/releases) |
-| **6.x (modern)** | Windows 11 x64 or ARM64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Current release (6.1.0)](https://github.com/hamzamg/apkshell/releases/latest) |
+| **6.x (modern)** | Windows 11 x64 or ARM64 (build 22000+), .NET 10 | MSIX: NativeAOT shell DLL, WinUI 3 app, `apkshellext` CLI | [Latest release](https://github.com/hamzamg/apkshell/releases/latest) |
 
 Only 6.x is supported. It needs Windows 11, so Windows 10 has no supported edition in this project.
 
@@ -113,7 +113,7 @@ flowchart TD
 
 ## Install
 
-**6.0 (modern):** download `ApkShell-6.1.0-x64.zip` from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
+**6.0 (modern):** download the `ApkShell` zip for x64 or ARM64 from the [latest release](https://github.com/hamzamg/apkshell/releases/latest) and extract it.
 The package is not signed yet: turn on Developer Mode, then run `.\install.ps1 -WithShellHandlers` in that folder.
 To test a local build instead, run `.\eng\build-package.ps1` and `.\eng\dev-install.ps1 -WithShellHandlers`.
 In the app, open Settings and turn on **Icons and tooltips in every Explorer view** for icons in every view and the info tip.

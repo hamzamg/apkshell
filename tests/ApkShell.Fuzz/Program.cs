@@ -48,12 +48,14 @@ foreach (var (key, count) in errors.OrderByDescending(e => e.Value)) Console.Wri
 return slow == 0 && !errors.Keys.Any(k => k.StartsWith("LEAK", StringComparison.Ordinal)) ? 0 : 1;
 
 // Valid containers whose parts name each other many times: small files that ask for much work.
-static (string Ext, byte[] Bytes) FanOut(Random random) => random.Next(6) switch {
+static (string Ext, byte[] Bytes) FanOut(Random random) => random.Next(8) switch {
     0 => (".apk", FanOutPackages.ResourcePackage(random.Next(1, 9), random.Next(1, 40))),
     1 => (".apk", FanOutPackages.LayerPackage(".apk", random.Next(1, 9), random.Next(1, 9))),
     2 => (".aab", FanOutPackages.LayerPackage(".aab", random.Next(1, 9), random.Next(1, 9))),
     3 => (".aab", FanOutPackages.BundlePackage(random.Next(1, 17), (uint)random.Next(1, 12))),
     4 => (".ipa", FanOutPackages.PlistPackage(random.Next(1, 40))),
+    5 => (".ipa", FanOutPackages.NestedTextPackage(random.Next(1, 200000))),
+    6 => (".apk", FanOutPackages.RepeatedNamePackage(random.Next(1, 2000000), random.Next(1, 5000))),
     _ => (".hap", FanOutPackages.PermissionPackage(random.Next(1, 40000))),
 };
 

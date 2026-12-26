@@ -67,6 +67,45 @@ namespace ApkShell.Tests
             Assert.That(BaseVersionOf(json), Is.EqualTo(expected));
         }
 
+        [Test]
+        public void ALongNameUsedByManyElementsIsDecodedOnce()
+        {
+            byte[] apk = Core.Tests.FanOutPackages.RepeatedNamePackage(10000000, 50000);
+            Stopwatch watch = Stopwatch.StartNew();
+            using (ApkReader reader = new ApkReader(new MemoryStream(apk)))
+            {
+                Assert.That(reader.PackageName, Is.EqualTo("a.b"));
+                Assert.That(reader.AppName + reader.MinSdk, Is.Empty);
+                Assert.That(() => reader.ExtractCompressedXml("AndroidManifest.xml"), Throws.Exception.With.Message.Contains("too long"));
+            }
+            Assert.That(watch.Elapsed, Is.LessThan(TimeSpan.FromSeconds(20)));
+        }
+
+        [Test]
+        public void AnElementWithTooManyAttributesIsRejected()
+        {
+            AxmlBuilder.Element root = AxmlBuilder.Root("vector");
+            for (int i = 0; i <= AxmlParser.MaxElementAttributes; i++) root.Attr("a" + i, "x");
+            using (ApkReader reader = new ApkReader(new MemoryStream(Apk(AxmlBuilder.Build(root)))))
+                Assert.That(() => reader.ExtractCompressedXml(IconXml), Throws.Exception.With.Message.Contains("attributes"));
+        }
+
+        // Without the limit this test ends the test process instead of failing.
+        [Test]
+        public void TextInsideManyNestedPlistElementsIsRejected()
+        {
+            byte[] ipa = Core.Tests.FanOutPackages.NestedTextPackage(200000);
+            Assert.That(() => new IpaReader(new MemoryStream(ipa)), Throws.InstanceOf<PlistFormatException>());
+        }
+
+        [Test]
+        public void AnAppxManifestWithADtdIsRejected()
+        {
+            byte[] manifest = Encoding.UTF8.GetBytes("<!DOCTYPE Package [<!ENTITY e \"x\">]><Package>&e;</Package>");
+            byte[] appx = ZipBuilder.Build(new ZipBuilder.EntrySpec { Name = "AppxManifest.xml", Data = manifest });
+            Assert.That(() => new AppxReader(new MemoryStream(appx)), Throws.InstanceOf<System.Xml.XmlException>());
+        }
+
         // Which apk was chosen as the base: the one at the root or the one the manifest names.
         private static string BaseVersionOf(string json)
         {

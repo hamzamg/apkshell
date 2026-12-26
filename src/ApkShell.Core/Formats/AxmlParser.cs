@@ -9,6 +9,9 @@ namespace ApkQuickReader {
     internal sealed class AxmlParser {
         // Callers walk the DOM recursively, and .NET cannot catch a stack overflow.
         internal const int MaxElementDepth = 128;
+        // The DOM checks each name again and compares it with the others of its element.
+        internal const int MaxElementAttributes = 1024;
+        internal const long MaxNameChars = 64L * 1024 * 1024;
 
         private const string AndroidNamespace = "http://schemas.android.com/apk/res/android";
         private const uint None = 0xffffffff;
@@ -97,16 +100,20 @@ namespace ApkQuickReader {
             var doc = new XmlDocument();
             XmlNode node = doc;
             var walk = new Walk(bytes);
+            long nameChars = 0;
+            string Counted(string name) =>
+                (nameChars += name.Length) <= MaxNameChars ? name : throw new InvalidDataException("xml names are too long");
             try {
                 while (walk.Next()) {
                     if (walk.Type == RES_TYPE.RES_XML_START_ELEMENT_TYPE) {
                         if (walk.Depth > MaxElementDepth) throw new InvalidDataException("xml elements nested deeper than " + MaxElementDepth);
-                        XmlElement element = doc.CreateElement(TagOf(walk), NameOf(bytes, ResChunk.U32(bytes, walk.Body)));
+                        XmlElement element = doc.CreateElement(Counted(TagOf(walk)), Counted(NameOf(bytes, ResChunk.U32(bytes, walk.Body))));
                         node = node.AppendChild(element);
                         int count = walk.AttributeCount;
+                        if (count > MaxElementAttributes) throw new InvalidDataException("an xml element with " + count + " attributes");
                         for (int i = 0; i < count; i++) {
                             Attribute found = AttributeOf(walk, i);
-                            element.SetAttribute(NameOf(bytes, found.Name), Render(bytes, found.Type, found.Data, false));
+                            element.SetAttribute(Counted(NameOf(bytes, found.Name)), Render(bytes, found.Type, found.Data, false));
                         }
                     } else if (walk.Type == RES_TYPE.RES_XML_END_ELEMENT_TYPE) {
                         node = node.ParentNode ?? throw new InvalidDataException("an end tag without a start tag");

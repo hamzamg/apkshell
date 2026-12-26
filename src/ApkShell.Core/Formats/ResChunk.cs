@@ -1,5 +1,6 @@
 using System;
 using System.Buffers.Binary;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
@@ -56,11 +57,14 @@ namespace ApkQuickReader {
     internal readonly struct ResStringPool {
         private const int HeaderSize = 28;
         private const int Utf8Flag = 1 << 8;
+        // Each string is decoded once, so only entries that overlap can reach this.
+        internal const long MaxDecodedBytes = 64L * 1024 * 1024;
 
         private readonly ResChunk _chunk;
         private readonly int _count;
         private readonly bool _utf8;
         private readonly long _strings;
+        private readonly Decoded _decoded;
 
         public ResStringPool(ResChunk chunk) {
             this = default;
@@ -69,6 +73,7 @@ namespace ApkQuickReader {
             _count = ResChunk.I32(chunk.Data, chunk.Start + 8);
             _utf8 = (ResChunk.I32(chunk.Data, chunk.Start + 16) & Utf8Flag) != 0;
             _strings = chunk.Start + ResChunk.U32(chunk.Data, chunk.Start + 20);
+            _decoded = new Decoded();
         }
 
         /// <summary>The string, "" for an index the pool does not have; damaged entries throw.</summary>
@@ -78,6 +83,8 @@ namespace ApkQuickReader {
             if (slot + 4 > _chunk.End) return "";
             long position = _strings + ResChunk.U32(_chunk.Data, slot);
             if (position > _chunk.End) return "";
+            if (_decoded.Strings.TryGetValue(position, out string known)) return known;
+            long start = position;
 
             int length;
             if (_utf8) {
@@ -89,7 +96,14 @@ namespace ApkQuickReader {
                 else length *= 2;
             }
             if (length < 0 || position + length > _chunk.End) throw new InvalidDataException("string pool entry out of bounds");
-            return (_utf8 ? Encoding.UTF8 : Encoding.Unicode).GetString(ResChunk.Bytes(_chunk.Data, position, length));
+            if ((_decoded.Bytes += length) > MaxDecodedBytes) throw new InvalidDataException("string pool entries are too large");
+            string text = (_utf8 ? Encoding.UTF8 : Encoding.Unicode).GetString(ResChunk.Bytes(_chunk.Data, position, length));
+            return _decoded.Strings[start] = text;
+        }
+
+        private sealed class Decoded {
+            public readonly Dictionary<long, string> Strings = [];
+            public long Bytes;
         }
 
         // The top bit of the first unit says that a second unit follows.
