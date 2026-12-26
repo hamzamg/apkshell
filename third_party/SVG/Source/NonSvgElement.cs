@@ -1,4 +1,4 @@
-﻿namespace Svg
+namespace Svg
 {
     public partial class NonSvgElement : SvgElement
     {
@@ -10,11 +10,6 @@
         {
             ElementName = elementName;
             ElementNamespace = elementNamespace;
-        }
-
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<NonSvgElement>();
         }
 
         /// <summary>

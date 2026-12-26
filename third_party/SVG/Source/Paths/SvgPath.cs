@@ -1,4 +1,4 @@
-﻿using Svg.Pathing;
+using Svg.Pathing;
 
 namespace Svg
 {
@@ -6,7 +6,7 @@ namespace Svg
     /// Represents an SVG path element.
     /// </summary>
     [SvgElement("path")]
-    public partial class SvgPath : SvgMarkerElement, ISvgPathElement
+    public partial class SvgPath : SvgPathBasedElement, ISvgPathElement
     {
         /// <summary>
         /// Gets or sets a <see cref="SvgPathSegmentList"/> of path data.
@@ -42,21 +42,5 @@ namespace Svg
             OnAttributeChanged(new AttributeEventArgs { Attribute = "d", Value = Attributes.GetAttribute<SvgPathSegmentList>("d") });
         }
 
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgPath>();
-        }
-
-        public override SvgElement DeepCopy<T>()
-        {
-            var newObj = base.DeepCopy<T>() as SvgPath;
-
-            if (newObj.PathData != null)
-            {
-                newObj.PathData.Owner = newObj;
-                newObj.IsPathDirty = true;
-            }
-            return newObj;
-        }
     }
 }

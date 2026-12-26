@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Linq;
 namespace Svg.Transforms
 {
     [TypeConverter(typeof(SvgTransformConverter))]
-    public partial class SvgTransformCollection : List<SvgTransform>, ICloneable
+    public partial class SvgTransformCollection : List<SvgTransform>
     {
         private void AddItem(SvgTransform item)
         {
@@ -70,16 +70,7 @@ namespace Svg.Transforms
         {
             var handler = TransformChanged;
             if (handler != null)
-                // make a copy of the current value to avoid collection changed exceptions
-                handler(this, new AttributeEventArgs { Attribute = "transform", Value = Clone() });
-        }
-
-        public object Clone()
-        {
-            var result = new SvgTransformCollection();
-            foreach (var transform in this)
-                 result.AddItem(transform.Clone() as SvgTransform);
-             return result;
+                handler(this, new AttributeEventArgs { Attribute = "transform", Value = this });
         }
 
         public override string ToString()

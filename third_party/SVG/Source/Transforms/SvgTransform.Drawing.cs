@@ -1,4 +1,3 @@
-#if !NO_SDC
 using System.Drawing.Drawing2D;
 
 namespace Svg.Transforms
@@ -40,4 +39,3 @@ namespace Svg.Transforms
         #endregion
     }
 }
-#endif

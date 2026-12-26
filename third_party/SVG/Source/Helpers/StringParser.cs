@@ -24,14 +24,5 @@ namespace Svg.Helpers
             return float.Parse(value.ToString(), NumberStyles.Any, Format);
         }
 
-        public static double ToDouble(TextSlice value)
-        {
-            return double.Parse(value.ToString(), NumberStyles.Any, Format);
-        }
-
-        public static int ToInt(TextSlice value)
-        {
-            return int.Parse(value.ToString(), NumberStyles.Integer, Format);
-        }
     }
 }

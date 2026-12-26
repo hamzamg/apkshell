@@ -25,9 +25,5 @@ namespace Svg.Transforms
             CenterY = centerY;
         }
 
-        public override object Clone()
-        {
-            return new SvgRotate(Angle, CenterX, CenterY);
-        }
     }
 }

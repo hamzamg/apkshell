@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -104,11 +104,6 @@ namespace Svg
         protected static double CalculateDistance(PointF first, PointF second)
         {
             return Math.Sqrt(Math.Pow(first.X - second.X, 2) + Math.Pow(first.Y - second.Y, 2));
-        }
-
-        protected static float CalculateLength(PointF vector)
-        {
-            return (float)Math.Sqrt(Math.Pow(vector.X, 2) + Math.Pow(vector.Y, 2));
         }
 
         private void LoadStops(SvgVisualElement parent)

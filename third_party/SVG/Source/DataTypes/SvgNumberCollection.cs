@@ -12,16 +12,8 @@ namespace Svg
     /// Represents a list of <see cref="float"/>.
     /// </summary>
     [TypeConverter(typeof(SvgNumberCollectionConverter))]
-    public class SvgNumberCollection : List<float>, ICloneable
+    public class SvgNumberCollection : List<float>
     {
-        public object Clone()
-        {
-            var numbers = new SvgNumberCollection();
-            foreach (var point in this)
-                numbers.Add(point);
-            return numbers;
-        }
-
         public override string ToString()
         {
             return string.Join(" ", this.Select(v => v.ToSvgString()).ToArray());

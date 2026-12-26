@@ -6,9 +6,5 @@ namespace Svg
     [SvgElement("defs")]
     public partial class SvgDefinitionList : SvgElement
     {
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgDefinitionList>();
-        }
     }
 }

@@ -22,11 +22,6 @@ namespace Svg.Pathing
             End = end;
         }
 
-        public SvgPathSegment Clone()
-        {
-            return MemberwiseClone() as SvgPathSegment;
-        }
-
         [Obsolete("Will be removed.")]
         public PointF Start { get; set; }
     }

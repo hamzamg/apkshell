@@ -1,4 +1,3 @@
-#if !NO_SDC
 using System;
 using System.Drawing;
 
@@ -21,4 +20,3 @@ namespace Svg
         }
     }
 }
-#endif

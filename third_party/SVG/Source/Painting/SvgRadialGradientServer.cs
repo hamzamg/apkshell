@@ -1,4 +1,4 @@
-﻿namespace Svg
+namespace Svg
 {
     [SvgElement("radialGradient")]
     public partial class SvgRadialGradientServer : SvgGradientServer
@@ -57,9 +57,5 @@
             set { Attributes["fr"] = value; }
         }
 
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgRadialGradientServer>();
-        }
     }
 }

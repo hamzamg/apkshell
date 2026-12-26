@@ -1,4 +1,3 @@
-﻿#if !NO_SDC
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -165,74 +164,6 @@ namespace Svg
         // scale the outer rectangle to always encompass ellipse
         // cut the ellipse in half (either vertical or horizontal)
         // determine the region on each side of the ellipse
-        private static IEnumerable<GraphicsPath> GetDifference(RectangleF subject, GraphicsPath clip)
-        {
-            var clipFlat = (GraphicsPath)clip.Clone();
-            clipFlat.Flatten();
-            var clipBounds = clipFlat.GetBounds();
-            var bounds = RectangleF.Union(subject, clipBounds);
-            bounds.Inflate(bounds.Width * .3f, bounds.Height * 0.3f);
-
-            var clipMidPoint = new PointF((clipBounds.Left + clipBounds.Right) / 2, (clipBounds.Top + clipBounds.Bottom) / 2);
-            var leftPoints = new List<PointF>();
-            var rightPoints = new List<PointF>();
-            foreach (var pt in clipFlat.PathPoints)
-            {
-                if (pt.X <= clipMidPoint.X)
-                {
-                    leftPoints.Add(pt);
-                }
-                else
-                {
-                    rightPoints.Add(pt);
-                }
-            }
-            leftPoints.Sort((p, q) => p.Y.CompareTo(q.Y));
-            rightPoints.Sort((p, q) => p.Y.CompareTo(q.Y));
-
-            var point = new PointF((leftPoints.Last().X + rightPoints.Last().X) / 2,
-                (leftPoints.Last().Y + rightPoints.Last().Y) / 2);
-            leftPoints.Add(point);
-            rightPoints.Add(point);
-            point = new PointF(point.X, bounds.Bottom);
-            leftPoints.Add(point);
-            rightPoints.Add(point);
-
-            leftPoints.Add(new PointF(bounds.Left, bounds.Bottom));
-            leftPoints.Add(new PointF(bounds.Left, bounds.Top));
-            rightPoints.Add(new PointF(bounds.Right, bounds.Bottom));
-            rightPoints.Add(new PointF(bounds.Right, bounds.Top));
-
-            point = new PointF((leftPoints[0].X + rightPoints[0].X) / 2, bounds.Top);
-            leftPoints.Add(point);
-            rightPoints.Add(point);
-            point = new PointF(point.X, (leftPoints[0].Y + rightPoints[0].Y) / 2);
-            leftPoints.Add(point);
-            rightPoints.Add(point);
-
-            var path = new GraphicsPath(FillMode.Winding);
-            path.AddPolygon(leftPoints.ToArray());
-            yield return path;
-
-            path.Reset();
-            path.AddPolygon(rightPoints.ToArray());
-            yield return path;
-        }
-
-        private static GraphicsPath CreateGraphicsPath(PointF origin, PointF centerPoint, float effectiveRadius)
-        {
-            var path = new GraphicsPath();
-
-            path.AddEllipse(
-                origin.X + centerPoint.X - effectiveRadius,
-                origin.Y + centerPoint.Y - effectiveRadius,
-                effectiveRadius * 2,
-                effectiveRadius * 2
-            );
-
-            return path;
-        }
-
         private ColorBlend CalculateColorBlend(ISvgRenderer renderer, float opacity, float scale, out float outScale)
         {
             var colorBlend = GetColorBlend(renderer, opacity, true);
@@ -307,4 +238,3 @@ namespace Svg
         }
     }
 }
-#endif

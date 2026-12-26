@@ -182,8 +182,8 @@ Code comments are one line, so the reasoning behind the parser limits lives here
 - `Plist` checks the depth of an XML plist before it builds the document, because `XmlNode.InnerText` recurses.
 - `ResStringPool` decodes each string once and stops after 64 MiB. `AxmlParser` limits the depth, the attributes
   of one element and the total length of the names in the document it builds.
-- Svg.NET is global state. `SvgSafety` turns off DTDs and external images and elements once,
-  and every render takes `SvgSafety.RenderLock`.
+- The SVG library in `third_party/SVG` holds only what `VectorDrawableToSvg` writes. It refuses a DTD and cannot open
+  another file or address. Its DPI setting is shared by the whole process, so renders take a lock.
 - `SvgWork` estimates the cost of each fill, stroke and clip before GDI+ gets it, because a GDI+ call cannot be stopped.
   It also stops one drawing after 2 seconds. `ClipLimits` crops a clip that is much larger than the icon.
 - `<shape><size>` canvases are clamped before a `Bitmap` is created, and `adb` runs with a

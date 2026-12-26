@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using Svg.DataTypes;
 
@@ -8,7 +8,7 @@ namespace Svg
     /// Description of SvgAspectRatio.
     /// </summary>
     [TypeConverter(typeof(SvgPreserveAspectRatioConverter))]
-    public class SvgAspectRatio : ICloneable
+    public class SvgAspectRatio
     {
         public SvgAspectRatio() : this(SvgPreserveAspectRatio.none)
         {
@@ -47,11 +47,6 @@ namespace Svg
         {
             get;
             set;
-        }
-
-        public object Clone()
-        {
-            return MemberwiseClone();
         }
 
         public override string ToString()

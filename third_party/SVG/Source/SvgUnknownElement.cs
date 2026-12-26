@@ -11,9 +11,5 @@ namespace Svg
             ElementName = elementName;
         }
 
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgUnknownElement>();
-        }
     }
 }

@@ -1,9 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-#if NETFULL
-using System.Net.Http;
-#endif
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -14,17 +11,8 @@ namespace Svg
     /// </summary>
     public class SvgElementIdManager
     {
-#if NETFULL
-        private static readonly HttpClient _httpClient = new HttpClient();
-#endif
-
         private SvgDocument _document;
         private Dictionary<string, SvgElement> _idValueMap;
-
-        internal ExternalType ResolveExternalElements
-        {
-            get { return SvgDocument.ResolveExternalElements; }
-        }
 
         /// <summary>
         /// Retrieves the <see cref="SvgElement"/> with the specified ID.
@@ -49,43 +37,8 @@ namespace Svg
         {
             var urlString = GetUrlString(uri.ToString());
 
-            if (!urlString.StartsWith("#"))
-            {
-                var index = urlString.LastIndexOf('#');
-                var fragment = urlString.Substring(index);
-
-                uri = new Uri(urlString.Remove(index, fragment.Length), UriKind.RelativeOrAbsolute);
-
-                if (!uri.IsAbsoluteUri && _document.BaseUri != null)
-                    uri = new Uri(_document.BaseUri, uri);
-
-
-                if (!ResolveExternalElements.AllowsResolving(uri))
-                {
-                    Trace.TraceWarning("Trying to resolve element by ID from '{0}', but resolving external resources of that type is disabled.", uri);
-                    return null;
-                }
-
-                if (uri.IsAbsoluteUri)
-                {
-                    if (uri.IsFile)
-                    {
-                        var doc = SvgDocument.Open<SvgDocument>(uri.LocalPath);
-                        return doc.IdManager.GetElementById(fragment);
-                    }
-#if NETFULL
-                    else if (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
-                        using (var httpResponseMessage = _httpClient.GetAsync(uri).Result)
-                        using (var stream = httpResponseMessage.Content.ReadAsStreamAsync().Result)
-                        {
-                            var doc = SvgDocument.Open<SvgDocument>(stream);
-                            return doc.IdManager.GetElementById(fragment);
-                        }
-#endif
-                    else
-                        throw new NotSupportedException();
-                }
-            }
+            // An icon never takes elements from another file.
+            if (!urlString.StartsWith("#")) return null;
 
             return GetElementById(urlString);
         }

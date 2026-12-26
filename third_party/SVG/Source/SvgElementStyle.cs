@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using Svg.DataTypes;
 
@@ -243,16 +243,6 @@ namespace Svg
         {
             get { return GetAttribute("font-variant", true, SvgFontVariant.Normal); }
             set { Attributes["font-variant"] = value; IsPathDirty = true; }
-        }
-
-        /// <summary>
-        /// Refers to the boldness of the font.
-        /// </summary>
-        [SvgAttribute("text-decoration")]
-        public virtual SvgTextDecoration TextDecoration
-        {
-            get { return GetAttribute("text-decoration", true, SvgTextDecoration.None); }
-            set { Attributes["text-decoration"] = value; IsPathDirty = true; }
         }
 
         /// <summary>

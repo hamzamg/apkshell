@@ -39,20 +39,5 @@ namespace Svg
             set { _radiusY = value; Attributes["ry"] = value; IsPathDirty = true; }
         }
 
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgEllipse>();
-        }
-
-        public override SvgElement DeepCopy<T>()
-        {
-            var newObj = base.DeepCopy<T>() as SvgEllipse;
-
-            newObj._centerX = _centerX;
-            newObj._centerY = _centerY;
-            newObj._radiusX = _radiusX;
-            newObj._radiusY = _radiusY;
-            return newObj;
-        }
     }
 }

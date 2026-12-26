@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 
 namespace Svg
@@ -33,11 +33,9 @@ namespace Svg
                 return "inherit";
 
             Color c = this.Colour;
-#if !NETSTANDARD2_0
             // Return the name if it exists
             if (c.IsKnownColor)
                 return c.Name;
-#endif
             // Return the hex value
             return String.Format("#{0}{1}{2}{3}",
                 c.R.ToString("x2"),
@@ -46,22 +44,6 @@ namespace Svg
                 c.A == byte.MaxValue ? String.Empty : c.A.ToString("x2")
             );
 
-        }
-
-        public override SvgElement DeepCopy()
-        {
-            return DeepCopy<SvgColourServer>();
-        }
-
-        public override SvgElement DeepCopy<T>()
-        {
-            if (this == None || this == Inherit || this == NotSet)
-                return this;
-
-            var newObj = base.DeepCopy<T>() as SvgColourServer;
-
-            newObj.Colour = Colour;
-            return newObj;
         }
 
         public override bool Equals(object obj)

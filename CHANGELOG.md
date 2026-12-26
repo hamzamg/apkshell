@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.1.9] - 2026-12-26 (modern edition)
+
+It has no release of its own and ships with the next one.
+
+### Changed
+
+- The SVG library that draws vector icons is cut to half its size. Icons look the same.
+- The library refuses a document type definition and has no code left that opens another file.
+
 ## [6.1.8] - 2026-12-26 (modern edition)
 
 This release also holds the changes of 6.1.3 to 6.1.7, which had none of their own.

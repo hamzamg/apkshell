@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -18,28 +18,6 @@ namespace Svg
     /// </summary>
     public partial class SvgDocument : SvgFragment, ITypeDescriptorContext
     {
-        /// <summary>
-        /// Skip the Dtd Processing for faster loading of svgs that have a DTD specified.
-        /// For Example Adobe Illustrator svgs.
-        /// </summary>
-        public static bool DisableDtdProcessing { get; set; }
-
-        /// <summary>
-        /// Which types of XML external entities are allowed to be resolved. Defaults to <see cref="ExternalType.None"/> to prevent XXE.
-        /// </summary>
-        /// <see ref="https://owasp.org/www-community/vulnerabilities/XML_External_Entity_(XXE)_Processing"/>
-        public static ExternalType ResolveExternalXmlEntites { get; set; } = ExternalType.None;
-
-        /// <summary>
-        /// Which types of external images are allowed to be resolved. Defaults to <see cref="ExternalType.Local"/> and <see cref="ExternalType.Remote"/>.
-        /// </summary>
-        public static ExternalType ResolveExternalImages { get; set; } = ExternalType.Local | ExternalType.Remote;
-
-        /// <summary>
-        /// Which types of external elements, for example text definitions, are allowed to be resolved. Defaults to <see cref="ExternalType.Local"/> and <see cref="ExternalType.Remote"/>.
-        /// </summary>
-        public static ExternalType ResolveExternalElements { get; set; } = ExternalType.Local | ExternalType.Remote;
-
         private static int? pointsPerInch;
 
         public static int PointsPerInch
@@ -69,12 +47,7 @@ namespace Svg
         {
             bool isWindows;
 
-#if NETCOREAPP
             isWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-#else
-            var platform = Environment.OSVersion.Platform;
-            isWindows = platform == PlatformID.Win32NT;
-#endif
 
             if (isWindows)
             {
@@ -100,19 +73,6 @@ namespace Svg
             Namespaces.Add(SvgNamespaces.XmlPrefix, SvgNamespaces.XmlNamespace);
         }
 
-        private Uri baseUri;
-
-        public Uri BaseUri
-        {
-            get { return baseUri; }
-            set
-            {
-                if (value != null && !value.IsAbsoluteUri)
-                    throw new ArgumentException("BaseUri is not absolute.");
-                baseUri = value;
-            }
-        }
-
         /// <summary>
         /// Gets an <see cref="SvgElementIdManager"/> for this document.
         /// </summary>
@@ -130,25 +90,9 @@ namespace Svg
         }
 
         /// <summary>
-        /// Overwrites the current IdManager with a custom implementation.
-        /// Be careful with this: If elements have been inserted into the document before,
-        /// you have to take care that the new IdManager also knows of them.
-        /// </summary>
-        /// <param name="manager"></param>
-        public void OverwriteIdManager(SvgElementIdManager manager)
-        {
-            _idManager = manager;
-        }
-
-        /// <summary>
         /// Gets or sets the Pixels Per Inch of the rendered image.
         /// </summary>
         public int Ppi { get; set; }
-
-        /// <summary>
-        /// Gets or sets an external Cascading Style Sheet (CSS)
-        /// </summary>
-        public string ExternalCSSHref { get; set; }
 
         #region ITypeDescriptorContext Members
 
@@ -205,113 +149,6 @@ namespace Svg
         }
 
         /// <summary>
-        /// Opens the document at the specified path and loads the SVG contents.
-        /// </summary>
-        /// <param name="path">A <see cref="string"/> containing the path of the file to open.</param>
-        /// <returns>An <see cref="SvgDocument"/> with the contents loaded.</returns>
-        /// <exception cref="FileNotFoundException">The document at the specified <paramref name="path"/> cannot be found.</exception>
-        public static SvgDocument Open(string path)
-        {
-            return Open<SvgDocument>(path, new SvgOptions());
-        }
-
-        /// <summary>
-        /// Opens the document at the specified path and loads the SVG contents.
-        /// </summary>
-        /// <param name="path">A <see cref="string"/> containing the path of the file to open.</param>
-        /// <returns>An <see cref="SvgDocument"/> with the contents loaded.</returns>
-        /// <exception cref="FileNotFoundException">The document at the specified <paramref name="path"/> cannot be found.</exception>
-        public static T Open<T>(string path) where T : SvgDocument, new()
-        {
-            return Open<T>(path, new SvgOptions());
-        }
-
-        /// <summary>
-        /// Opens the document at the specified path and loads the SVG contents.
-        /// </summary>
-        /// <param name="path">A <see cref="string"/> containing the path of the file to open.</param>
-        /// <param name="entities">A dictionary of custom entity definitions to be used when resolving XML entities within the document.</param>
-        /// <returns>An <see cref="SvgDocument"/> with the contents loaded.</returns>
-        /// <exception cref="FileNotFoundException">The document at the specified <paramref name="path"/> cannot be found.</exception>
-        [Obsolete("Use Open<T>(string path, SvgOptions svgOptions)")]
-        public static T Open<T>(string path, Dictionary<string, string> entities) where T : SvgDocument, new()
-        {
-            return Open<T>(path, new SvgOptions(entities));
-        }
-
-        /// <summary>
-        /// Opens the document at the specified path and loads the SVG contents.
-        /// </summary>
-        /// <param name="path">A <see cref="string"/> containing the path of the file to open.</param>
-        /// <param name="svgOptions">A dictionary of custom entity definitions to be used when resolving XML entities within the document.</param>
-        /// <returns>A <see cref="SvgDocument"/> with the contents loaded.</returns>
-        /// <exception cref="FileNotFoundException">The document at the specified <paramref name="path"/> cannot be found.</exception>
-        public static T Open<T>(string path, SvgOptions svgOptions) where T : SvgDocument, new()
-        {
-            if (string.IsNullOrEmpty(path))
-            {
-                throw new ArgumentNullException("path");
-            }
-
-            if (!File.Exists(path))
-            {
-                throw new FileNotFoundException("The specified document cannot be found.", path);
-            }
-
-            using (var stream = File.OpenRead(path))
-            {
-                var doc = Open<T>(stream, svgOptions);
-                doc.BaseUri = new Uri(System.IO.Path.GetFullPath(path));
-                return doc;
-            }
-        }
-
-        /// <summary>
-        /// Attempts to open an SVG document from the specified <see cref="Stream"/>.
-        /// </summary>
-        /// <param name="stream">The <see cref="Stream"/> containing the SVG document to open.</param>
-        public static T Open<T>(Stream stream) where T : SvgDocument, new()
-        {
-            return Open<T>(stream, new SvgOptions());
-        }
-
-        /// <summary>
-        /// Opens an SVG document from the specified <see cref="Stream"/> and adds the specified entities.
-        /// </summary>
-        /// <param name="stream">The <see cref="Stream"/> containing the SVG document to open.</param>
-        /// <param name="entities">Custom entity definitions.</param>
-        /// <exception cref="ArgumentNullException">The <paramref name="stream"/> parameter cannot be <c>null</c>.</exception>
-        [Obsolete("Use Open<T>(Stream stream, SvgOptions svgOptions)")]
-        public static T Open<T>(Stream stream, Dictionary<string, string> entities)
-            where T : SvgDocument, new()
-        {
-            return Open<T>(stream, new SvgOptions(entities));
-        }
-
-        /// <summary>
-        /// Opens an SVG document from the specified <see cref="Stream"/> and adds the specified entities.
-        /// </summary>
-        /// <param name="stream">The <see cref="Stream"/> containing the SVG document to open.</param>
-        /// <param name="svgOptions">Css Style that will be applied to the Svg Document</param>
-        /// <exception cref="ArgumentNullException">The <paramref name="stream"/> parameter cannot be <c>null</c>.</exception>
-        public static T Open<T>(Stream stream, SvgOptions svgOptions) where T : SvgDocument, new()
-        {
-            if (stream == null)
-            {
-                throw new ArgumentNullException("stream");
-            }
-
-            // Don't close the stream via a dispose: that is the client's job.
-            var reader = new SvgTextReader(stream, svgOptions.Entities)
-            {
-                XmlResolver = new SvgDtdResolver(),
-                WhitespaceHandling = WhitespaceHandling.Significant,
-                DtdProcessing = DisableDtdProcessing ? DtdProcessing.Ignore : DtdProcessing.Parse,
-            };
-            return Create<T>(reader, svgOptions.Css);
-        }
-
-        /// <summary>
         /// Attempts to create an SVG document from the specified string data.
         /// </summary>
         /// <param name="svg">The SVG data.</param>
@@ -324,56 +161,21 @@ namespace Svg
 
             using (var strReader = new StringReader(svg))
             {
-                var reader = new SvgTextReader(strReader, null)
+                var reader = new XmlTextReader(strReader)
                 {
-                    XmlResolver = new SvgDtdResolver(),
+                    EntityHandling = EntityHandling.ExpandEntities,
+                    XmlResolver = null,
                     WhitespaceHandling = WhitespaceHandling.Significant,
-                    DtdProcessing = DisableDtdProcessing ? DtdProcessing.Ignore : DtdProcessing.Parse,
+                    DtdProcessing = DtdProcessing.Prohibit,
                 };
                 return Create<T>(reader);
             }
         }
 
-        /// <summary>
-        /// Attempts to open an SVG document from the specified <see cref="XmlReader"/>.
-        /// </summary>
-        /// <param name="reader">The <see cref="XmlReader"/> containing the SVG document to open.</param>
-        public static T Open<T>(XmlReader reader) where T : SvgDocument, new()
+        private static T Create<T>(XmlReader reader) where T : SvgDocument, new()
         {
-            if (reader == null)
-            {
-                throw new ArgumentNullException("reader");
-            }
-
-            using (var svgReader = XmlReader.Create(reader, new XmlReaderSettings()
-            {
-                XmlResolver = new SvgDtdResolver(),
-                DtdProcessing = DtdProcessing.Parse,
-            }))
-            {
-                return Create<T>(svgReader);
-            }
-        }
-
-        private static T Create<T>(XmlReader reader, string css = null) where T : SvgDocument, new()
-        {
-            var styles = new List<ISvgNode>();
-            var elementFactory = new SvgElementFactory();
-
-            var svgDocument = Create<T>(reader, elementFactory, styles);
-            
-            // CSS stylesheets are intentionally not parsed in this build. The only
-            // SVG producer used by the product is VectorDrawableToSvg, which emits
-            // presentation attributes and never <style> or selectors. ExCSS (and
-            // the Svg.Css selector engine) was therefore removed with no pixel
-            // impact; a css argument or an SVG <style> element is accepted and
-            // ignored. See SVG\NOTICE.txt for the local trim.
-            if (styles.Count > 0 || css != null)
-            {
-                Trace.TraceInformation(
-                    "CSS stylesheets are not supported; {0} style node(s) ignored.", styles.Count);
-            }
-
+            // CSS stylesheets are not parsed: VectorDrawableToSvg only writes presentation attributes.
+            var svgDocument = Create<T>(reader, new SvgElementFactory());
             svgDocument?.FlushStyles(true);
             return svgDocument;
         }
@@ -382,17 +184,14 @@ namespace Svg
         /// <typeparam name="T">SvgDocument to create</typeparam>
         /// <param name="reader">reader</param>
         /// <param name="elementFactory">elementFactory</param>
-        /// <param name="styles">read svg StyleSheets</param>
         /// <returns>Created Svg Document</returns>
-        internal static T Create<T>(XmlReader reader, SvgElementFactory elementFactory, List<ISvgNode> styles)
+        internal static T Create<T>(XmlReader reader, SvgElementFactory elementFactory)
             where T : SvgDocument, new()
         {
-#if !NO_SDC
             if (!SkipGdiPlusCapabilityCheck)
             {
                 EnsureSystemIsGdiPlusCapable(); // Validate whether the GDI+ can be loaded, this will yield an exception if not
             }
-#endif
             var elementStack = new Stack<SvgElement>();
             bool elementEmpty;
             SvgElement element = null;
@@ -455,11 +254,6 @@ namespace Svg
                             {
                                 element.Nodes.Clear(); // No sense wasting the space where it isn't needed
                             }
-
-                            if (element is SvgStyle)
-                            {
-                                styles.Add(element);
-                            }
                             break;
                         case XmlNodeType.CDATA:
                         case XmlNodeType.Text:
@@ -481,22 +275,6 @@ namespace Svg
             }
 
             return svgDocument;
-        }
-
-        /// <summary>
-        /// Opens an SVG document from the specified <see cref="XmlDocument"/>.
-        /// </summary>
-        /// <param name="document">The <see cref="XmlDocument"/> containing the SVG document XML.</param>
-        /// <exception cref="ArgumentNullException">The <paramref name="document"/> parameter cannot be <c>null</c>.</exception>
-        public static SvgDocument Open(XmlDocument document)
-        {
-            if (document == null)
-            {
-                throw new ArgumentNullException("document");
-            }
-
-            var reader = new SvgNodeReader(document.DocumentElement, null);
-            return Create<SvgDocument>(reader);
         }
 
         /// <summary>
@@ -527,55 +305,5 @@ namespace Svg
             }
         }
 
-        public override void Write(XmlWriter writer)
-        {
-            // Save previous culture and switch to invariant for writing
-            var previousCulture = Thread.CurrentThread.CurrentCulture;
-            try
-            {
-                Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
-                base.Write(writer);
-            }
-            finally
-            {
-                // Make sure to set back the old culture even an error occurred.
-                // Switch culture back
-                Thread.CurrentThread.CurrentCulture = previousCulture;
-            }
-        }
-
-        public void Write(Stream stream, bool useBom = true)
-        {
-            var settings = new XmlWriterSettings
-            {
-                Encoding = useBom ? Encoding.UTF8 : new UTF8Encoding(false),
-                Indent = true
-            };
-
-            using var xmlWriter = XmlWriter.Create(stream, settings);
-            xmlWriter.WriteStartDocument();
-            xmlWriter.WriteDocType("svg", "-//W3C//DTD SVG 1.1//EN", "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd", null);
-
-            if (!string.IsNullOrEmpty(this.ExternalCSSHref))
-                xmlWriter.WriteProcessingInstruction("xml-stylesheet", string.Format("type=\"text/css\" href=\"{0}\"", this.ExternalCSSHref));
-
-            this.Write(xmlWriter);
-
-            xmlWriter.Flush();
-        }
-
-        public void Write(string path, bool useBom = true)
-        {
-            using (var fs = new FileStream(path, FileMode.Create, FileAccess.Write))
-            {
-                this.Write(fs, useBom);
-            }
-        }
-
-        protected override void WriteAttributes(XmlWriter writer)
-        {
-            writer.WriteAttributeString("version", "1.1");
-            base.WriteAttributes(writer);
-        }
     }
 }

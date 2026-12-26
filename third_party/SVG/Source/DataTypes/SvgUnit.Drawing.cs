@@ -1,4 +1,3 @@
-﻿#if !NO_SDC
 using System;
 using System.Linq;
 using System.Drawing;
@@ -136,17 +135,5 @@ namespace Svg
             return new System.Drawing.PointF(x.ToDeviceValue(renderer, UnitRenderingType.Horizontal, owner),
                 y.ToDeviceValue(renderer, UnitRenderingType.Vertical, owner));
         }
-        public static System.Drawing.PointF GetDevicePointOffset(SvgUnit x, SvgUnit y, ISvgRenderer renderer, SvgElement owner)
-        {
-            return new System.Drawing.PointF(x.ToDeviceValue(renderer, UnitRenderingType.HorizontalOffset, owner),
-                y.ToDeviceValue(renderer, UnitRenderingType.VerticalOffset, owner));
-        }
-
-        public static System.Drawing.SizeF GetDeviceSize(SvgUnit width, SvgUnit height, ISvgRenderer renderer, SvgElement owner)
-        {
-            return new System.Drawing.SizeF(width.ToDeviceValue(renderer, UnitRenderingType.HorizontalOffset, owner),
-                height.ToDeviceValue(renderer, UnitRenderingType.VerticalOffset, owner));
-        }
     }
 }
-#endif

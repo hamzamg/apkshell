@@ -1,4 +1,3 @@
-﻿#if !NO_SDC
 using System;
 using System.ComponentModel;
 using System.Drawing;
@@ -17,28 +16,6 @@ namespace Svg
         /// Set to true on systems that do not support GDI+ like UWP.
         /// </remarks>
         public static bool SkipGdiPlusCapabilityCheck { get; set; }
-
-        /// <summary>
-        /// Validate whether the system has GDI+ capabilities (non Windows related).
-        /// </summary>
-        /// <returns>Boolean whether the system is capable of using GDI+</returns>
-        public static bool SystemIsGdiPlusCapable()
-        {
-            try
-            {
-                EnsureSystemIsGdiPlusCapable();
-            }
-            catch (SvgGdiPlusCannotBeLoadedException)
-            {
-                return false;
-            }
-            catch (Exception)
-            {
-                // If somehow another type of exception is raised by the ensure function we will let it bubble up, since that might indicate other issues/problems
-                throw;
-            }
-            return true;
-        }
 
         /// <summary>
         /// Ensure that the running system is GDI capable, if not this will yield a
@@ -86,119 +63,10 @@ namespace Svg
             return false;
         }
 
-        public static Bitmap OpenAsBitmap(string path)
-        {
-            return null;
-        }
-
-        public static Bitmap OpenAsBitmap(XmlDocument document)
-        {
-            return null;
-        }
-
         private void Draw(ISvgRenderer renderer, ISvgBoundable boundable)
         {
             renderer.SetBoundable(boundable);
             Render(renderer);
-        }
-
-        /// <summary>
-        /// Renders the <see cref="SvgDocument"/> to the specified <see cref="ISvgRenderer"/>.
-        /// </summary>
-        /// <param name="renderer">The <see cref="ISvgRenderer"/> to render the document with.</param>
-        /// <exception cref="ArgumentNullException">The <paramref name="renderer"/> parameter cannot be <c>null</c>.</exception>
-        public void Draw(ISvgRenderer renderer)
-        {
-            if (renderer == null)
-            {
-                throw new ArgumentNullException("renderer");
-            }
-
-            this.Draw(renderer, this);
-        }
-
-        /// <summary>
-        /// Renders the <see cref="SvgDocument"/> to the specified <see cref="Graphics"/>.
-        /// </summary>
-        /// <param name="graphics">The <see cref="Graphics"/> to be rendered to.</param>
-        /// <exception cref="ArgumentNullException">The <paramref name="graphics"/> parameter cannot be <c>null</c>.</exception>
-        public void Draw(Graphics graphics)
-        {
-            this.Draw(graphics, null);
-        }
-
-        /// <summary>
-        /// Renders the <see cref="SvgDocument"/> to the specified <see cref="Graphics"/>.
-        /// </summary>
-        /// <param name="graphics">The <see cref="Graphics"/> to be rendered to.</param>
-        /// <param name="size">The <see cref="SizeF"/> to render the document. If <c>null</c> document is rendered at the default document size.</param>
-        /// <exception cref="ArgumentNullException">The <paramref name="graphics"/> parameter cannot be <c>null</c>.</exception>
-        public void Draw(Graphics graphics, SizeF? size)
-        {
-            if (graphics == null)
-                throw new ArgumentNullException("graphics");
-
-            using (var renderer = SvgRenderer.FromGraphics(graphics))
-            {
-                var docSize = size ?? GetDimensions(renderer);
-                var boundable = new GenericBoundable(0, 0, docSize.Width, docSize.Height);
-                this.Draw(renderer, boundable);
-            }
-        }
-
-        /// <summary>
-        /// Renders the <see cref="SvgDocument"/> and returns the image as a <see cref="Bitmap"/>.
-        /// </summary>
-        /// <returns>A <see cref="Bitmap"/> containing the rendered document.</returns>
-        public virtual Bitmap Draw()
-        {
-            //Trace.TraceInformation("Begin Render");
-
-            var size = Size.Round(GetDimensions());
-            if (size.Width <= 0 || size.Height <= 0)
-                return null;
-
-            Bitmap bitmap = null;
-            try
-            {
-                try
-                {
-                    bitmap = new Bitmap(size.Width, size.Height);
-                }
-                catch (ArgumentException e)
-                {
-                    // When processing too many files at one the system can run out of memory
-                    throw new SvgMemoryException("Cannot process SVG file, cannot allocate the required memory", e);
-                }
-
-                //bitmap.SetResolution(300, 300);
-
-                this.Draw(bitmap);
-            }
-            catch
-            {
-                bitmap?.Dispose();
-                throw;
-            }
-
-            //Trace.TraceInformation("End Render");
-            return bitmap;
-        }
-
-        /// <summary>
-        /// Renders the <see cref="SvgDocument"/> into a given Bitmap <see cref="Bitmap"/>.
-        /// </summary>
-        public virtual void Draw(Bitmap bitmap)
-        {
-            //Trace.TraceInformation("Begin Render");
-
-            using (var renderer = SvgRenderer.FromImage(bitmap))
-            {
-                var boundable = new GenericBoundable(0, 0, bitmap.Width, bitmap.Height);
-                this.Draw(renderer, boundable);
-            }
-
-            //Trace.TraceInformation("End Render");
         }
 
         /// <summary>
@@ -247,4 +115,3 @@ namespace Svg
         }
     }
 }
-#endif
