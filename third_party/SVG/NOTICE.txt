@@ -39,6 +39,9 @@ without re-reading that log first. Current local modifications:
     <image> element (Document Structure\SvgImage*). VectorDrawableToSvg emits
     paths, groups, gradients and clips only, so rendered output is unchanged.
     The ExternalType switches stay because ApkShell sets them to None.
+  - added Rendering\SvgWork.cs and Clipping and Masking\ClipLimits.cs, which
+    refuse drawings that would keep GDI+ busy for too long, and a step limit
+    in SvgRadialGradientServer.CalcScale.
 
 When updating from upstream, keep the in-tree path layout (the product csproj
 globs SVG\Source\**\*.cs and project-references SVG\Generators\).

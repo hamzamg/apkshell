@@ -15,6 +15,7 @@ namespace Svg
         private readonly Graphics _innerGraphics;
         private readonly bool _disposable;
         private readonly Image _image;
+        private float _height = 4096;
 
         private readonly Stack<ISvgBoundable> _boundables = new Stack<ISvgBoundable>();
 
@@ -76,10 +77,12 @@ namespace Svg
         }
         public void DrawPath(Pen pen, GraphicsPath path)
         {
+            using (var transform = _innerGraphics.Transform) SvgWork.CheckStroke(path, transform, _height, pen.Width);
             _innerGraphics.DrawPath(pen, path);
         }
         public void FillPath(Brush brush, GraphicsPath path)
         {
+            using (var transform = _innerGraphics.Transform) SvgWork.CheckFill(path, transform, _height);
             _innerGraphics.FillPath(brush, path);
         }
         public Region GetClip()
@@ -146,7 +149,7 @@ namespace Svg
         public static ISvgRenderer FromImage(Image image)
         {
             var g = CreateGraphics(image);
-            return new SvgRenderer(g);
+            return new SvgRenderer(g) { _height = image.Height };
         }
 
         /// <summary>

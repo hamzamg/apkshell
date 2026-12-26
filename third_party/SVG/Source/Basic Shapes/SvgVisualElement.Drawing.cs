@@ -46,6 +46,7 @@ namespace Svg
         /// <param name="renderer">The <see cref="ISvgRenderer"/> object to render to.</param>
         protected override void Render(ISvgRenderer renderer)
         {
+            SvgWork.CheckTime();
             if (Visible && Displayable && (!Renderable || Path(renderer) != null))
                 RenderInternal(renderer);
         }
@@ -328,7 +329,7 @@ namespace Svg
                 {
                     var element = this.OwnerDocument.GetElementById<SvgClipPath>(clipPath.ToString());
                     if (element != null)
-                        renderer.SetClip(element.GetClipRegion(this, renderer), CombineMode.Intersect);
+                        ClipLimits.Apply(renderer, element.GetClipPath(this, renderer));
                 }
 
                 if (!string.IsNullOrEmpty(clip) && clip.StartsWith("rect("))

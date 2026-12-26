@@ -6,6 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.1.8] - 2026-12-26 (modern edition)
+
+This release also holds the changes of 6.1.3 to 6.1.7, which had none of their own.
+
+### Security
+
+- A hostile `.apk` or `.aab` could freeze the program that showed its icon, with a vector icon made to draw slowly.
+  Explorer can be that program. Such icons are now refused, and one icon has a time limit. Please update.
+
+### Changed
+
+- The tooltip, the columns and the other texts of an `.apk` are read about three times faster. Icons are faster too, most
+  of all for a large uncompressed package inside `.apks`, `.xapk`, `.appxbundle` or `.msixbundle`.
+- The type of Windows packages is `WindowsApp` or `WindowsAppBundle` in the CSV report, the command line output and the
+  app. It was `WindowsPhoneApp` and `WindowsPhoneAppBundle`. A script that compares this value needs the new one.
+- The readers of all package types are rewritten in fewer lines, with the same results.
+- The pages describe 6.x only, and list every supported file type.
+
+### Fixed
+
+- Before the first setting was saved, each read of a setting wrote an error to the log.
+- A split container with more than 1,000 APK files is refused before an install.
+
 ## [6.1.7] - 2026-12-26 (modern edition)
 
 ### Changed

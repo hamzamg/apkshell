@@ -105,8 +105,6 @@ namespace ApkShell
                     sb.Append("<g").Append(open);
                     string tr = GroupTransform(e);
                     if (tr.Length > 0) sb.Append(" transform=\"").Append(tr).Append('"');
-                    float op = AttrF(e, "opacity", 1f);
-                    if (op < 1f) sb.Append(" opacity=\"").Append(F(op)).Append('"');
                     sb.Append('>');
                     EmitChildren(sb, ctx, e, depth + 1);
                     sb.Append("</g>");

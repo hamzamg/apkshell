@@ -401,6 +401,7 @@ namespace Svg
 
             while (reader.Read())
             {
+                SvgWork.CheckTime();
                 try
                 {
                     switch (reader.NodeType)

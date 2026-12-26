@@ -9,12 +9,12 @@ namespace Svg
         private GraphicsPath _path;
 
         /// <summary>
-        /// Gets this <see cref="SvgClipPath"/>'s region to be used as a clipping region.
+        /// Gets this <see cref="SvgClipPath"/>'s outline.
         /// </summary>
         /// <param name="owner"></param>
         /// <param name="renderer"></param>
-        /// <returns>A new <see cref="Region"/> containing the <see cref="Region"/> to be used for clipping.</returns>
-        public Region GetClipRegion(SvgVisualElement owner, ISvgRenderer renderer)
+        /// <returns>The outline to be used for clipping.</returns>
+        public GraphicsPath GetClipPath(SvgVisualElement owner, ISvgRenderer renderer)
         {
             if (_path == null || IsPathDirty)
             {
@@ -39,7 +39,7 @@ namespace Svg
                 }
             }
 
-            return new Region(result);
+            return result;
         }
 
         /// <summary>

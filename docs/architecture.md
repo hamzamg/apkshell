@@ -184,6 +184,8 @@ Code comments are one line, so the reasoning behind the parser limits lives here
   of one element and the total length of the names in the document it builds.
 - Svg.NET is global state. `SvgSafety` turns off DTDs and external images and elements once,
   and every render takes `SvgSafety.RenderLock`.
+- `SvgWork` estimates the cost of each fill, stroke and clip before GDI+ gets it, because a GDI+ call cannot be stopped.
+  It also stops one drawing after 2 seconds. `ClipLimits` crops a clip that is much larger than the icon.
 - `<shape><size>` canvases are clamped before a `Bitmap` is created, and `adb` runs with a
   10-minute timeout that kills the whole process tree.
 
