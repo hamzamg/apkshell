@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.1.10] - 2026-12-26 (modern edition)
+
+It has no release of its own and ships with the next one.
+
+### Fixed
+
+- The About page names every library that ships with the app: System.Drawing.Common and PNGDecrush were missing.
+
 ## [6.1.9] - 2026-12-26 (modern edition)
 
 It has no release of its own and ships with the next one.
