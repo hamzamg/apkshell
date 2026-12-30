@@ -20,7 +20,7 @@ namespace ApkShell {
             if (name == null) return null;
             lock (Badges) {
                 if (!Badges.TryGetValue(name, out Bitmap badge)) {
-                    badge = XmlDrawableRenderer.DrawSvg(ReadSvg(name), new Size(BadgeSide, BadgeSide), DrawableLayerBudget.MaxMilliseconds);
+                    badge = Svg(name, BadgeSide);
                     Badges[name] = badge;
                 }
                 return new Bitmap(badge);
@@ -37,6 +37,10 @@ namespace ApkShell {
                 default: return null;
             }
         }
+
+        /// <summary>An SVG file of this assembly at the given size; the caller owns it.</summary>
+        public static Bitmap Svg(string name, int size) =>
+            XmlDrawableRenderer.DrawSvg(ReadSvg(name), new Size(size, size), DrawableLayerBudget.MaxMilliseconds);
 
         private static string ReadSvg(string name) {
             using (Stream stream = typeof(BuiltInIcons).Assembly.GetManifestResourceStream("ApkShell.Icons." + name + ".svg"))

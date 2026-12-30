@@ -9,7 +9,7 @@ namespace ApkShell.Shell.Commands {
         // Middle tones that stay readable on the light and on the dark Explorer menu.
         private static readonly Color Blue = Color.FromArgb(0x2F, 0x7F, 0xE0), Teal = Color.FromArgb(0x12, 0x90, 0x8A),
             Purple = Color.FromArgb(0x9A, 0x62, 0xE0), Orange = Color.FromArgb(0xD0, 0x66, 0x1A),
-            Green = Color.FromArgb(0x2A, 0x95, 0x50), Gray = Color.FromArgb(0x7D, 0x86, 0x92);
+            Gray = Color.FromArgb(0x7D, 0x86, 0x92);
 
         /// <summary>Icon bitmap at the given size (null for None); the caller owns it.</summary>
         public static Bitmap Resolve(CommandIcon icon, int size, IReadOnlyList<string> selectedPaths) {
@@ -19,11 +19,11 @@ namespace ApkShell.Shell.Commands {
                 case CommandIcon.Logo: return BuiltInIcons.Glyph('\uE7B8', Teal, size); // Package
                 case CommandIcon.Preferences: return BuiltInIcons.Glyph('\uE713', Gray, size); // Settings
                 case CommandIcon.Stores: return BuiltInIcons.Glyph('\uE721', Blue, size); // Search
-                case CommandIcon.GooglePlay: return BuiltInIcons.Glyph('\uE768', Green, size); // Play
-                case CommandIcon.AmazonStore: return BuiltInIcons.Glyph('\uE7BF', Orange, size); // Shopping cart
+                case CommandIcon.GooglePlay: return BuiltInIcons.Svg("GooglePlay", size);
+                case CommandIcon.AmazonStore: return BuiltInIcons.Svg("AmazonStore", size);
                 case CommandIcon.ApkMirror: return BuiltInIcons.Glyph('\uE896', Teal, size); // Download
-                case CommandIcon.AppleStore: return BuiltInIcons.Glyph('\uE71D', Blue, size); // All apps
-                case CommandIcon.MicrosoftStore: return BuiltInIcons.Glyph('\uE719', Blue, size); // Shop
+                case CommandIcon.AppleStore: return BuiltInIcons.Svg("AppStore", size);
+                case CommandIcon.MicrosoftStore: return BuiltInIcons.Svg("MicrosoftStore", size);
                 case CommandIcon.PackageThumbnails: return ComposePackageIcons(size, selectedPaths);
                 default: return null;
             }

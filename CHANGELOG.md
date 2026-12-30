@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.2.1] - 2026-12-30 (modern edition)
+
+It has no release of its own and ships with the next one.
+
+### Changed
+
+- The package badges have a larger symbol and smaller text. APK shows the Android robot, IPA the Apple mark and MSIX the
+  Windows mark.
+- The store entries of the Explorer menu show the marks of Google Play, Amazon, the App Store and Microsoft again, now
+  sharp at every size. The About page shows the GitHub mark.
+
 ## [6.2.0] - 2026-12-26 (modern edition)
 
 ### Added
