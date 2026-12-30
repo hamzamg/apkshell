@@ -52,7 +52,7 @@
                 </NavigationViewItem>
                 <NavigationViewItem x:Uid="NavShare" Tag="Share">
                     <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE72D;" Foreground="{ThemeResource TintBlueBrush}" />
+                        <PathIcon Data="{StaticResource QrShape}" FlowDirection="LeftToRight" Foreground="{ThemeResource TintBlueBrush}" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>

@@ -15,7 +15,12 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Border Width="44" Height="44" CornerRadius="10" Background="{ThemeResource BannerTileBrush}">
-                                <FontIcon Glyph="{TemplateBinding Glyph}" FontSize="22" Foreground="{ThemeResource BannerTextBrush}" />
+                                <Grid>
+                                    <FontIcon Glyph="{TemplateBinding Glyph}" FontSize="22" Foreground="{ThemeResource BannerTextBrush}" />
+                                    <Viewbox Width="22" Height="22">
+                                        <ContentControl Content="{TemplateBinding Icon}" IsTabStop="False" Foreground="{ThemeResource BannerTextBrush}" />
+                                    </Viewbox>
+                                </Grid>
                             </Border>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource AppSubtitleTextStyle}"
@@ -47,6 +52,9 @@
                                 <Grid Width="32" Height="32">
                                     <Border CornerRadius="8" Background="{TemplateBinding Tint}" Opacity="0.16" />
                                     <FontIcon Glyph="{TemplateBinding Glyph}" FontSize="16" Foreground="{TemplateBinding Tint}" />
+                                    <Viewbox Width="18" Height="18">
+                                        <ContentControl Content="{TemplateBinding Icon}" IsTabStop="False" Foreground="{TemplateBinding Tint}" />
+                                    </Viewbox>
                                 </Grid>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource AppBodyStrongTextStyle}" AutomationProperties.HeadingLevel="Level2" />
@@ -76,6 +84,9 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <FontIcon Glyph="{TemplateBinding Glyph}" Width="32" FontSize="16" Foreground="{TemplateBinding Tint}" />
+                            <Viewbox Width="22" Height="22">
+                                <ContentControl Content="{TemplateBinding Icon}" IsTabStop="False" Foreground="{TemplateBinding Tint}" />
+                            </Viewbox>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock Text="{TemplateBinding Title}" TextWrapping="Wrap" />
                                 <TextBlock x:Name="DescriptionText" Text="{TemplateBinding Description}" TextWrapping="Wrap"

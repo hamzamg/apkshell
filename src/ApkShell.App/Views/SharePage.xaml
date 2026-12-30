@@ -7,8 +7,15 @@
     AllowDrop="True" DragOver="OnDragOver" Drop="OnDrop">
     <ScrollViewer c:PageColumn.IsEnabled="True">
         <StackPanel Spacing="12">
-            <c:PageHeader x:Uid="ShareHeader" Glyph="&#xE72D;" />
-            <c:Card x:Uid="ShareCard" Glyph="&#xED14;" Tint="{ThemeResource TintBlueBrush}">
+            <c:PageHeader x:Uid="ShareHeader">
+                <c:PageHeader.Icon>
+                    <PathIcon Data="{StaticResource QrShape}" FlowDirection="LeftToRight" />
+                </c:PageHeader.Icon>
+            </c:PageHeader>
+            <c:Card x:Uid="ShareCard" Tint="{ThemeResource TintBlueBrush}">
+                <c:Card.Icon>
+                    <PathIcon Data="{StaticResource QrShape}" FlowDirection="LeftToRight" />
+                </c:Card.Icon>
                 <StackPanel Spacing="12">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button x:Uid="BrowseButton" Style="{StaticResource AccentButtonStyle}" Click="OnBrowse" />

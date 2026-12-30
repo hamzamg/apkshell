@@ -144,6 +144,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>在ApkMirror.com查找{0}</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>在Aptoide查找{0}</value>
+  </data>
   <data name="strSearchStore" xml:space="preserve">
     <value>搜索商店</value>
   </data>

@@ -10,6 +10,7 @@ namespace ApkShell.Shell.Commands {
         GooglePlay,
         AmazonAppStore,
         ApkMirror,
+        Aptoide,
         AppleAppStore,
         MicrosoftStore,
         Preferences,

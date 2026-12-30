@@ -204,6 +204,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>חפש את {0} ב-ApkMirror.com</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>חפש את {0} ב-Aptoide</value>
+  </data>
   <data name="strReadFileFailed" xml:space="preserve">
     <value>כשל בקריאת הקובץ</value>
   </data>

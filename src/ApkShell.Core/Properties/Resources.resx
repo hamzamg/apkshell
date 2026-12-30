@@ -144,6 +144,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>Search {0} in ApkMirror.com</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>Search {0} in Aptoide</value>
+  </data>
   <data name="menuCheckVirusTotal" xml:space="preserve">
     <value>Check the hash on VirusTotal</value>
   </data>

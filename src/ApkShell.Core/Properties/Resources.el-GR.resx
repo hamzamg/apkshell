@@ -203,6 +203,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>Δείτε το {0} στο ApkMirror.com</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>Δείτε το {0} στο Aptoide</value>
+  </data>
   <data name="strSearchStore" xml:space="preserve">
     <value>Αναζήτηση σε καταστήματα</value>
   </data>

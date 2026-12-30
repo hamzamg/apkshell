@@ -144,6 +144,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>{0} auf ApkMirror.com aufrufen</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>{0} auf Aptoide aufrufen</value>
+  </data>
   
   <data name="strSearchStore" xml:space="preserve">
     <value>In Stores suchen</value>

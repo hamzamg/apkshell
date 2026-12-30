@@ -147,6 +147,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>CheckApkMirror.comで {0} をチェックする</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>Aptoideで {0} をチェックする</value>
+  </data>
   
   
   

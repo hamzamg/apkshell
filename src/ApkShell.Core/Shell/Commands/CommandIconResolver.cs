@@ -22,6 +22,7 @@ namespace ApkShell.Shell.Commands {
                 case CommandIcon.GooglePlay: return BuiltInIcons.Svg("GooglePlay", size);
                 case CommandIcon.AmazonStore: return BuiltInIcons.Svg("AmazonStore", size);
                 case CommandIcon.ApkMirror: return BuiltInIcons.Glyph('\uE896', Teal, size); // Download
+                case CommandIcon.Aptoide: return BuiltInIcons.Svg("Aptoide", size);
                 case CommandIcon.AppleStore: return BuiltInIcons.Svg("AppStore", size);
                 case CommandIcon.MicrosoftStore: return BuiltInIcons.Svg("MicrosoftStore", size);
                 case CommandIcon.PackageThumbnails: return ComposePackageIcons(size, selectedPaths);

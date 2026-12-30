@@ -144,6 +144,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>在ApkMirror.com檢查 {0}</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>在Aptoide檢查 {0}</value>
+  </data>
   
   
   

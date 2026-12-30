@@ -35,6 +35,7 @@ namespace ApkShell.Tests
                 .Set("RenamePattern", "%AppName%_%Version%")
                 .Set("ShowGooglePlay", "True")
                 .Set("ShowAmazonStore", "True")
+                .Set("ShowAptoide", "False")
                 .Set("ShowApkMirror", "False"))
             {
                 CommandModel model = CommandCatalog.Build(new[] { MenuFixtures.PlainApkPath() });

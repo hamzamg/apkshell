@@ -47,7 +47,7 @@ The per-file icon and the info tip need an option in the app; see [Install](#ins
 | **Explorer columns** | App name, package id, version and publisher as sortable columns. Turn them on in the app settings; Windows asks for administrator approval. |
 | **Info tip** | Version, package, size, min/target SDK and packer. The pattern is configurable. |
 | **Preview pane** | Icon, name and package facts in Explorer's preview pane. Right-to-left languages are mirrored. |
-| **Context menu** | Rename from a pattern, copy information, store pages (Google Play, Amazon, APKMirror, App Store, Microsoft Store) and a VirusTotal hash lookup. |
+| **Context menu** | Rename from a pattern, copy information, store pages (Google Play, Amazon, Aptoide, APKMirror, App Store, Microsoft Store) and a VirusTotal hash lookup. |
 | **Windows 11 menu** | A top-level entry in the Windows 11 menu. The classic menu stays under *Show more options*. |
 | **Desktop app** | Package inspector with permissions (dangerous ones highlighted), side-by-side comparison of two packages, ADB devices with drag-and-drop install and a list of the installed apps with their icons (details, save to the PC, uninstall), LAN sharing with a QR code, settings, diagnostics and updates that install from the app. English, Arabic and French. |
 | **CLI** | `apkshellext info` (with `--permissions`), `compare`, `icon`, `csv`, `xml`, `rename`, `adb`, `share` and `repair`. See [docs/cli.md](docs/cli.md). |
