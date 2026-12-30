@@ -144,6 +144,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>{0} için ApkMirror.com'u denetle</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>{0} için Aptoide'i denetle</value>
+  </data>
   
   
   

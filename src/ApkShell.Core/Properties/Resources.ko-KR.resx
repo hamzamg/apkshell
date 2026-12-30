@@ -153,6 +153,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>ApkMirror.com에서 {0} 찾기</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>Aptoide에서 {0} 찾기</value>
+  </data>
   
   
   

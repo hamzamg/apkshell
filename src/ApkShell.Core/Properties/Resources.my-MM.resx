@@ -202,6 +202,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>ApkMirror.com တွင် {0} ကို ရှာဖွေရန်</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>Aptoide တွင် {0} ကို ရှာဖွေရန်</value>
+  </data>
   <data name="menuMain" xml:space="preserve">
     <value>APK Shell Extension</value>
   </data>

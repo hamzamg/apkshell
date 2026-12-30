@@ -8,6 +8,7 @@ namespace ApkShell.Shell.Commands {
         public const string GooglePlay = "ApkShell.GoToGooglePlay";
         public const string AmazonAppStore = "ApkShell.GoToAmazonAppStore";
         public const string ApkMirror = "ApkShell.GoToApkMirror";
+        public const string Aptoide = "ApkShell.GoToAptoide";
         public const string AppleAppStore = "ApkShell.GoToAppleAppStore";
         public const string MicrosoftStore = "ApkShell.GoToMicrosoftStore";
         public const string Preferences = "ApkShell.Preferences";
@@ -27,6 +28,7 @@ namespace ApkShell.Shell.Commands {
                 case CommandAction.GooglePlay: return GooglePlay;
                 case CommandAction.AmazonAppStore: return AmazonAppStore;
                 case CommandAction.ApkMirror: return ApkMirror;
+                case CommandAction.Aptoide: return Aptoide;
                 case CommandAction.AppleAppStore: return AppleAppStore;
                 case CommandAction.MicrosoftStore: return MicrosoftStore;
                 case CommandAction.Preferences: return Preferences;

@@ -56,6 +56,10 @@ namespace ApkShell.Shell.Commands {
             openStore(selectedPaths, r => Url(NonLocalizeResources.urlApkMirror, r.Publisher), AppPackageReader.extAPK);
         }
 
+        private static void gotoAptoide(IReadOnlyList<string> selectedPaths) {
+            openStore(selectedPaths, r => Url(NonLocalizeResources.urlAptoide, r.PackageName), AppPackageReader.extAPK);
+        }
+
         private static void gotoAppleStore(IReadOnlyList<string> selectedPaths) {
             openStore(selectedPaths, r => Url(NonLocalizeResources.urlAppleStore, r.AppID), AppPackageReader.extIPA);
         }

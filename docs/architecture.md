@@ -145,8 +145,8 @@ The manifest excludes this key and the keys of the per-user option from registry
 Explorer reads the same values the app writes.
 
 Some values: `EnableThumbnail`, `SupportAdaptiveIcon`, `AdaptiveIconMask`, `ShowOverLayIcon`, `ShowIpaIcon`,
-`ShowAppxIcon`, `ShowMenuIcon`, `ShowGooglePlay`, `ShowAmazonStore`, `ShowApkMirror`, `ShowAppleStore`,
-`ShowMSStore`, `DebugLog`, `RenamePattern`, `ToolTipPattern` and `Language`.
+`ShowAppxIcon`, `ShowMenuIcon`, `ShowGooglePlay`, `ShowAmazonStore`, `ShowAptoide`, `ShowApkMirror`,
+`ShowAppleStore`, `ShowMSStore`, `DebugLog`, `RenamePattern`, `ToolTipPattern` and `Language`.
 Feature switches accept `True`/`False`, `1`/`0` and `yes`/`on`.
 `WindowWidth`, `WindowHeight` and `WindowMaximized` hold the app's last window size, in units of 1/96 inch.
 

@@ -30,6 +30,7 @@ namespace ApkShell.Tests
                 .Set("RenamePattern", "%AppName%_%Version%")
                 .Set("ShowGooglePlay", "True")
                 .Set("ShowAmazonStore", "True")
+                .Set("ShowAptoide", "False")
                 .Set("ShowApkMirror", "False")
                 .Set("ShowAppStoreWhenMultiSelected", "True")
                 .Set("ShowMenuIcon", "True")
@@ -297,6 +298,25 @@ namespace ApkShell.Tests
                     CommandAction.ApkMirror,
                     CommandAction.OpenVirusTotal
                 }));
+            }
+        }
+
+        [Test]
+        public void ShowAptoide_AddsTheAptoideEntryAfterAmazon()
+        {
+            using (Chinese().Set("ShowAptoide", "True"))
+            {
+                CommandModel model = CommandCatalog.Build(new[] { MenuFixtures.PlainApkPath() });
+
+                CommandItem store = model.Items.Single(i => i.Children.Any(c => c.Action == CommandAction.Aptoide));
+                Assert.That(store.Children.Select(c => c.Action), Is.EqualTo(new[]
+                {
+                    CommandAction.GooglePlay,
+                    CommandAction.AmazonAppStore,
+                    CommandAction.Aptoide,
+                    CommandAction.OpenVirusTotal
+                }));
+                Assert.That(store.Children[2].Icon, Is.EqualTo(CommandIcon.Aptoide));
             }
         }
 

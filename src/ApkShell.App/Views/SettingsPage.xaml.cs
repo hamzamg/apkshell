@@ -11,7 +11,7 @@ public sealed partial class SettingsPage : Page {
     private static readonly (string Key, bool Default)[] Toggles = [
         ("EnableThumbnail", true), ("ShowIpaIcon", true), ("ShowAppxIcon", false), ("ShowOverLayIcon", false),
         ("SupportAdaptiveIcon", false), ("ShowMenuIcon", true), ("ShowGooglePlay", true), ("ShowAmazonStore", true),
-        ("ShowApkMirror", false), ("ShowAppleStore", true), ("ShowMSStore", true), ("CheckForUpdates", true), ("DebugLog", false),
+        ("ShowAptoide", true), ("ShowApkMirror", false), ("ShowAppleStore", true), ("ShowMSStore", true), ("CheckForUpdates", true), ("DebugLog", false),
     ];
     private const int ErrorCancelled = 1223;
     private bool _loading = true;

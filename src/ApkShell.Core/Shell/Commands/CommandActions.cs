@@ -99,6 +99,9 @@ namespace ApkShell.Shell.Commands {
                 case CommandAction.ApkMirror:
                     gotoApkMirror(paths);
                     break;
+                case CommandAction.Aptoide:
+                    gotoAptoide(paths);
+                    break;
                 case CommandAction.AppleAppStore:
                     gotoAppleStore(paths);
                     break;

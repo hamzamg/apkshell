@@ -10,6 +10,7 @@ namespace ApkShell.Shell.Commands {
         GooglePlay,
         AmazonStore,
         ApkMirror,
+        Aptoide,
         AppleStore,
         MicrosoftStore,
         /// <summary>The root item's composed package icons (up to three, stacked).</summary>

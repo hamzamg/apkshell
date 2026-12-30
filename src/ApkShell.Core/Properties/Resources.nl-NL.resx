@@ -144,6 +144,9 @@
   <data name="menuGotoApkMirror" xml:space="preserve">
     <value>Bekijk {0} op ApkMirror.com</value>
   </data>
+  <data name="menuGotoAptoide" xml:space="preserve">
+    <value>Bekijk {0} op Aptoide</value>
+  </data>
   
   
   

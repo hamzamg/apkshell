@@ -50,7 +50,7 @@
                 </AppBarButton>
                 <AppBarButton x:Uid="ShareButton" Click="OnShare">
                     <AppBarButton.Icon>
-                        <FontIcon Glyph="&#xE72D;" Foreground="{ThemeResource TintBlueBrush}" />
+                        <PathIcon Data="{StaticResource QrShape}" FlowDirection="LeftToRight" Foreground="{ThemeResource TintBlueBrush}" />
                     </AppBarButton.Icon>
                 </AppBarButton>
                 <AppBarButton x:Uid="CompareButton" Click="OnCompare">

@@ -5,7 +5,7 @@ using Microsoft.UI.Xaml.Media;
 
 namespace ApkShell.App.Controls;
 
-public sealed record LegalSection(string Key, string Glyph, string Tint);
+public sealed record LegalSection(string Key, string Glyph, string Tint, IconElement? Icon = null);
 
 // One legal text as cards. In the strings, "- " starts a bullet, ** is bold and ` is a path.
 public sealed partial class LegalDocument : UserControl {
@@ -20,7 +20,7 @@ public sealed partial class LegalDocument : UserControl {
         Header.Subtitle = Localization.Get(name + "Subtitle");
         Updated.Text = Localization.Get("LegalUpdated");
         foreach (LegalSection section in sections) {
-            var card = new Card { Glyph = section.Glyph, Title = Localization.Get(section.Key + "Title"), Content = Body(Localization.Get(section.Key + "Text")) };
+            var card = new Card { Glyph = section.Glyph, Icon = section.Icon, Title = Localization.Get(section.Key + "Title"), Content = Body(Localization.Get(section.Key + "Text")) };
             // A style resolves the colour again when Windows changes between light and dark.
             card.Style = (Style)Resources["Card" + section.Tint];
             Sections.Children.Add(card);

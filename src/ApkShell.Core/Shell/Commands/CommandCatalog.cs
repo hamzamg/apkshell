@@ -112,6 +112,10 @@ namespace ApkShell.Shell.Commands {
                     storeChildren.Add(Leaf(string.Format(CultureInfo.CurrentCulture, Resources.menuGotoAmazonAppStore, storeAppName),
                         CommandAction.AmazonAppStore, CommandIcon.AmazonStore, storeEnabled));
                 }
+                if (Utility.GetSettingBool("ShowAptoide", true)) {
+                    storeChildren.Add(Leaf(string.Format(CultureInfo.CurrentCulture, Resources.menuGotoAptoide, storeAppName),
+                        CommandAction.Aptoide, CommandIcon.Aptoide, storeEnabled));
+                }
                 if (Utility.GetSettingBool("ShowApkMirror", false)) {
                     storeChildren.Add(Leaf(string.Format(CultureInfo.CurrentCulture, Resources.menuGotoApkMirror, storeAppName),
                         CommandAction.ApkMirror, CommandIcon.ApkMirror, storeEnabled));

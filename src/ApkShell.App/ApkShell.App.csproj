@@ -28,6 +28,7 @@
   <ItemGroup>
     <Content Include="Assets\*.png" />
     <Content Include="Assets\Fonts\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\ApkShell.Core\Resources\*.svg" Link="Assets\Marks\%(Filename)%(Extension)" />
     <Content Include="AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />
     <Manifest Include="$(ApplicationManifest)" />
   </ItemGroup>

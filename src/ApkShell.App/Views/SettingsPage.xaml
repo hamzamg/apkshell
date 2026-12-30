@@ -53,13 +53,13 @@
                     <c:SettingRow x:Uid="MaskRow" Glyph="&#xF16B;">
                         <ComboBox x:Name="MaskBox" Width="230" SelectionChanged="OnMask" />
                     </c:SettingRow>
-                    <c:SettingRow x:Uid="BadgeRow" Glyph="&#xE8EC;">
+                    <c:SettingRow x:Uid="BadgeRow" Mark="Apk">
                         <ToggleSwitch x:Name="ShowOverLayIcon" Style="{StaticResource RowSwitch}" />
                     </c:SettingRow>
-                    <c:SettingRow x:Uid="IpaIconRow" Glyph="&#xE8EA;">
+                    <c:SettingRow x:Uid="IpaIconRow" Mark="Ipa">
                         <ToggleSwitch x:Name="ShowIpaIcon" Style="{StaticResource RowSwitch}" />
                     </c:SettingRow>
-                    <c:SettingRow x:Uid="AppxIconRow" Glyph="&#xE7F8;">
+                    <c:SettingRow x:Uid="AppxIconRow" Mark="Msix">
                         <ToggleSwitch x:Name="ShowAppxIcon" Style="{StaticResource RowSwitch}" />
                     </c:SettingRow>
                 </StackPanel>
@@ -74,19 +74,22 @@
 
             <c:Card x:Uid="StoresCard" Glyph="&#xE719;" Tint="{ThemeResource TintGreenBrush}">
                 <StackPanel>
-                    <c:SettingRow Title="Google Play" Glyph="&#xE768;">
+                    <c:SettingRow Title="Google Play" Mark="GooglePlay">
                         <ToggleSwitch x:Name="ShowGooglePlay" Style="{StaticResource RowSwitch}" />
                     </c:SettingRow>
-                    <c:SettingRow Title="App Store" Glyph="&#xE8EA;">
+                    <c:SettingRow Title="App Store" Mark="AppStore">
                         <ToggleSwitch x:Name="ShowAppleStore" Style="{StaticResource RowSwitch}" />
                     </c:SettingRow>
-                    <c:SettingRow Title="Microsoft Store" Glyph="&#xE719;">
+                    <c:SettingRow Title="Microsoft Store" Mark="MicrosoftStore">
                         <ToggleSwitch x:Name="ShowMSStore" Style="{StaticResource RowSwitch}" />
                     </c:SettingRow>
-                    <c:SettingRow Title="Amazon Appstore" Glyph="&#xE7BF;">
+                    <c:SettingRow Title="Amazon Appstore" Mark="AmazonStore">
                         <ToggleSwitch x:Name="ShowAmazonStore" Style="{StaticResource RowSwitch}" />
                     </c:SettingRow>
-                    <c:SettingRow Title="APKMirror" Glyph="&#xE896;">
+                    <c:SettingRow Title="Aptoide" Mark="Aptoide">
+                        <ToggleSwitch x:Name="ShowAptoide" Style="{StaticResource RowSwitch}" />
+                    </c:SettingRow>
+                    <c:SettingRow Title="APKMirror" Mark="ApkMirror">
                         <ToggleSwitch x:Name="ShowApkMirror" Style="{StaticResource RowSwitch}" />
                     </c:SettingRow>
                 </StackPanel>

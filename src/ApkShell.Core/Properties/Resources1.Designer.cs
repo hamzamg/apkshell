@@ -160,6 +160,15 @@ namespace ApkShell.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Search {0} in Aptoide.
+        /// </summary>
+        internal static string menuGotoAptoide {
+            get {
+                return ResourceManager.GetString("menuGotoAptoide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Check the hash on VirusTotal.
         /// </summary>
         internal static string menuCheckVirusTotal {
