@@ -17,6 +17,7 @@ This release also carries 6.2.1.
 
 ### Changed
 
+- The APKMirror entry of the Explorer menu shows the mark of the site instead of a plain arrow.
 - Settings shows the marks of the stores and the package badges beside their switches.
 - Everything that shares by QR code shows the QR symbol: the Share page and its entry in the side bar, the button of the
   inspector and the privacy page.

@@ -22,7 +22,7 @@ Each component keeps its own license.
 The Android robot is reproduced or modified from work created and shared by Google and used according to terms
 described in the Creative Commons 3.0 Attribution License.
 
-The Android, Apple, App Store, Google Play, Amazon, Aptoide, Microsoft, Windows and GitHub marks belong to their owners. ApkShell
+The Android, Apple, App Store, Google Play, Amazon, Aptoide, APKMirror, Microsoft, Windows and GitHub marks belong to their owners. ApkShell
 shows them only to name a platform, a store or a site, and is not affiliated with their owners.
 
 ## References (no code included)

@@ -89,7 +89,7 @@
                     <c:SettingRow Title="Aptoide" Mark="Aptoide">
                         <ToggleSwitch x:Name="ShowAptoide" Style="{StaticResource RowSwitch}" />
                     </c:SettingRow>
-                    <c:SettingRow Title="APKMirror" Glyph="&#xE896;">
+                    <c:SettingRow Title="APKMirror" Mark="ApkMirror">
                         <ToggleSwitch x:Name="ShowApkMirror" Style="{StaticResource RowSwitch}" />
                     </c:SettingRow>
                 </StackPanel>
