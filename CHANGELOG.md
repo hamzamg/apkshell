@@ -6,9 +6,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [6.3.1] - 2026-12-31 (modern edition)
+
+This release also carries 6.2.1 and 6.3.0. The Share page and its entry in the side bar keep their share icon.
+
+### Added
+
+- Aptoide joins the stores: an entry in the Explorer menu for `.apk` files, which searches for the package name, and a
+  switch in Settings.
+
+### Changed
+
+- The APKMirror entry of the Explorer menu shows the mark of the site instead of a plain arrow.
+- Settings shows the marks of the stores and the package badges beside their switches.
+- The file card of the Share page, the "Share with QR" button of the inspector and the privacy page show the QR symbol.
+- The package badges have a larger symbol and smaller text. APK shows the Android robot, IPA the Apple mark and MSIX the
+  Windows mark.
+- The store entries of the Explorer menu show the marks of Google Play, Amazon, the App Store and Microsoft again, now
+  sharp at every size. The About page shows the GitHub mark.
+
 ## [6.3.0] - 2026-12-30 (modern edition)
 
-This release also carries 6.2.1.
+It has no release of its own and ships with 6.3.1.
 
 ### Added
 
