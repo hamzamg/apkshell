@@ -15,12 +15,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Border Width="44" Height="44" CornerRadius="10" Background="{ThemeResource BannerTileBrush}">
-                                <Grid>
-                                    <FontIcon Glyph="{TemplateBinding Glyph}" FontSize="22" Foreground="{ThemeResource BannerTextBrush}" />
-                                    <Viewbox Width="22" Height="22">
-                                        <ContentControl Content="{TemplateBinding Icon}" IsTabStop="False" Foreground="{ThemeResource BannerTextBrush}" />
-                                    </Viewbox>
-                                </Grid>
+                                <FontIcon Glyph="{TemplateBinding Glyph}" FontSize="22" Foreground="{ThemeResource BannerTextBrush}" />
                             </Border>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource AppSubtitleTextStyle}"
